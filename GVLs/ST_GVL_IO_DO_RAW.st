@@ -12,7 +12,8 @@ STRUCT
     ctrl_turn_on_elevator_conveyor_out AT %QX1.0 : BOOL; // KF33: transporter windy w kierunku rozładunku
     ctrl_turn_on_elevator_conveyor_in AT %QX1.1 : BOOL; // KF34: transporter windy w kierunku robota
 
-    // KEC12: zamki, lampka drzwi i wieża.
+    // KEC12: tryb serwisowy windy, zamki, lampka drzwi i wieża.
+    ctrl_set_elevator_maintenance_mode AT %QX6.0 : BOOL; // KF601, KEC12/Q0
     ctrl_open_spacer_storage_robot_side_lock AT %QX6.4 : BOOL; // odrygluj zamek osłony magazynu przekładek od strony robota
     ctrl_open_spacer_storage_operator_side_lock AT %QX6.5 : BOOL; // odrygluj zamek osłony magazynu przekładek od strony operatora, magazyn
     ctrl_open_robot_cell_doors_lock AT %QX6.6 : BOOL; // odrygluj zamek drzwi celi robota

@@ -11,5 +11,6 @@ uiContractVersion : UINT;
     xDataValid : BOOL;
     uiSessionState : UINT;
     sDiag : STRING[80];
+    xElevatorServiceArmed : BOOL;
 END_STRUCT
 END_TYPE

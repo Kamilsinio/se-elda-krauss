@@ -12,6 +12,8 @@ Controller zachowuje osobne instancje urządzeń i sekwencji. Kolejność obejmu
 
 W `plc_soft.project` połączenie `Altivar_320 → Connections → Native Drive Control` ma numer 257. `PRG_IO_Read` odczytuje je przez `EIPSC.EipGetHealth` i ustawia `GVL_Robot.vfdCommHealthy` na TRUE przy wyniku 1. Lampka `GVL_HMI.hmiStatus.xVfdCommOk` pokazuje ten sam stan niezależnie od STO, zgody na ruch i ważności pomiaru Hz. Przy odbiorze sprawdzić stan w czasie bezruchu oraz po utracie i powrocie połączenia. [Dokumentacja EtherNet/IP Schneider](https://www.se.com/us/en/download/document/EIO0000003818/).
 
+B205 korzysta z KEC2/I12 (%IX7.4) i ważności lokalnego I/O. Tryb serwisowy windy ustawia KF601 na KEC12/Q0 (%QX6.0). W projekcie natywnym należy sprowadzić do `GVL_Station.ElevatorServiceMotionPermitted` bieżące, zweryfikowane zezwolenie z układu bezpieczeństwa, które obejmuje wolną strefę windy i postój jej taśmy oraz zanika po utracie ważności. Adres i źródło pozostają do ustalenia. Przy FALSE PLC blokuje serwisowe góra/dół. Przy odbiorze potwierdzić również tor STOP, krańcówki, niezależność od FANUC/Festo i brak wznowienia bez nowego naciśnięcia.
+
 ## Zasoby, operacje i materiał
 
 | Indeks zasobu | Znaczenie |

@@ -69,6 +69,7 @@ GVL_IO.di.ind_elevator_in_top_pos := GVL_IO_RAW.di.ind_elevator_in_top_pos;
 GVL_IO.di.ind_elevator_in_intermediate_top_pos := GVL_IO_RAW.di.ind_elevator_in_intermediate_top_pos;
 GVL_IO.di.ind_elevator_in_intermediate_bottom_pos := GVL_IO_RAW.di.ind_elevator_in_intermediate_bottom_pos;
 GVL_IO.di.ind_elevator_in_bottom_pos := GVL_IO_RAW.di.ind_elevator_in_bottom_pos;
+GVL_IO.di.ind_container_in_elevator_position := GVL_IO_RAW.di.ind_container_in_elevator_position;
 
 (* B301: stan elektryczny przed sprawdzeniem polaryzacji. *)
 GVL_IO.di.ind_B301_raw := (GVL_Festo.RawDiByModule[9] AND 1) <> 0;

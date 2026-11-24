@@ -19,6 +19,7 @@ GVL_IO_RAW.dout.ctrl_turn_on_top_conveyor := GVL_IO.dout.ctrl_turn_on_top_convey
 GVL_IO_RAW.dout.ctrl_turn_on_bottom_conveyor := GVL_IO.dout.ctrl_turn_on_bottom_conveyor;
 GVL_IO_RAW.dout.ctrl_turn_on_elevator_conveyor_in := GVL_IO.dout.ctrl_turn_on_elevator_conveyor_in;
 GVL_IO_RAW.dout.ctrl_turn_on_elevator_conveyor_out := GVL_IO.dout.ctrl_turn_on_elevator_conveyor_out;
+GVL_IO_RAW.dout.ctrl_set_elevator_maintenance_mode := GVL_IO.dout.ctrl_set_elevator_maintenance_mode;
 
 (* Zawory M1-M7 sa obslugiwane przez Assembly 101. *)
 

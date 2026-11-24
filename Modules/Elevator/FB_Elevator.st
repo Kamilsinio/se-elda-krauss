@@ -24,6 +24,9 @@ VAR
   xAtvFwd      : BOOL;
   xAtvRev      : BOOL;
   xDriveStopped : BOOL;
+  xMaintenanceWasActive : BOOL;
+  udiMaintenanceOwner : UDINT;
+  xAxisEnabled : BOOL;
 
   // edge/impuls
   rtAutoGo     : R_TRIG;
@@ -60,6 +63,18 @@ VAR
   uiRef_0p1Hz       : UINT;
 END_VAR
 
+xMaintenanceWasActive := stOut.xMaintenanceMode;
+stOut.xMaintenanceToggleAccepted := FALSE;
+IF stCmd.udiMaintenanceSessionId = 0 OR
+   (xMaintenanceWasActive AND udiMaintenanceOwner <> stCmd.udiMaintenanceSessionId) THEN
+  stOut.xMaintenanceMode := FALSE;
+ELSIF stCmd.xMaintenanceToggle AND (xMaintenanceWasActive OR stCmd.xMaintenanceCanEnter) THEN
+  stOut.xMaintenanceMode := NOT xMaintenanceWasActive;
+  stOut.xMaintenanceToggleAccepted := TRUE;
+  udiMaintenanceOwner := stCmd.udiMaintenanceSessionId;
+END_IF;
+// Zmiana trybu zeruje tor osi w bieżącym skanie.
+xAxisEnabled := xEnable AND (xMaintenanceWasActive = stOut.xMaintenanceMode);
 
 // -------------------------
 // 1) Status falownika
@@ -110,7 +125,7 @@ ELSE
 END_IF;
 
 // last known pos (latch)
-IF NOT xEnable THEN
+IF NOT xAxisEnabled THEN
   stStat.eLastPos := E_ElevatorPos.UNKNOWN;
 ELSIF stStat.ePos <> E_ElevatorPos.UNKNOWN THEN
   stStat.eLastPos := stStat.ePos;
@@ -121,7 +136,7 @@ END_IF;
 // 3) Permisywy
 // -------------------------
 xPermCommon :=
-  xEnable AND
+  xAxisEnabled AND
   stIn.xSafetyOk AND
   stIn.xDoorClosed AND
   stStat.xVfdCommOk AND
@@ -205,17 +220,17 @@ stStat.xStandstill := xDriveStopped;
 // -------------------------
 IF (NOT stStat.xFault) THEN
 
-  IF xEnable AND xPosConflict THEN
+  IF xAxisEnabled AND xPosConflict THEN
     stStat.xFault := TRUE;
     stStat.uiFaultId := 10; // konflikt czujników pozycji
     stStat.sDiagText := 'Winda: konflikt czujników pozycji.';
 
-  ELSIF xEnable AND tonMove.Q THEN
+  ELSIF xAxisEnabled AND tonMove.Q THEN
     stStat.xFault := TRUE;
     stStat.uiFaultId := 20; // timeout ruchu
     stStat.sDiagText := 'Winda: timeout ruchu.';
 
-  ELSIF xEnable AND ( (stStat.eState = E_ElevatorState.AUTO_UP) OR
+  ELSIF xAxisEnabled AND ( (stStat.eState = E_ElevatorState.AUTO_UP) OR
                       (stStat.eState = E_ElevatorState.AUTO_DOWN) OR
                       (stStat.eState = E_ElevatorState.MANUAL_UP) OR
                       (stStat.eState = E_ElevatorState.MANUAL_DOWN) ) AND (NOT stIn.xCommOk) THEN
@@ -223,7 +238,7 @@ IF (NOT stStat.xFault) THEN
     stStat.uiFaultId := 30; // utrata komunikacji w ruchu
     stStat.sDiagText := 'Winda: utrata komunikacji podczas ruchu.';
 
-  ELSIF xEnable AND ( (stStat.eState = E_ElevatorState.AUTO_UP) OR
+  ELSIF xAxisEnabled AND ( (stStat.eState = E_ElevatorState.AUTO_UP) OR
                       (stStat.eState = E_ElevatorState.AUTO_DOWN) OR
                       (stStat.eState = E_ElevatorState.MANUAL_UP) OR
                       (stStat.eState = E_ElevatorState.MANUAL_DOWN) ) AND (NOT stIn.xSafetyOk) THEN
@@ -231,7 +246,7 @@ IF (NOT stStat.xFault) THEN
     stStat.uiFaultId := 40; // safety drop w ruchu
     stStat.sDiagText := 'Winda: utrata zezwolenia safety podczas ruchu.';
 
-  ELSIF xEnable AND ( (stStat.eState = E_ElevatorState.AUTO_UP) OR
+  ELSIF xAxisEnabled AND ( (stStat.eState = E_ElevatorState.AUTO_UP) OR
                       (stStat.eState = E_ElevatorState.AUTO_DOWN) OR
                       (stStat.eState = E_ElevatorState.MANUAL_UP) OR
                       (stStat.eState = E_ElevatorState.MANUAL_DOWN) ) AND (NOT stIn.xDoorClosed) THEN
@@ -239,7 +254,7 @@ IF (NOT stStat.xFault) THEN
     stStat.uiFaultId := 41; // drzwi otwarte w ruchu
     stStat.sDiagText := 'Winda: otwarcie drzwi podczas ruchu.';
 
-  ELSIF xEnable AND stStat.xVfdFault THEN
+  ELSIF xAxisEnabled AND stStat.xVfdFault THEN
     stStat.xFault := TRUE;
     stStat.uiFaultId := 60; // fault falownika (ETA bit Fault w rejestrze 3201)
     stStat.sDiagText := 'Winda: błąd falownika ATV320.';
@@ -259,11 +274,11 @@ END_IF;
 // -------------------------
 // 8) Maszyna stanów
 // -------------------------
-IF NOT xEnable OR stStat.xFault OR rtReset.Q OR NOT stStat.xStandstillValid OR
+IF NOT xAxisEnabled OR stStat.xFault OR rtReset.Q OR NOT stStat.xStandstillValid OR
    stIn.xContainerInPos4 OR stStat.ePos = E_ElevatorPos.posBottom THEN
   stStat.xContainerEdgeReached := FALSE;
 END_IF;
-IF NOT xEnable THEN
+IF NOT xAxisEnabled THEN
   stStat.eState := E_ElevatorState.DISABLED;
 
 ELSE
@@ -563,7 +578,7 @@ ELSIF xMoveDownReq AND NOT xMoveUpReq THEN
   END_IF;
 END_IF;
 
-xAtvEnable := xEnable AND stIn.xSafetyOk AND stIn.xDoorClosed AND stStat.xVfdCommOk AND
+xAtvEnable := xAxisEnabled AND stIn.xSafetyOk AND stIn.xDoorClosed AND stStat.xVfdCommOk AND
  (NOT stPar.requireDriveFeedback OR stIn.drive.valid);
 
 stOut.Drive.enable := xAtvEnable;

@@ -132,7 +132,7 @@ Wszystkie wpisy nadal mają status **OTWARTE w pozostałym zakresie**. Część 
 | ID | Brak/rozbieżność | Dowód potrzebny do zamknięcia | Zależny zakres |
 |---|---|---|---|
 | GAP-01 | Osobna bariera pełnego przejścia ST.1 | Oznaczenie, położenie, polaryzacja, wejście, mechanizm blokowania wjazdu i warunek pełnego przejazdu | ST.1, REQ-08, AT-06 |
-| GAP-02 | B205 nie ma pokazanego podłączenia sygnału do PLC w P0001 | Uzupełniony schemat i potwierdzony kanał/polaryzacja sygnału | Winda, obecność/poziom ładunku |
+| GAP-02 | B205 zmapowany wg aktualizacji I/O na KEC2/I12 (%IX7.4) | Uzupełniony schemat i próba kanału oraz polaryzacji | Winda, obecność/poziom ładunku |
 | GAP-03 | Festo AP: zweryfikowano obrazy procesowe 100/101, offsety i bity komend. Otwarte diagnostyka i dane próżni | Źródła ważności połączenia i modułów AP, interpretacja statusu/pomiaru próżni oraz zachowanie wyjść po zaniku | E1/E2, BAT4, AT-09/15 |
 | GAP-04 | Dostępne: fizyczny backup V9.40P/80, opcje EIP, wzorce W716/W590 i trzy podprogramy TP (SRC-10/11); eksport LS i audyt pozostają OTWARTE | Odczyt/eksport TP, źródło HOME/identyfikacji programu, potwierdzenie instrukcji i konfiguracji EIP, ramki/narzędzie/obciążenia i punkty | Adaptacja LS, zgodność programów, AT-10/14 |
 | GAP-05 | EUROMAP: brak rozpoznania początku wtrysku i niepełne KF211/KF403; odkryte wspólne zasilanie KF204–KF210 przez KF203:14 | Lista używanych sygnałów, zaciski/polaryzacje, początek/koniec wtrysku, podtrzymanie pozwoleń z uwzględnieniem wspólnego zasilania, granica safety | ImmInterface, Stop przy nakładaniu cykli |

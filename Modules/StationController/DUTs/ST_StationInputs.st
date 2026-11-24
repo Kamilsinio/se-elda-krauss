@@ -13,6 +13,7 @@ STRUCT
     station_ManualInterlocks : ST_StationManualIn;
     io_di : ST_IO_DI;
     drive : ST_ElevatorDriveIn;
+    elevatorServiceMotionPermitted : BOOL;
 
 END_STRUCT
 END_TYPE

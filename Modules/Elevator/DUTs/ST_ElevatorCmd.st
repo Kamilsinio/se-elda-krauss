@@ -20,5 +20,8 @@ STRUCT
   xManDown       : BOOL;
   xManFast       : BOOL;             // TRUE => jedź na rSpeedFast_Hz, FALSE => rSpeedSlow_Hz
     OperationId : UDINT;
+    xMaintenanceToggle : BOOL;
+    xMaintenanceCanEnter : BOOL;
+    udiMaintenanceSessionId : UDINT; // Zero oznacza brak zgody na podtrzymanie trybu.
 END_STRUCT
 END_TYPE

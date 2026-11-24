@@ -42,6 +42,9 @@ VAR
     elevPar        : ST_ElevatorPar;
     elevOut        : ST_ElevatorOut;
     elevStat       : ST_ElevatorStat;
+    elevatorMaintenanceHold : BOOL;
+    elevatorMaintenanceCanEnter : BOOL;
+    elevatorServiceReady : BOOL;
 
     (* --- Menadżery przepływu --- *)
     fbTopFlow      : FB_TopFlowManager;
@@ -781,6 +784,20 @@ manualIn.allowNegative[2] := manualIn.allowNegative[2] AND NOT robot.Sts.areas[2
 manualIn.allowNegative[3] := FALSE; // Kierunek powrotny rozładunku nie ma potwierdzonego wyjścia.
 manualIn.allowPositive[4] := manualIn.allowPositive[4] AND NOT robot.Sts.areas[2].reserved AND Inp.station_Inputs.beltsStopped[2];
 manualIn.allowNegative[4] := manualIn.allowNegative[4] AND NOT robot.Sts.areas[2].reserved AND Inp.station_Inputs.beltsStopped[2];
+elevatorMaintenanceHold := xHmiManualMode AND Hmi.link.xElevatorServiceArmed AND Cfg.robot_stationIoBound;
+elevatorServiceReady := elevatorMaintenanceHold AND Inp.elevatorServiceMotionPermitted AND
+ xSafetyOK AND NOT Inp.robot_Plant.physicalStop AND Cfg.station_ElevatorCfgVerified AND
+ Inp.drive.valid AND Inp.drive.commHealthy AND Inp.robot_vfdCommHealthy AND
+ NOT elevStat.xFault AND NOT fbConvElev.Sts.Running AND
+ Context.stationParameters[2].verified AND elevCmd.rSpeedSlow_Hz >= 0.1 AND
+ elevCmd.rSpeedSlow_Hz <= elevPar.rMaxSpeed_Hz AND elevPar.tStandstillStable > T#0ms AND
+ elevPar.tMoveTimeout > T#0ms AND elevPar.tStopTimeout > T#0ms AND elevPar.rStopSpeedThreshold_Hz > 0.0;
+manualIn.elevatorService := elevOut.xMaintenanceMode;
+manualIn.elevatorServiceAllowed := elevatorServiceReady;
+IF manualIn.elevatorService THEN
+ manualIn.allowPositive[4] := elevatorServiceReady AND NOT elevIn.xInPos1 AND NOT elevIn.xLS_Top;
+ manualIn.allowNegative[4] := elevatorServiceReady AND NOT elevIn.xInPos4 AND NOT elevIn.xLS_Bottom;
+END_IF;
 manual(Cmd := Hmi.stationManual, Inp := manualIn);
 localUnload(CLK := Inp.io_di.ind_button_start_emptying_process);
 Outp.robot_singleUnloadReady := fbBottom567.Sts.SingleUnloadReady AND xGlobalEnable AND
@@ -1024,7 +1041,7 @@ END_IF;
 (* Ostateczna blokada windy/taśmy obszaru robota przed wykonaniem. *)
 IF robot.Sts.areas[2].reserved OR NOT outputPermit THEN
     elevCmd.xAutoGo := FALSE;
-    elevCmd.xStop := TRUE;
+    IF NOT elevOut.xMaintenanceMode THEN elevCmd.xStop := TRUE; END_IF;
     fbConvElev.Cmd.RunFwd := FALSE;
     fbConvElev.Cmd.RunBwd := FALSE;
 END_IF;
@@ -1365,8 +1382,26 @@ IF autoGoRequest.Q AND transport.Sts.owner <> E_StationOwner.DRAIN THEN
 END_IF;
 elevCmd.OperationId := productionElevatorId;
 IF transport.Sts.owner = E_StationOwner.DRAIN AND (transport.Sts.action_ = E_StationAction.ELEV_TOP OR transport.Sts.action_ = E_StationAction.ELEV_BOTTOM) THEN elevCmd.OperationId := transport.Sts.operationId; END_IF;
+elevatorMaintenanceCanEnter := elevatorMaintenanceHold AND Hmi.link.uiActivePanel = 112 AND
+ xSafetyOK AND NOT Inp.robot_Plant.physicalStop AND Cfg.station_ElevatorCfgVerified AND
+ Inp.drive.valid AND Inp.drive.commHealthy AND elevStat.xStandstill AND NOT elevStat.xBusy AND
+ ABS(Inp.drive.actualHz) < elevPar.rStopSpeedThreshold_Hz AND
+ NOT productionPermit AND NOT Drain.runPermit AND transport.Sts.owner = E_StationOwner.NONE AND
+ NOT robot.Sts.areas[2].reserved AND NOT fbConvElev.Sts.Running AND
+ NOT fbConvElev.Outp.Q_Fwd AND NOT fbConvElev.Outp.Q_Bwd AND
+ NOT Hmi.stationManual.positive[4] AND NOT Hmi.stationManual.negative[4] AND
+ (Inp.elevatorServiceMotionPermitted OR
+  (io.Sts.valid AND Inp.station_Inputs.beltsStopped[2] AND robot.Sts.session AND Inp.robot_Rx.area_elevator_clear));
+elevCmd.udiMaintenanceSessionId := 0;
+IF elevatorMaintenanceHold THEN elevCmd.udiMaintenanceSessionId := Hmi.link.udiSessionId; END_IF;
+elevCmd.xMaintenanceCanEnter := elevatorMaintenanceCanEnter;
+elevCmd.xMaintenanceToggle := robot.Panel.StationKey = 29 AND Hmi.link.uiActivePanel = 112;
+// Taśma i oś zachowują wzajemne wykluczenie również przy komendach z bieżącego skanu.
+elevatorServiceReady := elevatorServiceReady AND NOT fbConvElev.Outp.Q_Fwd AND NOT fbConvElev.Outp.Q_Bwd;
 fbElevator(
-    xEnable := xGlobalEnable AND NOT plantNow.critical AND NOT alarms.Sts.critical AND NOT stationCommandFault,
+    xEnable := (NOT elevOut.xMaintenanceMode AND xGlobalEnable AND NOT plantNow.critical AND
+                NOT alarms.Sts.critical AND NOT stationCommandFault) OR
+               (elevOut.xMaintenanceMode AND elevatorServiceReady),
     stCmd := elevCmd,
     stIn := elevIn,
     stPar := elevPar,
@@ -1374,6 +1409,24 @@ fbElevator(
     stStat => elevStat
 );
 uiElevState := TO_UINT(elevStat.eState);
+IF robot.Panel.StationKey = 29 THEN
+ stationCommandResult := 30;
+ IF elevOut.xMaintenanceToggleAccepted THEN stationCommandResult := 0; END_IF;
+END_IF;
+Outp.io_dout.ctrl_set_elevator_maintenance_mode := elevOut.xMaintenanceMode;
+Outp.hmi_hmiStatus.xElevatorMaintenanceActive := Outp.io_dout.ctrl_set_elevator_maintenance_mode;
+Hmi.permit.elevatorMaintenanceToggle.xAllowed := elevatorMaintenanceHold AND Hmi.link.uiActivePanel = 112 AND
+ (elevOut.xMaintenanceMode OR elevatorMaintenanceCanEnter);
+Hmi.permit.elevatorMaintenanceToggle.sReason := '';
+IF NOT Hmi.permit.elevatorMaintenanceToggle.xAllowed THEN
+ Hmi.permit.elevatorMaintenanceToggle.sReason := 'Wymagane: Manual, uzbrojone HMI i potwierdzony postoj windy.';
+END_IF;
+Outp.hmi_hmiStatus.xElevatorServiceUpAllowed := elevOut.xMaintenanceMode AND
+ Hmi.link.uiActivePanel = 112 AND elevatorServiceReady AND NOT elevStat.xFault AND
+ NOT elevIn.xLS_Top AND NOT elevIn.xInPos1;
+Outp.hmi_hmiStatus.xElevatorServiceDownAllowed := elevOut.xMaintenanceMode AND
+ Hmi.link.uiActivePanel = 112 AND elevatorServiceReady AND NOT elevStat.xFault AND
+ NOT elevIn.xLS_Bottom AND NOT elevIn.xInPos4;
 
 (* Agregacja biezacych diagnoz dopiero po wszystkich wykonawcach, bez drugiego skanu FB. *)
 plantNow.critical := plantNow.critical OR outputPolicy.Fault OR stationCommandFault OR elevStat.xFault OR
@@ -1908,7 +1961,9 @@ Outp.hmi_hmiStatus.xConvTopRunning := Outp.io_dout.ctrl_turn_on_top_conveyor;
 Outp.hmi_hmiStatus.xConvElevRunning := Outp.io_dout.ctrl_turn_on_elevator_conveyor_in OR Outp.io_dout.ctrl_turn_on_elevator_conveyor_out;
 Outp.hmi_hmiStatus.xConvBottomRunning := Outp.io_dout.ctrl_turn_on_bottom_conveyor OR Outp.io_dout.ctrl_turn_on_bottom_conveyor_in;
 Outp.drive := elevOut.Drive;
-IF currentCritical THEN Outp.drive.forward := FALSE; Outp.drive.reverse := FALSE; Outp.drive.reference_ := 0; END_IF;
+IF currentCritical AND NOT elevOut.xMaintenanceMode THEN
+ Outp.drive.forward := FALSE; Outp.drive.reverse := FALSE; Outp.drive.reference_ := 0;
+END_IF;
 Outp.hmi_hmiIo.value.ctrl_run_elevator := Outp.drive.enable AND (Outp.drive.forward OR Outp.drive.reverse);
 Outp.drain := Drain;
 Outp.reconcileRequired := reconcileRequired;

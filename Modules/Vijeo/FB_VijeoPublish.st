@@ -19,6 +19,7 @@ GVL_HMI.hmiV2.link.uiContractVersion := Hmi.link.uiContractVersion;
 GVL_HMI.hmiV2.link.uiPlcHeartbeat := Hmi.link.uiPlcHeartbeat;
 GVL_HMI.hmiV2.link.udiSessionId := Hmi.link.udiSessionId;
 GVL_HMI.hmiV2.link.xArmed := Hmi.link.xArmed;
+GVL_HMI.hmiV2.link.xElevatorServiceArmed := Hmi.link.xElevatorServiceArmed;
 GVL_HMI.hmiV2.link.xDataValid := Hmi.link.xDataValid;
 GVL_HMI.hmiV2.link.uiSessionState := Hmi.link.uiSessionState;
 GVL_HMI.hmiV2.link.sDiag := Hmi.link.sDiag;

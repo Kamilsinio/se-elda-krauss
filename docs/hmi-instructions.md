@@ -249,7 +249,7 @@ PLC stosuje jeden zestaw czasów ST.1. Indywidualne progi 5 par i osobny timeout
 | B202 | Lamp | Pośredni górny. | `_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_B202` |
 | B203 | Lamp | Pośredni dolny. | `_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_B203` |
 | B204 | Lamp | Dolny poziom. | `_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_B204` |
-| B205 · obecność na wysokości czujnika | Lamp | Pokaż jako osobny sygnał po potwierdzeniu podłączenia (GAP-02). | `_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_B205` |
+| B205 · obecność na wysokości czujnika | Lamp | Użyj osobnej ważności lokalnego wejścia. | `_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_B205`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.valid.ind_B205` |
 | P4 — ładunek na windzie | Lamp + Text Display | Stan zapamiętany przez model materiału. Przy braku uzgodnienia pokaż „Stan nieznany”. Odsłonięcie B205 podczas pozycjonowania nie oznacza utraty ładunku. | `_SoM.MyController.Application.GVL_HMI.vijeo.stationOccupied[3]`<br>`_SoM.MyController.Application.GVL_HMI.hmiV2.station.materialKnown`<br>`_SoM.MyController.Application.GVL_HMI.hmiV2.station.dataValid` |
 | V201 | 2 × Lamp | Krańcówki HOME / WORK. Dla każdej lampki zastosuj jej własny bit valid. | `_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_V201_HP`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_V201_WP` |
 | V201 · komenda i ostrzeżenie | 2 × Lamp | Komenda końcowa WORK i ostrzeżenie danego pozycjonera. Potwierdzenie pochodzi z osobnych krańcówek. | `_SoM.MyController.Application.GVL_HMI.vijeo.value.ctrl_V201`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.alarms.entries[5].active` |
@@ -270,7 +270,8 @@ V201 i V202 mają odrębne krańcówki i alarmy.
 
 | Element | Typ i tryb | Działanie | Zmienna lub akcja |
 |---|---|---|---|
-| Oś windy — góra / dół | 2 × Switch / Momentary ON | Żądaj ruchu osi tylko przy trzymaniu. Kod ustawia ręczną prędkość wolną. | `_SoM.MyController.Application.GVL_HMI.vijeo.stationManual.positive[3]`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.stationManual.negativeFrom2[2]`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.stationManual.holdCounter[3]` |
+| Oś windy — góra / dół | 2 × Switch / Momentary ON | Żądaj ruchu osi tylko przy trzymaniu. Kod ustawia ręczną prędkość wolną. W serwisie użyj osobnych zezwoleń dla obu kierunków. | `_SoM.MyController.Application.GVL_HMI.vijeo.stationManual.positive[3]`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.stationManual.negativeFrom2[2]`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.stationManual.holdCounter[3]` |
+| Tryb serwisowy windy | Switch / transakcja | Każde przyjęte naciśnięcie przełącza KF601. Lampkę powiąż z komendą wyjścia. | `_SoM.MyController.Application.GVL_HMI.hmiV2.cmd.elevatorMaintenanceToggle.xReq`<br>`_SoM.MyController.Application.GVL_HMI.hmiStatus.xElevatorMaintenanceActive` |
 | Taśma windy — IN / OUT | 2 × Switch / Momentary ON | Dodatni kierunek załącza IN, ujemny załącza OUT. Potwierdź etykiety kierunków na maszynie. | `_SoM.MyController.Application.GVL_HMI.vijeo.stationManual.positive[1]`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.stationManual.negativeFrom2[0]`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.stationManual.holdCounter[1]` |
 | V201 lewy pozycjoner blistrów — WORK / HOME | 2 × Switch / Momentary ON | Żądaj osobno wybranego położenia. | `_SoM.MyController.Application.GVL_HMI.vijeo.stationManual.positive[9]`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.stationManual.negativeFrom2[8]`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.stationManual.holdCounter[9]` |
 | V202 prawy pozycjoner blistrów — WORK / HOME | 2 × Switch / Momentary ON | Żądaj osobno wybranego położenia. | `_SoM.MyController.Application.GVL_HMI.vijeo.stationManual.positive[10]`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.stationManual.negativeFrom2[9]`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.stationManual.holdCounter[10]` |
@@ -279,13 +280,19 @@ V201 i V202 mają odrębne krańcówki i alarmy.
 | B202 | Lamp | Pośredni górny. | `_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_B202` |
 | B203 | Lamp | Pośredni dolny. | `_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_B203` |
 | B204 | Lamp | Dolny poziom. | `_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_B204` |
-| B205 · obecność na wysokości czujnika | Lamp | Pokaż jako osobny sygnał po potwierdzeniu podłączenia (GAP-02). | `_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_B205` |
+| B205 · obecność na wysokości czujnika | Lamp | Użyj osobnej ważności lokalnego wejścia. | `_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_B205`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.valid.ind_B205` |
 | V201 | 2 × Lamp | Krańcówki HOME / WORK. Dla każdej lampki zastosuj jej własny bit valid. | `_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_V201_HP`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_V201_WP` |
 | V202 | 2 × Lamp | Krańcówki HOME / WORK. Dla każdej lampki zastosuj jej własny bit valid. | `_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_V202_HP`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_V202_WP` |
 | V203 | 2 × Lamp | Krańcówki HOME / WORK. Dla każdej lampki zastosuj jej własny bit valid. | `_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_V203_HP`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.value.ind_V203_WP` |
 | Oś windy · pole Hz, stan i diagnostyka | Numeric Display + Text Display + 2 × Lamp + String Display | Częstotliwość rzeczywista, REAL w Hz (0,0). Wymagaj komunikacji ATV i ważnego pomiaru. Tekst stanu według słownika windy. | `_SoM.MyController.Application.GVL_HMI.hmiStatus.rElevFreq_Hz`<br>`_SoM.MyController.Application.GVL_HMI.hmiStatus.xVfdCommOk`<br>`_SoM.MyController.Application.GVL_Station.DriveFrequencyValid`<br>`_SoM.MyController.Application.GVL_HMI.hmiStatus.uiElevState`<br>`_SoM.MyController.Application.GVL_HMI.hmiStatus.xElevBusy`<br>`_SoM.MyController.Application.GVL_HMI.hmiStatus.xElevFault`<br>`_SoM.MyController.Application.GVL_HMI.hmiStatus.sElevDiagText` |
 | Blokady | Lamp | Postój taśmy, zajętość osi, rezerwacja obszaru windy. | `_SoM.MyController.Application.GVL_HMI.vijeo.beltsStopped[1]`<br>`_SoM.MyController.Application.GVL_HMI.hmiStatus.xElevBusy`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.elevatorAreaReserved` |
 | Wymagane wznowienie | 3 × Lamp | W kolejności V201, V202, V203 pokaż wymóg resetu i nowego naciśnięcia po usunięciu przyczyny. | `_SoM.MyController.Application.GVL_HMI.vijeo.localRestartRequired[5]`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.localRestartRequired[7]`<br>`_SoM.MyController.Application.GVL_HMI.vijeo.localRestartRequired[6]` |
+
+Dla przycisku **Tryb serwisowy windy** zastosuj transakcję z kluczem `elevatorMaintenanceToggle` i interlock `hmiV2.permit.elevatorMaintenanceToggle.xAllowed`. Po odmowie wyświetl `hmiV2.rsp.elevatorMaintenanceToggle.sReason`. Lampka bazuje na `hmiStatus.xElevatorMaintenanceActive` i pokazuje komendę PLC na KF601.
+
+Dla osi przy aktywnym trybie przełącz warunek dostępności kierunków na `hmiStatus.xElevatorServiceUpAllowed` i `hmiStatus.xElevatorServiceDownAllowed`. Utrzymuj wspólny heartbeat i sprawdzaj `hmiV2.link.xElevatorServiceArmed` dla obsługi przycisku i strzałek serwisowych. Przy ARM wyzeruj żądania i poczekaj na nowy numer sesji. Przed naciśnięciem zapisz go w `vijeo.stationManual.sessionId`. Licznik przytrzymania osi odświeżaj wyłącznie podczas nacisku. Puść przyciski przy wyjściu z ekranu, utracie sesji lub zależnego zezwolenia. Dla taśmy i pozostałych komend używaj zwykłej sesji `xArmed`.
+
+Na panelu 112 pozwól uzbroić sesję serwisową także przy `hmiV2.link.xDataValid = FALSE`, o ile driver Vijeo ma aktualne dane PLC. Kasowanie żądań osi i przełącznika KF601 powiąż ze stanem sesji serwisowej. Zanik zwykłej sesji nadal zwalnia pozostałe żądania ręczne.
 
 <a id="panel-122"></a>
 

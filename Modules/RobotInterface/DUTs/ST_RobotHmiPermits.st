@@ -28,5 +28,6 @@ STRUCT
     alarmAckAll : ST_RobotHmiPermit;
     pause : ST_RobotHmiPermit;
     resume : ST_RobotHmiPermit;
+    elevatorMaintenanceToggle : ST_RobotHmiPermit;
 END_STRUCT
 END_TYPE

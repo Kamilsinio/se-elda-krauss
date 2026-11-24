@@ -21,10 +21,13 @@ VAR_OUTPUT
 END_VAR
 VAR
     emptyCmd : ST_RobotCommands;
-    req : ARRAY[1..28] OF ST_RobotHmiRequest;
-    rsp : ARRAY[1..28] OF ST_RobotHmiResponse;
-    lastId : ARRAY[1..28] OF UDINT;
+    req : ARRAY[1..29] OF ST_RobotHmiRequest;
+    rsp : ARRAY[1..29] OF ST_RobotHmiResponse;
+    lastId : ARRAY[1..29] OF UDINT;
     active : BOOL;
+    elevatorServiceActive : BOOL;
+    linkHealthy : BOOL;
+    authorized : BOOL;
     initialized : BOOL;
     lastHeartbeat : UINT;
     changed : BOOL;
@@ -96,13 +99,15 @@ req[27] := Hmi.cmd.pause;
 rsp[27] := Hmi.rsp.pause;
 req[28] := Hmi.cmd.resume;
 rsp[28] := Hmi.rsp.resume;
+req[29] := Hmi.cmd.elevatorMaintenanceToggle;
+rsp[29] := Hmi.rsp.elevatorMaintenanceToggle;
 changed := Hmi.link.uiHmiHeartbeat <> lastHeartbeat;
 lastHeartbeat := Hmi.link.uiHmiHeartbeat;
 IF changed THEN seen := TRUE; END_IF;
 watchdog(IN := NOT changed, PT := Timeout);
 armEdge(CLK := Hmi.link.xArmReq);
 neutral := TRUE;
-FOR i := 1 TO 28 DO
+FOR i := 1 TO 29 DO
     neutral := neutral AND NOT req[i].xReq AND NOT rsp[i].xAck;
 END_FOR;
 FOR i := 1 TO 5 DO
@@ -113,18 +118,24 @@ FOR i := 1 TO 16 DO
  neutral := neutral AND NOT Hmi.stationManual.positive[i] AND NOT Hmi.stationManual.negative[i] AND NOT Hmi.immManual.positive[i] AND NOT Hmi.immManual.negative[i];
 END_FOR;
 IF NOT initialized THEN
-    active := FALSE; Pending := FALSE; initialized := TRUE;
+    active := FALSE; elevatorServiceActive := FALSE; Pending := FALSE; initialized := TRUE;
 END_IF;
-IF NOT DataValid OR NOT GenerationValid OR Timeout <= T#0ms OR watchdog.Q THEN
-    active := FALSE; Pending := FALSE;
+linkHealthy := GenerationValid AND Timeout > T#0ms AND NOT watchdog.Q;
+IF NOT linkHealthy THEN
+    active := FALSE; elevatorServiceActive := FALSE; Pending := FALSE;
+ELSIF NOT DataValid THEN
+    active := FALSE;
+    IF Key <> 29 THEN Pending := FALSE; END_IF;
 END_IF;
-IF armEdge.Q AND neutral AND seen AND DataValid AND GenerationValid AND NOT watchdog.Q AND Timeout > T#0ms THEN
+IF armEdge.Q AND neutral AND NOT Pending AND seen AND linkHealthy THEN
     IF Context.hmiGeneration < 16#FFFFFFFF THEN
         Context.hmiGeneration := Context.hmiGeneration + 1;
         Hmi.link.udiSessionId := Context.hmiGeneration;
-        active := TRUE;
-        FOR i := 1 TO 28 DO lastId[i] := 0; END_FOR;
-    ELSE active := FALSE;
+        active := DataValid;
+        elevatorServiceActive := TRUE;
+        FOR i := 1 TO 29 DO lastId[i] := 0; END_FOR;
+    ELSE
+        active := FALSE; elevatorServiceActive := FALSE;
     END_IF;
 END_IF;
 IF Pending AND Complete THEN
@@ -134,27 +145,31 @@ IF Pending AND Complete THEN
     IF CompleteReason <> 0 THEN rsp[Key].uiResult := 2; END_IF;
     rsp[Key].sReason := '';
     IF CompleteReason <> 0 THEN rsp[Key].sReason := 'Komenda odrzucona: sprawdz blokady lub recovery.'; END_IF;
+    IF Key = 29 AND CompleteReason <> 0 THEN
+        rsp[Key].sReason := 'Tryb serwisowy: sprawdz Manual, postoj i lokalne I/O.';
+    END_IF;
     Pending := FALSE;
 END_IF;
 newCount := 0; selected := 0;
-FOR i := 1 TO 28 DO
+FOR i := 1 TO 29 DO
     IF NOT req[i].xReq THEN rsp[i].xAck := FALSE; END_IF;
     IF req[i].xReq AND NOT rsp[i].xAck AND NOT Pending THEN
         newCount := newCount + 1; selected := i;
     END_IF;
 END_FOR;
 IF newCount > 0 AND NOT Pending THEN
-    FOR i := 1 TO 28 DO
+    FOR i := 1 TO 29 DO
         IF req[i].xReq AND NOT rsp[i].xAck THEN
             rsp[i].udiSessionId := req[i].udiSessionId;
             rsp[i].udiRequestId := req[i].udiRequestId;
             rsp[i].uiReason := 0;
-            IF NOT active OR req[i].udiSessionId <> Hmi.link.udiSessionId THEN rsp[i].uiReason := 10;
+            authorized := (i = 29 AND elevatorServiceActive) OR (i <> 29 AND active);
+            IF NOT authorized OR req[i].udiSessionId <> Hmi.link.udiSessionId THEN rsp[i].uiReason := 10;
             ELSIF req[i].udiRequestId = 0 OR req[i].udiRequestId <= lastId[i] THEN rsp[i].uiReason := 120;
             ELSIF newCount <> 1 THEN rsp[i].uiReason := 40;
             END_IF;
             IF rsp[i].uiReason <> 0 THEN
-                IF active AND req[i].udiSessionId = Hmi.link.udiSessionId AND req[i].udiRequestId > lastId[i] THEN
+                IF authorized AND req[i].udiSessionId = Hmi.link.udiSessionId AND req[i].udiRequestId > lastId[i] THEN
                     lastId[i] := req[i].udiRequestId;
                 END_IF;
                 rsp[i].xAck := TRUE; rsp[i].uiResult := 2;
@@ -192,6 +207,7 @@ IF newCount > 0 AND NOT Pending THEN
     END_IF;
 END_IF;
 Hmi.link.xArmed := active;
+Hmi.link.xElevatorServiceArmed := elevatorServiceActive;
 Hmi.link.xDataValid := DataValid;
 Hmi.link.uiSessionState := 0;
 IF active THEN Hmi.link.uiSessionState := 20; END_IF;
@@ -228,3 +244,4 @@ Hmi.rsp.station5ResetState := rsp[25];
 Hmi.rsp.alarmAckAll := rsp[26];
 Hmi.rsp.pause := rsp[27];
 Hmi.rsp.resume := rsp[28];
+Hmi.rsp.elevatorMaintenanceToggle := rsp[29];

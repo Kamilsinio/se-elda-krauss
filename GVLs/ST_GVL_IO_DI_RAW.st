@@ -31,6 +31,7 @@ STRUCT
     ind_elevator_in_intermediate_top_pos AT %IX7.1 : BOOL;
     ind_elevator_in_intermediate_bottom_pos AT %IX7.2 : BOOL;
     ind_elevator_in_bottom_pos AT %IX7.3 : BOOL;
+    ind_container_in_elevator_position AT %IX7.4 : BOOL; // B205, KEC2/I12
 
     // KEC3: potwierdzenia HOME/WORK chwytaka V502–V505.
     ind_gripper_1_home AT %IX8.0 : BOOL;

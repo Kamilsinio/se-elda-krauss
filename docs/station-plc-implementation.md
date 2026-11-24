@@ -36,7 +36,7 @@ W kopii projektu `plc_soft.project` odczytano 34 adresy wejść i 31 adresów wy
 |---|---|---|
 | IoCfg.configured/stable/required[1..12], konfiguracja → StationIo | Zatwierdzenie konfiguracji, czas filtracji i wymagane moduły. Nie są pomiarem health. | Brak configured, dodatniego czasu lub wymaganego modułu unieważnia obraz. |
 | Inputs.mappingVerified/gatewayHealthy/imageFresh/moduleHealthy, adapter → StationIo | Mapowanie oraz rzeczywista diagnostyka skanera/bramki/AP. TRUE wymaga danych urządzenia. | Brak ważnego obrazu blokuje ruch; powrót wymaga uzgodnienia modelu materiału. |
-| Inputs.occupied/positionValid[1..7], PRG_Main → StationIo | P1–P3 z BAT203, P5–P7 z BAT205. P4/B205 pozostaje w interfejsie adaptera. Osobna ważność każdego punktu. | Ostatnia wartość pozostaje diagnostyczna, ważność spada. Brak potwierdzenia pustej stacji. |
+| Inputs.occupied/positionValid[1..7], PRG_Main → StationIo | P1–P3 z BAT203, P5–P7 z BAT205. P4/B205 z lokalnego KEC2/I12 (%IX7.4). Osobna ważność każdego punktu. | Ostatnia wartość pozostaje diagnostyczna, ważność spada. Brak potwierdzenia pustej stacji. |
 | Inputs.barrierBlocked/barrierValid, adapter → TopFlow | Osobna bariera ST.1: zasłonięcie i późniejsze zwolnienie potwierdzają pełny przejazd. | Brak ważności blokuje nowe podanie z P1 i potwierdzenie jego zwolnienia. |
 | Inputs.beltsStopped[1..3], adapter → transport/arbitraż | Potwierdzone zatrzymanie taśmy górnej, windy i dolnej; nie sam brak komendy RUN. | Brak potwierdzenia nie dopuszcza zmiany stoperów ani Apply w postoju. |
 | Inputs.v201/v202/lowerStop[1..2]/lowerFeedbackValid, adapter → urządzenia | Oddzielne HOME/WORK i jawne potwierdzenie mapowania dolnych grup. | Nieważne dane nie dopuszczają zależnego ruchu. |

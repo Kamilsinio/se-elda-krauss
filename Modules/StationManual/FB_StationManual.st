@@ -19,6 +19,8 @@ VAR
  request : ARRAY[1..16] OF BOOL;
  conflict : ARRAY[1..16] OF BOOL;
  valid : BOOL;
+ channelValid : BOOL;
+ lastElevatorService : BOOL;
  held : BOOL;
 END_VAR
 Sts.active := FALSE; Sts.reason := 0;
@@ -48,8 +50,16 @@ FOR i := 1 TO 16 DO
  IF i >= 15 THEN expectedPanel := 114; END_IF;
  IF Inp.panelOverride > 0 THEN expectedPanel := Inp.panelOverride; END_IF;
  held := Cmd.positive[i] OR Cmd.negative[i];
- IF lastSession <> Inp.sessionId OR lastPanel <> Inp.panel OR NOT valid OR Inp.panel <> expectedPanel THEN released[i] := FALSE; END_IF;
- IF valid AND Inp.panel = expectedPanel AND NOT held THEN released[i] := TRUE; END_IF;
+ channelValid := valid;
+ IF i = 4 AND Inp.panelOverride = 0 THEN
+  IF Inp.elevatorService THEN
+   channelValid := Inp.elevatorServiceAllowed AND Inp.manual AND Inp.timeout > T#0ms AND
+    Cmd.sessionId = Inp.sessionId AND Inp.sessionId <> 0;
+  END_IF;
+  IF lastElevatorService <> Inp.elevatorService THEN released[i] := FALSE; END_IF;
+ END_IF;
+ IF lastSession <> Inp.sessionId OR lastPanel <> Inp.panel OR NOT channelValid OR Inp.panel <> expectedPanel THEN released[i] := FALSE; END_IF;
+ IF channelValid AND Inp.panel = expectedPanel AND NOT held THEN released[i] := TRUE; END_IF;
  watchdog[i](IN := held AND Cmd.holdCounter[i] = lastCounter[i], PT := Inp.timeout);
  lastCounter[i] := Cmd.holdCounter[i];
  (* Utrata dopuszczenia trzymanego kierunku wymaga ponownego nacisniecia. *)
@@ -57,11 +67,11 @@ FOR i := 1 TO 16 DO
   (Cmd.positive[i] AND NOT Inp.allowPositive[i]) OR (Cmd.negative[i] AND NOT Inp.allowNegative[i]) THEN
   released[i] := FALSE;
  END_IF;
- Sts.positive[i] := valid AND Inp.panel = expectedPanel AND released[i] AND NOT watchdog[i].Q AND
+ Sts.positive[i] := channelValid AND Inp.panel = expectedPanel AND released[i] AND NOT watchdog[i].Q AND
   Cmd.positive[i] AND NOT Cmd.negative[i] AND Inp.allowPositive[i];
- Sts.negative[i] := valid AND Inp.panel = expectedPanel AND released[i] AND NOT watchdog[i].Q AND
+ Sts.negative[i] := channelValid AND Inp.panel = expectedPanel AND released[i] AND NOT watchdog[i].Q AND
   Cmd.negative[i] AND NOT Cmd.positive[i] AND Inp.allowNegative[i];
  Sts.active := Sts.active OR Sts.positive[i] OR Sts.negative[i];
 END_FOR;
-lastSession := Inp.sessionId; lastPanel := Inp.panel;
+lastSession := Inp.sessionId; lastPanel := Inp.panel; lastElevatorService := Inp.elevatorService;
 IF NOT valid THEN Sts.reason := 30; END_IF;

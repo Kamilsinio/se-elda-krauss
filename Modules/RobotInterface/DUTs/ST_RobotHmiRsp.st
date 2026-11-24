@@ -29,5 +29,6 @@ orderOpen : ST_RobotHmiResponse;
     alarmAckAll : ST_RobotHmiResponse;
     pause : ST_RobotHmiResponse;
     resume : ST_RobotHmiResponse;
+    elevatorMaintenanceToggle : ST_RobotHmiResponse;
 END_STRUCT
 END_TYPE

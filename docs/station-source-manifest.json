@@ -1,6 +1,6 @@
 {
   "date": "2026-11-24",
-  "verification": "ATV320 EtherNet/IP health binding and HMI indication passed the offline release suite, including link loss and recovery with the elevator disabled.",
+  "verification": "B205 and KF601 mapping, independent service jog, and the release suite passed offline.",
   "hashNormalization": "UTF-8 source with LF line endings",
   "contextSchema": 4,
   "hmiVersion": 4,
@@ -36,15 +36,15 @@
     },
     {
       "path": "GVLs/GVL_Station.st",
-      "sha256": "55264f8d823ba2a9af5be4aa44a327b23149741393f44409c8eac8af062fc864"
+      "sha256": "b8f0a26355d83e3d73e2b844d78a9e5bc087483cc92731683f670b06166963ac"
     },
     {
       "path": "GVLs/ST_GVL_IO_DI_RAW.st",
-      "sha256": "77007d9a5b1a7ff5ea569144551628974adb8012750f5cd74fc53807cbe5e3af"
+      "sha256": "5a53ee5791a2a576e5e560f4a7a88a606c3019596eec6f383ff396b921638c2d"
     },
     {
       "path": "GVLs/ST_GVL_IO_DO_RAW.st",
-      "sha256": "5ac30948374260d95afb4903f3cad837de3b44819b83272389be2d03cdf0c86c"
+      "sha256": "9005bc9cfd58ae0d045ddbf8d54cbfdfe498cef0dd7a792675130689e3ac0a15"
     },
     {
       "path": "Modules/AlarmManager/DUTs/ST_StationAlarmCfg.st",
@@ -224,7 +224,7 @@
     },
     {
       "path": "Modules/Elevator/DUTs/ST_ElevatorCmd.st",
-      "sha256": "a1e63935061f230e1d4ab0d127b767e971033f5b32985acde0713e6dbc40f517"
+      "sha256": "3b56d036d0776289fc3a6168e6e005a77ef13b68c0efb7167b4709655d2e6495"
     },
     {
       "path": "Modules/Elevator/DUTs/ST_ElevatorIn.st",
@@ -232,7 +232,7 @@
     },
     {
       "path": "Modules/Elevator/DUTs/ST_ElevatorOut.st",
-      "sha256": "d9bc1d8ac3c3a520537bb9cf282d3d884e707a9b1e712c629e49914009de997b"
+      "sha256": "0198e7469c6d150cc1367ac0da9cd15d18bed092d932bac23a61c608ceb112da"
     },
     {
       "path": "Modules/Elevator/DUTs/ST_ElevatorPar.st",
@@ -244,7 +244,7 @@
     },
     {
       "path": "Modules/Elevator/FB_Elevator.st",
-      "sha256": "15f460d2660bc64bcf5bc8c189f4d0f706df9ee382892f55cfefd406ba5708b5"
+      "sha256": "6e02366816eadf25083438c5e2fe5dd3550dab3f46dc1e27ffeca1b6cd2f324d"
     },
     {
       "path": "Modules/ElevatorDriveAdapter/DUTs/ST_ElevatorDriveCmd.st",
@@ -268,15 +268,15 @@
     },
     {
       "path": "Modules/PRG_IO_Read.st",
-      "sha256": "582ffba4c7c72f03b601bc666161389dcfa30874de84a765c44af261de63e67b"
+      "sha256": "5ddaf0dedcdd16fb888961f39d1b185ef0adda3bda8c56fa2a4212d9d73db07d"
     },
     {
       "path": "Modules/PRG_IO_Write.st",
-      "sha256": "1873bd675f41272708d4a5fed2d09fd5c3a7df6afb41db79f7a257830bd5ac92"
+      "sha256": "2dfb92d0c05c7bd97b0ed6b6c4c0f8a7275e8c3aea31019fda7026199bd6155c"
     },
     {
       "path": "Modules/PRG_Main.st",
-      "sha256": "87907e5ceb253ea254efa6c7225f2331f43d87475336a88cae230936411afd9c"
+      "sha256": "4872a6fc8860027af63c175b43fc8126d87058af5a03bf13d2ee67506a40823d"
     },
     {
       "path": "Modules/RobotAreas/FB_RobotAreas.st",
@@ -288,7 +288,7 @@
     },
     {
       "path": "Modules/RobotController/FB_RobotController.st",
-      "sha256": "8aea0ca32d8a5dd2303075860ae9fee20fe5c6e13edf15da35d63e188dfe3e99"
+      "sha256": "9042508f577c0f1129c412bdd78f9fd4e50b82b702f2dd1728867e5b741b5b5b"
     },
     {
       "path": "Modules/RobotCycleLedger/FB_RobotCycleLedger.st",
@@ -304,7 +304,7 @@
     },
     {
       "path": "Modules/RobotHmi/FB_RobotHmi.st",
-      "sha256": "93347c805769e2cac4c93288958a392f6b9e73d44e0e7cdbcb5fd935def76398"
+      "sha256": "809da792f83022833f9ac211d9afe1e809cda9af212fd32a74f3521a64c23484"
     },
     {
       "path": "Modules/RobotInterface/DUTs/E_RobotLinkState.st",
@@ -360,11 +360,11 @@
     },
     {
       "path": "Modules/RobotInterface/DUTs/ST_RobotHmiCmd.st",
-      "sha256": "6c0372d6c17d6f2bbc32aafe627592133b829c81cc12734e68c3862792f5cde3"
+      "sha256": "0002358ab3d8155f17b38b76d52555d6e656b08b0f220bd10b1ea3f087aa908b"
     },
     {
       "path": "Modules/RobotInterface/DUTs/ST_RobotHmiLink.st",
-      "sha256": "456fe28cb396644a3bb9faa4ed6b73e739a432ca3eb62b0814c60c22e2f85737"
+      "sha256": "3919fd5c410f210ff69d099bae61388f18766848eca08649142096b8e4ac4532"
     },
     {
       "path": "Modules/RobotInterface/DUTs/ST_RobotHmiParameters.st",
@@ -376,7 +376,7 @@
     },
     {
       "path": "Modules/RobotInterface/DUTs/ST_RobotHmiPermits.st",
-      "sha256": "5474b9e0f6e7c637af221066fb15cb63d9f96f866a2fba03e45ac152c03b4418"
+      "sha256": "c8eea86d40bb573382427699c9c0806b5adae1c5a6a54c7f687d9a2ffc76a9b8"
     },
     {
       "path": "Modules/RobotInterface/DUTs/ST_RobotHmiRequest.st",
@@ -388,7 +388,7 @@
     },
     {
       "path": "Modules/RobotInterface/DUTs/ST_RobotHmiRsp.st",
-      "sha256": "1de9563e2c6f9ca74d0f7e26b8657ea6c997cc790c66fead53b9d154f59d1f83"
+      "sha256": "5199cb20a164e33b13e987378823d8c8da58fa30f232ae32de80486cfa974e61"
     },
     {
       "path": "Modules/RobotInterface/DUTs/ST_RobotHmiState.st",
@@ -500,15 +500,15 @@
     },
     {
       "path": "Modules/StationController/DUTs/ST_HmiStationStatus.st",
-      "sha256": "1c36d9638ef7533706797278ec11d917c3374418d7678a7c213cbc14a9584b1d"
+      "sha256": "42fe12cd124fd6a9030aeab0135ab8b158815c3eb8e5b1a01e3b1ff24b6257ea"
     },
     {
       "path": "Modules/StationController/DUTs/ST_IO_DI.st",
-      "sha256": "b18a1a3d15a16971d5c641a5b5dd9bf3ae587e4d205624ef4ee2a3377a75782e"
+      "sha256": "c2e03badb5ef52acb34881f2c326ea7644e4b8d4e16ef7bc0219ad93e50945fd"
     },
     {
       "path": "Modules/StationController/DUTs/ST_IO_DO.st",
-      "sha256": "10ab17d24c629ea177519419203a2e068e08f47b86512b2d815109afe3cbf2e8"
+      "sha256": "b186ab330e7278cbfe6d8c5a290bcc60bb0700eec83b1fc5bad8bb4a6d01cf0a"
     },
     {
       "path": "Modules/StationController/DUTs/ST_StationCfg.st",
@@ -520,7 +520,7 @@
     },
     {
       "path": "Modules/StationController/DUTs/ST_StationInputs.st",
-      "sha256": "14f604f0cef4a7a3507897c7ff83a06dc901c36ec66970ef2aa8df191109f666"
+      "sha256": "89085b1efc250a8f7faaf3c2225a0de14f8898955198a77acc5f8f09368d2342"
     },
     {
       "path": "Modules/StationController/DUTs/ST_StationOutputs.st",
@@ -528,7 +528,7 @@
     },
     {
       "path": "Modules/StationController/FB_StationController.st",
-      "sha256": "e9827e007c1aae93afb2a1b1f95335f67de4393e65448d1df5acb60f4b1c749c"
+      "sha256": "126504c1361209aa5590c72d33fa287431ad0302f640727b63fcf854178884db"
     },
     {
       "path": "Modules/StationDrain/DUTs/E_StationDrainState.st",
@@ -592,7 +592,7 @@
     },
     {
       "path": "Modules/StationManual/DUTs/ST_StationManualIn.st",
-      "sha256": "3b7b532420fbce2ee1c1e1b5270c3f6449a39300464de2eb40887a39fe57fa5d"
+      "sha256": "8a05eebd3f085b559ef50d95583cb6cb2185e8264acf0a7a3649127a2172beba"
     },
     {
       "path": "Modules/StationManual/DUTs/ST_StationManualStatus.st",
@@ -600,7 +600,7 @@
     },
     {
       "path": "Modules/StationManual/FB_StationManual.st",
-      "sha256": "2ff21bb43a2e27ceeb4e60b2e8357adc52d463823df1664333cba0d4a455b04c"
+      "sha256": "41dc0aac3ea833bd668d2e3dc44bf989e6f4a77779646559a0d2ca215e640722"
     },
     {
       "path": "Modules/StationMaterial/DUTs/ST_StationMaterialEvent.st",
@@ -884,7 +884,7 @@
     },
     {
       "path": "Modules/Vijeo/FB_VijeoPublish.st",
-      "sha256": "cfa6f4dab91ce63a28155d7b11be832a30376c444a0dbee11629083cfa25a2be"
+      "sha256": "fc4025cc00e1f0d5de99114152fb455a5abde808831818ca1861b3a91db09e9a"
     },
     {
       "path": "Modules/Vijeo/FB_VijeoRead.st",
@@ -1180,7 +1180,7 @@
     },
     {
       "path": "tools/check_station_integration.py",
-      "sha256": "afdaf23273c5effb57ac3e7b61b68af59a8662cfa4a71e4b0618adaca58774cb"
+      "sha256": "15ac360e93adee8216c1348cca6673a4b9f9b7a6234b6a310a514c04e69eb42b"
     },
     {
       "path": "tools/fanuc_box.py",
@@ -1224,7 +1224,7 @@
     }
   ],
   "checksPassed": 13,
-  "behaviorReadabilityTestsPassed": 208,
-  "nativeCompile": "NOT RUN for the ATV320 revision. The preceding FB_VijeoPublish revision passed Machine Expert V2.3 Generate Code on an offline copy of plc_soft.project with 0 errors and 1 Industrial Ethernet Manager warning.",
+  "behaviorReadabilityTestsPassed": 210,
+  "nativeCompile": "PASS: Machine Expert V2.3 Generate Code on a copy of plc_soft.project with elevator service and the Vijeo symbol export. 0 errors and 1 Industrial Ethernet Manager warning.",
   "fatSat": "NOT RUN"
 }

@@ -40,6 +40,7 @@ inp.station_AlarmInputs := GVL_Station.AlarmInputs;
 inp.station_DiagnosticValue := GVL_Station.DiagnosticValue;
 inp.station_DiagnosticValid := GVL_Station.DiagnosticValid;
 inp.station_ManualInterlocks := GVL_Station.ManualInterlocks;
+inp.elevatorServiceMotionPermitted := GVL_Station.ElevatorServiceMotionPermitted;
 inp.io_di := GVL_IO.di;
 
 (* Diagnostyka modułów pochodzi z adaptera natywnego. Indeksy według tabeli BAT. *)
@@ -55,7 +56,9 @@ END_FOR;
 cfg.station_IoCfg.required[10] := TRUE;
 cfg.station_IoCfg.required[12] := FALSE; // Fizycznie brak osobnego BAT401.
 
-(* B205/P4 nadal pochodzi z jawnego wiązania GVL_Station.Inputs. *)
+(* B205/P4 jest przewodowy i korzysta z ważności lokalnych I/O. *)
+inp.station_Inputs.occupied[4] := inp.io_di.ind_container_in_elevator_position;
+inp.station_Inputs.positionValid[4] := cfg.robot_stationIoBound;
 inp.station_Inputs.occupied[1] := inp.io_di.ind_container_in_pos_1;
 inp.station_Inputs.positionValid[1] := festoValid[6];
 inp.station_Inputs.occupied[2] := inp.io_di.ind_container_in_pos_2;

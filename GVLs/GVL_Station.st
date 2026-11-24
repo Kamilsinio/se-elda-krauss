@@ -5,6 +5,7 @@ VAR_GLOBAL
  DriveFrequencyValid : BOOL;
  LocalIoHealthy : BOOL; // Stan lokalnych I/O KEB1/TM3 z diagnostyki projektu natywnego.
  PhysicalStopValid : BOOL; // Ważność niezależnego źródła GVL_Robot.Plant.physicalStop.
+ ElevatorServiceMotionPermitted : BOOL := TRUE; // Ważna zgoda układu bezpieczeństwa: wolna strefa i postój taśmy windy.
  B301PolarityVerified : BOOL; // Odbiór fizyczny BAT205 X0.
  B301HighWhenOccupied : BOOL := TRUE; // Wartość używana po potwierdzeniu polaryzacji.
     DiagnosticValue : ST_StationIoValues;

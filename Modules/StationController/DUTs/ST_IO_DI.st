@@ -47,6 +47,7 @@ STRUCT
     ind_elevator_in_intermediate_top_pos : BOOL;
     ind_elevator_in_intermediate_bottom_pos : BOOL;
     ind_elevator_in_bottom_pos : BOOL;
+    ind_container_in_elevator_position : BOOL;
 
     ind_B301_raw : BOOL;
     ind_elevator_emptied : BOOL; // Znormalizowany sygnał dla akumulatora: 1 = zajęty.

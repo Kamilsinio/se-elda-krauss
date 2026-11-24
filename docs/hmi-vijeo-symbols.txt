@@ -108,6 +108,9 @@ R   GVL_HMI.hmiStatus.xStorageRobotPermission
 R   GVL_HMI.hmiStatus.xStorageRobotSideClosed
 R   GVL_HMI.hmiStatus.xStorageRobotSideOpen
 R   GVL_HMI.hmiStatus.xVfdCommOk
+R   GVL_HMI.hmiStatus.xElevatorMaintenanceActive
+R   GVL_HMI.hmiStatus.xElevatorServiceUpAllowed
+R   GVL_HMI.hmiStatus.xElevatorServiceDownAllowed
 
 [GVL_HMI.hmiV2]
 R   GVL_HMI.hmiV2.actual.uiBatchCount
@@ -115,6 +118,9 @@ R   GVL_HMI.hmiV2.actual.uiProgram
 RW  GVL_HMI.hmiV2.cmd.alarmAckAll.udiRequestId
 RW  GVL_HMI.hmiV2.cmd.alarmAckAll.udiSessionId
 RW  GVL_HMI.hmiV2.cmd.alarmAckAll.xReq
+RW  GVL_HMI.hmiV2.cmd.elevatorMaintenanceToggle.udiRequestId
+RW  GVL_HMI.hmiV2.cmd.elevatorMaintenanceToggle.udiSessionId
+RW  GVL_HMI.hmiV2.cmd.elevatorMaintenanceToggle.xReq
 RW  GVL_HMI.hmiV2.cmd.modeAuto.udiRequestId
 RW  GVL_HMI.hmiV2.cmd.modeAuto.udiSessionId
 RW  GVL_HMI.hmiV2.cmd.modeAuto.xReq
@@ -207,9 +213,12 @@ R   GVL_HMI.hmiV2.link.uiPlcHeartbeat
 R   GVL_HMI.hmiV2.link.uiSessionState
 RW  GVL_HMI.hmiV2.link.xArmReq
 R   GVL_HMI.hmiV2.link.xArmed
+R   GVL_HMI.hmiV2.link.xElevatorServiceArmed
 R   GVL_HMI.hmiV2.link.xDataValid
 R   GVL_HMI.hmiV2.permit.alarmAckAll.sReason
 R   GVL_HMI.hmiV2.permit.alarmAckAll.xAllowed
+R   GVL_HMI.hmiV2.permit.elevatorMaintenanceToggle.sReason
+R   GVL_HMI.hmiV2.permit.elevatorMaintenanceToggle.xAllowed
 R   GVL_HMI.hmiV2.permit.modeAuto.sReason
 R   GVL_HMI.hmiV2.permit.modeAuto.xAllowed
 R   GVL_HMI.hmiV2.permit.modeManual.sReason
@@ -270,6 +279,12 @@ R   GVL_HMI.hmiV2.rsp.alarmAckAll.udiSessionId
 R   GVL_HMI.hmiV2.rsp.alarmAckAll.uiReason
 R   GVL_HMI.hmiV2.rsp.alarmAckAll.uiResult
 R   GVL_HMI.hmiV2.rsp.alarmAckAll.xAck
+R   GVL_HMI.hmiV2.rsp.elevatorMaintenanceToggle.sReason
+R   GVL_HMI.hmiV2.rsp.elevatorMaintenanceToggle.udiRequestId
+R   GVL_HMI.hmiV2.rsp.elevatorMaintenanceToggle.udiSessionId
+R   GVL_HMI.hmiV2.rsp.elevatorMaintenanceToggle.uiReason
+R   GVL_HMI.hmiV2.rsp.elevatorMaintenanceToggle.uiResult
+R   GVL_HMI.hmiV2.rsp.elevatorMaintenanceToggle.xAck
 R   GVL_HMI.hmiV2.rsp.modeAuto.sReason
 R   GVL_HMI.hmiV2.rsp.modeAuto.udiRequestId
 R   GVL_HMI.hmiV2.rsp.modeAuto.udiSessionId

@@ -13,6 +13,7 @@ STRUCT
     ctrl_turn_on_bottom_conveyor : BOOL;
     ctrl_turn_on_elevator_conveyor_in : BOOL;
     ctrl_turn_on_elevator_conveyor_out : BOOL;
+    ctrl_set_elevator_maintenance_mode : BOOL;
 
     (* --- Siłowniki --- *)
     ctrl_move_M1_actuator_forward : BOOL;

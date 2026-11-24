@@ -46,7 +46,7 @@ Stare M2/M3/M4, mimo nazwy „stoper”, podnoszą stos nad taśmę. Porównywa�
 | M8 | Osłona magazynu od strony robota | ST.4, V401/V402 | POTWIERDZONE FUNKCJONALNIE; dwie osłony, WORK = zamknięcie |
 | Nowe mechanizmy | Stopery dolnego transportera | ST.3, V301/V302 przy B302 i V303/V304 przy B303 | Nowa funkcja w sekwencji |
 | P1/P2/P3 | Obecność na górnej taśmie | B101/B102/B103 | POTWIERDZONE FUNKCJONALNIE |
-| P4 | Obecność na windzie i bazowanie wysokości | B205 | Funkcja potwierdzona; podłączenie OTWARTE |
+| P4 | Obecność na windzie i bazowanie wysokości | B205 | KEC2/I12, %IX7.4. Polaryzacja do próby na stanowisku. |
 | Czujnik obszaru wyjazdu windy | Potwierdzenie opróżnienia obszaru | B301 | Powiązanie i polaryzacja do potwierdzenia |
 | P5/P6/P7 | Obecność na dolnej taśmie | B302/B303/B304 | POTWIERDZONE FUNKCJONALNIE; B304 także odbiór operatora |
 | Czujniki wysokości | Góra, blisko góry, blisko dołu, dół | B201/B202/B203/B204 | Powiązanie funkcji; polaryzacje do sprawdzenia |

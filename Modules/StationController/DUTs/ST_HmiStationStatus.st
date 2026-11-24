@@ -47,6 +47,9 @@ STRUCT
     xRobotFault : BOOL;
     xRobotHome : BOOL;
     xVfdCommOk : BOOL;
+    xElevatorMaintenanceActive : BOOL;
+    xElevatorServiceUpAllowed : BOOL;
+    xElevatorServiceDownAllowed : BOOL;
 
     // Sekwencje stacji
     uiTopFlowState : UINT;

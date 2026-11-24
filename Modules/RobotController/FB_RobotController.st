@@ -148,7 +148,7 @@ FOR i := 1 TO 5 DO
 END_FOR;
 processOK := processOK AND Cfg.gripper.stable > T#0ms AND Cfg.gripper.motionTimeout > T#0ms AND
     Cfg.gripper.vacuumTimeout > T#0ms AND Cfg.gripper.blowTime > T#0ms AND Cfg.gripper.releaseTimeout > Cfg.gripper.blowTime;
-IF Panel.Pending AND Panel.Key >= 12 AND Panel.Key <= 26 THEN
+IF Panel.Pending AND ((Panel.Key >= 12 AND Panel.Key <= 26) OR Panel.Key = 29) THEN
  replyComplete := Plant.stationCommandComplete;
  replyReason := Plant.stationCommandReason;
 END_IF;

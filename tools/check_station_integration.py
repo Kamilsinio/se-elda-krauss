@@ -453,6 +453,176 @@ class EtherNetIpImageTests(unittest.TestCase):
                 self.assertEqual(elevator.v['stIn']['xCommOk'], expected)
                 self.assertFalse(elevator.v['stOut']['Drive']['enable'])
 
+    def test_wired_b205_supplies_p4_and_hmi_with_local_io_validity(self):
+        import re
+
+        station = self.cell.g['GVL_Station']
+        raw = self.cell.g['GVL_IO_RAW']['di']
+        vijeo = self.cell.g['GVL_HMI']['vijeo']
+        source = self.cell.r.root / 'GVLs/ST_GVL_IO_DI_RAW.st'
+        addresses = re.findall(r'(\w+)\s+AT\s+(%IX\d+\.\d+)\s*:', source.read_text(encoding='utf-8'))
+        self.assertEqual([name for name, addr in addresses if addr == '%IX7.4'],
+                         ['ind_container_in_elevator_position'])
+        self.robot['stationIoBound'] = True
+        station['LocalIoHealthy'] = True
+
+        for present in (False, True, False):
+            raw['ind_container_in_elevator_position'] = present
+            self.cell.scan()
+            self.assertEqual(self.cell.main.v['inp']['station_Inputs']['occupied'][4], present)
+            self.assertEqual(vijeo['value']['ind_B205'], present)
+            self.assertTrue(vijeo['valid']['ind_B205'])
+
+        station['LocalIoHealthy'] = False
+        self.cell.scan()
+        self.assertFalse(vijeo['valid']['ind_B205'])
+        self.assertFalse(self.cell.main.v['inp']['station_Inputs']['positionValid'][4])
+
+    def test_elevator_service_toggle_and_jog_with_no_fanuc_or_festo(self):
+        station = self.cell.g['GVL_Station']
+        shared = self.cell.g['GVL_HMI']
+        raw = self.cell.g['GVL_IO_RAW']
+        controller = self.cell.main.v['station']
+        context = self.cell.g['GVL_RobotRetain']['Context']
+        native_atv = self.cell.main.v['driveAdapter'].v['fbAtv'].v
+        hmi = shared['hmiV2']
+        link = hmi['link']
+        command = hmi['cmd']['elevatorMaintenanceToggle']
+        manual = shared['vijeo']['stationManual']
+        relay = 'ctrl_set_elevator_maintenance_mode'
+
+        self.robot['stationIoBound'] = True
+        self.robot['Cfg']['hmiTimeout'] = 60
+        self.robot['Plant'].update(retentionVerified=True, safetyValid=True, safetyOK=True)
+        station.update(LocalIoHealthy=True, PhysicalStopValid=True, ElevatorCfgVerified=True,
+                       DriveFrequencyValid=True, ElevatorServiceMotionPermitted=True)
+        station['ElevatorCfg'].update(xFwdIsUp=True, rMaxSpeed_Hz=40, rStopSpeedThreshold_Hz=1,
+                                      wStsMask_Fault=8, tVfdResetPulse=20)
+        context['stationParameters'][2].update(verified=True, slowHz=5, sensorStableMs=10,
+                                              moveTimeoutMs=1000, stopDelayMs=30)
+        self.cell.eip_health[257] = 1
+        raw['di'].update(ind_robot_cell_doors_closed=True, ind_robot_cell_doors_locked=True,
+                         doorDeviceStatusValid=True, doorDeviceOk=True)
+        controller.v['fbSafetyDoor'].v['Cfg']['tStable'] = 10
+        # Manual zostało wybrane przed utratą łącza z robotem.
+        controller.v['robot'].v['Order'].v['manualMode'] = True
+        link['uiActivePanel'] = 112
+
+        def scan(heartbeat=True):
+            if heartbeat:
+                link['uiHmiHeartbeat'] += 1
+            manual['holdCounter'][3] += 1
+            self.cell.scan()
+
+        def toggle(request_id, accepted, active):
+            command.update(xReq=True, udiSessionId=link['udiSessionId'], udiRequestId=request_id)
+            scan()
+            self.assertEqual(raw['dout'][relay], active)
+            self.assertEqual(shared['hmiStatus']['xElevatorMaintenanceActive'], active)
+            scan()
+            reply = hmi['rsp']['elevatorMaintenanceToggle']
+            self.assertTrue(reply['xAck'])
+            self.assertEqual(reply['uiResult'], 1 if accepted else 2)
+            command['xReq'] = False
+            scan()
+
+        def assert_direction(up=False, down=False):
+            self.assertEqual(native_atv['i_xFwd'], up)
+            self.assertEqual(native_atv['i_xRev'], down)
+            self.assertEqual(native_atv['i_wSpdRef'], 50 if up or down else 0)
+
+        for _ in range(4):
+            scan()
+        link['xArmReq'] = True
+        scan()
+        link['xArmReq'] = False
+        manual['sessionId'] = link['udiSessionId']
+        self.assertFalse(link['xArmed'])
+        self.assertTrue(link['xElevatorServiceArmed'])
+        self.assertFalse(station['Io']['valid'])
+        self.assertFalse(self.robot['Sts']['session'])
+
+        raw['di']['ATV320_currentFrequency_RFR3202'] = 40
+        scan()
+        toggle(1, accepted=False, active=False)
+        raw['di']['ATV320_currentFrequency_RFR3202'] = 0
+        for _ in range(4):
+            scan()
+        toggle(2, accepted=True, active=True)
+        toggle(2, accepted=False, active=True)
+
+        hmi['cmd']['modeAuto'].update(xReq=True, udiSessionId=link['udiSessionId'], udiRequestId=3)
+        scan()
+        self.assertEqual(hmi['rsp']['modeAuto']['uiResult'], 2)
+        hmi['cmd']['modeAuto']['xReq'] = False
+
+        manual['positive'][3] = True
+        scan()
+        assert_direction(up=True)
+        raw['di']['ind_elevator_in_top_pos'] = True
+        scan()
+        assert_direction()
+        raw['di']['ind_elevator_in_top_pos'] = False
+        for _ in range(4):
+            scan()
+        assert_direction()
+
+        manual['positive'][3] = False
+        scan()
+        manual['negativeFrom2'][2] = True
+        scan()
+        assert_direction(down=True)
+        station['ElevatorServiceMotionPermitted'] = False
+        scan()
+        assert_direction()
+        self.assertTrue(raw['dout'][relay])
+        station['ElevatorServiceMotionPermitted'] = True
+        for _ in range(3):
+            scan()
+        assert_direction()
+
+        manual['negativeFrom2'][2] = False
+        scan()
+        manual['positive'][3] = True
+        scan()
+        assert_direction(up=True)
+        toggle(3, accepted=True, active=False)
+        assert_direction()
+
+        manual['positive'][3] = False
+        for _ in range(3):
+            scan()
+        toggle(4, accepted=True, active=True)
+        manual['positive'][3] = True
+        manual['negativeFrom2'][2] = True
+        scan()
+        assert_direction()
+        manual['negativeFrom2'][2] = False
+        scan()
+        assert_direction()
+        manual['positive'][3] = False
+        scan()
+        manual['positive'][3] = True
+        scan()
+        assert_direction(up=True)
+        for _ in range(8):
+            scan(heartbeat=False)
+        self.assertFalse(link['xElevatorServiceArmed'])
+        self.assertFalse(raw['dout'][relay])
+        assert_direction()
+
+        manual['positive'][3] = False
+        scan()
+        link['xArmReq'] = True
+        scan()
+        link['xArmReq'] = False
+        manual['sessionId'] = link['udiSessionId']
+        toggle(1, accepted=True, active=True)
+        controller.v['robot'].v['Order'].v['manualMode'] = False
+        scan()
+        self.assertFalse(raw['dout'][relay])
+        assert_direction()
+
     def test_input_bit_positions_endianness_and_current_scan_decode(self):
         import struct
         frames = [[0] * 40, [65535] * 40]
@@ -530,7 +700,6 @@ class EtherNetIpImageTests(unittest.TestCase):
         station['IoCfg'].update(configured=True, stable=10)
         station['Inputs'].update(mappingVerified=True, gatewayHealthy=True, imageFresh=True)
         station['Inputs']['moduleHealthy'].update({i: True for i in range(1, 12)})
-        station['Inputs']['positionValid'][4] = True
         station.update(LocalIoHealthy=True, PhysicalStopValid=True)
         self.robot['stationIoBound'] = True
         self.robot['storageIn']['Left']['configured'] = True
@@ -619,6 +788,7 @@ class EtherNetIpImageTests(unittest.TestCase):
         for name, address in (
             ('ctrl_turn_on_elevator_conveyor_out', '%QX1.0'),
             ('ctrl_turn_on_elevator_conveyor_in', '%QX1.1'),
+            ('ctrl_set_elevator_maintenance_mode', '%QX6.0'),
             ('ctrl_turn_on_buzzer', '%QX7.6'),
         ):
             with self.subTest(name=name):
