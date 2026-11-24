@@ -487,7 +487,7 @@ elevIn.xContainerInPos4 := io.Sts.occupied[4];
 elevIn.xSafetyOk := xSafetyOK;
 elevIn.xDoorClosed := fbSafetyDoor.Sts.DoorClosed;
 elevIn.drive := Inp.drive;
-elevIn.xCommOk := Inp.robot_vfdCommHealthy; // Binding diagnostyki ATV320, GAP-06.
+elevIn.xCommOk := Inp.robot_vfdCommHealthy;
 elevIn.stVfdRx.uiOutFreq_0p1Hz_3202 := WORD_TO_UINT(Inp.io_di.ATV320_currentFreq);
 
 (* Konfiguracja napedu pochodzi z zatwierdzonego adaptera, nie ze stalych testowych. *)
@@ -1256,7 +1256,7 @@ Outp.hmi_hmiStatus.xRobotReady    := (Inp.robot_Rx.production_systemReady AND ro
 Outp.hmi_hmiStatus.xRobotRunning  := (Inp.robot_Rx.production_running AND robot.Sts.session);
 Outp.hmi_hmiStatus.xRobotFault    := (Inp.robot_Rx.production_fault AND robot.Sts.diagnosticValid);
 Outp.hmi_hmiStatus.xRobotHome     := (Inp.robot_Rx.production_home AND robot.Sts.session);
-Outp.hmi_hmiStatus.xVfdCommOk     := elevStat.xVfdCommOk;
+Outp.hmi_hmiStatus.xVfdCommOk     := Inp.robot_vfdCommHealthy;
 
 // Stany sekwencerów
 Outp.hmi_hmiStatus.uiTopFlowState := TO_UINT(fbTopFlow.Sts.State);

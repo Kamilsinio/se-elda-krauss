@@ -1,4 +1,4 @@
-"""Execute PRG_Main offline. GIATV, I/O and safety are explicitly synthetic."""
+"""Execute PRG_Main offline with synthetic scanner, GIATV, I/O and safety."""
 from __future__ import annotations
 import re
 from check_station import station_runtime
@@ -23,6 +23,8 @@ class MainCell:
                 rows.extend(Parser(match[1]+' END_VAR').declarations())
             r.types['ST_Test_'+name]=rows;self.g[name]=r.value('ST_Test_'+name)
         self.g['Altivar_320']=False
+        self.eip_health = {}
+        self.g['EIPSC'] = {'EipGetHealth': lambda connection_id: self.eip_health.get(connection_id, 0)}
         self.g['PRG_IO_Read']=r.instance('PRG_IO_Read');self.g['PRG_IO_Write']=r.instance('PRG_IO_Write')
         self.main=r.instance('PRG_Main')
         seen=set()

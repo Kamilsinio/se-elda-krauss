@@ -333,6 +333,8 @@ class Runtime:
                     if name=="TO_INT": return (int(args[0])+32768)%65536-32768
                     return int(args[0])
             target=self.eval(e[1],env)
+            if callable(target):
+                return target(*(self.eval(arg,env) for _,arg in e[2]))
             if isinstance(target,Timer): target.call({n:self.eval(x,env) for n,x in e[2]},self.dt); return None
             if not isinstance(target,Instance): raise ValueError("Unsupported call")
             output_args=[]

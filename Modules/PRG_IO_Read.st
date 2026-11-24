@@ -144,6 +144,8 @@ GVL_IO.di.doorDeviceStatusValid := GVL_IO_RAW.di.doorDeviceStatusValid;
 GVL_IO.di.doorDeviceOk := GVL_IO_RAW.di.doorDeviceOk;
 
 // --- ATV320 ---
+// Altivar_320 → Connections: 257 (Native Drive Control).
+GVL_Robot.vfdCommHealthy := EIPSC.EipGetHealth(257) = 1;
 // Status główny pobiera FB_Elevator z Control_ATV; częstotliwość zostaje diagnostyczna.
 GVL_IO.di.ATV320_stsWord := GVL_IO_RAW.di.ATV320_stsWord_ETA3201;
 GVL_IO.di.ATV320_currentFreq := GVL_IO_RAW.di.ATV320_currentFrequency_RFR3202;

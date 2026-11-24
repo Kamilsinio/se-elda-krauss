@@ -27,6 +27,7 @@ def validate():
         global_declarations.append((file,rows))
         globals[file]=('fields',{name:typ for name,typ,_ in rows})
     globals['Altivar_320']='external' # Natywny Axis_Ref, GAP-06; nie jest modelem napedu.
+    globals['EIPSC']=('fields',{'EipGetHealth':'builtin'})
     errors=[]
     # IEC identifiers are case-insensitive; ACTION, PROGRAM and REFERENCE are reserved.
     declarations=[(name,rows) for name,rows in r.types.items()]

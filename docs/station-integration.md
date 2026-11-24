@@ -10,6 +10,8 @@ Controller zachowuje osobne instancje urządzeń i sekwencji. Kolejność obejmu
 
 `FB_Elevator` jest logiką ruchu. Jedyny `GIATV.Control_ATV` znajduje się w adapterze natywnym, z istniejącym `Altivar_320`; Axis_Ref, biblioteka i magistrala wymagają GAP-06. Pomiar `drive.actualHz` i jego ważność są oddzielne od komendy. `GVL_Station.DriveFrequencyValid` ma pochodzić ze zweryfikowanego pomiaru, nie ze stałej TRUE. Adapter zwraca snapshot z poprzedniego wykonania do kolejnego skanu logiki; opóźnienie jednego zadania trzeba uwzględnić podczas odbioru.
 
+W `plc_soft.project` połączenie `Altivar_320 → Connections → Native Drive Control` ma numer 257. `PRG_IO_Read` odczytuje je przez `EIPSC.EipGetHealth` i ustawia `GVL_Robot.vfdCommHealthy` na TRUE przy wyniku 1. Lampka `GVL_HMI.hmiStatus.xVfdCommOk` pokazuje ten sam stan niezależnie od STO, zgody na ruch i ważności pomiaru Hz. Przy odbiorze sprawdzić stan w czasie bezruchu oraz po utracie i powrocie połączenia. [Dokumentacja EtherNet/IP Schneider](https://www.se.com/us/en/download/document/EIO0000003818/).
+
 ## Zasoby, operacje i materiał
 
 | Indeks zasobu | Znaczenie |

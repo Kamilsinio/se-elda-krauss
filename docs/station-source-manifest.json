@@ -1,6 +1,6 @@
 {
   "date": "2026-11-24",
-  "verification": "V501 HMI display revision passed 48 targeted station and I/O tests and the static PLC audit. Release suite totals below refer to the preceding I/O mapping run.",
+  "verification": "ATV320 EtherNet/IP health binding and HMI indication passed the offline release suite, including link loss and recovery with the elevator disabled.",
   "hashNormalization": "UTF-8 source with LF line endings",
   "contextSchema": 4,
   "hmiVersion": 4,
@@ -268,7 +268,7 @@
     },
     {
       "path": "Modules/PRG_IO_Read.st",
-      "sha256": "4cc117806a9d71c5ed0c3b9d0c278d474167bcff7092fbe26404999ce4c798ec"
+      "sha256": "582ffba4c7c72f03b601bc666161389dcfa30874de84a765c44af261de63e67b"
     },
     {
       "path": "Modules/PRG_IO_Write.st",
@@ -528,7 +528,7 @@
     },
     {
       "path": "Modules/StationController/FB_StationController.st",
-      "sha256": "1610a2b60df6a897bd566e489756aedc9880e6303b42a36e87285ae2ed185252"
+      "sha256": "e9827e007c1aae93afb2a1b1f95335f67de4393e65448d1df5acb60f4b1c749c"
     },
     {
       "path": "Modules/StationDrain/DUTs/E_StationDrainState.st",
@@ -1168,7 +1168,7 @@
     },
     {
       "path": "tools/check_plc_structure.py",
-      "sha256": "c31e362696346b098ef4c5e17b0bc77c6988dc088065b3a94e8b3d6b533623a0"
+      "sha256": "bff618ce8e2655d2ee8087219bbfd5cfd0f4ab1acb8a248398b16e386cc96152"
     },
     {
       "path": "tools/check_robot_contract.py",
@@ -1180,7 +1180,7 @@
     },
     {
       "path": "tools/check_station_integration.py",
-      "sha256": "9d71ffd11f315d3305c7e4ac5a77c5fcc6771bd8c2d18cc110c664f5edd3dc06"
+      "sha256": "afdaf23273c5effb57ac3e7b61b68af59a8662cfa4a71e4b0618adaca58774cb"
     },
     {
       "path": "tools/fanuc_box.py",
@@ -1212,7 +1212,7 @@
     },
     {
       "path": "tools/plc_st_runtime.py",
-      "sha256": "e1fb178012aaa07c4c92f11c063c92dcd20edea1efdf584774c60a8e1a1c03a6"
+      "sha256": "571dfd42da8e862f804125be134afe0bcf87d4fc12a7856a69573bfdb854e1ed"
     },
     {
       "path": "tools/plc_station_cosim.py",
@@ -1220,11 +1220,11 @@
     },
     {
       "path": "tools/plc_station_main.py",
-      "sha256": "89cc8b326f288bb6b2928ebf35303f14407c0c6b33d5b81c030e23b98fc2a07b"
+      "sha256": "3fda8c21ad96d797b6a870026a2f50d475ba9855264dd56c9a99fa4f1ac15d09"
     }
   ],
   "checksPassed": 13,
-  "behaviorReadabilityTestsPassed": 206,
-  "nativeCompile": "PASS: Machine Expert V2.3 Generate Code on an offline copy of plc_soft.project with the updated FB_VijeoPublish. 0 errors and 1 Industrial Ethernet Manager warning.",
+  "behaviorReadabilityTestsPassed": 208,
+  "nativeCompile": "NOT RUN for the ATV320 revision. The preceding FB_VijeoPublish revision passed Machine Expert V2.3 Generate Code on an offline copy of plc_soft.project with 0 errors and 1 Industrial Ethernet Manager warning.",
   "fatSat": "NOT RUN"
 }

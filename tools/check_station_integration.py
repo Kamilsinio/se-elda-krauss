@@ -436,6 +436,23 @@ class EtherNetIpImageTests(unittest.TestCase):
         self.cell = MainCell()
         self.robot = self.cell.g['GVL_Robot']
 
+    def test_atv_communication_lamp_tracks_link_while_elevator_is_disabled(self):
+        station = self.cell.g['GVL_Station']
+        hmi_status = self.cell.g['GVL_HMI']
+        elevator = self.cell.main.v['station'].v['fbElevator']
+        self.cell.g['GVL_IO_RAW']['di']['ATV320_stsWord_ETA3201'] = 0x0250
+        self.cell.eip_health[260] = 1  # Festo działa niezależnie od ATV320.
+        self.assertFalse(station['ElevatorCfgVerified'])
+        self.assertFalse(station['DriveFrequencyValid'])
+
+        for health, expected in ((0, False), (1, True), (0, False), (1, True)):
+            with self.subTest(health=health):
+                self.cell.eip_health[257] = health
+                self.cell.scan()
+                self.assertEqual(hmi_status['hmiStatus']['xVfdCommOk'], expected)
+                self.assertEqual(elevator.v['stIn']['xCommOk'], expected)
+                self.assertFalse(elevator.v['stOut']['Drive']['enable'])
+
     def test_input_bit_positions_endianness_and_current_scan_decode(self):
         import struct
         frames = [[0] * 40, [65535] * 40]
