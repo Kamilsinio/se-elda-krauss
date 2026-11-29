@@ -25,6 +25,9 @@ STRUCT
     ctrl_turn_on_buzzer AT %QX7.6 : BOOL; // PFA10-5 według potwierdzonej mapy I/O
 
     // %QX7.1: obwód STO. %QX7.5: czwarty poziom wieży, funkcja do uzgodnienia.
-    // KEC11: KF201–KF210 na %QX4.0–%QX5.1, odbiór i dopuszczenie zapisu w GAP-05.
+    // KEC11: zapis zezwolen po odbiorze mapowania i polaryzacji w GAP-05.
+    ctrl_e67_imm_mould_area_free AT %QX4.0 : BOOL; // KF201
+    ctrl_e67_imm_enable_mould_closure AT %QX4.1 : BOOL; // KF202
+    ctrl_robot_mould_entry_permit : BOOL; // Powiazanie symboliczne ze standardowym DI FANUC poza obrazem v2.
 END_STRUCT
 END_TYPE

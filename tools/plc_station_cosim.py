@@ -9,8 +9,10 @@ class StationCell:
         self.r=station_runtime();r=self.r
         self.controller=r.instance('FB_StationController');self.codec=r.instance('FB_RobotCodec')
         self.native=Cell(mode=mode);self.mode=mode;self.step=0;self.reqid=0
+        self.quantity=self.native.quantity
         self.cfg=r.value('ST_StationCfg');self.inp=r.value('ST_StationInputs')
         self.c=context(r);self.c['program_']=mode;self.c['occupied'][2]=True;self.c['occupied'][3]=True
+        self.c['batchCount']=self.quantity
         self.proposal=copy.deepcopy(self.c);self.hmi=r.value('ST_RobotHmiV2')
         self.cfg['robot_Cfg']=config(r);self.cfg['robot_Cfg']['link'].update(peerTimeout=20000,syncTimeout=50000)
         self.cfg.update(robot_stationIoBound=True,robot_stationCoilPolicyVerified=True,
@@ -59,7 +61,7 @@ class StationCell:
             self.native.set(self.native.b,'contextChecked',True);self.native.set(self.native.b,'recoveryApproved',True)
             self.until(lambda:self.controller.v['Outp']['robot_Sts']['session'] and not self.controller.v['stationRecovery'].v['Required'])
             self.until(lambda:self.controller.v['Outp']['robot_Sts']['order']['settled'])
-            self.hmi['edit'].update(uiProgram=mode,uiBatchCount=7);self.command('orderOpen')
+            self.hmi['edit'].update(uiProgram=mode,uiBatchCount=self.quantity);self.command('orderOpen')
     def debug(self):
         v=self.controller.v
         return dict(step=self.step,order=v['robot'].v['Sts']['order'],recovery=v['robot'].v['Sts']['recoveryRequired'],
@@ -82,8 +84,13 @@ class StationCell:
     def start(self):
         self.physicalStart=False;self.scan();self.physicalStart=True;self.scan();self.physicalStart=False;self.scan()
     def begin(self,reject=False):
-        p=self.inp['robot_Plant']['imm'];p['reject']=reject;p['startConfirmed']=False;self.scan()
-        p['startConfirmed']=True;p['settled']=False;self.scan();p['startConfirmed']=False
+        imm=self.inp['robot_Plant']['imm']
+        imm['startConfirmed']=False
+        self.scan()
+        self.until(lambda:self.controller.v['Outp']['robot_Sts']['imm']['mouldClose'])
+        imm.update(startConfirmed=True,settled=False,rejectResultValid=False,mouldOpen=False,mouldClosed=True)
+        self.scan()
+        imm.update(startConfirmed=False,mouldOpen=True,mouldClosed=False,reject=reject,rejectResultValid=True)
     def inputs(self):
         v=self.controller.v;out=v['Outp'];d=self.inp['io_di'];a=self.inp['station_Inputs']
         for i in range(1,11):
@@ -143,6 +150,7 @@ class StationCell:
             if c['home'] or c['work']:p['cylinders'][i].update(atHome=c['home'],atWork=c['work'])
             p['vacuum'][i].update(ok=status['vacuum'][i]['hold'],releaseConfirmed=not status['vacuum'][i]['hold'])
         imm=status['imm']
+        p['imm'].update(spaceClear=self.native.space_clear,mouldClosingBlocked=not imm['mouldClose'])
         if imm['mouldFullOpen']:p['imm'].update(mouldOpen=True,mouldClosed=False)
         if imm['ejectorForward']:p['imm'].update(ejectorForward=True,ejectorBack=False)
         if imm['ejectorBack']:p['imm'].update(ejectorBack=True,ejectorForward=False)
@@ -163,6 +171,7 @@ class StationCell:
             if not row['id'].startswith('p2r.'):continue
             word=out[2*row['word']]|out[2*row['word']+1]<<8
             rob.v.memory[WIRE[row['id']]]=bool(word&(1<<row['bit'])) if row['type']=='BOOL' else word
+        rob.set(rob.native,'immEntryPermit',self.controller.v['Outp']['robot_Sts']['imm']['mouldEntryPermit'])
         rob.t+=1;rob.v.memory['$FAST_CLOCK']=rob.t
         rob.v.steps=0 # bounded per scan, WAIT task program counter remains persistent
         for program in ['PLC_RX','BG_STATUS','BG_GUARD','BG_PLC','PLC_SCAN']:rob.v.run(program)

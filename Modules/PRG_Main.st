@@ -115,9 +115,15 @@ END_FOR;
 (* EUROMAP 67: potwierdzenia fizyczne. GAP-05 nadal ocenia ważność cyklu i zezwoleń. *)
 inp.robot_Plant.imm.valid := inp.robot_Plant.imm.valid AND cfg.robot_stationIoBound;
 inp.robot_Plant.imm.reject := cfg.robot_stationIoBound AND inp.io_di.ind_e67_imm_reject;
+inp.robot_Plant.imm.rejectResultValid := cfg.robot_stationIoBound AND GVL_IO_RAW.di.ind_imm_reject_result_valid;
 inp.robot_Plant.imm.mouldClosed := cfg.robot_stationIoBound AND inp.io_di.ind_e67_imm_mould_closed;
 inp.robot_Plant.imm.mouldOpen := cfg.robot_stationIoBound AND inp.io_di.ind_e67_imm_mould_open;
 inp.robot_Plant.imm.mouldIntermediate := cfg.robot_stationIoBound AND inp.io_di.ind_e67_imm_mould_in_intermediate_position;
+inp.robot_Plant.imm.mouldClosingBlocked := cfg.robot_stationIoBound AND GVL_IO_RAW.di.ind_imm_mould_closing_blocked;
+inp.robot_Plant.imm.spaceConfigured := inp.robot_Plant.imm.spaceConfigured AND GVL_Robot.immOutputsVerified;
+inp.robot_Plant.imm.spaceValid := inp.robot_Plant.imm.spaceValid AND cfg.robot_stationIoBound AND
+    inp.robot_ScannerHealthy AND inp.robot_ImageFresh;
+inp.robot_Plant.imm.spaceClear := inp.robot_Plant.imm.spaceValid AND GVL_IO_RAW.di.ind_robot_mould_space_clear;
 inp.robot_Plant.imm.withRobot := cfg.robot_stationIoBound AND inp.io_di.ind_e67_imm_operation_with_robot_enabled;
 inp.robot_Plant.imm.ejectorBack := cfg.robot_stationIoBound AND inp.io_di.ind_e67_imm_ejector_in_back_position;
 inp.robot_Plant.imm.ejectorForward := cfg.robot_stationIoBound AND inp.io_di.ind_e67_imm_ejector_in_forward_position;

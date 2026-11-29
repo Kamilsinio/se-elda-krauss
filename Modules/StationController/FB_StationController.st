@@ -1547,6 +1547,7 @@ IF currentCritical THEN
  Outp.robot_Tx.area_source_granted := FALSE; Outp.robot_Tx.area_elevator_granted := FALSE; Outp.robot_Tx.area_storage_granted := FALSE;
  Outp.robot_Sts.order.newPermit := FALSE; Outp.robot_Sts.order.finishPermit := FALSE;
  Outp.robot_Sts.imm.mouldClose := FALSE; Outp.robot_Sts.imm.mouldFullOpen := FALSE;
+ Outp.robot_Sts.imm.mouldAreaFree := FALSE; Outp.robot_Sts.imm.mouldEntryPermit := FALSE;
  Outp.robot_Sts.imm.ejectorBack := FALSE; Outp.robot_Sts.imm.ejectorForward := FALSE;
  Outp.robot_Sts.imm.newCyclePermit := FALSE;
  Outp.robot_Tx.imm_applied_mouldClose := FALSE; Outp.robot_Tx.imm_applied_mouldFullOpen := FALSE;
@@ -1875,10 +1876,10 @@ Outp.hmi_hmiIo.value.ctrl_turn_on_robot_gripper_vacuum_4 := Outp.robot_Sts.vacuu
 Outp.hmi_hmiIo.valid.ctrl_turn_on_robot_gripper_vacuum_4 := io.Sts.valid AND Cfg.robot_stationIoBound;
 Outp.hmi_hmiIo.value.ctrl_turn_on_robot_gripper_vacuum_5 := Outp.robot_Sts.vacuum[5].hold;
 Outp.hmi_hmiIo.valid.ctrl_turn_on_robot_gripper_vacuum_5 := io.Sts.valid AND Cfg.robot_stationIoBound;
-Outp.hmi_hmiIo.value.ctrl_e67_imm_mould_area_free := FALSE;
-Outp.hmi_hmiIo.valid.ctrl_e67_imm_mould_area_free := FALSE;
-Outp.hmi_hmiIo.value.ctrl_e67_imm_enable_mould_closure := FALSE;
-Outp.hmi_hmiIo.valid.ctrl_e67_imm_enable_mould_closure := FALSE;
+Outp.hmi_hmiIo.value.ctrl_e67_imm_mould_area_free := Outp.robot_Sts.imm.mouldAreaFree;
+Outp.hmi_hmiIo.valid.ctrl_e67_imm_mould_area_free := Cfg.robot_stationIoBound AND Inp.robot_Plant.imm.spaceConfigured;
+Outp.hmi_hmiIo.value.ctrl_e67_imm_enable_mould_closure := Outp.robot_Sts.imm.mouldClose;
+Outp.hmi_hmiIo.valid.ctrl_e67_imm_enable_mould_closure := Cfg.robot_stationIoBound AND Inp.robot_Plant.imm.spaceConfigured;
 Outp.hmi_hmiIo.value.ctrl_e67_imm_enable_full_mould_opening := FALSE;
 Outp.hmi_hmiIo.valid.ctrl_e67_imm_enable_full_mould_opening := FALSE;
 Outp.hmi_hmiIo.value.ctrl_e67_imm_robot_operation_mode := FALSE;

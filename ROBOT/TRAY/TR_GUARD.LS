@@ -1,0 +1,63 @@
+/PROG TR_GUARD
+/ATTR
+OWNER = MNEDITOR;
+COMMENT = "Blokady HOME";
+PROTECT = READ_WRITE;
+DEFAULT_GROUP = *,*,*,*,*;
+CONTROL_CODE = 00000000 00000000;
+/MN
+   1:  ! Blokady przed ruchem HOME ;
+   2:  IF (AR[1]<>2),JMP LBL[990] ;
+   3:  IF (R[331:WybranyMain]<>2 OR !F[430:TRAYPraca] OR F[431:TRAYPauza]),JMP LBL[990] ;
+   4:  IF (R[331:WybranyMain]<>2),JMP LBL[1008] ;
+   5:  F[21:TRuchDozw]=(OFF) ;
+   6:  IF (R[331:WybranyMain]<>2),JMP LBL[1008] ;
+   7:  F[21:TRuchDozw]=(F[757:ProcesDozw]) ;
+   8:  F[21:TRuchDozw]=(F[21:TRuchDozw] AND F[752:KomendyDozw]) ;
+   9:  F[21:TRuchDozw]=(F[21:TRuchDozw] AND F[739:ProcesUzbr]) ;
+  10:  F[21:TRuchDozw]=(F[21:TRuchDozw] AND F[15:TUzbrojony]) ;
+  11:  F[21:TRuchDozw]=(F[21:TRuchDozw] AND !F[759:BlokadaBG]) ;
+  12:  F[21:TRuchDozw]=(F[21:TRuchDozw] AND !F[16:TUzgodnijStan]) ;
+  13:  IF ((((R[27:TAMaskG1] DIV 1) MOD 2)=1) AND !F[582:RxVac1Waz]),F[21:TRuchDozw]=(OFF) ;
+  14:  IF ((((R[27:TAMaskG1] DIV 2) MOD 2)=1) AND !F[588:RxVac2Waz]),F[21:TRuchDozw]=(OFF) ;
+  15:  IF ((((R[27:TAMaskG1] DIV 4) MOD 2)=1) AND !F[594:RxVac3Waz]),F[21:TRuchDozw]=(OFF) ;
+  16:  IF ((((R[27:TAMaskG1] DIV 8) MOD 2)=1) AND !F[600:RxVac4Waz]),F[21:TRuchDozw]=(OFF) ;
+  17:  IF ((((R[27:TAMaskG1] DIV 16) MOD 2)=1) AND !F[606:RxVac5Waz]),F[21:TRuchDozw]=(OFF) ;
+  18:  IF ((((R[28:TAMaskG2] DIV 1) MOD 2)=1) AND !F[582:RxVac1Waz]),F[21:TRuchDozw]=(OFF) ;
+  19:  IF ((((R[28:TAMaskG2] DIV 2) MOD 2)=1) AND !F[588:RxVac2Waz]),F[21:TRuchDozw]=(OFF) ;
+  20:  IF ((((R[28:TAMaskG2] DIV 4) MOD 2)=1) AND !F[594:RxVac3Waz]),F[21:TRuchDozw]=(OFF) ;
+  21:  IF ((((R[28:TAMaskG2] DIV 8) MOD 2)=1) AND !F[600:RxVac4Waz]),F[21:TRuchDozw]=(OFF) ;
+  22:  IF ((((R[28:TAMaskG2] DIV 16) MOD 2)=1) AND !F[606:RxVac5Waz]),F[21:TRuchDozw]=(OFF) ;
+  23:  IF ((((R[29:TAMaskG3] DIV 1) MOD 2)=1) AND !F[582:RxVac1Waz]),F[21:TRuchDozw]=(OFF) ;
+  24:  IF ((((R[29:TAMaskG3] DIV 2) MOD 2)=1) AND !F[588:RxVac2Waz]),F[21:TRuchDozw]=(OFF) ;
+  25:  IF ((((R[29:TAMaskG3] DIV 4) MOD 2)=1) AND !F[594:RxVac3Waz]),F[21:TRuchDozw]=(OFF) ;
+  26:  IF ((((R[29:TAMaskG3] DIV 8) MOD 2)=1) AND !F[600:RxVac4Waz]),F[21:TRuchDozw]=(OFF) ;
+  27:  IF ((((R[29:TAMaskG3] DIV 16) MOD 2)=1) AND !F[606:RxVac5Waz]),F[21:TRuchDozw]=(OFF) ;
+  28:  IF ((((R[30:TAMaskG4] DIV 1) MOD 2)=1) AND !F[582:RxVac1Waz]),F[21:TRuchDozw]=(OFF) ;
+  29:  IF ((((R[30:TAMaskG4] DIV 2) MOD 2)=1) AND !F[588:RxVac2Waz]),F[21:TRuchDozw]=(OFF) ;
+  30:  IF ((((R[30:TAMaskG4] DIV 4) MOD 2)=1) AND !F[594:RxVac3Waz]),F[21:TRuchDozw]=(OFF) ;
+  31:  IF ((((R[30:TAMaskG4] DIV 8) MOD 2)=1) AND !F[600:RxVac4Waz]),F[21:TRuchDozw]=(OFF) ;
+  32:  IF ((((R[30:TAMaskG4] DIV 16) MOD 2)=1) AND !F[606:RxVac5Waz]),F[21:TRuchDozw]=(OFF) ;
+  33:  IF ((((R[31:TAMaskG5] DIV 1) MOD 2)=1) AND !F[582:RxVac1Waz]),F[21:TRuchDozw]=(OFF) ;
+  34:  IF ((((R[31:TAMaskG5] DIV 2) MOD 2)=1) AND !F[588:RxVac2Waz]),F[21:TRuchDozw]=(OFF) ;
+  35:  IF ((((R[31:TAMaskG5] DIV 4) MOD 2)=1) AND !F[594:RxVac3Waz]),F[21:TRuchDozw]=(OFF) ;
+  36:  IF ((((R[31:TAMaskG5] DIV 8) MOD 2)=1) AND !F[600:RxVac4Waz]),F[21:TRuchDozw]=(OFF) ;
+  37:  IF ((((R[31:TAMaskG5] DIV 16) MOD 2)=1) AND !F[606:RxVac5Waz]),F[21:TRuchDozw]=(OFF) ;
+  38:  IF ((((R[178:TAMaskaPusta] DIV 1) MOD 2)=1) AND !F[582:RxVac1Waz]),F[21:TRuchDozw]=(OFF) ;
+  39:  IF ((((R[178:TAMaskaPusta] DIV 2) MOD 2)=1) AND !F[588:RxVac2Waz]),F[21:TRuchDozw]=(OFF) ;
+  40:  IF ((((R[178:TAMaskaPusta] DIV 4) MOD 2)=1) AND !F[594:RxVac3Waz]),F[21:TRuchDozw]=(OFF) ;
+  41:  IF ((((R[178:TAMaskaPusta] DIV 8) MOD 2)=1) AND !F[600:RxVac4Waz]),F[21:TRuchDozw]=(OFF) ;
+  42:  IF ((((R[178:TAMaskaPusta] DIV 16) MOD 2)=1) AND !F[606:RxVac5Waz]),F[21:TRuchDozw]=(OFF) ;
+  43:  IF (F[21:TRuchDozw]),JMP LBL[1009] ;
+  44:  IF (R[179:TKrok]<>900),R[200:TKrokPrzerw]=(R[179:TKrok]) ;
+  45:  R[97:CmdProdK_Bledu]=(1100) ;
+  46:  F[16:TUzgodnijStan]=(ON) ;
+  47:  F[759:BlokadaBG]=(ON) ;
+  48:  R[179:TKrok]=(900) ;
+  49:  LBL[1009] ;
+  50:  IF (F[16:TUzgodnijStan]),F[759:BlokadaBG]=(ON) ;
+  51:  IF (F[16:TUzgodnijStan]),R[179:TKrok]=(900) ;
+  52:  LBL[1008] ;
+  53:  LBL[990] ;
+/POS
+/END

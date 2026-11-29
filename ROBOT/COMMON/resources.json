@@ -28,7 +28,8 @@
     "outputSimulated": "F[424]",
     "home": "F[425]",
     "taskRunning": "F[426]",
-    "taskPaused": "F[427]"
+    "taskPaused": "F[427]",
+    "immEntryPermit": "F[444]"
   },
   "tasks": {
     "box": {
@@ -250,9 +251,17 @@
       "number": 431,
       "label": "TRAYPauza",
       "comment": "Natywny MAIN_TRAY: PAUSE. ON tak, OFF nie; nie status PLC_SVC."
+    },
+    {
+      "name": "native.immEntryPermit",
+      "bank": "F",
+      "number": 444,
+      "label": "ZezWejFormy",
+      "comment": "Dedykowana zgoda PLC poza ramka EIP v2 po potwierdzeniu pelnego otwarcia i zdjeciu KF202. ON tak; OFF nie. Wymaga odbioru V9.40."
     }
   ],
   "required_numeric_capacity": 400,
+  "space_entry_di": null,
   "owner_values": {
     "NONE": 0,
     "BOX": 1,
@@ -306,5 +315,7 @@
     "tray": "MAIN_TRAY",
     "box": "MAIN_BOX"
   },
+  "required_flag_capacity": 759,
+  "required_position_capacity": 115,
   "descriptions_file": "descriptions.csv"
 }

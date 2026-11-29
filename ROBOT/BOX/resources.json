@@ -166,7 +166,10 @@
     "terminalPending": "F[149]",
     "storageInside": "F[150]",
     "applyRequest": "F[151]",
-    "exitRequest": "F[152]"
+    "exitRequest": "F[152]",
+    "dispatchReady": "F[483]",
+    "startHomeMove": "F[484]",
+    "loadRecipeRequest": "F[486]"
   },
   "native": {
     "autoMode": "F[416]",
@@ -180,10 +183,10 @@
     "outputSimulated": "F[424]",
     "home": "F[425]",
     "taskRunning": "F[426]",
-    "taskPaused": "F[427]"
+    "taskPaused": "F[427]",
+    "immEntryPermit": "F[444]"
   },
   "taught": {
-    "1": "F[163]",
     "41": "F[164]",
     "42": "F[165]",
     "43": "F[166]",
@@ -239,7 +242,6 @@
     "guardAt": "R[146]"
   },
   "points": {
-    "1": "HOME",
     "41": "SOURCE_ENTRY",
     "42": "SOURCE_APPROACH",
     "43": "SPACER_SEARCH_START",
@@ -1376,11 +1378,11 @@
       "comment": "Robot rozpoczal wejscie w magazyn przekladek i nie potwierdzil wyjazdu. ON: opisany warunek/zadanie; OFF: brak."
     },
     {
-      "name": "taught.PR1",
+      "name": "taught.HOME",
       "bank": "F",
       "number": 163,
-      "label": "BNauczPR1",
-      "comment": "Potwierdzono nauke/odbior PR1 dla BOX. ON zatwierdzony; OFF ruch zablokowany."
+      "label": "BNauczP1",
+      "comment": "Potwierdzono nauke/odbior lokalnego P[1:HOME] w MAIN_BOX. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
       "name": "taught.PR2",
@@ -1738,6 +1740,27 @@
       "number": 152,
       "label": "BZadWyjscie",
       "comment": "Jednorazowe zadanie zwolnienia main; BG wymaga zamknietego pustego rozliczonego postoju. ON: opisany warunek/zadanie; OFF: brak."
+    },
+    {
+      "name": "control.dispatchReady",
+      "bank": "F",
+      "number": 483,
+      "label": "BEtapGotowy",
+      "comment": "Kontrola warunkow zakonczyla sie zgoda na wykonanie jednego kroku MAIN. ON: opisany warunek/zadanie; OFF: brak."
+    },
+    {
+      "name": "control.startHomeMove",
+      "bank": "F",
+      "number": 484,
+      "label": "BStartP1",
+      "comment": "Jednorazowy ruch lokalny do P[1:HOME] po nowym Start i potwierdzonej Reference Position. ON: opisany warunek/zadanie; OFF: brak."
+    },
+    {
+      "name": "control.loadRecipeRequest",
+      "bank": "F",
+      "number": 486,
+      "label": "BWczytaj_stawy",
+      "comment": "Jednorazowo kopiuje edytowalna recepte MAIN do staging na pustym postoju. Skasowane APPLY wymaga ponownego zadania. ON: opisany warunek/zadanie; OFF: brak."
     }
   ],
   "register_ranges": [
@@ -1925,11 +1948,34 @@
   "entry_program": "MAIN_BOX",
   "operator_commands": {
     "initApproved": "F[101]",
+    "loadRecipeRequest": "F[486]",
     "applyRequest": "F[151]",
     "newApproved": "F[102]",
     "recoveryApproved": "F[103]",
     "contextChecked": "F[104]",
     "exitRequest": "F[152]"
+  },
+  "subprograms": [
+    "BX_INIT",
+    "BX_APPLY",
+    "BX_EXIT",
+    "BX_CHECK",
+    "BX_READY",
+    "BX_PACK",
+    "BX_IMM",
+    "BX_DROP",
+    "BX_FULL",
+    "BX_STOP",
+    "BX_REPORT",
+    "BX_BADSTATE",
+    "BX_GUARD"
+  ],
+  "local_points": {
+    "1": {
+      "name": "HOME",
+      "approval": "F[163]",
+      "status": "UNTAUGHT"
+    }
   },
   "descriptions_file": "../COMMON/descriptions.csv"
 }

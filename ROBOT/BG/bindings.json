@@ -1,6 +1,7 @@
 {
   "status": "UNBOUND_VERIFY_ON_V9_40",
   "description": "Brak zweryfikowanych zrodel V9.40 blokuje ruch. Oddzielne statusy MAIN_TRAY i MAIN_BOX, nigdy PLC_SVC ani expectedProgram. Bez stalych TRUE.",
+  "space_entry_di": null,
   "sources": {
     "autoMode": null,
     "t1Mode": null,

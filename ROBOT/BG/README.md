@@ -31,22 +31,23 @@ Dla każdego pola podać udokumentowany odczyt kontrolera lub wyrażenie boolows
 | home | aktualna, włączona i nauczona Reference Position grupy 1 |
 | programs.tray.running/paused | osobne źródła zadania MAIN_TRAY, również podczas CALL/WAIT/PAUSE/ABORT |
 | programs.box.running/paused | osobne źródła zadania MAIN_BOX; niezależne od TRAY i PLC_SVC |
+| space_entry_di | numer zweryfikowanego standardowego DI z PLC poza zakresem DI121–248. ON oznacza pozwolenie wejścia po pełnym otwarciu i odebraniu KF202 |
 
 Dla HOME dostępny manual zmiennych opisuje $REFPOS1 i $atperch oraz $enabled. Dokładną składnię indeksowania, aktywność funkcji, tolerancje osi i dostępność odczytu potwierdzić na V9.40. Nie ustawiać HOME z flagi ostatnio ukończonego ruchu. Nie przypisywać automatycznie wyjścia Reference Position do któregoś DO/GO kontraktu — miałoby drugiego writera.
 
 Dla statusów zadań nie używać ogólnego „program działa”, jeżeli może oznaczać PLC_SVC. Trzeba sprawdzić oddzielnie MAIN_TRAY i MAIN_BOX podczas pracy, WAIT, PAUSE, ABORT i po zakończeniu. Jeśli natywny odczyt nie jest dostępny w potwierdzonej formie, pozostawić pole nieuzupełnione; odbiór ruchu pozostaje zablokowany.
 
-Po zmianie bindings.json odtworzyć źródła i przeprowadzić import właściwy dla V9.40. BG_BIND ustawi sourceBound dopiero przy komplecie 14 źródeł: 10 wspólnych oraz dwie pary stanów main. bindingsVerified jest osobnym potwierdzeniem wykonanych prób. Nie ustawiać ręcznie sourceBound ani nie wymuszać flag native jako sposobu uruchomienia.
+Po zmianie bindings.json odtworzyć źródła i przeprowadzić import właściwy dla V9.40. BG_BIND wymaga 10 sygnałów wspólnych, dwóch par stanów main i zgody `space_entry_di`. `bindingsVerified` potwierdza wykonanie prób. Wyjście zajęcia strefy jest własnością Space Function i trafia do PLC. `space_entry_di` jest osobnym wejściem zezwolenia na ruch do formy.
 
 ## Reakcje i ograniczenia
 
-[COMMON](../COMMON/README.md) opisuje właściciela R331 i procedurę inicjalizacji/zmiany trybu. Właściciela zapisuje wyłącznie BG_STATUS. Żaden main nie publikuje komend przed przyznaniem. Oba natywnie aktywne/paused main lub oba żądania powodują konflikt, blokadę appArm/productionPermit i konieczność jawnego uzgodnienia. Każdy main korzysta bezpośrednio z własnego banku, bez runtime mailboxu i wspólnych podprogramów technologicznych.
+[COMMON](../COMMON/README.md) opisuje właściciela R331 i procedurę inicjalizacji/zmiany trybu. Właściciela zapisuje wyłącznie BG_STATUS. Po przyznaniu main i jego etapy korzystają z prywatnych banków. Oba natywnie aktywne/paused main lub oba żądania powodują konflikt, blokadę appArm/productionPermit i konieczność jawnego uzgodnienia.
 
 BG_GUARD sprawdza sesję, aktualność BG, tryb i status kontrolera, wybrany program, zlecenie, ważność używanych obwodów, ładunek i potwierdzenia siłowników oraz dostęp do zajętych obszarów. Celowe zwalnianie grupy jest odróżnione od utraty pozostałych niesionych detali.
 
 Przy przerwaniu blokuje appArm/productionPermit, zatrzaskuje recovery i unieważnia aktualną pewność ładunku. Zachowuje maskę i kontekst do uzgodnienia. Nie zrzuca próżni przez reset rejestrów ani nie wystawia bezpośrednich poleceń cewek.
 
-Warunkowy UALM[1] jest przygotowany jako zgłoszenie procesu. **Samo wykonanie UALM w BG nie jest dowodem zatrzymania zadania ruchowego**. Przed alarmApproved trzeba potwierdzić na kontrolerze konfigurację i reakcję obejmującą MAIN_TRAY i MAIN_BOX podczas ruchu i WAIT oraz sposób ponownego dopuszczenia. Potwierdzić także alarm zaniku adaptera, zachowanie zatrzymanego PLC_SVC, BG_PLC i każdego BG. Do tego czasu alarmApproved/motionApproved pozostają OFF.
+UALM[1] jest osobną instrukcją zgłoszenia procesu. Warunki alarmu sterują skokami wyłącznie do przodu. Loader V9.40 zgłaszał ASBN-092, gdy UALM znajdowało się w jednoliniowym IF Mixed Logic. Przed alarmApproved trzeba potwierdzić na kontrolerze reakcję MAIN_TRAY i MAIN_BOX podczas ruchu i WAIT oraz sposób ponownego dopuszczenia. Potwierdzić także alarm zaniku adaptera i zachowanie po zatrzymaniu PLC_SVC, BG_PLC i każdego BG. Do tego czasu alarmApproved/motionApproved są OFF.
 
 recoveryApproved umożliwia operatorowi skasowanie alarmu i przeprowadzenie uzgodnienia bez ponawiania zgłoszenia w każdej próbie resetu; nie kasuje blokady procesu ani nie daje komendy ruchu. Do wznowienia potrzebne są spójny kontekst, gotowa sesja oraz nowy fizyczny Start.
 
@@ -54,6 +55,6 @@ Zwolnienie obszaru jest ważne także po zwykłym Stop, nawet bez newOperationPe
 
 ## Odbiór przed ruchem
 
-Sprawdzić dostępność R1–400, F do 759 i PR do 95 oraz zatwierdzić capacityVerified; nie zmieniono pojemności kontrolera. Sprawdzić zasoby R/F/PR i kolizje z makrami/BG, wykonać import LS oraz zatwierdzić dopuszczalną składnię na V9.40P/80. Domyślny tryb skanowania BG: Normal; czasy skanu i obciążenie wymagają pomiaru. Nie konfigurować samoczynnego startu PLC_LIVE lub programu ruchowego. BG mogą wracać po zasileniu zgodnie z ustawieniem kontrolera, ale produkcja nadal wymaga jawnej inicjalizacji/uzgodnienia.
+Sprawdzić dostępność R1–400, F do 759 i PR do 115 przed potwierdzeniem `capacityVerified`. Sprawdzić zasoby R/F/PR i kolizje z makrami/BG, wykonać import LS oraz zatwierdzić składnię na V9.40P/80. Domyślny tryb skanowania BG to Normal. Czasy skanu i obciążenie wymagają pomiaru. BG mogą wracać po zasileniu zgodnie z ustawieniem kontrolera, a produkcja wymaga jawnej inicjalizacji i uzgodnienia.
 
 Źródła odniesienia: dostarczony HandlingTool 8.30, PDF 908–909 i 973–976, oraz manual zmiennych Rev.G, PDF 690–694. Są starszym odniesieniem; nie potwierdzają działania wszystkich źródeł na V9.40. Lokalizacje i rewizje zawiera [rejestr materiałów](../../docs/sources/README.md). Import oraz fizyczne próby opisane powyżej pozostają NIEWYKONANE.

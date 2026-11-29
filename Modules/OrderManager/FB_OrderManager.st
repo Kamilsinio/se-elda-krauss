@@ -55,7 +55,7 @@ END_IF;
 IF NewOrderReady THEN AwaitingNew := FALSE; END_IF;
 IF Cmd.openOrder THEN
  IF NOT AwaitingNew AND NOT Context.orderActive AND NOT RecoveryRequired AND Context.valid AND Context.batchCount > 0 AND
-  (Cmd.program_ = 1 OR Cmd.program_ = 2) AND NOT manualMode AND Sts.settled THEN
+  (Cmd.program_ = 1 OR (Cmd.program_ = 2 AND Context.batchCount = 8)) AND NOT manualMode AND Sts.settled THEN
   initializeSequence := TRUE;
   Context.orderActive := TRUE; Context.ending := FALSE; Context.program_ := Cmd.program_;
   Context.drainRequested := FALSE; Context.drainResumeRequired := FALSE;
@@ -103,6 +103,7 @@ IF Context.orderActive AND Context.ending AND Sts.settled THEN
  END_IF;
 END_IF;
 Sts.canStart := Context.valid AND Context.orderActive AND Context.withRobot AND NOT manualMode AND ready AND HomeValid AND
+ (Context.ending OR Context.program_ <> 2 OR Context.batchCount = 8) AND
  (Sts.settled OR (NOT pauseRequested AND NOT Context.ending AND RecoveryResumeAllowed AND NOT TransferBusy AND AreasClear));
 Sts.canResume := pauseRequested AND Sts.canStart AND NOT PhysicalStop;
 IF Cmd.resume AND NOT Sts.canResume THEN Sts.reason := 30; END_IF;
@@ -142,5 +143,6 @@ Sts.paused := pauseRequested AND Sts.stopped;
 Sts.pausePending := pauseRequested AND NOT Sts.stopped;
 Sts.canPause := Sts.canPause AND NOT pauseRequested AND Context.orderActive;
 Sts.canResume := Sts.canResume AND Sts.paused;
-Sts.newPermit := running AND NOT stopLatched AND NOT Context.ending AND ready AND Context.withRobot AND NOT manualMode;
+Sts.newPermit := running AND NOT stopLatched AND NOT Context.ending AND ready AND Context.withRobot AND NOT manualMode AND
+ (Context.program_ <> 2 OR Context.batchCount = 8);
 Sts.finishPermit := Context.orderActive AND Context.withRobot AND NOT manualMode AND ready AND running;

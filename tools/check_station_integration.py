@@ -135,11 +135,11 @@ class ResourceAndLedgerTests(unittest.TestCase):
 class FullStationTests(unittest.TestCase):
     def test_two_complete_stacks_each_mode_with_real_controller_and_ls(self):
         from plc_station_cosim import StationCell
-        for mode,batches in [(2,8),(1,12)]:
+        for mode,batches in [(2,20),(1,12)]:
             with self.subTest(mode=mode):
                 c=StationCell(mode);c.start()
                 for n in range(batches):
-                    c.begin();c.until(lambda:c.c['goodCount']==7*(n+1))
+                    c.begin();c.until(lambda:c.c['goodCount']==c.quantity*(n+1))
                     c.until(lambda:c.controller.v['robot'].v['Ledger'].v['Unsettled']==0)
                 c.until(lambda:c.c['stackCount']==2)
                 self.assertEqual(c.events.count('stackFinished'),2)
@@ -186,6 +186,7 @@ class FullStationTests(unittest.TestCase):
     def test_manual_imm_requires_current_panel_and_individual_heartbeat(self):
         from plc_station_cosim import StationCell
         c=StationCell(2);c.command('robotDisable');c.command('modeManual')
+        c.start()
         c.cfg['robot_Cfg']['hmiTimeout']=30
         c.hmi['link']['uiActivePanel']=201;c.hmi['immManual']['sessionId']=c.hmi['link']['udiSessionId'];c.scan()
         c.hmi['immManual']['positive'][1]=True;c.hmi['immManual']['holdCounter'][1]+=1;c.scan()
@@ -304,6 +305,7 @@ class FullStationTests(unittest.TestCase):
         from plc_station_cosim import StationCell
         c = StationCell(2)
         c.command('robotDisable')
+        c.start()
         imm = c.inp['robot_Plant']['imm']
         tx = lambda: c.controller.v['Outp']['robot_Tx']
         first_cycle = c.c['nextCycleId']
@@ -319,7 +321,7 @@ class FullStationTests(unittest.TestCase):
         self.assertEqual(c.c['nextCycleId'], first_cycle)
         self.assertEqual(tx()['imm_unsettledCount'], 0)
         c.begin()
-        c.until(lambda: c.c['goodCount'] == 7)
+        c.until(lambda: c.c['goodCount'] == c.quantity)
         self.assertEqual(c.c['nextCycleId'], (first_cycle + 1) % 65536)
 
     def test_drain_takes_unaccepted_p1_and_routes_each_unload_through_p6(self):
@@ -360,7 +362,7 @@ class FullStationTests(unittest.TestCase):
                 c.until(lambda:c.c['cycles'][1]['picked'])
                 c.begin();c.physicalStop=True;c.scan();c.physicalStop=False
                 self.assertFalse(c.controller.v['Outp']['robot_Tx']['imm_newCyclePermit'])
-                c.until(lambda:c.c['goodCount']==14)
+                c.until(lambda:c.c['goodCount']==2*c.quantity)
                 c.until(lambda:c.controller.v['Outp']['robot_Sts']['order']['settled'])
                 self.assertEqual(c.events.count('immPickupCompleted'),2)
                 for _ in range(10):c.scan()
@@ -379,12 +381,12 @@ class FullStationTests(unittest.TestCase):
                 self.assertFalse(c.controller.v['Outp']['robot_Tx']['imm_newCyclePermit'])
                 c.until(lambda: c.hmi['state']['xHmiPaused'])
                 self.assertTrue(c.c['orderActive'])
-                self.assertEqual(c.c['goodCount'], 7)
+                self.assertEqual(c.c['goodCount'], c.quantity)
                 c.until(lambda: c.hmi['permit']['resume']['xAllowed'])
                 c.command('resume')
                 self.assertFalse(c.hmi['state']['xHmiPaused'])
                 self.assertTrue(c.controller.v['Outp']['robot_Sts']['order']['newPermit'])
-                self.assertEqual(c.c['goodCount'], 7)
+                self.assertEqual(c.c['goodCount'], c.quantity)
 
     def test_hmi_pause_finishes_current_drain_transfer_before_resuming(self):
         from plc_station_cosim import StationCell
@@ -799,6 +801,28 @@ class EtherNetIpImageTests(unittest.TestCase):
                 raw = self.cell.g['GVL_IO_RAW']['dout']
                 self.assertEqual({n for n, value in raw.items() if value}, {name})
                 commands[name] = False
+        self.assertEqual(addresses['ctrl_e67_imm_mould_area_free'], '%QX4.0')
+        self.assertEqual(addresses['ctrl_e67_imm_enable_mould_closure'], '%QX4.1')
+
+    def test_space_outputs_require_physical_mapping_and_live_local_io(self):
+        g=self.cell.g
+        flags=g['GVL_Robot']
+        imm=flags['Sts']['imm']
+        raw=g['GVL_IO_RAW']['dout']
+        signals=(('mouldAreaFree','ctrl_e67_imm_mould_area_free'),
+                 ('mouldClose','ctrl_e67_imm_enable_mould_closure'),
+                 ('mouldEntryPermit','ctrl_robot_mould_entry_permit'))
+        g['GVL_Station']['LocalIoHealthy']=True
+        for flag,name in signals:
+            imm[flag]=True
+            flags['immOutputsVerified']=False;g['PRG_IO_Write'].run()
+            self.assertFalse(raw[name])
+            flags['immOutputsVerified']=True;g['PRG_IO_Write'].run()
+            self.assertEqual({key for _,key in signals if raw[key]}, {name})
+            imm[flag]=False
+        imm['mouldClose']=True
+        g['GVL_Station']['LocalIoHealthy']=False;g['PRG_IO_Write'].run()
+        self.assertFalse(any(raw[name] for _,name in signals))
 
     def test_festo_output_bits_have_independent_owners_and_clear_reserves(self):
         coil_order = (

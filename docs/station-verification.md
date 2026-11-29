@@ -1,6 +1,28 @@
-# Weryfikacja modułów stacji — 2026-11-15
+# Weryfikacja modułów stacji
 
 Wersję badanych źródeł identyfikuje [manifest SHA-256](station-source-manifest.json). Polecenie: `C:/Users/KamilPelczar/.local/bin/python3.15.exe -B tools/check_plc_release.py` z katalogu se-elda-krauss. Testy nie łączą się z urządzeniami.
+
+## Poprawka importu BG — 2026-11-29
+
+Loader zgłosił ASBN-092 na fizycznym wierszu 129 pliku `BG_GUARD.LS` i wierszu 144 pliku `BG_STATUS.LS`. W obu miejscach `UALM[1]` było akcją jednoliniowego IF Mixed Logic. Generator emituje osobne UALM za warunkowym skokiem do przodu. W modelu sprawdzono oba watchdogi, zachowanie na granicy timeout i blokadę ruchu także przy pominięciu zgłoszenia alarmu. Dwa poprawione LS są w `Exports/Krauss_BG_2026-11-29` celi `krauss-robot-test`. Potwierdzenie importu poprawionej wersji na kontrolerze pozostaje otwarte. [FANUC B-83284EN/10, §§4.19 i 9.12.2](https://www.robochallenge.pl/wp-content/uploads/2023/09/R-30iB_Plus_basic_operator_manual_B-83284EN_10-5.pdf).
+
+## Poprawka importu BOX — 2026-11-29
+
+Loader wskazał ASBN-092 w `BX_DROP.LS` w wierszu 208 oraz ASBN-040 w `BX_FULL.LS` w wierszu 477. Generator obejmuje teraz całe wyrażenia X/Y dla sekcji P1–P3 i Z dla obu ruchów przekładki nawiasem przypisania Mixed Logic. Przeszły 24 scenariusze BOX i 7 testów czytelności oraz struktury. Dwa poprawione LS są w `Exports/Krauss_BX_2026-11-29` celi `krauss-robot-test`. Potwierdzenie importu poprawionej wersji pozostaje otwarte. [FANUC B-83284EN/10, §4.19](https://www.robochallenge.pl/wp-content/uploads/2023/09/R-30iB_Plus_basic_operator_manual_B-83284EN_10-5.pdf).
+
+## Czytelność na Teach Pendancie — 2026-11-28
+
+W 48 programach LIVE liczba wierszy komentarzy spadła z 25 029 do 90. Każdy main ma 12 komentarzy. Porównanie wszystkich 66 LS z wariantami TEST potwierdziło identyczne instrukcje, atrybuty i dane pozycji po pominięciu komentarzy i numerów wierszy. Pełny zestaw ponownie przeszedł 13/13 kontroli i 222 testy. Aktualny pakiet do importu znajduje się w `Exports/Krauss_LS_2026-11-28_zwiezle` celi `krauss-robot-test`. [Katalog programów i słowniki](../ROBOT/README.md).
+
+## Space Function, TRAY i podprogramy FANUC — 2026-11-28
+
+Aktualny zestaw `tools/check_plc_release.py` przeszedł **13/13 kontroli i 222 testy**. Obejmuje 47 testów PLC–robot, 40 testów stacji, 41 testów integracji, 21 regresji PLC, 27 testów TRAY, 24 BOX, 16 komunikacji i 6 czytelności. Sprawdzono źródła obu generatorów, zgodność v2/80 B i manifest. Scenariusze wykonują logikę ST i LS z modelami urządzeń, w tym 20 kolejnych par, Stop N/N+1, późny odrzut, utratę potwierdzenia strefy, ponowny Start i osobne pozwolenie na wjazd.
+
+Pakiet 48 źródeł LIVE LS i dwa manifesty umieszczono w `Exports/Krauss_LS_2026-11-28` celi `krauss-robot-test`. Import TP, kolekcje SELECT, nauczone punkty, konfiguracja Space Function i próby ruchowe są do odbioru w ROBOGUIDE. Źródła pozostawiają niewiązane wejście zgody, aplikacyjne zatwierdzenia i dane uczenia w stanie blokującym produkcję.
+
+Próba uruchomienia kompilacji kopii `plc_soft.project` przez LogicBuilderShell V2.3 została zatrzymana przez błąd usługi licencyjnej przed otwarciem projektu. Kompilacja natywna i próby na rzeczywistym stanowisku pozostają do weryfikacji. [Powiązania i kryteria odbioru](station-integration.md#strefa-formy-i-wjazd-robota).
+
+## Wcześniejsza weryfikacja z 2026-11-15
 
 | Rodzaj kontroli | Wynik / dowód |
 |---|---|

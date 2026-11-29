@@ -1,0 +1,63 @@
+/PROG BX_GUARD
+/ATTR
+OWNER = MNEDITOR;
+COMMENT = "Blokady HOME";
+PROTECT = READ_WRITE;
+DEFAULT_GROUP = *,*,*,*,*;
+CONTROL_CODE = 00000000 00000000;
+/MN
+   1:  ! Blokady przed ruchem HOME ;
+   2:  IF (AR[1]<>1),JMP LBL[990] ;
+   3:  IF (R[331:WybranyMain]<>1 OR !F[428:BOXPraca] OR F[429:BOXPauza]),JMP LBL[990] ;
+   4:  IF (R[331:WybranyMain]<>1),JMP LBL[1008] ;
+   5:  F[121:BRuchDozw]=(OFF) ;
+   6:  IF (R[331:WybranyMain]<>1),JMP LBL[1008] ;
+   7:  F[121:BRuchDozw]=(F[757:ProcesDozw]) ;
+   8:  F[121:BRuchDozw]=(F[121:BRuchDozw] AND F[752:KomendyDozw]) ;
+   9:  F[121:BRuchDozw]=(F[121:BRuchDozw] AND F[739:ProcesUzbr]) ;
+  10:  F[121:BRuchDozw]=(F[121:BRuchDozw] AND F[115:BUzbrojony]) ;
+  11:  F[121:BRuchDozw]=(F[121:BRuchDozw] AND !F[759:BlokadaBG]) ;
+  12:  F[121:BRuchDozw]=(F[121:BRuchDozw] AND !F[116:BUzgodnijStan]) ;
+  13:  IF ((((R[242:BAMaskG1] DIV 1) MOD 2)=1) AND !F[582:RxVac1Waz]),F[121:BRuchDozw]=(OFF) ;
+  14:  IF ((((R[242:BAMaskG1] DIV 2) MOD 2)=1) AND !F[588:RxVac2Waz]),F[121:BRuchDozw]=(OFF) ;
+  15:  IF ((((R[242:BAMaskG1] DIV 4) MOD 2)=1) AND !F[594:RxVac3Waz]),F[121:BRuchDozw]=(OFF) ;
+  16:  IF ((((R[242:BAMaskG1] DIV 8) MOD 2)=1) AND !F[600:RxVac4Waz]),F[121:BRuchDozw]=(OFF) ;
+  17:  IF ((((R[242:BAMaskG1] DIV 16) MOD 2)=1) AND !F[606:RxVac5Waz]),F[121:BRuchDozw]=(OFF) ;
+  18:  IF ((((R[243:BAMaskG2] DIV 1) MOD 2)=1) AND !F[582:RxVac1Waz]),F[121:BRuchDozw]=(OFF) ;
+  19:  IF ((((R[243:BAMaskG2] DIV 2) MOD 2)=1) AND !F[588:RxVac2Waz]),F[121:BRuchDozw]=(OFF) ;
+  20:  IF ((((R[243:BAMaskG2] DIV 4) MOD 2)=1) AND !F[594:RxVac3Waz]),F[121:BRuchDozw]=(OFF) ;
+  21:  IF ((((R[243:BAMaskG2] DIV 8) MOD 2)=1) AND !F[600:RxVac4Waz]),F[121:BRuchDozw]=(OFF) ;
+  22:  IF ((((R[243:BAMaskG2] DIV 16) MOD 2)=1) AND !F[606:RxVac5Waz]),F[121:BRuchDozw]=(OFF) ;
+  23:  IF ((((R[244:BAMaskG3] DIV 1) MOD 2)=1) AND !F[582:RxVac1Waz]),F[121:BRuchDozw]=(OFF) ;
+  24:  IF ((((R[244:BAMaskG3] DIV 2) MOD 2)=1) AND !F[588:RxVac2Waz]),F[121:BRuchDozw]=(OFF) ;
+  25:  IF ((((R[244:BAMaskG3] DIV 4) MOD 2)=1) AND !F[594:RxVac3Waz]),F[121:BRuchDozw]=(OFF) ;
+  26:  IF ((((R[244:BAMaskG3] DIV 8) MOD 2)=1) AND !F[600:RxVac4Waz]),F[121:BRuchDozw]=(OFF) ;
+  27:  IF ((((R[244:BAMaskG3] DIV 16) MOD 2)=1) AND !F[606:RxVac5Waz]),F[121:BRuchDozw]=(OFF) ;
+  28:  IF ((((R[245:BAMaskG4] DIV 1) MOD 2)=1) AND !F[582:RxVac1Waz]),F[121:BRuchDozw]=(OFF) ;
+  29:  IF ((((R[245:BAMaskG4] DIV 2) MOD 2)=1) AND !F[588:RxVac2Waz]),F[121:BRuchDozw]=(OFF) ;
+  30:  IF ((((R[245:BAMaskG4] DIV 4) MOD 2)=1) AND !F[594:RxVac3Waz]),F[121:BRuchDozw]=(OFF) ;
+  31:  IF ((((R[245:BAMaskG4] DIV 8) MOD 2)=1) AND !F[600:RxVac4Waz]),F[121:BRuchDozw]=(OFF) ;
+  32:  IF ((((R[245:BAMaskG4] DIV 16) MOD 2)=1) AND !F[606:RxVac5Waz]),F[121:BRuchDozw]=(OFF) ;
+  33:  IF ((((R[246:BAMaskG5] DIV 1) MOD 2)=1) AND !F[582:RxVac1Waz]),F[121:BRuchDozw]=(OFF) ;
+  34:  IF ((((R[246:BAMaskG5] DIV 2) MOD 2)=1) AND !F[588:RxVac2Waz]),F[121:BRuchDozw]=(OFF) ;
+  35:  IF ((((R[246:BAMaskG5] DIV 4) MOD 2)=1) AND !F[594:RxVac3Waz]),F[121:BRuchDozw]=(OFF) ;
+  36:  IF ((((R[246:BAMaskG5] DIV 8) MOD 2)=1) AND !F[600:RxVac4Waz]),F[121:BRuchDozw]=(OFF) ;
+  37:  IF ((((R[246:BAMaskG5] DIV 16) MOD 2)=1) AND !F[606:RxVac5Waz]),F[121:BRuchDozw]=(OFF) ;
+  38:  IF ((((R[267:BAMaskaPusta] DIV 1) MOD 2)=1) AND !F[582:RxVac1Waz]),F[121:BRuchDozw]=(OFF) ;
+  39:  IF ((((R[267:BAMaskaPusta] DIV 2) MOD 2)=1) AND !F[588:RxVac2Waz]),F[121:BRuchDozw]=(OFF) ;
+  40:  IF ((((R[267:BAMaskaPusta] DIV 4) MOD 2)=1) AND !F[594:RxVac3Waz]),F[121:BRuchDozw]=(OFF) ;
+  41:  IF ((((R[267:BAMaskaPusta] DIV 8) MOD 2)=1) AND !F[600:RxVac4Waz]),F[121:BRuchDozw]=(OFF) ;
+  42:  IF ((((R[267:BAMaskaPusta] DIV 16) MOD 2)=1) AND !F[606:RxVac5Waz]),F[121:BRuchDozw]=(OFF) ;
+  43:  IF (F[121:BRuchDozw]),JMP LBL[1009] ;
+  44:  IF (R[283:BKrok]<>900),R[304:BKrokPrzerw]=(R[283:BKrok]) ;
+  45:  R[97:CmdProdK_Bledu]=(1100) ;
+  46:  F[116:BUzgodnijStan]=(ON) ;
+  47:  F[759:BlokadaBG]=(ON) ;
+  48:  R[283:BKrok]=(900) ;
+  49:  LBL[1009] ;
+  50:  IF (F[116:BUzgodnijStan]),F[759:BlokadaBG]=(ON) ;
+  51:  IF (F[116:BUzgodnijStan]),R[283:BKrok]=(900) ;
+  52:  LBL[1008] ;
+  53:  LBL[990] ;
+/POS
+/END

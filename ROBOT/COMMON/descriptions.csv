@@ -1,5 +1,6 @@
 address,label,description
 $FAST_CLOCK,ZegarSys,Odczyt zegara systemowego FANUC [surowe ticki]; czestotliwosc i zawijanie do odbioru V9.40.
+AR[1],TrybWywolania,"Id trybu przekazany przez MAIN przy CALL etapu; 1 BOX, 2 TRAY. Wybranie samego etapu nie uruchamia procesu."
 F[101],BZezInit,Jawne zadanie wyzerowania prywatnej konfiguracji/kontekstu przy potwierdzonym pustym postoju. ON: opisany warunek/zadanie; OFF: brak.
 F[102],BNowyKontekst,Jawna deklaracja nowego pustego kontekstu po oproznieniu i uzgodnieniu stacji. ON: opisany warunek/zadanie; OFF: brak.
 F[103],BZezRecovery,Zgoda operatora na uzgodnienie recovery i kasowanie alarmu; sama nie dopuszcza ruchu. ON: opisany warunek/zadanie; OFF: brak.
@@ -53,7 +54,7 @@ F[150],BWMagazynie,Robot rozpoczal wejscie w magazyn przekladek i nie potwierdzi
 F[151],BZadApply,Jednorazowe zadanie walidacji i skopiowania staging do aktywnych nastaw; konsumowane. ON: opisany warunek/zadanie; OFF: brak.
 F[152],BZadWyjscie,Jednorazowe zadanie zwolnienia main; BG wymaga zamknietego pustego rozliczonego postoju. ON: opisany warunek/zadanie; OFF: brak.
 F[15],TUzbrojony,Przyjeto nowy fizyczny Start; Stop rozbraja po rozliczeniu rozpoczetych operacji. ON: opisany warunek/zadanie; OFF: brak.
-F[163],BNauczPR1,Potwierdzono nauke/odbior PR1 dla BOX. ON zatwierdzony; OFF ruch zablokowany.
+F[163],BNauczP1,Potwierdzono nauke/odbior lokalnego P[1:HOME] w MAIN_BOX. ON zatwierdzony; OFF ruch zablokowany.
 F[164],BNauczPR41,Potwierdzono nauke/odbior PR41 dla BOX. ON zatwierdzony; OFF ruch zablokowany.
 F[165],BNauczPR42,Potwierdzono nauke/odbior PR42 dla BOX. ON zatwierdzony; OFF ruch zablokowany.
 F[166],BNauczPR43,Potwierdzono nauke/odbior PR43 dla BOX. ON zatwierdzony; OFF ruch zablokowany.
@@ -119,8 +120,28 @@ F[27],TPozaZrodlem,Program potwierdzil wyjazd poza zrodlo tacek; wymaga aktualne
 F[28],TPozaWinda,Program potwierdzil wyjazd poza winde; przy bledzie uniewazniane. ON: opisany warunek/zadanie; OFF: brak.
 F[29],TPozaMagaz,Program potwierdzil wyjazd poza magazyn przekladek; przy bledzie uniewazniane. ON: opisany warunek/zadanie; OFF: brak.
 F[2],TNowyKontekst,Jawna deklaracja nowego pustego kontekstu po oproznieniu i uzgodnieniu stacji. ON: opisany warunek/zadanie; OFF: brak.
+F[301],TNauczPR96,Potwierdzono nauke/odbior PR96 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[302],TNauczPR97,Potwierdzono nauke/odbior PR97 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[303],TNauczPR98,Potwierdzono nauke/odbior PR98 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[304],TNauczPR99,Potwierdzono nauke/odbior PR99 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[305],TNauczPR100,Potwierdzono nauke/odbior PR100 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[306],TNauczPR101,Potwierdzono nauke/odbior PR101 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[307],TNauczPR102,Potwierdzono nauke/odbior PR102 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[308],TNauczPR103,Potwierdzono nauke/odbior PR103 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[309],TNauczPR104,Potwierdzono nauke/odbior PR104 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
 F[30],TPozaForma,Program potwierdzil wyjazd poza IMM; potrzebne do pozwolenia zamkniecia formy. ON: opisany warunek/zadanie; OFF: brak.
+F[310],TNauczPR105,Potwierdzono nauke/odbior PR105 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[311],TNauczPR106,Potwierdzono nauke/odbior PR106 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[312],TNauczPR107,Potwierdzono nauke/odbior PR107 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[313],TNauczPR108,Potwierdzono nauke/odbior PR108 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[314],TNauczPR109,Potwierdzono nauke/odbior PR109 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[315],TNauczPR110,Potwierdzono nauke/odbior PR110 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[316],TNauczPR111,Potwierdzono nauke/odbior PR111 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[317],TNauczPR112,Potwierdzono nauke/odbior PR112 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[318],TNauczPR113,Potwierdzono nauke/odbior PR113 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[319],TNauczPR114,Potwierdzono nauke/odbior PR114 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
 F[31],TOperacjaTrwa,Krok jest w zakresie 200..699; wskaznik trwajacej operacji dla BG. ON: opisany warunek/zadanie; OFF: brak.
+F[320],TNauczPR115,Potwierdzono nauke/odbior PR115 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
 F[32],TOdrzucApply,Stan stacji zabronil APPLY; aktywne nastawy nie nadpisane. ON: opisany warunek/zadanie; OFF: brak.
 F[33],TBladBG,BG wykryl krytyczne naruszenie dopuszczenia lub spojnosc procesu. ON: opisany warunek/zadanie; OFF: brak.
 F[34],TRezCzasBlad,Rezerwa diagnostyki timeout; aktualnie kod/miejsce w faultCode/resumeState. ON: opisany warunek/zadanie; OFF: brak.
@@ -163,10 +184,17 @@ F[42],TCzekaNowyID,Pelny ladunek ma pelny ACK; czeka na nowy stackId. ON: opisan
 F[430],TRAYPraca,"Natywny MAIN_TRAY: wykonywany. ON tak, OFF nie; nie status PLC_SVC."
 F[431],TRAYPauza,"Natywny MAIN_TRAY: PAUSE. ON tak, OFF nie; nie status PLC_SVC."
 F[43],TPomLadBG,Roboczy wynik BG: badany obwod nalezy do znanego niesionego ladunku. ON: opisany warunek/zadanie; OFF: brak.
+F[444],ZezWejFormy,Dedykowana zgoda PLC poza ramka EIP v2 po potwierdzeniu pelnego otwarcia i zdjeciu KF202. ON tak; OFF nie. Wymaga odbioru V9.40.
 F[44],TPomZwolBG,Roboczy wynik BG: badany obwod jest celowo zwalniany. ON: opisany warunek/zadanie; OFF: brak.
 F[45],TZlecPoprz,Poprzednio bylo aktywne zlecenie; zamkniecie wymaga nowego/uzgodnionego kontekstu. ON: opisany warunek/zadanie; OFF: brak.
 F[46],TDrogaWazna,Natywny main w AUTO bez TP/PAUSE pozwala uzyc potwierdzenia wyjazdu. ON: opisany warunek/zadanie; OFF: brak.
 F[47],TZadApply,Jednorazowe zadanie walidacji i skopiowania staging do aktywnych nastaw; konsumowane. ON: opisany warunek/zadanie; OFF: brak.
+F[481],TEtapGotowy,Kontrola warunkow zakonczyla sie zgoda na wykonanie jednego kroku MAIN. ON: opisany warunek/zadanie; OFF: brak.
+F[482],TStartP1,Jednorazowy ruch lokalny do P[1:HOME] po nowym Start i potwierdzonej Reference Position. ON: opisany warunek/zadanie; OFF: brak.
+F[483],BEtapGotowy,Kontrola warunkow zakonczyla sie zgoda na wykonanie jednego kroku MAIN. ON: opisany warunek/zadanie; OFF: brak.
+F[484],BStartP1,Jednorazowy ruch lokalny do P[1:HOME] po nowym Start i potwierdzonej Reference Position. ON: opisany warunek/zadanie; OFF: brak.
+F[485],TWczytaj_stawy,Jednorazowo kopiuje edytowalna recepte MAIN do staging na pustym postoju. Skasowane APPLY wymaga ponownego zadania. ON: opisany warunek/zadanie; OFF: brak.
+F[486],BWczytaj_stawy,Jednorazowo kopiuje edytowalna recepte MAIN do staging na pustym postoju. Skasowane APPLY wymaga ponownego zadania. ON: opisany warunek/zadanie; OFF: brak.
 F[48],TZadWyjscie,Jednorazowe zadanie zwolnienia main; BG wymaga zamknietego pustego rozliczonego postoju. ON: opisany warunek/zadanie; OFF: brak.
 F[4],TStanSprawdz,Operator sprawdzil ladunek i rozliczenia PLC oraz uzgodnil kontekst. ON: opisany warunek/zadanie; OFF: brak.
 F[501],RxWindZez,Snapshot odebrany przez PLC_RX. 1: przyznany dostep do tego obszaru przy utrzymanym accessReq i blokadach. Kierunek: PLC do robota.
@@ -211,6 +239,7 @@ F[545],RxDobreACK,Snapshot odebrany przez PLC_RX. 1: zdarzenie productsPlaced za
 F[546],RxProbkiACK,Snapshot odebrany przez PLC_RX. 1: zdarzenie samplesPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota.
 F[547],RxPrzeklACK,Snapshot odebrany przez PLC_RX. 1: zdarzenie spacerPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota.
 F[548],RxPelLadACK,Snapshot odebrany przez PLC_RX. 1: zdarzenie stackFinished zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota.
+F[551],RxIMMPZamForme,Snapshot odebrany przez PLC_RX. 1: koncowy procesowy sygnal mouldClose wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota.
 F[553],RxIMMCyklZnany,"Snapshot odebrany przez PLC_RX. 1: model rozpoczetych wtryskow uzgodniony; 0: stan nieznany, blokada nowych cykli. Kierunek: PLC do robota."
 F[554],RxIMMWyrzTyl,Snapshot odebrany przez PLC_RX. 1: wyrzutnik w pozycji tylnej. Kierunek: PLC do robota.
 F[555],RxIMMWyrzPrz,Snapshot odebrany przez PLC_RX. 1: wyrzutnik w pozycji przedniej. Kierunek: PLC do robota.
@@ -249,7 +278,7 @@ F[595],RxVac4Akc,Snapshot odebrany przez PLC_RX. 1: biezacy cmdValid/hold zostal
 F[596],RxVac4DmACK,Snapshot odebrany przez PLC_RX. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota.
 F[598],RxVac4TrzymAkt,Snapshot odebrany przez PLC_RX. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota.
 F[599],RxVac4OK,Snapshot odebrany przez PLC_RX. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota.
-F[59],TNauczPR1,Potwierdzono nauke/odbior PR1 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[59],TNauczP1,Potwierdzono nauke/odbior lokalnego P[1:HOME] w MAIN_TRAY. ON zatwierdzony; OFF ruch zablokowany.
 F[5],TStacjaPusta,Operator potwierdzil pusty postoj dla INIT/APPLY/zmiany programu; nie automatyczny czujnik. ON: opisany warunek/zadanie; OFF: brak.
 F[600],RxVac4Waz,Snapshot odebrany przez PLC_RX. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota.
 F[601],RxVac5Akc,Snapshot odebrany przez PLC_RX. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota.
@@ -343,32 +372,39 @@ F[757],ProcesDozw,"BG potwierdza blokady procesu, native, profil i zlecenie; OFF
 F[758],BGswieze,BG_STATUS i BG_GUARD maja aktualne znaczniki czasu. ON opisany warunek/zadanie; OFF brak.
 F[759],BlokadaBG,Zadano krytyczna blokade i recovery; OFF brak tego zadania. ON opisany warunek/zadanie; OFF brak.
 F[75],TNauczPR17,Potwierdzono nauke/odbior PR17 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[76],TNauczPR18,Potwierdzono nauke/odbior PR18 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[77],TNauczPR19,Potwierdzono nauke/odbior PR19 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[78],TNauczPR20,Potwierdzono nauke/odbior PR20 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[79],TNauczPR21,Potwierdzono nauke/odbior PR21 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[76],TNauczPR23,Potwierdzono nauke/odbior PR23 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[77],TNauczPR24,Potwierdzono nauke/odbior PR24 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[78],TNauczPR25,Potwierdzono nauke/odbior PR25 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[79],TNauczPR26,Potwierdzono nauke/odbior PR26 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
 F[7],TDrogiOK,Odebrano trajektorie i geometrie tej produkcji na wlasciwym robocie. ON: opisany warunek/zadanie; OFF: brak.
-F[80],TNauczPR22,Potwierdzono nauke/odbior PR22 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[81],TNauczPR23,Potwierdzono nauke/odbior PR23 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[82],TNauczPR24,Potwierdzono nauke/odbior PR24 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[83],TNauczPR25,Potwierdzono nauke/odbior PR25 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[84],TNauczPR26,Potwierdzono nauke/odbior PR26 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[85],TNauczPR27,Potwierdzono nauke/odbior PR27 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[86],TNauczPR28,Potwierdzono nauke/odbior PR28 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[87],TNauczPR29,Potwierdzono nauke/odbior PR29 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[88],TNauczPR30,Potwierdzono nauke/odbior PR30 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[89],TNauczPR31,Potwierdzono nauke/odbior PR31 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[80],TNauczPR27,Potwierdzono nauke/odbior PR27 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[81],TNauczPR28,Potwierdzono nauke/odbior PR28 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[82],TNauczPR29,Potwierdzono nauke/odbior PR29 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[83],TNauczPR30,Potwierdzono nauke/odbior PR30 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[84],TNauczPR31,Potwierdzono nauke/odbior PR31 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[85],TNauczPR32,Potwierdzono nauke/odbior PR32 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[86],TNauczPR33,Potwierdzono nauke/odbior PR33 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[87],TNauczPR34,Potwierdzono nauke/odbior PR34 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+F[88],TNauczPR35,Potwierdzono nauke/odbior PR35 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
 F[8],TAlarmOdebr,Odebrano rzeczywiste zatrzymanie zadania ruchowego przez reakcje alarmowa. ON: opisany warunek/zadanie; OFF: brak.
-F[90],TNauczPR32,Potwierdzono nauke/odbior PR32 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[91],TNauczPR33,Potwierdzono nauke/odbior PR33 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[92],TNauczPR34,Potwierdzono nauke/odbior PR34 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[93],TNauczPR35,Potwierdzono nauke/odbior PR35 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[94],TNauczPR36,Potwierdzono nauke/odbior PR36 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[95],TNauczPR37,Potwierdzono nauke/odbior PR37 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[96],TNauczPR38,Potwierdzono nauke/odbior PR38 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[97],TNauczPR39,Potwierdzono nauke/odbior PR39 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
-F[98],TNauczPR40,Potwierdzono nauke/odbior PR40 dla TRAY. ON zatwierdzony; OFF ruch zablokowany.
+LPOS,AktPozycja,Aktualna pozycja kartezjanska. LPOS-LPOS daje zerowy offset.
+PR[100],TP100,"Nauczony cel 05 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+PR[101],TP101,"Nauczony cel 06 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+PR[102],TP102,"Nauczony cel 07 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+PR[103],TP103,"Nauczony cel 08 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+PR[104],TP104,"Nauczony cel 09 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+PR[105],TP105,"Nauczony cel 10 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+PR[106],TP106,"Nauczony cel 11 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+PR[107],TP107,"Nauczony cel 12 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+PR[108],TP108,"Nauczony cel 13 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+PR[109],TP109,"Nauczony cel 14 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
 PR[10],TP10,Odlozenie pustej tacki. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
+PR[110],TP110,"Nauczony cel 15 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+PR[111],TP111,"Nauczony cel 16 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+PR[112],TP112,"Nauczony cel 17 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+PR[113],TP113,"Nauczony cel 18 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+PR[114],TP114,"Nauczony cel 19 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+PR[115],TP115,"Nauczony cel 20 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
 PR[11],TP11,Wyjazd poza winde. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
 PR[12],TP12,Wjazd w rejon wtryskarki. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
 PR[13],TP13,Oczekiwanie przed wejsciem w forme. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
@@ -376,21 +412,15 @@ PR[14],TP14,Podejscie do pobrania detali. Wspolrzedne do nauki/odbioru; zgodne U
 PR[15],TP15,Pobranie partii z formy. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
 PR[16],TP16,Wycofanie z detalami poza gniazda formy. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
 PR[17],TP17,Wyjazd poza forme i przestrzen IMM. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
-PR[18],TP18,Baza grupy 1 w sekcji P1 na pierwszej warstwie. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
-PR[19],TP19,Baza grupy 2 w sekcji P1 na pierwszej warstwie. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
-PR[1],HOME,"Wspolny HOME, zgodny z odebrana Reference Position. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
-PR[20],TP20,Baza grupy 3 w sekcji P1 na pierwszej warstwie. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
-PR[21],TP21,Baza grupy 4 w sekcji P1 na pierwszej warstwie. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
-PR[22],TP22,Baza grupy 5 w sekcji P1 na pierwszej warstwie. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
 PR[23],TP23,Podejscie nad produkty ponad calym zatwierdzonym ladunkiem. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
 PR[24],TP24,"Baza grupy 1 dla probek i odrzutow, z osobnym rozliczeniem. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
 PR[25],TP25,"Baza grupy 2 dla probek i odrzutow, z osobnym rozliczeniem. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
 PR[26],TP26,"Baza grupy 3 dla probek i odrzutow, z osobnym rozliczeniem. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
 PR[27],TP27,"Baza grupy 4 dla probek i odrzutow, z osobnym rozliczeniem. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
-PR[28],TP28,"Baza grupy 5 dla probek i odrzutow, z osobnym rozliczeniem. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
-PR[29],TP29,Obliczany wektor X/Y/Z; nie punkt do nauki.
+PR[29],TP29,Obliczany punkt wycofania pionowego nad gniazdem pary.
 PR[2],TP2,Bezpieczny wjazd do zrodla pustych nosnikow. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
 PR[30],TP30,Obliczana pozycja szukania; nie punkt do nauki.
+PR[31],TP31,Kopia biezacego nauczonego celu odkladania pary.
 PR[32],TP32,Wjazd do probek/odrzutow. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
 PR[33],TP33,Wyjazd z probek/odrzutow. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
 PR[34],TP34,Odebrana droga dojscia do HOME. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
@@ -443,7 +473,12 @@ PR[87],BP87,Baza grupy 3 w sekcji P3 na pierwszej warstwie. Wspolrzedne do nauki
 PR[88],BP88,Baza grupy 4 w sekcji P3 na pierwszej warstwie. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
 PR[89],BP89,Baza grupy 5 w sekcji P3 na pierwszej warstwie. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
 PR[8],TP8,Wjazd do windy ponad maksymalnym zatwierdzonym ladunkiem. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
+PR[96],TP96,"Nauczony cel 01 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+PR[97],TP97,"Nauczony cel 02 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+PR[98],TP98,"Nauczony cel 03 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+PR[99],TP99,"Nauczony cel 04 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
 PR[9],TP9,Podejscie nad miejsce pustej tacki. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.
+P[1],HOME,Punkt lokalny MAIN; pozycja osiowa nauczona i uzgodniona z natywna Reference Position.
 R[100],CmdProdProgram,Lokalne zadanie lub status aplikacji. 0: zaden/nieznany; 1: Pojemniki; 2: Blistry; identyfikacja programu faktycznie uruchomionego. Kierunek: Robot do PLC.
 R[101],CmdProdKrok,Lokalne zadanie lub status aplikacji. Kod miejsca w procedurze wg robot-modernization.md. Kierunek: Robot do PLC.
 R[102],CmdProdC_kaKod,Lokalne zadanie lub status aplikacji. 0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start.
@@ -452,19 +487,17 @@ R[104],CmdOdrzutSzt,Lokalne zadanie lub status aplikacji. Potwierdzona ilosc odl
 R[105],CmdOdrzutCykl,Lokalne zadanie lub status aplikacji. Identyfikator partii odrzutow przypisany przed pobraniem. Stabilne od REQ=1 do ACK=0. Kierunek: Robot do PLC.
 R[106],CmdOdrzutLad,Lokalne zadanie lub status aplikacji. Kontekst stosu w chwili przypisania partii; odrzut nie zapelnia tacki. Stabilne od REQ=1 do ACK=0. Kierunek: Robot do PLC.
 R[10],TSSztG5,"Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Liczba detali grupy 5 [szt.], niezalezna od ssawek i obwodow."
-R[11],TSSiatkaX,Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Liczba pozycji osi X; dodatnia liczba calkowita. P2/P3: obie osie 0 wylaczaja sekcje.
+R[11],TSMapaCylPar,Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Cztery cyfry 2..5 w kolejnosci par 1..4 wskazuja niezalezne silowniki V502..V505.
 R[126],StanLacza,"Stan: 0 rozbrojone; 10 zadanie SYNC; 20 wygaszanie ACK; 30 recovery; 40 po jawnym recovery, gotowosc sesji."
 R[129],CzasTeraz_t,Biezacy czas watchdogow [surowe ticki]; czestotliwosc do pomiaru.
-R[12],TSSiatkaY,Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Liczba pozycji osi Y; dodatnia liczba calkowita. P2/P3: obie osie 0 wylaczaja sekcje.
+R[12],TSWzlotDet_mm,Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Dodatnie podejscie i podniesienie nad baza grupy [mm Z UFRAME].
 R[138],SVCczasMax_t,Limit nieaktualnego serwisu lub BG [ticki].
-R[13],TSSkokX_mm,Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Skok pozycji po X UFRAME [mm]; moze byc ujemny.
 R[142],CzasStatus_t,LIVE: czas ostatniego BG_STATUS [ticki]. TEST: syntetyczny zegar testu.
 R[143],StanProbek,0 bezczynna; 10 czeka na decyzje main; 20 utrzymuje ACK do zaniku zadania PLC.
 R[146],CzasGuard_t,"LIVE: czas ostatniego BG_GUARD [ticki]. TEST: 1 PASS, 900 FAIL, 0 niewykonany."
 R[147],PobrTackStan,Kanal: pobranie pustej tacki. Stan wymiany: 0 bezczynna; 10 REQ=1 czeka ACK=1; 20 REQ=0 czeka ACK=0.
 R[148],PobrTackWynik,Kanal: pobranie pustej tacki. Wynik: 0 brak; 10 trwa; 20 sukces (wymaga stanu 0); 30 odrzucono; 40 blad wykonania; 900 utrata sesji; 901 brak pozwolenia; 903 zastane ACK=1; 904 bledny payload.
 R[149],OdlTackStan,Kanal: odlozenie pustej tacki. Stan wymiany: 0 bezczynna; 10 REQ=1 czeka ACK=1; 20 REQ=0 czeka ACK=0.
-R[14],TSSkokY_mm,Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Skok rzedow po Y UFRAME [mm]; moze byc ujemny.
 R[150],OdlTackWynik,Kanal: odlozenie pustej tacki. Wynik: 0 brak; 10 trwa; 20 sukces (wymaga stanu 0); 30 odrzucono; 40 blad wykonania; 900 utrata sesji; 901 brak pozwolenia; 903 zastane ACK=1; 904 bledny payload.
 R[151],PelTackStan,Kanal: napelnienie pojedynczej tacki. Stan wymiany: 0 bezczynna; 10 REQ=1 czeka ACK=1; 20 REQ=0 czeka ACK=0.
 R[152],PelTackWynik,Kanal: napelnienie pojedynczej tacki. Wynik: 0 brak; 10 trwa; 20 sukces (wymaga stanu 0); 30 odrzucono; 40 blad wykonania; 900 utrata sesji; 901 brak pozwolenia; 903 zastane ACK=1; 904 bledny payload.
@@ -648,11 +681,9 @@ R[33],TASztG2,"Aktywna kopia po APPLY; nie edytowac podczas produkcji. Liczba de
 R[34],TASztG3,"Aktywna kopia po APPLY; nie edytowac podczas produkcji. Liczba detali grupy 3 [szt.], niezalezna od ssawek i obwodow."
 R[35],TASztG4,"Aktywna kopia po APPLY; nie edytowac podczas produkcji. Liczba detali grupy 4 [szt.], niezalezna od ssawek i obwodow."
 R[36],TASztG5,"Aktywna kopia po APPLY; nie edytowac podczas produkcji. Liczba detali grupy 5 [szt.], niezalezna od ssawek i obwodow."
-R[37],TASiatkaX,Aktywna kopia po APPLY; nie edytowac podczas produkcji. Liczba pozycji osi X; dodatnia liczba calkowita. P2/P3: obie osie 0 wylaczaja sekcje.
-R[38],TASiatkaY,Aktywna kopia po APPLY; nie edytowac podczas produkcji. Liczba pozycji osi Y; dodatnia liczba calkowita. P2/P3: obie osie 0 wylaczaja sekcje.
-R[39],TASkokX_mm,Aktywna kopia po APPLY; nie edytowac podczas produkcji. Skok pozycji po X UFRAME [mm]; moze byc ujemny.
+R[37],TAMapaCylPar,Aktywna kopia po APPLY; nie edytowac podczas produkcji. Cztery cyfry 2..5 w kolejnosci par 1..4 wskazuja niezalezne silowniki V502..V505.
+R[38],TAWzlotDet_mm,Aktywna kopia po APPLY; nie edytowac podczas produkcji. Dodatnie podejscie i podniesienie nad baza grupy [mm Z UFRAME].
 R[3],TSMaskG3,Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Maska grupy 3: bit 0..4 = obwod prozni 1..5.
-R[40],TASkokY_mm,Aktywna kopia po APPLY; nie edytowac podczas produkcji. Skok rzedow po Y UFRAME [mm]; moze byc ujemny.
 R[41],TASkokZ_mm,Aktywna kopia po APPLY; nie edytowac podczas produkcji. TRAY: wysokosc tacki [mm]. BOX: przyrost Z warstwy razem z przekladka [mm].
 R[42],TAWarstwMax,Aktywna kopia po APPLY; nie edytowac podczas produkcji. TRAY: liczba tacek w stosie. BOX: liczba warstw pojemnika; minimum 1.
 R[43],TASzukKrok_mm,Aktywna kopia po APPLY; nie edytowac podczas produkcji. Dodatni krok szukania pustej tacki/przekladki po ujemnym Z UFRAME [mm].
@@ -694,3 +725,6 @@ R[97],CmdProdK_Bledu,"Lokalne zadanie lub status aplikacji. 0 brak; kod przyczyn
 R[98],CmdProdMaskLad,Lokalne zadanie lub status aplikacji. Bity 0..4: zajecie fizycznych obwodow prozni 1..5 wedlug potwierdzonego profilu narzedzia; nie liczba detali. W F-2680 obwod 3 dotyczy blistrow. Pozostale bity 0. Wazne tylko z loadKnown=1. Kierunek: Robot do PLC.
 R[99],CmdProdFaza,Lokalne zadanie lub status aplikacji. 0 nieznana; 10 oczekiwanie; 20 pobranie IMM; 30 odkladanie; 40 blister/przekladka; 50 probki; 60 zatrzymywanie; 70 zatrzymany; 900 blad/odzyskiwanie. Kierunek: Robot do PLC. 10 gotowosc; 20 IMM; 30 odkladanie; 40 pusty nosnik/przekladki/koniec; 50 probki/odrzuty; 60 powrot HOME; 70 postoj; 900 recovery.
 R[9],TSSztG4,"Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Liczba detali grupy 4 [szt.], niezalezna od ssawek i obwodow."
+UALM,AlarmProcesu,Alarm procesu UALM[1]. Reakcja zatrzymania wymaga odbioru.
+UFRAME_NUM,AktywneUF,Aktywny numer zatwierdzonego ukladu wspolrzednych.
+UTOOL_NUM,AktywneUT,Aktywny numer zatwierdzonego narzedzia.

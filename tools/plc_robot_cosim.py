@@ -13,6 +13,8 @@ class CoupledCell:
         # Reuse validated synthetic native/geometry setup, then replace its PLC peer.
         self.robot=Cell(mode=mode)
         self.mode=mode;self.r=runtime();self.c=context(self.r);self.c['program_']=mode
+        self.quantity=self.robot.quantity
+        self.c['batchCount']=self.quantity
         self.proposal=copy.deepcopy(self.c);self.p=plant(self.r);self.cfg=config(self.r)
         self.cfg['link'].update(peerTimeout=2000,syncTimeout=5000)
         self.hmi=self.r.value('ST_RobotHmiV2');self.drain=self.r.value('ST_RobotDrain')
@@ -42,7 +44,7 @@ class CoupledCell:
         self.until(lambda:self.plc.v['Sts']['session'],limit=100)
         # Ordinary Stop reaches the defined settled/home status before opening an order.
         self.until(lambda:self.plc.v['Sts']['order']['settled'],limit=150)
-        self.hmi['edit'].update(uiProgram=mode,uiBatchCount=7)
+        self.hmi['edit'].update(uiProgram=mode,uiBatchCount=self.quantity)
         self.command('orderOpen')
         assert self.c['orderActive'],self.debug()
 
@@ -74,9 +76,13 @@ class CoupledCell:
         self.physicalStart=False;self.scan();self.physicalStart=True;self.scan();self.physicalStart=False;self.scan()
 
     def begin(self,reject=False):
-        self.p['imm']['reject']=reject;self.p['imm']['startConfirmed']=False;self.scan()
-        self.p['imm']['startConfirmed']=True;self.p['imm']['settled']=False;self.scan()
-        self.p['imm']['startConfirmed']=False
+        imm=self.p['imm']
+        imm['startConfirmed']=False
+        self.scan()
+        self.until(lambda:self.plc.v['Sts']['imm']['mouldClose'])
+        imm.update(startConfirmed=True,settled=False,rejectResultValid=False,mouldOpen=False,mouldClosed=True)
+        self.scan()
+        imm.update(startConfirmed=False,mouldOpen=True,mouldClosed=False,reject=reject,rejectResultValid=True)
 
     def devices(self):
         status=self.plc.v['Sts']
@@ -87,6 +93,7 @@ class CoupledCell:
             v=status['vacuum'][i]
             self.p['vacuum'][i].update(ok=v['hold'],releaseConfirmed=not v['hold'])
         imm=status['imm']
+        self.p['imm']['mouldClosingBlocked']=not imm['mouldClose']
         if imm['mouldFullOpen']:self.p['imm'].update(mouldOpen=True,mouldClosed=False)
         if imm['ejectorForward']:self.p['imm'].update(ejectorForward=True,ejectorBack=False)
         if imm['ejectorBack']:self.p['imm'].update(ejectorBack=True,ejectorForward=False)
@@ -154,6 +161,7 @@ class CoupledCell:
         rx=copy.deepcopy(self.codec.v['Rx'])
         self.hmi['link']['uiHmiHeartbeat']=(self.hmi['link']['uiHmiHeartbeat']+1)%65536
         self.p.update(physicalStart=self.physicalStart,physicalStop=self.physicalStop)
+        self.p['imm']['spaceClear']=rob.space_clear
         self.plc.run(Cfg=self.cfg,ScannerHealthy=True,ImageFresh=True,Rx=rx,Plant=self.p,
                      Context=self.c,Proposal=self.proposal,Drain=self.drain,Hmi=self.hmi)
         self.tx=copy.deepcopy(self.plc.v['Tx'])
@@ -166,7 +174,9 @@ class CoupledCell:
             w=out[2*row['word']] | out[2*row['word']+1]<<8
             value=bool(w&(1<<row['bit'])) if row['type']=='BOOL' else w
             rob.v.memory[WIRE[row['id']]]=value
+        rob.set(rob.native,'immEntryPermit',self.plc.v['Sts']['imm']['mouldEntryPermit'])
         rob.t+=1;rob.v.memory['$FAST_CLOCK']=rob.t
+        rob.v.steps=0
         rob.v.run('PLC_RX');rob.v.run('BG_STATUS');rob.v.run('BG_GUARD');rob.v.run('BG_PLC');rob.v.run('PLC_SCAN')
         rob.v.resume_task(rob.main)
         for event in ['productsPlaced','samplesPlaced','rejectsPlaced','blisterPicked','blisterPlaced',

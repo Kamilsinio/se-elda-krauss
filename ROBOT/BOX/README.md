@@ -18,7 +18,7 @@ productsPlaced zawiera count/cycleId/stackId i zwiększa produkcję dobrych deta
 
 ## Nastawy BOX
 
-Edytować wyłącznie staging R201–241. Sekcja APPLY kopiuje wszystkie 41 nastaw do R242–282 tylko przy zamkniętym zleceniu, HOME, ważnych statusach i sesji, rozliczonych wtryskach, znanym pustym chwytaku, braku przygotowanego pojemnika oraz stationIdleConfirmed. Błędny kandydat nie zmienia aktywnej kopii i blokuje cfgApplied. Zmiany staging podczas produkcji czekają na zamknięcie i opróżnienie stacji.
+Sekcja RECEPTURA w MAIN_BOX ładuje wartości do staging R201–241 po jawnym żądaniu F486 na pustym postoju. Zatwierdzone wartości można utrwalić w pliku `ROBOT/BOX/recipe.json` z kompletem kluczy z sekcji staging manifestu. Sekcja APPLY kopiuje wszystkie 41 nastaw do R242–282 tylko przy zamkniętym zleceniu, HOME, ważnych statusach i sesji, rozliczonych wtryskach, znanym pustym chwytaku, braku przygotowanego pojemnika oraz stationIdleConfirmed. Błędny kandydat blokuje cfgApplied. Zmiany staging podczas produkcji czekają na zamknięcie i opróżnienie stacji.
 
 | Parametr w manifeście | Staging | Znaczenie w BOX |
 |---|---|---|
@@ -43,7 +43,7 @@ Kod celu siłowników: bity 0…4 = HOME V501…505, 5…9 = WORK. Para 11 jest 
 
 ## Punkty i geometria
 
-PR1 jest wspólnym HOME; potwierdzić zgodny, najlepiej osiowy zapis dla obu narzędzi. BOX rezerwuje PR41–95. Nie ma współrzędnych starego robota ani punktów zastępczych.
+P[1:HOME] należy lokalnie do MAIN_BOX. Potwierdzić tę samą pozycję osiową i natywną Reference Position dla obu trybów. BOX rezerwuje PR41–95. Nauczone dane należy zweryfikować dla rzeczywistego narzędzia.
 
 | Punkty | Przeznaczenie |
 |---|---|

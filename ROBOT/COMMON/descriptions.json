@@ -6,6 +6,11 @@
       "label": "ZegarSys",
       "description": "Odczyt zegara systemowego FANUC [surowe ticki]; czestotliwosc i zawijanie do odbioru V9.40."
     },
+    "AR[1]": {
+      "address": "AR[1]",
+      "label": "TrybWywolania",
+      "description": "Id trybu przekazany przez MAIN przy CALL etapu; 1 BOX, 2 TRAY. Wybranie samego etapu nie uruchamia procesu."
+    },
     "F[101]": {
       "address": "F[101]",
       "label": "BZezInit",
@@ -273,8 +278,8 @@
     },
     "F[163]": {
       "address": "F[163]",
-      "label": "BNauczPR1",
-      "description": "Potwierdzono nauke/odbior PR1 dla BOX. ON zatwierdzony; OFF ruch zablokowany."
+      "label": "BNauczP1",
+      "description": "Potwierdzono nauke/odbior lokalnego P[1:HOME] w MAIN_BOX. ON zatwierdzony; OFF ruch zablokowany."
     },
     "F[164]": {
       "address": "F[164]",
@@ -601,15 +606,115 @@
       "label": "TNowyKontekst",
       "description": "Jawna deklaracja nowego pustego kontekstu po oproznieniu i uzgodnieniu stacji. ON: opisany warunek/zadanie; OFF: brak."
     },
+    "F[301]": {
+      "address": "F[301]",
+      "label": "TNauczPR96",
+      "description": "Potwierdzono nauke/odbior PR96 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[302]": {
+      "address": "F[302]",
+      "label": "TNauczPR97",
+      "description": "Potwierdzono nauke/odbior PR97 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[303]": {
+      "address": "F[303]",
+      "label": "TNauczPR98",
+      "description": "Potwierdzono nauke/odbior PR98 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[304]": {
+      "address": "F[304]",
+      "label": "TNauczPR99",
+      "description": "Potwierdzono nauke/odbior PR99 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[305]": {
+      "address": "F[305]",
+      "label": "TNauczPR100",
+      "description": "Potwierdzono nauke/odbior PR100 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[306]": {
+      "address": "F[306]",
+      "label": "TNauczPR101",
+      "description": "Potwierdzono nauke/odbior PR101 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[307]": {
+      "address": "F[307]",
+      "label": "TNauczPR102",
+      "description": "Potwierdzono nauke/odbior PR102 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[308]": {
+      "address": "F[308]",
+      "label": "TNauczPR103",
+      "description": "Potwierdzono nauke/odbior PR103 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[309]": {
+      "address": "F[309]",
+      "label": "TNauczPR104",
+      "description": "Potwierdzono nauke/odbior PR104 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
     "F[30]": {
       "address": "F[30]",
       "label": "TPozaForma",
       "description": "Program potwierdzil wyjazd poza IMM; potrzebne do pozwolenia zamkniecia formy. ON: opisany warunek/zadanie; OFF: brak."
     },
+    "F[310]": {
+      "address": "F[310]",
+      "label": "TNauczPR105",
+      "description": "Potwierdzono nauke/odbior PR105 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[311]": {
+      "address": "F[311]",
+      "label": "TNauczPR106",
+      "description": "Potwierdzono nauke/odbior PR106 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[312]": {
+      "address": "F[312]",
+      "label": "TNauczPR107",
+      "description": "Potwierdzono nauke/odbior PR107 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[313]": {
+      "address": "F[313]",
+      "label": "TNauczPR108",
+      "description": "Potwierdzono nauke/odbior PR108 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[314]": {
+      "address": "F[314]",
+      "label": "TNauczPR109",
+      "description": "Potwierdzono nauke/odbior PR109 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[315]": {
+      "address": "F[315]",
+      "label": "TNauczPR110",
+      "description": "Potwierdzono nauke/odbior PR110 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[316]": {
+      "address": "F[316]",
+      "label": "TNauczPR111",
+      "description": "Potwierdzono nauke/odbior PR111 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[317]": {
+      "address": "F[317]",
+      "label": "TNauczPR112",
+      "description": "Potwierdzono nauke/odbior PR112 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[318]": {
+      "address": "F[318]",
+      "label": "TNauczPR113",
+      "description": "Potwierdzono nauke/odbior PR113 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[319]": {
+      "address": "F[319]",
+      "label": "TNauczPR114",
+      "description": "Potwierdzono nauke/odbior PR114 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
     "F[31]": {
       "address": "F[31]",
       "label": "TOperacjaTrwa",
       "description": "Krok jest w zakresie 200..699; wskaznik trwajacej operacji dla BG. ON: opisany warunek/zadanie; OFF: brak."
+    },
+    "F[320]": {
+      "address": "F[320]",
+      "label": "TNauczPR115",
+      "description": "Potwierdzono nauke/odbior PR115 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     "F[32]": {
       "address": "F[32]",
@@ -821,6 +926,11 @@
       "label": "TPomLadBG",
       "description": "Roboczy wynik BG: badany obwod nalezy do znanego niesionego ladunku. ON: opisany warunek/zadanie; OFF: brak."
     },
+    "F[444]": {
+      "address": "F[444]",
+      "label": "ZezWejFormy",
+      "description": "Dedykowana zgoda PLC poza ramka EIP v2 po potwierdzeniu pelnego otwarcia i zdjeciu KF202. ON tak; OFF nie. Wymaga odbioru V9.40."
+    },
     "F[44]": {
       "address": "F[44]",
       "label": "TPomZwolBG",
@@ -840,6 +950,36 @@
       "address": "F[47]",
       "label": "TZadApply",
       "description": "Jednorazowe zadanie walidacji i skopiowania staging do aktywnych nastaw; konsumowane. ON: opisany warunek/zadanie; OFF: brak."
+    },
+    "F[481]": {
+      "address": "F[481]",
+      "label": "TEtapGotowy",
+      "description": "Kontrola warunkow zakonczyla sie zgoda na wykonanie jednego kroku MAIN. ON: opisany warunek/zadanie; OFF: brak."
+    },
+    "F[482]": {
+      "address": "F[482]",
+      "label": "TStartP1",
+      "description": "Jednorazowy ruch lokalny do P[1:HOME] po nowym Start i potwierdzonej Reference Position. ON: opisany warunek/zadanie; OFF: brak."
+    },
+    "F[483]": {
+      "address": "F[483]",
+      "label": "BEtapGotowy",
+      "description": "Kontrola warunkow zakonczyla sie zgoda na wykonanie jednego kroku MAIN. ON: opisany warunek/zadanie; OFF: brak."
+    },
+    "F[484]": {
+      "address": "F[484]",
+      "label": "BStartP1",
+      "description": "Jednorazowy ruch lokalny do P[1:HOME] po nowym Start i potwierdzonej Reference Position. ON: opisany warunek/zadanie; OFF: brak."
+    },
+    "F[485]": {
+      "address": "F[485]",
+      "label": "TWczytaj_stawy",
+      "description": "Jednorazowo kopiuje edytowalna recepte MAIN do staging na pustym postoju. Skasowane APPLY wymaga ponownego zadania. ON: opisany warunek/zadanie; OFF: brak."
+    },
+    "F[486]": {
+      "address": "F[486]",
+      "label": "BWczytaj_stawy",
+      "description": "Jednorazowo kopiuje edytowalna recepte MAIN do staging na pustym postoju. Skasowane APPLY wymaga ponownego zadania. ON: opisany warunek/zadanie; OFF: brak."
     },
     "F[48]": {
       "address": "F[48]",
@@ -1061,6 +1201,11 @@
       "label": "RxPelLadACK",
       "description": "Snapshot odebrany przez PLC_RX. 1: zdarzenie stackFinished zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
     },
+    "F[551]": {
+      "address": "F[551]",
+      "label": "RxIMMPZamForme",
+      "description": "Snapshot odebrany przez PLC_RX. 1: koncowy procesowy sygnal mouldClose wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota."
+    },
     "F[553]": {
       "address": "F[553]",
       "label": "RxIMMCyklZnany",
@@ -1253,8 +1398,8 @@
     },
     "F[59]": {
       "address": "F[59]",
-      "label": "TNauczPR1",
-      "description": "Potwierdzono nauke/odbior PR1 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+      "label": "TNauczP1",
+      "description": "Potwierdzono nauke/odbior lokalnego P[1:HOME] w MAIN_TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     "F[5]": {
       "address": "F[5]",
@@ -1723,23 +1868,23 @@
     },
     "F[76]": {
       "address": "F[76]",
-      "label": "TNauczPR18",
-      "description": "Potwierdzono nauke/odbior PR18 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+      "label": "TNauczPR23",
+      "description": "Potwierdzono nauke/odbior PR23 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     "F[77]": {
       "address": "F[77]",
-      "label": "TNauczPR19",
-      "description": "Potwierdzono nauke/odbior PR19 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+      "label": "TNauczPR24",
+      "description": "Potwierdzono nauke/odbior PR24 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     "F[78]": {
       "address": "F[78]",
-      "label": "TNauczPR20",
-      "description": "Potwierdzono nauke/odbior PR20 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+      "label": "TNauczPR25",
+      "description": "Potwierdzono nauke/odbior PR25 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     "F[79]": {
       "address": "F[79]",
-      "label": "TNauczPR21",
-      "description": "Potwierdzono nauke/odbior PR21 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+      "label": "TNauczPR26",
+      "description": "Potwierdzono nauke/odbior PR26 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     "F[7]": {
       "address": "F[7]",
@@ -1748,108 +1893,143 @@
     },
     "F[80]": {
       "address": "F[80]",
-      "label": "TNauczPR22",
-      "description": "Potwierdzono nauke/odbior PR22 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
-    },
-    "F[81]": {
-      "address": "F[81]",
-      "label": "TNauczPR23",
-      "description": "Potwierdzono nauke/odbior PR23 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
-    },
-    "F[82]": {
-      "address": "F[82]",
-      "label": "TNauczPR24",
-      "description": "Potwierdzono nauke/odbior PR24 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
-    },
-    "F[83]": {
-      "address": "F[83]",
-      "label": "TNauczPR25",
-      "description": "Potwierdzono nauke/odbior PR25 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
-    },
-    "F[84]": {
-      "address": "F[84]",
-      "label": "TNauczPR26",
-      "description": "Potwierdzono nauke/odbior PR26 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
-    },
-    "F[85]": {
-      "address": "F[85]",
       "label": "TNauczPR27",
       "description": "Potwierdzono nauke/odbior PR27 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
-    "F[86]": {
-      "address": "F[86]",
+    "F[81]": {
+      "address": "F[81]",
       "label": "TNauczPR28",
       "description": "Potwierdzono nauke/odbior PR28 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
-    "F[87]": {
-      "address": "F[87]",
+    "F[82]": {
+      "address": "F[82]",
       "label": "TNauczPR29",
       "description": "Potwierdzono nauke/odbior PR29 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
-    "F[88]": {
-      "address": "F[88]",
+    "F[83]": {
+      "address": "F[83]",
       "label": "TNauczPR30",
       "description": "Potwierdzono nauke/odbior PR30 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
-    "F[89]": {
-      "address": "F[89]",
+    "F[84]": {
+      "address": "F[84]",
       "label": "TNauczPR31",
       "description": "Potwierdzono nauke/odbior PR31 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[85]": {
+      "address": "F[85]",
+      "label": "TNauczPR32",
+      "description": "Potwierdzono nauke/odbior PR32 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[86]": {
+      "address": "F[86]",
+      "label": "TNauczPR33",
+      "description": "Potwierdzono nauke/odbior PR33 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[87]": {
+      "address": "F[87]",
+      "label": "TNauczPR34",
+      "description": "Potwierdzono nauke/odbior PR34 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    "F[88]": {
+      "address": "F[88]",
+      "label": "TNauczPR35",
+      "description": "Potwierdzono nauke/odbior PR35 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     "F[8]": {
       "address": "F[8]",
       "label": "TAlarmOdebr",
       "description": "Odebrano rzeczywiste zatrzymanie zadania ruchowego przez reakcje alarmowa. ON: opisany warunek/zadanie; OFF: brak."
     },
-    "F[90]": {
-      "address": "F[90]",
-      "label": "TNauczPR32",
-      "description": "Potwierdzono nauke/odbior PR32 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    "LPOS": {
+      "address": "LPOS",
+      "label": "AktPozycja",
+      "description": "Aktualna pozycja kartezjanska. LPOS-LPOS daje zerowy offset."
     },
-    "F[91]": {
-      "address": "F[91]",
-      "label": "TNauczPR33",
-      "description": "Potwierdzono nauke/odbior PR33 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    "PR[100]": {
+      "address": "PR[100]",
+      "label": "TP100",
+      "description": "Nauczony cel 05 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
     },
-    "F[92]": {
-      "address": "F[92]",
-      "label": "TNauczPR34",
-      "description": "Potwierdzono nauke/odbior PR34 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    "PR[101]": {
+      "address": "PR[101]",
+      "label": "TP101",
+      "description": "Nauczony cel 06 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
     },
-    "F[93]": {
-      "address": "F[93]",
-      "label": "TNauczPR35",
-      "description": "Potwierdzono nauke/odbior PR35 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    "PR[102]": {
+      "address": "PR[102]",
+      "label": "TP102",
+      "description": "Nauczony cel 07 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
     },
-    "F[94]": {
-      "address": "F[94]",
-      "label": "TNauczPR36",
-      "description": "Potwierdzono nauke/odbior PR36 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    "PR[103]": {
+      "address": "PR[103]",
+      "label": "TP103",
+      "description": "Nauczony cel 08 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
     },
-    "F[95]": {
-      "address": "F[95]",
-      "label": "TNauczPR37",
-      "description": "Potwierdzono nauke/odbior PR37 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    "PR[104]": {
+      "address": "PR[104]",
+      "label": "TP104",
+      "description": "Nauczony cel 09 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
     },
-    "F[96]": {
-      "address": "F[96]",
-      "label": "TNauczPR38",
-      "description": "Potwierdzono nauke/odbior PR38 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    "PR[105]": {
+      "address": "PR[105]",
+      "label": "TP105",
+      "description": "Nauczony cel 10 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
     },
-    "F[97]": {
-      "address": "F[97]",
-      "label": "TNauczPR39",
-      "description": "Potwierdzono nauke/odbior PR39 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    "PR[106]": {
+      "address": "PR[106]",
+      "label": "TP106",
+      "description": "Nauczony cel 11 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
     },
-    "F[98]": {
-      "address": "F[98]",
-      "label": "TNauczPR40",
-      "description": "Potwierdzono nauke/odbior PR40 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    "PR[107]": {
+      "address": "PR[107]",
+      "label": "TP107",
+      "description": "Nauczony cel 12 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+    },
+    "PR[108]": {
+      "address": "PR[108]",
+      "label": "TP108",
+      "description": "Nauczony cel 13 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+    },
+    "PR[109]": {
+      "address": "PR[109]",
+      "label": "TP109",
+      "description": "Nauczony cel 14 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
     },
     "PR[10]": {
       "address": "PR[10]",
       "label": "TP10",
       "description": "Odlozenie pustej tacki. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+    },
+    "PR[110]": {
+      "address": "PR[110]",
+      "label": "TP110",
+      "description": "Nauczony cel 15 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+    },
+    "PR[111]": {
+      "address": "PR[111]",
+      "label": "TP111",
+      "description": "Nauczony cel 16 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+    },
+    "PR[112]": {
+      "address": "PR[112]",
+      "label": "TP112",
+      "description": "Nauczony cel 17 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+    },
+    "PR[113]": {
+      "address": "PR[113]",
+      "label": "TP113",
+      "description": "Nauczony cel 18 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+    },
+    "PR[114]": {
+      "address": "PR[114]",
+      "label": "TP114",
+      "description": "Nauczony cel 19 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+    },
+    "PR[115]": {
+      "address": "PR[115]",
+      "label": "TP115",
+      "description": "Nauczony cel 20 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
     },
     "PR[11]": {
       "address": "PR[11]",
@@ -1886,36 +2066,6 @@
       "label": "TP17",
       "description": "Wyjazd poza forme i przestrzen IMM. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
     },
-    "PR[18]": {
-      "address": "PR[18]",
-      "label": "TP18",
-      "description": "Baza grupy 1 w sekcji P1 na pierwszej warstwie. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
-    },
-    "PR[19]": {
-      "address": "PR[19]",
-      "label": "TP19",
-      "description": "Baza grupy 2 w sekcji P1 na pierwszej warstwie. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
-    },
-    "PR[1]": {
-      "address": "PR[1]",
-      "label": "HOME",
-      "description": "Wspolny HOME, zgodny z odebrana Reference Position. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
-    },
-    "PR[20]": {
-      "address": "PR[20]",
-      "label": "TP20",
-      "description": "Baza grupy 3 w sekcji P1 na pierwszej warstwie. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
-    },
-    "PR[21]": {
-      "address": "PR[21]",
-      "label": "TP21",
-      "description": "Baza grupy 4 w sekcji P1 na pierwszej warstwie. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
-    },
-    "PR[22]": {
-      "address": "PR[22]",
-      "label": "TP22",
-      "description": "Baza grupy 5 w sekcji P1 na pierwszej warstwie. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
-    },
     "PR[23]": {
       "address": "PR[23]",
       "label": "TP23",
@@ -1941,15 +2091,10 @@
       "label": "TP27",
       "description": "Baza grupy 4 dla probek i odrzutow, z osobnym rozliczeniem. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
     },
-    "PR[28]": {
-      "address": "PR[28]",
-      "label": "TP28",
-      "description": "Baza grupy 5 dla probek i odrzutow, z osobnym rozliczeniem. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
-    },
     "PR[29]": {
       "address": "PR[29]",
       "label": "TP29",
-      "description": "Obliczany wektor X/Y/Z; nie punkt do nauki."
+      "description": "Obliczany punkt wycofania pionowego nad gniazdem pary."
     },
     "PR[2]": {
       "address": "PR[2]",
@@ -1960,6 +2105,11 @@
       "address": "PR[30]",
       "label": "TP30",
       "description": "Obliczana pozycja szukania; nie punkt do nauki."
+    },
+    "PR[31]": {
+      "address": "PR[31]",
+      "label": "TP31",
+      "description": "Kopia biezacego nauczonego celu odkladania pary."
     },
     "PR[32]": {
       "address": "PR[32]",
@@ -2221,10 +2371,35 @@
       "label": "TP8",
       "description": "Wjazd do windy ponad maksymalnym zatwierdzonym ladunkiem. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
     },
+    "PR[96]": {
+      "address": "PR[96]",
+      "label": "TP96",
+      "description": "Nauczony cel 01 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+    },
+    "PR[97]": {
+      "address": "PR[97]",
+      "label": "TP97",
+      "description": "Nauczony cel 02 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+    },
+    "PR[98]": {
+      "address": "PR[98]",
+      "label": "TP98",
+      "description": "Nauczony cel 03 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+    },
+    "PR[99]": {
+      "address": "PR[99]",
+      "label": "TP99",
+      "description": "Nauczony cel 04 tabeli 20 par na tacke, z orientacja chwytaka. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+    },
     "PR[9]": {
       "address": "PR[9]",
       "label": "TP9",
       "description": "Podejscie nad miejsce pustej tacki. Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi."
+    },
+    "P[1]": {
+      "address": "P[1]",
+      "label": "HOME",
+      "description": "Punkt lokalny MAIN; pozycja osiowa nauczona i uzgodniona z natywna Reference Position."
     },
     "R[100]": {
       "address": "R[100]",
@@ -2268,8 +2443,8 @@
     },
     "R[11]": {
       "address": "R[11]",
-      "label": "TSSiatkaX",
-      "description": "Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Liczba pozycji osi X; dodatnia liczba calkowita. P2/P3: obie osie 0 wylaczaja sekcje."
+      "label": "TSMapaCylPar",
+      "description": "Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Cztery cyfry 2..5 w kolejnosci par 1..4 wskazuja niezalezne silowniki V502..V505."
     },
     "R[126]": {
       "address": "R[126]",
@@ -2283,18 +2458,13 @@
     },
     "R[12]": {
       "address": "R[12]",
-      "label": "TSSiatkaY",
-      "description": "Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Liczba pozycji osi Y; dodatnia liczba calkowita. P2/P3: obie osie 0 wylaczaja sekcje."
+      "label": "TSWzlotDet_mm",
+      "description": "Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Dodatnie podejscie i podniesienie nad baza grupy [mm Z UFRAME]."
     },
     "R[138]": {
       "address": "R[138]",
       "label": "SVCczasMax_t",
       "description": "Limit nieaktualnego serwisu lub BG [ticki]."
-    },
-    "R[13]": {
-      "address": "R[13]",
-      "label": "TSSkokX_mm",
-      "description": "Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Skok pozycji po X UFRAME [mm]; moze byc ujemny."
     },
     "R[142]": {
       "address": "R[142]",
@@ -2325,11 +2495,6 @@
       "address": "R[149]",
       "label": "OdlTackStan",
       "description": "Kanal: odlozenie pustej tacki. Stan wymiany: 0 bezczynna; 10 REQ=1 czeka ACK=1; 20 REQ=0 czeka ACK=0."
-    },
-    "R[14]": {
-      "address": "R[14]",
-      "label": "TSSkokY_mm",
-      "description": "Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Skok rzedow po Y UFRAME [mm]; moze byc ujemny."
     },
     "R[150]": {
       "address": "R[150]",
@@ -3248,28 +3413,18 @@
     },
     "R[37]": {
       "address": "R[37]",
-      "label": "TASiatkaX",
-      "description": "Aktywna kopia po APPLY; nie edytowac podczas produkcji. Liczba pozycji osi X; dodatnia liczba calkowita. P2/P3: obie osie 0 wylaczaja sekcje."
+      "label": "TAMapaCylPar",
+      "description": "Aktywna kopia po APPLY; nie edytowac podczas produkcji. Cztery cyfry 2..5 w kolejnosci par 1..4 wskazuja niezalezne silowniki V502..V505."
     },
     "R[38]": {
       "address": "R[38]",
-      "label": "TASiatkaY",
-      "description": "Aktywna kopia po APPLY; nie edytowac podczas produkcji. Liczba pozycji osi Y; dodatnia liczba calkowita. P2/P3: obie osie 0 wylaczaja sekcje."
-    },
-    "R[39]": {
-      "address": "R[39]",
-      "label": "TASkokX_mm",
-      "description": "Aktywna kopia po APPLY; nie edytowac podczas produkcji. Skok pozycji po X UFRAME [mm]; moze byc ujemny."
+      "label": "TAWzlotDet_mm",
+      "description": "Aktywna kopia po APPLY; nie edytowac podczas produkcji. Dodatnie podejscie i podniesienie nad baza grupy [mm Z UFRAME]."
     },
     "R[3]": {
       "address": "R[3]",
       "label": "TSMaskG3",
       "description": "Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Maska grupy 3: bit 0..4 = obwod prozni 1..5."
-    },
-    "R[40]": {
-      "address": "R[40]",
-      "label": "TASkokY_mm",
-      "description": "Aktywna kopia po APPLY; nie edytowac podczas produkcji. Skok rzedow po Y UFRAME [mm]; moze byc ujemny."
     },
     "R[41]": {
       "address": "R[41]",
@@ -3475,6 +3630,21 @@
       "address": "R[9]",
       "label": "TSSztG4",
       "description": "Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Liczba detali grupy 4 [szt.], niezalezna od ssawek i obwodow."
+    },
+    "UALM": {
+      "address": "UALM",
+      "label": "AlarmProcesu",
+      "description": "Alarm procesu UALM[1]. Reakcja zatrzymania wymaga odbioru."
+    },
+    "UFRAME_NUM": {
+      "address": "UFRAME_NUM",
+      "label": "AktywneUF",
+      "description": "Aktywny numer zatwierdzonego ukladu wspolrzednych."
+    },
+    "UTOOL_NUM": {
+      "address": "UTOOL_NUM",
+      "label": "AktywneUT",
+      "description": "Aktywny numer zatwierdzonego narzedzia."
     }
   },
   "programs": {
@@ -3500,6 +3670,32 @@
     "BG_PLC": "Watchdog i heartbeat PLC",
     "BG_STATUS": "Native i wybor main",
     "BG_GUARD": "Blokady i alarm procesu",
-    "BG_BIND": "Komplet zrodel native"
+    "BG_BIND": "Komplet zrodel native",
+    "TR_INIT": "Inicjalizacja prywatnego kontekstu",
+    "TR_APPLY": "Walidacja i zastosowanie nastaw",
+    "TR_EXIT": "Zwolnienie wyboru programu",
+    "TR_CHECK": "Pozwolenia i przygotowanie nastepnego kroku",
+    "TR_READY": "Gotowosc i przypisanie partii",
+    "TR_PACK": "Przygotowanie pustego nosnika",
+    "TR_IMM": "Pobranie partii z formy",
+    "TR_DROP": "Odkladanie detali, probek i odrzutow",
+    "TR_FULL": "Rozliczenie nosnika i stosu",
+    "TR_STOP": "Postoj i uzgadnianie stanu",
+    "TR_REPORT": "Diagnostyka aktualnego kroku i timeout",
+    "TR_BADSTATE": "Nieznany krok technologii",
+    "TR_GUARD": "Sprawdzenie pozwolen przed ruchem HOME",
+    "BX_INIT": "Inicjalizacja prywatnego kontekstu",
+    "BX_APPLY": "Walidacja i zastosowanie nastaw",
+    "BX_EXIT": "Zwolnienie wyboru programu",
+    "BX_CHECK": "Pozwolenia i przygotowanie nastepnego kroku",
+    "BX_READY": "Gotowosc i przypisanie partii",
+    "BX_PACK": "Przygotowanie pustego nosnika",
+    "BX_IMM": "Pobranie partii z formy",
+    "BX_DROP": "Odkladanie detali, probek i odrzutow",
+    "BX_FULL": "Rozliczenie nosnika i stosu",
+    "BX_STOP": "Postoj i uzgadnianie stanu",
+    "BX_REPORT": "Diagnostyka aktualnego kroku i timeout",
+    "BX_BADSTATE": "Nieznany krok technologii",
+    "BX_GUARD": "Sprawdzenie pozwolen przed ruchem HOME"
   }
 }

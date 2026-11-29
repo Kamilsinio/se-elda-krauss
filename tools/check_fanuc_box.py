@@ -224,20 +224,20 @@ class BoxChecks(unittest.TestCase):
         self.assertEqual(c.v.read(COMMON['owner']),2)
         self.assertEqual(c.output('r2p.production.program'),2)
 
-    def test_technology_is_only_in_two_main_and_commands_remain_gated(self):
+    def test_production_entry_points_and_commands_remain_gated(self):
         for folder,name in [('TRAY','MAIN_TRAY'),('BOX','MAIN_BOX')]:
             paths=list((ROOT/'ROBOT'/folder).glob('*.LS'))
-            self.assertEqual([p.stem for p in paths],[name])
-            text=paths[0].read_text(encoding='ascii')
-            self.assertNotRegex(text,r'CALL (?:RT|RX|RF|RG|RE|RM|XM)_')
-            self.assertRegex(text,r'\b[JL] PR\[')
-        self.assertFalse(list((ROOT/'ROBOT/COMMON').glob('*.LS')))
+            self.assertEqual([p.stem for p in paths if p.stem.startswith('MAIN_')],[name])
+            self.assertGreater(len(paths),1)
+            text=(ROOT/'ROBOT'/folder/(name+'.LS')).read_text(encoding='ascii')
+            self.assertRegex(text,r'\bJ P\[1')
         all_alloc=COM['allocations']+RES['allocations']+BOX['allocations']+COMMON['allocations']
         declared={(v['bank'],v['number']) for v in all_alloc}
         self.assertEqual(len(declared),len(all_alloc))
         self.assertLessEqual(max(n for b,n in declared if b=='R'),360)
         self.assertEqual(COMMON['required_numeric_capacity'],400)
-        self.assertEqual(set(RES['taught']) & set(BOX['taught']),{'1'})
+        self.assertFalse(set(RES['taught']) & set(BOX['taught']))
+        self.assertNotEqual(RES['local_points']['1']['approval'],BOX['local_points']['1']['approval'])
         c=BoxCell();c.start();c.begin(1);c.until(lambda:c.get(c.p,'state')==440)
         c.set(c.c,'appArm',False);before=c.get(c.app,'r2p.production.loadMask');c.scan()
         self.assertEqual(c.get(c.p,'state'),900)

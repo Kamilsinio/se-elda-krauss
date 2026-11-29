@@ -1,9 +1,15 @@
-"""Render named operands and Polish comments from one semantic catalogue."""
+"""Render short operand labels and export the full semantic catalogue."""
 from __future__ import annotations
-import csv,io,json,re,textwrap,unicodedata,os
+import csv,io,json,re,unicodedata,os
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-REF=re.compile(r'\b(?:PR|R|F|DI|DO|GI|GO|UO|SI|SO)\[\d+(?:,\d+)?\]|\$[A-Za-z_][A-Za-z0-9_.$\[\]]*')
+REF=re.compile(r'\b(?:PR|P|AR|R|F|DI|DO|GI|GO|UO|SI|SO)\[\d+(?:,\d+)?\]|\$[A-Za-z_][A-Za-z0-9_.$\[\]]*')
+BUILTINS={
+    'LPOS': ('AktPozycja', 'Aktualna pozycja kartezjańska. LPOS-LPOS daje zerowy offset.'),
+    'UTOOL_NUM': ('AktywneUT', 'Aktywny numer zatwierdzonego narzędzia.'),
+    'UFRAME_NUM': ('AktywneUF', 'Aktywny numer zatwierdzonego układu współrzędnych.'),
+    'UALM': ('AlarmProcesu', 'Alarm procesu UALM[1]. Reakcja zatrzymania wymaga odbioru.'),
+}
 def plain(s):return unicodedata.normalize('NFKD',s.replace('ł','l').replace('Ł','L')).encode('ascii','ignore').decode()
 def catalogue():
     result={}
@@ -39,6 +45,8 @@ POINTS={
 'IMM_EXIT':'Wyjazd poza forme i przestrzen IMM.','PRODUCT_APPROACH':'Podejscie nad produkty ponad calym zatwierdzonym ladunkiem.',
 'OFFSET_WORK':'Obliczany wektor X/Y/Z; nie punkt do nauki.','SEARCH_WORK':'Obliczana pozycja szukania; nie punkt do nauki.',
 'POSE_WORK':'Obliczana pozycja podejscia/odlozenia/podniesienia; nie punkt do nauki.',
+'PAIR_APPROACH_WORK':'Obliczany punkt wycofania pionowego nad gniazdem pary.',
+'PAIR_DROP_WORK':'Kopia biezacego nauczonego celu odkladania pary.',
 'SAMPLE_ENTRY':'Wjazd do probek/odrzutow.','SAMPLE_EXIT':'Wyjazd z probek/odrzutow.',
 'HOME_ENTRY':'Odebrana droga dojscia do HOME.','TRAY_LIFT':'Podniesienie po odlozeniu tacki.',
 'SPACER_APPROACH_FIRST_LAYER':'Pomocnicza baza podejscia przekladki na pierwszej warstwie.',
@@ -67,6 +75,8 @@ def point_meaning(name):
     if m:return 'Baza grupy '+m[2]+' w sekcji P'+(m[1] or '1')+' na pierwszej warstwie.'
     m=re.fullmatch(r'SAMPLE_GROUP_(\d)',name)
     if m:return 'Baza grupy '+m[1]+' dla probek i odrzutow, z osobnym rozliczeniem.'
+    m=re.fullmatch(r'TRAY_PAIR_(\d{2})',name)
+    if m:return 'Nauczony cel '+m[1]+' tabeli 20 par na tacke, z orientacja chwytaka.'
     raise AssertionError('Missing point meaning: '+name)
 def dictionary(manifests,com,mapping):
     data=catalogue();words=dict(WORDS)
@@ -136,8 +146,11 @@ def dictionary(manifests,com,mapping):
             elif parts[0]=='control':
                 alias,desc=data['flag',parts[1]];add(ref,prefix+alias,desc+' ON: opisany warunek/zadanie; OFF: brak.')
             elif parts[0]=='taught':
-                n=int(parts[1][2:]);n=n+39 if mode=='BOX' and 2<=n<=40 else n
-                add(ref,prefix+'NauczPR'+str(n),f'Potwierdzono nauke/odbior PR{n} dla {mode}. ON zatwierdzony; OFF ruch zablokowany.')
+                if parts[1]=='HOME':
+                    add(ref,prefix+'NauczP1',f'Potwierdzono nauke/odbior lokalnego P[1:HOME] w MAIN_{mode}. ON zatwierdzony; OFF ruch zablokowany.')
+                else:
+                    n=int(parts[1][2:]);n=n+39 if mode=='BOX' and 2<=n<=40 else n
+                    add(ref,prefix+'NauczPR'+str(n),f'Potwierdzono nauke/odbior PR{n} dla {mode}. ON zatwierdzony; OFF ruch zablokowany.')
             elif parts[0]=='native':
                 if parts[1] in ('box','tray'):
                     task=parts[1].upper();field=parts[2]
@@ -153,13 +166,26 @@ def dictionary(manifests,com,mapping):
         for key,point in m.get('points',{}).items():
             n=int(key);short='HOME' if n==1 else prefix+'P'+str(n)
             desc=point_meaning(point)
-            if point not in ('OFFSET_WORK','SEARCH_WORK','POSE_WORK','RESERVE'):desc+=' Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.'
+            if point not in ('OFFSET_WORK','SEARCH_WORK','POSE_WORK','PAIR_APPROACH_WORK','PAIR_DROP_WORK','RESERVE'):desc+=' Wspolrzedne do nauki/odbioru; zgodne UF/UT i konfiguracja osi.'
             add(f'PR[{n}]',short,desc)
+        if m.get('local_points'):
+            add('P[1]','HOME','Punkt lokalny MAIN; pozycja osiowa nauczona i uzgodniona z natywna Reference Position.')
+        if m.get('space_entry_di') is not None:
+            add(f'DI[{m["space_entry_di"]}]','WejscieFormy','Dedykowane standardowe wejscie z PLC dla zgody na wjazd po potwierdzeniu otwarcia i zdjeciu zezwolenia zamkniecia.')
+    if manifests:
+        add('AR[1]','TrybWywolania','Id trybu przekazany przez MAIN przy CALL etapu; 1 BOX, 2 TRAY. Wybranie samego etapu nie uruchamia procesu.')
     add('$FAST_CLOCK','ZegarSys','Odczyt zegara systemowego FANUC [surowe ticki]; czestotliwosc i zawijanie do odbioru V9.40.')
+    for key,(label,meaning) in BUILTINS.items():
+        add(key,label,meaning)
     return records
 def describe_artifacts(art,manifests,com,mapping,export_folder):
     records=dictionary(manifests,com,mapping);used=set();result={}
-    from fanuc_main import names
+    from fanuc_main import names, STAGE_PREFIX, STAGES
+    programs=dict(PROGRAMS);attributes=dict(ATTRIBUTES)
+    if manifests:
+        for prefix in STAGE_PREFIX.values():
+            for stage,(description,attribute) in STAGES.items():
+                name=f'{prefix}_{stage}';programs[name]=description;attributes[name]=attribute
     for path,text in art.items():
         if path.suffix!='.LS':
             if path.name=='resources.json':
@@ -170,49 +196,32 @@ def describe_artifacts(art,manifests,com,mapping,export_folder):
                 obj['descriptions_file']=os.path.relpath(export_folder/'descriptions.csv',path.parent).replace('\\','/')
                 text=json.dumps(obj,ensure_ascii=False,indent=2)+'\n'
             result[path]=text;continue
-        text=names(text);name=re.search(r'/PROG (\w+)',text)[1];assert name in PROGRAMS,name
+        text=names(text);name=re.search(r'/PROG (\w+)',text)[1];assert name in programs,name
         seq=[z[1] for row in text.splitlines() if (z:=re.fullmatch(r'\s*\d+:\s*(.*?)\s*;',row))]
-        out=['! '+PROGRAMS[name],'! Robot zada - PLC wykonuje Festo i EUROMAP'];seen=set()
-        if name.startswith('MAIN_'):out+=['! Komendy operatora: INIT APPLY NEW RECOVERY EXIT',
-            '! Nastawy S edytowane; A aktywne po APPLY','! Caly proces, ruchy i rozliczenia sa ponizej']
-        elif name=='PLC_INIT':out+=['! Tylko pusty postoj; zatrzymac SVC i BG']
+        out=[]
         for stmt in seq:
-            if stmt.startswith('!'):out.append(stmt);continue
-            for ref in dict.fromkeys(REF.findall(stmt)):
-                base=re.sub(r',\d+\]',']',ref);assert base in records,(path.name,ref)
-                used.add(base)
-                if ref not in seen:
-                    desc=records[base]['description']
-                    if ',' in ref:desc='Skladowa '+{'1':'X','2':'Y','3':'Z','4':'W','5':'P','6':'R'}[re.search(r',(\d+)',ref)[1]]+' punktu. '+desc
-                    out+=['! '+part for part in textwrap.wrap(ref+' - '+desc,width=76,break_long_words=False,break_on_hyphens=False)]
-                    seen.add(ref)
-            for key,desc in [('LPOS','Aktualna pozycja; LPOS-LPOS daje zerowy offset.'),
-                ('UTOOL_NUM','Aktywny numer zatwierdzonego narzedzia.'),
-                ('UFRAME_NUM','Aktywny numer zatwierdzonego ukladu wspolrzednych.'),
-                ('UALM','Alarm procesu UALM[1]; reakcja zatrzymania wymaga odbioru.')]:
-                if key in stmt and key not in seen:out.append('! '+key+' - '+desc);seen.add(key)
-            def annotate(z,size=14):
+            if stmt.startswith('!'):
+                assert len(stmt)<=32,(name,stmt)
+                out.append(stmt)
+                continue
+            for key in BUILTINS:
+                if re.search(r'\b'+key+r'\b',stmt):used.add(key)
+            def annotate(z):
                 ref=z[0]
-                if ref.startswith('$') or ',' in ref:return ref
-                return ref[:-1]+':'+records[ref]['label'][:size]+']'
+                base=re.sub(r',\d+\]',']',ref)
+                assert base in records,(path.name,ref)
+                used.add(base)
+                if ref.startswith(('$','AR[')) or ',' in ref:return ref
+                return ref[:-1]+':'+records[ref]['label']+']'
             rendered=REF.sub(annotate,stmt)
             assert len(rendered)<=254,(name,stmt)
             out.append(rendered)
         attrs=text.split('/MN')[0]
-        attrs=re.sub(r'COMMENT = "[^"]*";','COMMENT = "'+ATTRIBUTES[name]+'";',attrs)
-        # HandlingTool 8.30, section 8.19.6: standard remarks are 1..32 chars.
-        # Keep ! plus a blank within the same conservative 32-character budget.
-        short=[]
-        for line in out:
-            if line.startswith('!'):
-                short.extend('! '+part for part in textwrap.wrap(line[1:].strip().replace(';',','),width=30,break_long_words=True,break_on_hyphens=False))
-            else:short.append(line)
-        out=short
-        assert len(ATTRIBUTES[name])<=16,name
-        assert all(len(v)<=32 for v in out if v.startswith('!')),name
-        result[path.with_name(name+'.LS')]=attrs+'/MN\n'+'\n'.join(f'{i:4}:  {v} ;' for i,v in enumerate([v.replace(';',',') if v.startswith('!') else v for v in out],1))+'\n/POS\n/END\n'
+        attrs=re.sub(r'COMMENT = "[^"]*";','COMMENT = "'+attributes[name]+'";',attrs)
+        assert len(attributes[name])<=16,name
+        result[path.with_name(name+'.LS')]=attrs+'/MN\n'+'\n'.join(f'{i:4}:  {v} ;' for i,v in enumerate(out,1))+'\n/POS'+text.split('/POS',1)[1]
     registry={r:records[r] for r in sorted(used)}
-    result[export_folder/'descriptions.json']=json.dumps(dict(language='pl-ASCII-LS',resources=registry,programs=PROGRAMS),ensure_ascii=False,indent=2)+'\n'
+    result[export_folder/'descriptions.json']=json.dumps(dict(language='pl-ASCII-LS',resources=registry,programs=programs),ensure_ascii=False,indent=2)+'\n'
     stream=io.StringIO(newline='');w=csv.DictWriter(stream,fieldnames=['address','label','description'],lineterminator='\n');w.writeheader()
     for ref,item in registry.items():w.writerow(item)
     result[export_folder/'descriptions.csv']=stream.getvalue()

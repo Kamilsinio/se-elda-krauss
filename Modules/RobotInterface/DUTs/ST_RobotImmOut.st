@@ -2,6 +2,8 @@
 TYPE ST_RobotImmOut :
 STRUCT
 mouldClose : BOOL;
+    mouldAreaFree : BOOL; // KF201, procesowe potwierdzenie wolnej strefy.
+    mouldEntryPermit : BOOL; // Standardowe wejscie FANUC Space Function poza obrazem v2.
     mouldFullOpen : BOOL;
     ejectorBack : BOOL;
     ejectorForward : BOOL;

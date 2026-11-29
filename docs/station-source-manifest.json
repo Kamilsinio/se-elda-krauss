@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-24",
-  "verification": "B205 and KF601 mapping, independent service jog, and the release suite passed offline.",
+  "date": "2026-11-29",
+  "verification": "FANUC native-loader syntax corrections in BG and BOX, compact LS, TRAY placement and PLC Space Function. See station-verification.md.",
   "hashNormalization": "UTF-8 source with LF line endings",
   "contextSchema": 4,
   "hmiVersion": 4,
@@ -28,7 +28,7 @@
     },
     {
       "path": "GVLs/GVL_Robot.st",
-      "sha256": "c93f226d484a49d85aa6e7d80e6db08ad238137a77bb44becf8f08d268cc4283"
+      "sha256": "02d904ce400ae9e52f6a483d5fb3512a6b7148c862bc1e9bd12bfc532877bb7e"
     },
     {
       "path": "GVLs/GVL_RobotRetain.st",
@@ -36,15 +36,15 @@
     },
     {
       "path": "GVLs/GVL_Station.st",
-      "sha256": "b8f0a26355d83e3d73e2b844d78a9e5bc087483cc92731683f670b06166963ac"
+      "sha256": "397f5ddae66108c55f7aebf370f3f4ebb3be3d4bd1a08bb46b592025de873209"
     },
     {
       "path": "GVLs/ST_GVL_IO_DI_RAW.st",
-      "sha256": "5a53ee5791a2a576e5e560f4a7a88a606c3019596eec6f383ff396b921638c2d"
+      "sha256": "a90a8e27067f6e4985da18bd0219a127ccef22747e64115c6bc07352bf951126"
     },
     {
       "path": "GVLs/ST_GVL_IO_DO_RAW.st",
-      "sha256": "9005bc9cfd58ae0d045ddbf8d54cbfdfe498cef0dd7a792675130689e3ac0a15"
+      "sha256": "947ccaa900d07ce5dc371e98ddc0efa63c48e003ba3986c1816f1709fe2a321c"
     },
     {
       "path": "Modules/AlarmManager/DUTs/ST_StationAlarmCfg.st",
@@ -260,11 +260,11 @@
     },
     {
       "path": "Modules/ImmInterface/FB_ImmInterface.st",
-      "sha256": "de8da2d60aff95ed3445f73414277b5103c048c851acfda081c124797a2ad89d"
+      "sha256": "df9257fa1fca429dcadcf251b867bfe9f1b70dd8ebecc930a7fb0975e601d526"
     },
     {
       "path": "Modules/OrderManager/FB_OrderManager.st",
-      "sha256": "192997821eb52111bf9294209de0c32c95d95052dfaae95acdabea67d5b1e21d"
+      "sha256": "34a955a56b40f1a246ff1b19a00d6fd02f7c15cca166e8c80dd3691dae582624"
     },
     {
       "path": "Modules/PRG_IO_Read.st",
@@ -272,11 +272,11 @@
     },
     {
       "path": "Modules/PRG_IO_Write.st",
-      "sha256": "2dfb92d0c05c7bd97b0ed6b6c4c0f8a7275e8c3aea31019fda7026199bd6155c"
+      "sha256": "c5ec1136c5e49186ec598576f4312e32ffaf3b5ade40f7ade81595f0e6828d4e"
     },
     {
       "path": "Modules/PRG_Main.st",
-      "sha256": "4872a6fc8860027af63c175b43fc8126d87058af5a03bf13d2ee67506a40823d"
+      "sha256": "94cff37a66a4ddc9c5d6eb8d1cd648a769cf5860e8e3445151ca31e9f56c571c"
     },
     {
       "path": "Modules/RobotAreas/FB_RobotAreas.st",
@@ -288,11 +288,11 @@
     },
     {
       "path": "Modules/RobotController/FB_RobotController.st",
-      "sha256": "9042508f577c0f1129c412bdd78f9fd4e50b82b702f2dd1728867e5b741b5b5b"
+      "sha256": "42f7052f856b8834235594719448bb690f3624dba0c54422b5d559fecec36a98"
     },
     {
       "path": "Modules/RobotCycleLedger/FB_RobotCycleLedger.st",
-      "sha256": "b8ddbd56d598ee2365e6658274dba498f1913d6327e256467c080055cfab4a14"
+      "sha256": "fdf5608958f85df513b77487deb1c4ccbed9ee3ea14acd8ae065585520ab65a5"
     },
     {
       "path": "Modules/RobotEvents/FB_RobotEvents.st",
@@ -400,11 +400,11 @@
     },
     {
       "path": "Modules/RobotInterface/DUTs/ST_RobotImmIn.st",
-      "sha256": "356558b825078be1b6a1c2f9a554b248679293d11519f301a8566f66a592000f"
+      "sha256": "0d80505625290d33b4679ed61aaa6326d882acdfb18465f9b1d7f4c140b2dd9a"
     },
     {
       "path": "Modules/RobotInterface/DUTs/ST_RobotImmOut.st",
-      "sha256": "9ab86f33a77ad308074e6e8d150ae30ee9b0f5561a3a63ea47ec46d42cf4840d"
+      "sha256": "050bead545502f4448f72dc891c5841cb5ad5669cbb312af3e7444c50b433ff0"
     },
     {
       "path": "Modules/RobotInterface/DUTs/ST_RobotLinkCfg.st",
@@ -528,7 +528,7 @@
     },
     {
       "path": "Modules/StationController/FB_StationController.st",
-      "sha256": "126504c1361209aa5590c72d33fa287431ad0302f640727b63fcf854178884db"
+      "sha256": "63882acc521d544fcac7b65f7dc8825d6ad98fdd9bdccdf14f8dd045fb65e25e"
     },
     {
       "path": "Modules/StationDrain/DUTs/E_StationDrainState.st",
@@ -892,99 +892,151 @@
     },
     {
       "path": "ROBOT/BG/BG_BIND.LS",
-      "sha256": "be8c52e4e0baf2582faa5737a0e6259911cf700aebb75f14cb170d090242a483"
+      "sha256": "23fa5c39b40859829f7802aea15857d5062d886f78c26c48e48eda46c5de14ec"
     },
     {
       "path": "ROBOT/BG/BG_GUARD.LS",
-      "sha256": "73a05db1fa3dc562de82d460c59b5a4a0e1e3c92cad6736605d7796be19a8582"
+      "sha256": "84f639cbcbe40d96e8e3ede5931574723d664578ab53269fa7cb37a0f6cc9ed8"
     },
     {
       "path": "ROBOT/BG/BG_STATUS.LS",
-      "sha256": "9e734d49c256f2061e374ea22e43c98825a1e2cf477ae08880a5bf77e6fd5773"
+      "sha256": "28465082876b1bf9c745946a8a7dd834b399bf3546d99153ae02e8a69ae06315"
     },
     {
       "path": "ROBOT/BG/bindings.json",
-      "sha256": "308e924fc3e39684272a36b9303180ee60b36b57dcca26a212c2fdd8f21283d3"
+      "sha256": "2b5fd0fea3dc36243ac2fb1553f2724570cbf8e393c14a5c6a9e72ee333975b7"
+    },
+    {
+      "path": "ROBOT/BOX/BX_APPLY.LS",
+      "sha256": "d738ee9510a2f1a763ef6d55c5456f719adfaee61c5d1860f12ca107f2468a21"
+    },
+    {
+      "path": "ROBOT/BOX/BX_BADSTATE.LS",
+      "sha256": "2e1bae7662c2bd8d92a5e655a2c0558f4b8e1f03c091f41249ba02c95e36bb22"
+    },
+    {
+      "path": "ROBOT/BOX/BX_CHECK.LS",
+      "sha256": "dea29ee0aa35724119b56132f848fef127aa448663ef7b151a0db37805690d9c"
+    },
+    {
+      "path": "ROBOT/BOX/BX_DROP.LS",
+      "sha256": "f83a3f6e59ca3f22511f9b86eec6230d96dfda93dbdde35e7cc200de77e8c2ef"
+    },
+    {
+      "path": "ROBOT/BOX/BX_EXIT.LS",
+      "sha256": "cebb8a0e0d9c661dbf5be3cc37cb4055fc0d8d9c5c278680994e8e21936628aa"
+    },
+    {
+      "path": "ROBOT/BOX/BX_FULL.LS",
+      "sha256": "6b32aea733e6dc9d617acdc6243e07845c3b4922659e9d4611131c3e250f95ce"
+    },
+    {
+      "path": "ROBOT/BOX/BX_GUARD.LS",
+      "sha256": "dfa972efa29220cb16331fb9b3dee586934938b6470a4eae29b325ff131b78f7"
+    },
+    {
+      "path": "ROBOT/BOX/BX_IMM.LS",
+      "sha256": "b10b1800d64f45cda783363a59f37e5a56d30eae95875d71bc11d1b2f35e3431"
+    },
+    {
+      "path": "ROBOT/BOX/BX_INIT.LS",
+      "sha256": "259832b419ff2834b2c28278835980e9bc04d946a4da30f1bc575ada6a73824e"
+    },
+    {
+      "path": "ROBOT/BOX/BX_PACK.LS",
+      "sha256": "c7ef4e9e2918d4642a6aa6a34a5a047e8404812d932a79fc9e8a8819c10233ee"
+    },
+    {
+      "path": "ROBOT/BOX/BX_READY.LS",
+      "sha256": "4e73d1d995e90c8322b19a261a97b154ef09808743c023924508788dbd7207f6"
+    },
+    {
+      "path": "ROBOT/BOX/BX_REPORT.LS",
+      "sha256": "b6e4e7d23c537581e84ca5f919ebbf1ab8d6ce83fa5f2aa6edad5c446ee8c865"
+    },
+    {
+      "path": "ROBOT/BOX/BX_STOP.LS",
+      "sha256": "ad511188f9040e4599d651688e03fa255043901909e3a8a5cafe3f27489fbcbf"
     },
     {
       "path": "ROBOT/BOX/MAIN_BOX.LS",
-      "sha256": "14442f47979ba0b9310570cbf81cdd9ad0c6fc046e609d8dfdbd25c139918c86"
+      "sha256": "8dc5845da60c33a6879cfd6bbf11d9db4fb493bb2a01c92429849b4f8633a3d0"
     },
     {
       "path": "ROBOT/BOX/points.csv",
-      "sha256": "7ae18c647dabe6d80dc31ed9230588e52087d9e96165223ce0885816362d1efc"
+      "sha256": "4b6ef96279ad2e3c0833404aca241a79788cba618d506da221b419441422dfed"
     },
     {
       "path": "ROBOT/BOX/resources.json",
-      "sha256": "19b03c05801f316575b6806e32e1ee03d8eb5dad85428e39065fa9ce170f1d85"
+      "sha256": "c4fe93c41f7fbb8bcfe147db45e063637efd94af5a603d40a1d1b0283631ac4e"
     },
     {
       "path": "ROBOT/COMM/BG_PLC.LS",
-      "sha256": "5172d70872c7c1381a686855f34df76aafa2107700ab7e96480f4f926de4587e"
+      "sha256": "cd9f88ba1f22e9784b20fd8c5cd6bd5c3924dd7d3347527dc56f26d6b06e2f95"
     },
     {
       "path": "ROBOT/COMM/PLC_AREA.LS",
-      "sha256": "28eafd1b4c1923bed3734a3ef0045338f8d7f86b9211749b07569fb4f63ae2e7"
+      "sha256": "03abbec4b36e9e532028524443bff5da9a230ffc9d5ef723808955b595170ab6"
     },
     {
       "path": "ROBOT/COMM/PLC_CMD.LS",
-      "sha256": "1f935f39452e5a48f6ef272640b5bf8eabc334716e30850252b407c7366c6ea9"
+      "sha256": "b72cfb086f34c16c0bf8e97ae249a34d754a95fd319816e5707501ff9d560557"
     },
     {
       "path": "ROBOT/COMM/PLC_CYL.LS",
-      "sha256": "317aaca80919a4f49b463f8d094ba60751c8835543fa3ab5a3cf712a99aef7b0"
+      "sha256": "2c07b3b0358c296bea9085902f8062e5173715922d284deb9dd33b578bba8b99"
     },
     {
       "path": "ROBOT/COMM/PLC_EVT.LS",
-      "sha256": "ab59339b382ee0270e0ed818d1a6eb5e13c828a58fc6e1b18f189649f7a0a339"
+      "sha256": "92927f52ec03ce4b1e299e01074f0ab552c609fe9b5edd971657368d33376fba"
     },
     {
       "path": "ROBOT/COMM/PLC_IMM.LS",
-      "sha256": "d546d56c319d44cc513dc3c7b58c987385cdcc17e2e5fad5c47caf61b1b3059a"
+      "sha256": "8700d21b1af4179d0c6a33b9d9d05ca46970c658dfd9df8e2d2087d21e1338c8"
     },
     {
       "path": "ROBOT/COMM/PLC_INIT.LS",
-      "sha256": "fdba9df3e23c5a24d96ec854dbfbded8a80e9c01cbff9a789a28536c575ed6c0"
+      "sha256": "f49d03ba9dfa4b5f88fbe753fac5ef64f103328fe6b359ee8e12ed479ce79752"
     },
     {
       "path": "ROBOT/COMM/PLC_LINK.LS",
-      "sha256": "c303f101d359a57a03f9c36fd836ede905471b4a4fcc37da0b7d6d60b00c1761"
+      "sha256": "437454ddcdb70bb4ff88116f566327caf03ade02eb3cc9602ed40ebf74617d26"
     },
     {
       "path": "ROBOT/COMM/PLC_LIVE.LS",
-      "sha256": "455ab7884b0000c10a11588e4a74b86d1a63909cbf27e848a8cff78a51d48eec"
+      "sha256": "04af463c24e68739d1ce8973aac5d577d8135c301c72da5d6afdc4a8920db080"
     },
     {
       "path": "ROBOT/COMM/PLC_LOST.LS",
-      "sha256": "4b21fbc2d1b54efc67990c3db2f658959abe850617b8a5e25c3bb231c06bd935"
+      "sha256": "24b75c835b4673d147fd2d1f64b47234617abecdcc2d02bcb91c32e7867cd6d8"
     },
     {
       "path": "ROBOT/COMM/PLC_REC.LS",
-      "sha256": "0c8a6b60963cf70194a97cd5545da1412d2130a69528b5b93a261449069503e6"
+      "sha256": "518e48fba4f887eb284f01f454f9b8e58ae2892f7943910008bdd807ba8cf263"
     },
     {
       "path": "ROBOT/COMM/PLC_RX.LS",
-      "sha256": "d238813c4f44d43f4a68ad86f83b49d9660b34fff4977d19ed9f60d7d8b46e8a"
+      "sha256": "8a01371796842b641464235b8a1860fe315f92483f9a9e5dff3d7b0a969173b1"
     },
     {
       "path": "ROBOT/COMM/PLC_SCAN.LS",
-      "sha256": "a58fbacc4c650398af8fad68757aaf9df28cac553f1a0d2d8cf211611ca252e2"
+      "sha256": "2aaf6a5ae7ba32d19f781742d36fdb85f996cb1b9cd4e8bc2b873be6b5b19d28"
     },
     {
       "path": "ROBOT/COMM/PLC_SMPL.LS",
-      "sha256": "a80c8c5ded29c7fe529596b45048165e9879d75fa885d4d75b0b0fbef168ef7b"
+      "sha256": "700dc639746cde6bf06b713d2b44d44fc98117a98e3be74498d2e63c27bf5907"
     },
     {
       "path": "ROBOT/COMM/PLC_SVC.LS",
-      "sha256": "41d50fc95a243e77931ba79e6e4ca516a0913d56af89e2915027151a92b6adb4"
+      "sha256": "51aea53757704a4c6040c07f11b43c39d49e01a9649ee050b5a42958e2cf16fd"
     },
     {
       "path": "ROBOT/COMM/PLC_TX.LS",
-      "sha256": "09640af3f0851c0a5e9b267f86a1a2423b8b746060a6f0f7ecec07e72ab74953"
+      "sha256": "3166e873249aa7f5d5da520c8aedced0512a17ac5f9e4f819c65a80f71022690"
     },
     {
       "path": "ROBOT/COMM/PLC_VAC.LS",
-      "sha256": "cae4eb70423fae5e6cf0f52cb634a417caac1af1964ad42c357f6c6e5a0896d2"
+      "sha256": "5a02a4f951e88de8baf61cf5a3b49795aea72461ab67cf710cb1d2e21e9ba9eb"
     },
     {
       "path": "ROBOT/COMM/descriptions.csv",
@@ -1007,88 +1059,100 @@
       "sha256": "c0cd09fbf757e64c1de32cb99cc5ce079efe0b42588c8391be7843eeed89a79e"
     },
     {
+      "path": "ROBOT/COMMON/README.md",
+      "sha256": "1134bb0ebe31dd44d1b093b46e24debf997168892b481c88b827e480316ea372"
+    },
+    {
+      "path": "ROBOT/COMMON/collections.json",
+      "sha256": "9d49c705eab9e0a6e4fe5fb698517b9664627410a4b36d86cc198477dadb7fb0"
+    },
+    {
       "path": "ROBOT/COMMON/descriptions.csv",
-      "sha256": "cd4ea4984e77f76f3241c3e23b8e50436fa769ae81c0ba800d5ee831a05d53f3"
+      "sha256": "c6fe5290ab8de2b57481b52c513fb7b5e2bfcf38a968baaf26b6c7abc9669534"
     },
     {
       "path": "ROBOT/COMMON/descriptions.json",
-      "sha256": "4601eb44c367c3b38e25d1cb4265f9e67f6edb33be171f4dc37ac03c38e558df"
+      "sha256": "a7ba8f8dc998d8d206de6d5f8cbf10cd8b2baeaa33ad37b1e8766e6dfd4349b8"
     },
     {
       "path": "ROBOT/COMMON/resources.json",
-      "sha256": "308df5b22b5bbaddde38ccd2ca9664458d39502c22fa8459543e3c2af4ccde51"
+      "sha256": "ebecb7f554bb8f4e8605f619bbf8fcb3b1f2bfb3098f41a6b333eba0e73f811d"
+    },
+    {
+      "path": "ROBOT/README.md",
+      "sha256": "0b9b2d4a91dbfc45ca1589bda005a29f97c1a7e62c489fe40e08165061525a5e"
     },
     {
       "path": "ROBOT/TEST/COMM/BG_PLC.LS",
-      "sha256": "8c1ba0459aacfd34a2f38c42f904c2cb666e3e854477f4fac282a6ae12c31f3b"
+      "sha256": "0987bd7184a9b016c5b748c0c21b48a9cb48ff753318d17dc85b4b5b9520d638"
     },
     {
       "path": "ROBOT/TEST/COMM/PLC_AREA.LS",
-      "sha256": "28eafd1b4c1923bed3734a3ef0045338f8d7f86b9211749b07569fb4f63ae2e7"
+      "sha256": "03abbec4b36e9e532028524443bff5da9a230ffc9d5ef723808955b595170ab6"
     },
     {
       "path": "ROBOT/TEST/COMM/PLC_CMD.LS",
-      "sha256": "1f935f39452e5a48f6ef272640b5bf8eabc334716e30850252b407c7366c6ea9"
+      "sha256": "b72cfb086f34c16c0bf8e97ae249a34d754a95fd319816e5707501ff9d560557"
     },
     {
       "path": "ROBOT/TEST/COMM/PLC_CYL.LS",
-      "sha256": "317aaca80919a4f49b463f8d094ba60751c8835543fa3ab5a3cf712a99aef7b0"
+      "sha256": "2c07b3b0358c296bea9085902f8062e5173715922d284deb9dd33b578bba8b99"
     },
     {
       "path": "ROBOT/TEST/COMM/PLC_EVT.LS",
-      "sha256": "ab59339b382ee0270e0ed818d1a6eb5e13c828a58fc6e1b18f189649f7a0a339"
+      "sha256": "92927f52ec03ce4b1e299e01074f0ab552c609fe9b5edd971657368d33376fba"
     },
     {
       "path": "ROBOT/TEST/COMM/PLC_IMM.LS",
-      "sha256": "d546d56c319d44cc513dc3c7b58c987385cdcc17e2e5fad5c47caf61b1b3059a"
+      "sha256": "8700d21b1af4179d0c6a33b9d9d05ca46970c658dfd9df8e2d2087d21e1338c8"
     },
     {
       "path": "ROBOT/TEST/COMM/PLC_INIT.LS",
-      "sha256": "2372931138f29d9dbc8a6cd7cf10965035c3bd5bdf64a8a4e2d4e70865dfec78"
+      "sha256": "af5b98349f4948398e5073c6143c5c3d6c2ecee1a09aae59cdaec22c42270fed"
     },
     {
       "path": "ROBOT/TEST/COMM/PLC_LINK.LS",
-      "sha256": "c303f101d359a57a03f9c36fd836ede905471b4a4fcc37da0b7d6d60b00c1761"
+      "sha256": "437454ddcdb70bb4ff88116f566327caf03ade02eb3cc9602ed40ebf74617d26"
     },
     {
       "path": "ROBOT/TEST/COMM/PLC_LIVE.LS",
-      "sha256": "b441f4eebb9c4737371e90e0731bc37c0810ddc0c45aaeb7d6a9b7034dd1b17e"
+      "sha256": "67d74987221e60517a1f9e6103fa5303109fd39683c45ab896116c54200cd158"
     },
     {
       "path": "ROBOT/TEST/COMM/PLC_LOST.LS",
-      "sha256": "4b21fbc2d1b54efc67990c3db2f658959abe850617b8a5e25c3bb231c06bd935"
+      "sha256": "24b75c835b4673d147fd2d1f64b47234617abecdcc2d02bcb91c32e7867cd6d8"
     },
     {
       "path": "ROBOT/TEST/COMM/PLC_REC.LS",
-      "sha256": "0c8a6b60963cf70194a97cd5545da1412d2130a69528b5b93a261449069503e6"
+      "sha256": "518e48fba4f887eb284f01f454f9b8e58ae2892f7943910008bdd807ba8cf263"
     },
     {
       "path": "ROBOT/TEST/COMM/PLC_RX.LS",
-      "sha256": "9e0047a8e029c4d8710417b70bd552c5cc5272bfb867c128bc80a8350f4a2008"
+      "sha256": "07618ceb567b918e4221f51eeb9e1c57645407950f6f52165c40e447d9f03014"
     },
     {
       "path": "ROBOT/TEST/COMM/PLC_SCAN.LS",
-      "sha256": "a58fbacc4c650398af8fad68757aaf9df28cac553f1a0d2d8cf211611ca252e2"
+      "sha256": "2aaf6a5ae7ba32d19f781742d36fdb85f996cb1b9cd4e8bc2b873be6b5b19d28"
     },
     {
       "path": "ROBOT/TEST/COMM/PLC_SMPL.LS",
-      "sha256": "a80c8c5ded29c7fe529596b45048165e9879d75fa885d4d75b0b0fbef168ef7b"
+      "sha256": "700dc639746cde6bf06b713d2b44d44fc98117a98e3be74498d2e63c27bf5907"
     },
     {
       "path": "ROBOT/TEST/COMM/PLC_SVC.LS",
-      "sha256": "41d50fc95a243e77931ba79e6e4ca516a0913d56af89e2915027151a92b6adb4"
+      "sha256": "51aea53757704a4c6040c07f11b43c39d49e01a9649ee050b5a42958e2cf16fd"
     },
     {
       "path": "ROBOT/TEST/COMM/PLC_TEST.LS",
-      "sha256": "02ba4cc7b54f18c20e93e763c1eadf4a037e653b7afb2295c124eb32e05fefcc"
+      "sha256": "0aed19a8a2af650b728007a7500035ab319831c01df46d8990f7753fff6d580d"
     },
     {
       "path": "ROBOT/TEST/COMM/PLC_TX.LS",
-      "sha256": "ce4a6b76f025f10fba385b8064b59a19925ff45a72fae1621ce043e1ffa165c3"
+      "sha256": "f8a83803425f45d26143b40aaca74886b4fb5b630c5ed76e67ea627782f12815"
     },
     {
       "path": "ROBOT/TEST/COMM/PLC_VAC.LS",
-      "sha256": "cae4eb70423fae5e6cf0f52cb634a417caac1af1964ad42c357f6c6e5a0896d2"
+      "sha256": "5a02a4f951e88de8baf61cf5a3b49795aea72461ab67cf710cb1d2e21e9ba9eb"
     },
     {
       "path": "ROBOT/TEST/COMM/descriptions.csv",
@@ -1112,27 +1176,79 @@
     },
     {
       "path": "ROBOT/TRAY/MAIN_TRAY.LS",
-      "sha256": "2c69ffc92c29f0fb01be11390489270a9b606fdcac49e29f4204d6ba73df0c55"
+      "sha256": "cb1da8104eef8c507ab8ea231858ab00ec1e98ae70532c85ae82bc9fd68a54e7"
+    },
+    {
+      "path": "ROBOT/TRAY/TR_APPLY.LS",
+      "sha256": "19706a54eaa03ad2af0f449c789c32f16308bb680bf0e424f30d0d00a53ce48b"
+    },
+    {
+      "path": "ROBOT/TRAY/TR_BADSTATE.LS",
+      "sha256": "e99554dd8d9e03492f7d44a52ef0c993e8ffc6fd4e429c428ea220726bf13d55"
+    },
+    {
+      "path": "ROBOT/TRAY/TR_CHECK.LS",
+      "sha256": "dcc95dee2a4ebc413ad7558ba8a3ca11c29b4619be6f1d063f9626adc24406bc"
+    },
+    {
+      "path": "ROBOT/TRAY/TR_DROP.LS",
+      "sha256": "219b3b90548f529bde7f35a73a69c3e3ac36cb2e9b6d68a8bc82b3c27b5caca2"
+    },
+    {
+      "path": "ROBOT/TRAY/TR_EXIT.LS",
+      "sha256": "08d1854124438ecc3c9c245d220d570343a0ba0834bda6ed1bdc267db4d4ccc4"
+    },
+    {
+      "path": "ROBOT/TRAY/TR_FULL.LS",
+      "sha256": "e7f211770833fee3d90f21ff15bf373292dba09f11c41976a5e8c7da06c605ad"
+    },
+    {
+      "path": "ROBOT/TRAY/TR_GUARD.LS",
+      "sha256": "f2209dc0d32ab159e9d95550621acbbeb3ced5182ff6659b5ea3ec1070a2abff"
+    },
+    {
+      "path": "ROBOT/TRAY/TR_IMM.LS",
+      "sha256": "473bfb528cc4168b768c6fe8135a9217618120d7af9a721b9af1918413c3682b"
+    },
+    {
+      "path": "ROBOT/TRAY/TR_INIT.LS",
+      "sha256": "b586b5aa790c0e799851cc47f07c28b4c574c81a3d4160900167b6aabcf65989"
+    },
+    {
+      "path": "ROBOT/TRAY/TR_PACK.LS",
+      "sha256": "e8412454b7f5b72c9f32a51cced0b82d703a17e93b8088bb4df29c4121c020ff"
+    },
+    {
+      "path": "ROBOT/TRAY/TR_READY.LS",
+      "sha256": "e24671da2b34b492c856bc4a3b18a4eb2a8f81bc4df011f7ef402797169a9f9a"
+    },
+    {
+      "path": "ROBOT/TRAY/TR_REPORT.LS",
+      "sha256": "ecf6f45699e6d7de3253ddf40ff3efbcfebe6a641b8bf8c2d844bf9c873e244e"
+    },
+    {
+      "path": "ROBOT/TRAY/TR_STOP.LS",
+      "sha256": "8fe5f69e4b1cb5a4b148888f23024ae76ad60984bc55239a6fd977e9c770daf5"
     },
     {
       "path": "ROBOT/TRAY/points.csv",
-      "sha256": "65d6f4a6d30dbfa57b95ba872df2ea095c8958e193e6d98cb533441bee5930d4"
+      "sha256": "ddd68b68fd38c5aa47d7485aea9414ce0b9bdd3b8291309aaff1025550a4646e"
     },
     {
       "path": "ROBOT/TRAY/resources.json",
-      "sha256": "28eb5836aee9d2138703c1d9296daac59ea406fd6b9019e6cc211d08b22dbaf5"
+      "sha256": "6af126c9dd615d1bcd599c2b2cd58c021d50c59d15ff11f2b6258eca18fb525b"
     },
     {
       "path": "ROBOT/program-migration.csv",
-      "sha256": "5d37861ee3b6bbedc4adf75807dee1e3c132d3d5884fcef53e4e7ddb9c6f26d0"
+      "sha256": "ecb221c16f74f694d47f9a907a16812aea98171194655bd7e55b246cb970fc69"
     },
     {
       "path": "tools/build_fanuc_comm.py",
-      "sha256": "deb4d4eae247d287d64794e7653fa77433a7dd22947f5b143c5fcf53b40c5135"
+      "sha256": "b816a173db9d61cc7a12b935de28b60d0c0926969d4553a384befe70f29fea91"
     },
     {
       "path": "tools/build_fanuc_tray.py",
-      "sha256": "43e3810f9ae416597235d6101de679100fb78fe11be09f2adc8f312e6d5d8693"
+      "sha256": "c291010eb109c3a6ae641d4cdecabef2177987542b836f925c002990b9b73242"
     },
     {
       "path": "tools/build_plc_robot.py",
@@ -1140,19 +1256,19 @@
     },
     {
       "path": "tools/check_fanuc_box.py",
-      "sha256": "793ff7c8465096e920c4aa394c05ed888ff1760e245545d48e895c2fb6f5a31a"
+      "sha256": "3382d5fc2d2d75410afaf5e9824093014d707a6c323528e11433ae79d4b07d9f"
     },
     {
       "path": "tools/check_fanuc_comm.py",
-      "sha256": "ff7262c7964ed75bb4300b4db75105e7c8e519b40c8e40a8466098b4599fa233"
+      "sha256": "ae12357ad188a743e9c65a98c99fb83e1b8f4b5170e1496b34c729199f282089"
     },
     {
       "path": "tools/check_fanuc_readability.py",
-      "sha256": "612b050063248953ab28d5b582fa195d2e279283d97ea3c46bf4e082edd68303"
+      "sha256": "08e946e368ed1aa9117eea5083390abd19bbd38a4c3b6ca437cc9a79b2643115"
     },
     {
       "path": "tools/check_fanuc_tray.py",
-      "sha256": "a90a47ef98ffac7afb1b629ad25738dec2279f65ac8bbe9b343f9e8c3f82d5f1"
+      "sha256": "bb9874327d21fcc400c1752b35a6328bf1c1dcb745ed64f9ea00974c33c2149f"
     },
     {
       "path": "tools/check_plc_release.py",
@@ -1164,7 +1280,7 @@
     },
     {
       "path": "tools/check_plc_robot.py",
-      "sha256": "a39d1301fc22174a62884f4f0718b952731926dcbe9f19f114561cca85c7e023"
+      "sha256": "082384e8c5469329858d8a999e3cb817b80c493f063bc86df12aef5fdaccb494"
     },
     {
       "path": "tools/check_plc_structure.py",
@@ -1180,27 +1296,27 @@
     },
     {
       "path": "tools/check_station_integration.py",
-      "sha256": "15ac360e93adee8216c1348cca6673a4b9f9b7a6234b6a310a514c04e69eb42b"
+      "sha256": "0f1e00d278e989c5c6a1e67363463db1fb352b0e9b45c16ffe5c0696504dd65c"
     },
     {
       "path": "tools/fanuc_box.py",
-      "sha256": "cdfe4d84ac9b44d6203a2b07def7137afefa999239ee7bc029f307127fd8b8f7"
+      "sha256": "6c92001373d2daee3743cb5a2abc9aef5b95e599d6e8bd437d5adec7f3cc010d"
     },
     {
       "path": "tools/fanuc_common.py",
-      "sha256": "6b5bed9a7b4264b8cb27b6ddd45f94fa963593ec06cd740c61e8c27842a5ac55"
+      "sha256": "51497f35f221f15bcf84cf4712d7f65c88bff0574d1c636cbf3c3ff94f687ced"
     },
     {
       "path": "tools/fanuc_descriptions.py",
-      "sha256": "9b2bdfe620f73be3290236d75e802c3878b47d3b43e585651c6f7bbb624d454a"
+      "sha256": "8bfff3a43c0953c831db899ec7325ec2a8bd88d8432432d656969569ccf02c56"
     },
     {
       "path": "tools/fanuc_main.py",
-      "sha256": "fc94961fef7efa464a2c45051e687c3dab172ae10525786c31bd8748ece54f3c"
+      "sha256": "4585f88b290424c7fc0a19ff636a5243b0164b4aa6d89d447bd62a8fcf768db0"
     },
     {
       "path": "tools/fanuc_meanings.csv",
-      "sha256": "6ec7bf455fd2bed2b66f87ad85910ce121990a3f9695eceb1fae442920613c58"
+      "sha256": "56a2097877f596b337082cf0965de3c99de4b5ca3f06510fe6de9547238b8fb6"
     },
     {
       "path": "tools/fixtures/NativeAtv.st",
@@ -1208,7 +1324,7 @@
     },
     {
       "path": "tools/plc_robot_cosim.py",
-      "sha256": "2cfb8cb78c87f4435d13aaa92a8ccee646306fcc41cc779a5b6def187647fdba"
+      "sha256": "e0b95e96faca95d8236739aa53bb3d63cc91879356f9cf21063732149b646503"
     },
     {
       "path": "tools/plc_st_runtime.py",
@@ -1216,7 +1332,7 @@
     },
     {
       "path": "tools/plc_station_cosim.py",
-      "sha256": "ba0c3295451e87618c515a3e1690deaa0bda1fc233d9e7ca2f35c02a2ed77b15"
+      "sha256": "58eb42a79ec0db83c5cba0166f54e205ff4fd4cc7751c11f1fce1733d7d18dcd"
     },
     {
       "path": "tools/plc_station_main.py",

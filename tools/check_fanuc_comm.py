@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 COMM = ROOT/'ROBOT/TEST/COMM'
 RES = json.loads((COMM/'resources.json').read_text(encoding='utf-8'))
 MAP = json.loads((COMM/'mapping.json').read_text(encoding='utf-8'))
-REF = r'(?:(?:R|F|DI|DO|GI|GO|UO|SI|SO)\[\d+\]|PR\[\d+(?:,\d+)?\])'
+REF = r'(?:(?:AR|R|F|DI|DO|GI|GO|UO|SI|SO)\[\d+\]|PR\[\d+(?:,\d+)?\])'
 
 
 def expression(source):
@@ -44,7 +44,7 @@ def expression(source):
 
 def instruction(line):
     if line.startswith('!'):return ('comment',)
-    line=re.sub(r'((?:PR|R|F|DI|DO|GI|GO|UO|SI|SO)\[\d+(?:,\d+)?):[^\]]+\]',r'\1]',line)
+    line=re.sub(r'((?:PR|P|R|F|DI|DO|GI|GO|UO|SI|SO)\[\d+(?:,\d+)?):[^\]]+\]',r'\1]',line)
     m=re.fullmatch(r'SELECT (R\[\d+\])=(\d+),CALL (\w+)',line)
     if m:return ('selection_start',m[1],int(m[2]),m[3])
     m=re.fullmatch(r'=(\d+),CALL (\w+)',line)
@@ -57,13 +57,15 @@ def instruction(line):
     if m:return ('set',m[1],expression(m[2]))
     m=re.fullmatch(r'(CALL|RUN) (\w+)',line)
     if m:return (m[1].lower(),m[2])
+    m=re.fullmatch(r'CALL (\w+)\((\d+)\)',line)
+    if m:return ('call',m[1],(int(m[2]),))
     m=re.fullmatch(r'(JMP LBL|LBL)\[(\d+)\]',line)
     if m:return ('jmp' if m[1]=='JMP LBL' else 'label',int(m[2]))
     m=re.fullmatch(r'(PR\[\d+(?:,\d+)?\])=(.*)',line)
     if m:return ('set',m[1],expression(m[2]))
     m=re.fullmatch(r'(UTOOL_NUM|UFRAME_NUM)=(R\[\d+\])',line)
     if m:return ('setting',m[1],m[2])
-    m=re.fullmatch(r'([JL]) (PR\[\d+\]) (R\[\d+\])(%|mm/sec) FINE(?: Offset,(PR\[\d+\]))?',line)
+    m=re.fullmatch(r'([JL]) (PR?\[\d+\]) (R\[\d+\])(%|mm/sec) FINE(?: Offset,(PR\[\d+\]))?',line)
     if m:return ('move',m[1],m[2],m[3],m[5])
     m=re.fullmatch(r'UALM\[(\d+)\]',line)
     if m:return ('alarm',int(m[1]))
@@ -92,7 +94,7 @@ def load_programs(directories=None):
                 cases[case[1]]=case[2];lines[j]=('comment',);j+=1
             assert j<len(lines) and lines[j][0]=='selection_else'
             lines[i]=('select',s[1],cases,lines[j][1]);lines[j]=('comment',)
-        programs[path.stem]=lines
+        programs[path.stem]=[stmt for stmt in lines if stmt[0]!='comment']
     return programs
 
 
@@ -109,8 +111,17 @@ class VM:
     def __init__(self,programs=None):
         self.memory={};self.writes=[];self.steps=0;self.programs=programs or PROGRAMS
         self.motions=[];self.alarms=[];self.motion_hook=None;self.tasks={}
+        self.arguments=();self.local_points={}
     def read(self,ref):
         if ref=='ZERO_OFFSET':return Pose([0]*6)
+        m=re.fullmatch(r'AR\[(\d+)\]',ref)
+        if m:
+            index=int(m[1])-1
+            return self.arguments[index] if 0<=index<len(self.arguments) else 0
+        if ref.startswith('P['):
+            key=(self.program,ref)
+            assert key in self.local_points,'Uninitialized model point: '+str(key)
+            return self.local_points[key]
         m=re.fullmatch(r'PR\[(\d+)(?:,(\d+))?\]',ref)
         if m:
             key='PR['+m[1]+']'
@@ -125,8 +136,9 @@ class VM:
         if ref.startswith(('F[','DO[')):value=bool(value)
         if ref.startswith('GO['):assert 0<=value<=65535 and int(value)==value
         self.memory[ref]=value;self.writes.append((self.program,ref,value))
-    def run(self,name):
+    def run(self,name,arguments=()):
         previous=getattr(self,'program',None);self.program=name
+        previous_arguments=self.arguments;self.arguments=arguments
         instructions=self.programs[name]
         labels={s[1]:i for i,s in enumerate(instructions) if s[0]=='label'}
         pc=0
@@ -135,7 +147,7 @@ class VM:
             assert self.steps<10000000,'Execution did not terminate'
             jump=self.execute(instructions[pc])
             pc=labels[jump] if jump is not None else pc+1
-        self.program=previous
+        self.program=previous;self.arguments=previous_arguments
     def start_task(self,name):
         assert name in self.programs,name
         self.tasks[name]=0
@@ -162,7 +174,7 @@ class VM:
         if op=='if':
             if eval(s[1],{'__builtins__':{}},{'read':self.read}):return self.execute(s[2])
         elif op=='set':self.write(s[1],eval(s[2],{'__builtins__':{}},{'read':self.read}))
-        elif op=='call':self.run(s[1])
+        elif op=='call':self.run(s[1],s[2] if len(s)>2 else ())
         elif op=='jmp':return s[1]
         elif op=='select':self.run(s[2].get(self.read(s[1]),s[3]))
         elif op=='setting':self.memory[s[1]]=self.read(s[2])

@@ -1,0 +1,224 @@
+PROGRAM KRAUSSIO
+%COMMENT = 'Krauss IO v2'
+%NOLOCKGROUP
+%ENVIRONMENT IOSETUP
+%ENVIRONMENT TPE
+%INCLUDE kliotyps
+
+CONST
+  adapter_rack = 89
+  adapter_slot = 1
+  apply_key = 24089
+  integer_param = 1
+  illegal_port = 13002
+  digital_scan_limit = 8192
+  group_scan_limit = 512
+  uop_scan_limit = 256
+  digital_batch = 8
+
+VAR
+  pending : ARRAY[4,128] OF BOOLEAN
+  missing_count, changed_count : INTEGER
+  param_type, param_int, param_status : INTEGER
+  param_real : REAL
+  param_text : STRING[32]
+
+ROUTINE report_error(step_name, bank_name : STRING; point_no, error_code : INTEGER)
+BEGIN
+  WRITE TPDISPLAY (step_name, ' ', bank_name, '[', point_no::1,
+                  '] status=', error_code::1, CR)
+  WRITE TPERROR (step_name, ' ', bank_name, '[', point_no::1,
+                '] status=', error_code::1, CR)
+END report_error
+
+ROUTINE scan_bank(bank_name : STRING; logical_type, physical_type, last_scan,
+                  bank_no, first_target, last_target, start_target,
+                  width : INTEGER) : BOOLEAN
+VAR
+  point_no, rack_no, slot_no, actual_type, actual_start, actual_width : INTEGER
+  status, index_no, expected_start, port_mode : INTEGER
+  comment_text : STRING[32]
+  target, assigned, simulated : BOOLEAN
+BEGIN
+  FOR point_no = 1 TO last_scan DO
+    target = (bank_no > 0) AND (point_no >= first_target) AND
+             (point_no <= last_target)
+    GET_PORT_ASG(logical_type, point_no, rack_no, slot_no, actual_type,
+                 actual_start, actual_width, status)
+    assigned = FALSE
+    IF status = 0 THEN
+      assigned = actual_type <> 0
+    ELSE
+      IF status <> illegal_port THEN
+        report_error('GET', bank_name, point_no, status)
+        RETURN(FALSE)
+      ENDIF
+    ENDIF
+
+    IF target THEN
+      -- GET_PORT_ASG also reports 13002 for an index that does not exist.
+      GET_PORT_CMT(logical_type, point_no, comment_text, status)
+      IF status <> 0 THEN
+        report_error('INDEX', bank_name, point_no, status)
+        RETURN(FALSE)
+      ENDIF
+      GET_PORT_SIM(logical_type, point_no, simulated, status)
+      IF status = 0 THEN
+        IF simulated THEN
+          report_error('SIM ACTIVE', bank_name, point_no, 1)
+          RETURN(FALSE)
+        ENDIF
+      ELSE
+        IF assigned OR (status <> illegal_port) THEN
+          report_error('SIM READ', bank_name, point_no, status)
+          RETURN(FALSE)
+        ENDIF
+      ENDIF
+      IF width = 1 THEN
+        GET_PORT_MOD(logical_type, point_no, port_mode, status)
+        IF status = 0 THEN
+          IF port_mode <> 0 THEN
+            report_error('MODE', bank_name, point_no, port_mode)
+            RETURN(FALSE)
+          ENDIF
+        ELSE
+          IF assigned OR (status <> illegal_port) THEN
+            report_error('MODE READ', bank_name, point_no, status)
+            RETURN(FALSE)
+          ENDIF
+        ENDIF
+      ENDIF
+      index_no = point_no - first_target + 1
+      pending[bank_no,index_no] = NOT assigned
+      IF assigned THEN
+        expected_start = start_target + (index_no - 1) * width
+        IF (rack_no <> adapter_rack) OR (slot_no <> adapter_slot) OR
+           (actual_type <> physical_type) OR (actual_start <> expected_start) OR
+           (actual_width <> width) THEN
+          WRITE TPDISPLAY ('CONFLICT ', bank_name, '[', point_no::1, ']', CR,
+                          'rack=', rack_no::1, ' slot=', slot_no::1,
+                          ' start=', actual_start::1, ' width=', actual_width::1, CR)
+          WRITE TPERROR ('CONFLICT ', bank_name, '[', point_no::1, ']', CR)
+          RETURN(FALSE)
+        ENDIF
+      ELSE
+        missing_count = missing_count + 1
+      ENDIF
+    ELSE
+      IF assigned THEN
+        IF (rack_no = adapter_rack) AND (slot_no = adapter_slot) THEN
+          WRITE TPDISPLAY ('SLOT IN USE ', bank_name, '[', point_no::1, ']', CR,
+                          'rack=89 slot=1 start=', actual_start::1, CR)
+          WRITE TPERROR ('SLOT IN USE ', bank_name, '[', point_no::1, ']', CR)
+          RETURN(FALSE)
+        ENDIF
+      ENDIF
+    ENDIF
+  ENDFOR
+  RETURN(TRUE)
+END scan_bank
+
+ROUTINE audit_map : BOOLEAN
+BEGIN
+  missing_count = 0
+  IF NOT scan_bank('DI', io_din, io_din, digital_scan_limit, 1, 121, 248, 1, 1) THEN
+    RETURN(FALSE)
+  ENDIF
+  IF NOT scan_bank('DO', io_dout, io_dout, digital_scan_limit, 2, 121, 184, 1, 1) THEN
+    RETURN(FALSE)
+  ENDIF
+  IF NOT scan_bank('GI', io_gpin, io_din, group_scan_limit, 3, 1, 28, 129, 16) THEN
+    RETURN(FALSE)
+  ENDIF
+  IF NOT scan_bank('GO', io_gpout, io_dout, group_scan_limit, 4, 1, 28, 65, 16) THEN
+    RETURN(FALSE)
+  ENDIF
+  IF NOT scan_bank('UI', io_uopin, 0, uop_scan_limit, 0, 0, 0, 0, 0) THEN
+    RETURN(FALSE)
+  ENDIF
+  RETURN(scan_bank('UO', io_uopout, 0, uop_scan_limit, 0, 0, 0, 0, 0))
+END audit_map
+
+ROUTINE apply_bank(bank_name : STRING; logical_type, physical_type, bank_no,
+                   first_target, count_target, start_target, width : INTEGER) : BOOLEAN
+VAR
+  index_no, run_length, next_point, max_run, status : INTEGER
+  extend_run : BOOLEAN
+BEGIN
+  max_run = 1
+  IF width = 1 THEN
+    max_run = digital_batch
+  ENDIF
+  index_no = 1
+  WHILE index_no <= count_target DO
+    IF pending[bank_no,index_no] THEN
+      run_length = 1
+      next_point = index_no + 1
+      extend_run = TRUE
+      WHILE extend_run AND (run_length < max_run) AND (next_point <= count_target) DO
+        extend_run = pending[bank_no,next_point]
+        IF extend_run THEN
+          run_length = run_length + 1
+          next_point = next_point + 1
+        ENDIF
+      ENDWHILE
+      SET_PORT_ASG(logical_type, first_target + index_no - 1, adapter_rack,
+                   adapter_slot, physical_type, start_target + (index_no - 1) * width,
+                   run_length * width, status)
+      IF status <> 0 THEN
+        report_error('SET', bank_name, first_target + index_no - 1, status)
+        RETURN(FALSE)
+      ENDIF
+      changed_count = changed_count + run_length
+      index_no = index_no + run_length
+    ELSE
+      index_no = index_no + 1
+    ENDIF
+  ENDWHILE
+  RETURN(TRUE)
+END apply_bank
+
+ROUTINE apply_map : BOOLEAN
+BEGIN
+  changed_count = 0
+  IF NOT apply_bank('DI', io_din, io_din, 1, 121, 128, 1, 1) THEN
+    RETURN(FALSE)
+  ENDIF
+  IF NOT apply_bank('DO', io_dout, io_dout, 2, 121, 64, 1, 1) THEN
+    RETURN(FALSE)
+  ENDIF
+  IF NOT apply_bank('GI', io_gpin, io_din, 3, 1, 28, 129, 16) THEN
+    RETURN(FALSE)
+  ENDIF
+  RETURN(apply_bank('GO', io_gpout, io_dout, 4, 1, 28, 65, 16))
+END apply_map
+
+BEGIN
+  WRITE TPDISPLAY ('KRAUSS IO V2 - AUDIT', CR)
+  IF NOT audit_map THEN
+    WRITE TPDISPLAY ('AUDIT FAILED - NO WRITES', CR)
+  ELSE
+    IF missing_count = 0 THEN
+      WRITE TPDISPLAY ('MAP OK - 248 ITEMS', CR)
+      WRITE TPERROR ('MAP OK - 248 ITEMS', CR)
+    ELSE
+      WRITE TPDISPLAY ('AUDIT OK - MISSING ', missing_count::1, CR)
+      WRITE TPERROR ('AUDIT OK - MISSING ', missing_count::1, CR)
+      GET_TPE_PRM(1, param_type, param_int, param_real, param_text, param_status)
+      IF param_status = 0 THEN
+        IF param_type = integer_param THEN
+          IF param_int = apply_key THEN
+            IF apply_map THEN
+              WRITE TPDISPLAY ('WRITTEN ', changed_count::1, ' - CYCLE POWER', CR)
+              WRITE TPERROR ('WRITTEN ', changed_count::1, ' - CYCLE POWER', CR)
+            ELSE
+              WRITE TPDISPLAY ('SET FAILED - WRITTEN ', changed_count::1, CR,
+                              'KEEP STATION STOPPED', CR)
+              WRITE TPERROR ('SET FAILED - WRITTEN ', changed_count::1, CR)
+            ENDIF
+          ENDIF
+        ENDIF
+      ENDIF
+    ENDIF
+  ENDIF
+END KRAUSSIO

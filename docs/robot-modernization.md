@@ -37,7 +37,9 @@ W `IOSTATE.DG` zapisano HandlingTool V7.70125. To nagłówek historycznego ekspo
 
 Brak potwierdzenia blokowego IF nie blokuje implementacji. Oba main używają opisanych faz, zwykłego IF i lokalnych etykiet; nie wymagają opcji argumentów CALL/AR ani runtime mailboxu. Etykiety potrzebne do oczekiwania/recovery pozostają jawne. Kompilację/import należy potwierdzić na docelowym kontrolerze.
 
-## 3. Bieżący podział programów — decyzja 2026-11-15
+## 3. Podział programów z 2026-11-15
+
+Aktualny podział etapów i pełne opisy zasobów są w [katalogu programów FANUC](../ROBOT/README.md).
 
 | Program / pakiet | Odpowiedzialność |
 |---|---|
@@ -50,7 +52,7 @@ Brak potwierdzenia blokowego IF nie blokuje implementacji. Oba main używają op
 
 Usunięto wykonywalne mikroprogramy RT/RX/RM/XM/RG/RE/RF i runtime kopiowanie RF_READ/RF_WRITE. Ich definicje w generatorze są rozwijane do dwóch main przed eksportem; nie są osobnymi plikami do załadowania. [Migracja nazw](../ROBOT/program-migration.csv) wskazuje każdy stary plik i jego docelową rolę.
 
-Każdy używany zasób ma etykietę i pełne objaśnienie w LS. Słownik podaje kierunek, jednostki, maski, ON/OFF i znaczenie wartości. Opisy są również eksportowane do CSV/JSON; nie zastępują komentarzy w programie. Nie należy zakładać, że import LS automatycznie ustawi wszystkie natywne tabele komentarzy — wymaga to sprawdzenia.
+Aktualne LS zawierają krótkie etykiety operandów i komentarze przy kluczowych etapach. Pełne objaśnienia kierunków, jednostek, masek, ON/OFF i kodów są w słownikach CSV/JSON. Wyświetlenie etykiet i natywne tabele komentarzy wymagają odrębnego sprawdzenia po imporcie.
 
 [COMMON](../ROBOT/COMMON/README.md) opisuje komendy INIT/APPLY/NEW/RECOVERY/EXIT wykonywane wewnątrz wybranego main. R331 nadal zapisuje wyłącznie BG_STATUS. Każdy main ma własne nastawy i kontekst, bez wpływu na indeksy drugiego programu.
 

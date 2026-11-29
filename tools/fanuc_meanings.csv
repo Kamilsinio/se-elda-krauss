@@ -90,6 +90,11 @@ flag|spacerStarted|PrzRozpocz|Pobranie przekladki rozpoczete; Stop wymaga zakonc
 flag|terminalPending|KoncoweACK|Trwa/niepewne zdarzenie warstwy, przekladki lub BOX; bez automatycznego replay.
 flag|storageInside|WMagazynie|Robot rozpoczal wejscie w magazyn przekladek i nie potwierdzil wyjazdu.
 flag|applyRequest|ZadApply|Jednorazowe zadanie walidacji i skopiowania staging do aktywnych nastaw; konsumowane.
+flag|dispatchReady|EtapGotowy|Kontrola warunkow zakonczyla sie zgoda na wykonanie jednego kroku MAIN.
+flag|loadRecipeRequest|WczytajNastawy|Jednorazowo kopiuje edytowalna recepte MAIN do staging na pustym postoju. Skasowane APPLY wymaga ponownego zadania.
+flag|startHomeMove|StartP1|Jednorazowy ruch lokalny do P[1:HOME] po nowym Start i potwierdzonej Reference Position.
+field|pairCylinderMap|MapaCylPar|Cztery cyfry 2..5 w kolejnosci par 1..4 wskazuja niezalezne silowniki V502..V505.
+native|immEntryPermit|ZezWejFormy|Dedykowana zgoda PLC poza ramka EIP v2 po potwierdzeniu pelnego otwarcia i zdjeciu KF202.
 flag|exitRequest|ZadWyjscie|Jednorazowe zadanie zwolnienia main; BG wymaga zamknietego pustego rozliczonego postoju.
 flag|sourceBound|NativeKompl|BG_BIND ma zdefiniowane wszystkie 14 natywnych zrodel; nie dowod odbioru.
 flag|bindingsVerified|NativeOdebr|Na V9.40 odebrano znaczenie i aktualnosc wszystkich zrodel native.

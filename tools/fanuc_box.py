@@ -15,6 +15,13 @@ def configure(mode):
         for n in (4,5,6):points[n]=points[n].replace('SOURCE','SPACER')
         points.update({n:'RESERVE' for n in range(90,96)})
         points[9]='SPACER_APPROACH_FIRST_LAYER';points[10]='SPACER_PLACE_FIRST_LAYER';points[35]='SPACER_LIFT'
+    else:
+        cfg[10:14] = ['pairCylinderMap', 'productClearance']
+        for n in (*range(18,23), *range(36,41)):
+            points.pop(n)
+        points[29]='PAIR_APPROACH_WORK'
+        points[31]='PAIR_DROP_WORK'
+        points.update({96+i: f'TRAY_PAIR_{i+1:02}' for i in range(20)})
     return cfg,runtime,flags,points
 
 def extend(x):
@@ -57,8 +64,10 @@ def extend(x):
     lines=['PR[29]=LPOS-LPOS',f'PR[29,3]={p["trayIndex"]}*{a["trayHeight"]}']
     for j in (1,2,3):
         gx=a['gridX'] if j==1 else a[f'p{j}X'];px=a['pitchX'] if j==1 else a[f'p{j}pitchX'];py=a['pitchY'] if j==1 else a[f'p{j}pitchY']
+        # Enclose the complete numeric expression for the FANUC Mixed Logic parser.
         lines += [iff(f'{p["sectionIndex"]}<>{j}',f'JMP LBL[{j}]'),
-                  f'PR[29,1]=({p["slot"]} MOD {gx})*{px}',f'PR[29,2]=({p["slot"]} DIV {gx})*{py}',f'LBL[{j}]']
+                  put('PR[29,1]',f'({p["slot"]} MOD {gx})*{px}'),
+                  put('PR[29,2]',f'({p["slot"]} DIV {gx})*{py}'),f'LBL[{j}]']
     ls('RT_OFFSET',lines,motion=True)
     # Per group: approach above its own section base, cylinder target, descend, release,
     # lift at the same XY, then home cylinders. No lateral move while extended.
@@ -81,7 +90,7 @@ def extend(x):
     for name,n,clearance in [('RM_TRAYIN',10,False),('RM_TRAYOUT',10,True)]:
         lines=[no(b['motionDone']),f'UTOOL_NUM={a["tool"]}',f'UFRAME_NUM={a["frame"]}',
                'CALL RT_SAFE',iff('!'+b['safe'],'JMP LBL[999]'),iff('!'+taught[str(n)],'JMP LBL[9000]'),
-               f'PR[31]=PR[{n}]',f'PR[31,3]=PR[31,3]+{p["trayIndex"]}*{a["trayHeight"]}']
+               f'PR[31]=PR[{n}]',put('PR[31,3]',f'PR[31,3]+({p["trayIndex"]}*{a["trayHeight"]})')]
         if not clearance:
             at=next(k for k,v in enumerate(lines) if v.startswith('PR[31]='))
             lines[at:at]=[iff('!'+taught['8'],'JMP LBL[9000]'),f'J PR[8] {a["speed"]}% FINE','CALL RT_SAFE',iff('!'+b['safe'],'JMP LBL[999]')]

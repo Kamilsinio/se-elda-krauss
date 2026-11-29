@@ -137,10 +137,11 @@ FOR i := 1 TO 3 DO neutral := neutral AND NOT accessReq[i]; END_FOR;
 neutral := neutral AND NOT Rx.imm_req_mouldClose AND NOT Rx.imm_req_mouldFullOpen AND
     NOT Rx.imm_req_ejectorBack AND NOT Rx.imm_req_ejectorForward;
 criticalNow := Plant.critical OR NOT Plant.safetyValid OR NOT Plant.safetyOK OR
-    (Rx.production_fault AND Rx.production_phase <> 900) OR Rx.production_estopActive OR Rx.production_inputSimulated OR Rx.production_outputSimulated;
+    (Rx.production_fault AND Rx.production_phase <> 900) OR Rx.production_estopActive OR Rx.production_inputSimulated OR Rx.production_outputSimulated OR
+    (Plant.imm.spaceConfigured AND NOT Plant.imm.spaceValid);
 processOK := Plant.mappingVerified AND Plant.retentionVerified AND Plant.processOK AND
     Plant.imm.configured AND Plant.imm.valid AND Plant.imm.startSignalValid AND Plant.imm.cycleKnown AND
-    Plant.imm.sharedSupplyVerified AND Plant.imm.processInterlocks;
+    Plant.imm.sharedSupplyVerified AND Plant.imm.processInterlocks AND Plant.imm.spaceConfigured AND Plant.imm.spaceValid;
 FOR i := 1 TO 5 DO
     processOK := processOK AND Plant.cylinders[i].configured AND Plant.cylinders[i].valid AND
         Plant.cylinders[i].lossPolicyVerified AND Plant.vacuum[i].configured AND Plant.vacuum[i].valid AND
@@ -178,7 +179,9 @@ Events(Session := Link.Session AND NOT Recovery.Required, Reset := Recovery.Appr
 Ledger(Session := Link.Session AND NOT Recovery.Required, Reset := Recovery.Approved,
     StartConfirmed := Plant.imm.startConfirmed, StartValid := Plant.imm.startSignalValid,
     CyclesKnown := Plant.imm.cycleKnown, Quantity := Context.batchCount,
-    RejectBatch := Plant.imm.reject, StackId := Context.stackId, Program_ := Context.program_,
+    RejectBatch := Plant.imm.reject,
+    RejectResultValid := Plant.imm.valid AND Plant.imm.rejectResultValid AND Plant.imm.mouldOpen AND NOT Plant.imm.mouldClosed,
+    StackId := Context.stackId, Program_ := Context.program_,
     Pending := Events.Pending, Events := Events.Frozen, TaskDone := Plant.taskDone, Context := Context);
 committed := Ledger.Commit;
 IF Events.Diag.fault OR Ledger.Fault THEN protocolFault := TRUE; END_IF;
@@ -253,6 +256,7 @@ Areas(Session := Link.Session AND NOT Recovery.Required AND NOT protocolFault,
     Recover := Recovery.Approved, AccessReq := accessReq, Clear := areaClear, Inp := Plant.areas, Context := Context);
 Imm(Inp := Plant.imm, Session := Link.Session, HomeValid := homeValid,
     WithRobot := Context.withRobot, Manual := Order.Sts.manual,
+    PhysicalStart := Plant.physicalStart AND (NOT Context.withRobot OR Order.Sts.startAccepted), PhysicalStop := Plant.physicalStop,
     NewPermit := Order.Sts.newPermit AND NOT protocolFault,
     FinishPermit := Order.Sts.finishPermit AND NOT protocolFault,
     Critical := criticalNow OR Recovery.Required OR protocolFault,
@@ -471,7 +475,7 @@ Hmi.permit.samples.xAllowed := Hmi.link.xArmed;
 Hmi.permit.samples.sReason := '';
 Hmi.permit.orderOpen.xAllowed := Hmi.link.xArmed AND NOT Order.AwaitingNew AND NOT Context.orderActive AND NOT Sts.recoveryRequired AND Sts.settled AND Context.batchCount > 0;
 Hmi.permit.orderOpen.xAllowed := Hmi.permit.orderOpen.xAllowed AND NOT Order.Sts.manual AND
-    ((Hmi.edit.uiProgram = 1) OR (Hmi.edit.uiProgram = 2));
+    ((Hmi.edit.uiProgram = 1) OR (Hmi.edit.uiProgram = 2 AND Context.batchCount = 8));
 Hmi.permit.orderEnd.xAllowed := Hmi.link.xArmed AND Context.orderActive AND NOT Context.ending;
 Hmi.permit.pause.xAllowed := Hmi.link.xArmed AND Order.Sts.canPause;
 Hmi.permit.pause.sReason := '';
@@ -488,6 +492,7 @@ Hmi.permit.recoveryConfirm.xAllowed := Hmi.link.xArmed AND (Link.State = E_Robot
 Hmi.permit.newEmptyContext.xAllowed := Hmi.permit.recoveryConfirm.xAllowed AND Plant.stationEmptyConfirmed;
 Hmi.permit.samples.xAllowed := Hmi.link.xArmed AND Sts.order.newPermit AND NOT Context.sampleAccepted AND sampleState = 0;
 IF Order.AwaitingNew THEN Hmi.permit.orderOpen.sReason := 'Oczekiwanie na lokalne NEW robota po zamknieciu zlecenia.';
+ELSIF Hmi.edit.uiProgram = 2 AND Context.batchCount <> 8 THEN Hmi.permit.orderOpen.sReason := 'Blistry wymagaja zastosowania 8 detali na wtrysk.';
 ELSIF NOT Hmi.permit.orderOpen.xAllowed THEN Hmi.permit.orderOpen.sReason := 'Wymagany zamkniety uzgodniony postoj, Auto, ilosc i wybor produkcji.'; END_IF;
 IF NOT Hmi.permit.modeManual.xAllowed THEN Hmi.permit.modeManual.sReason := 'Najpierw zakoncz Stop i zwolnij obszary robota.'; END_IF;
 IF NOT Hmi.permit.robotEnable.xAllowed THEN Hmi.permit.robotEnable.sReason := 'Wymagane aktualne HOME i rozliczone operacje.'; END_IF;

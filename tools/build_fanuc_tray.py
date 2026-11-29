@@ -34,6 +34,32 @@ POINTS={1:'HOME',2:'SOURCE_ENTRY',3:'SOURCE_APPROACH',4:'SOURCE_SEARCH_START',
         30:'SEARCH_WORK',31:'POSE_WORK',32:'SAMPLE_ENTRY',33:'SAMPLE_EXIT',
         34:'HOME_ENTRY',35:'TRAY_LIFT',**{i:'RESERVE' for i in range(36,41)}}
 
+# Only transitions that help orient an operator scrolling through a stage.
+STAGE_REMARKS = {
+    10: 'Gotowosc i przydzial partii',
+    200: 'Przygotuj pusty nosnik',
+    225: 'Szukaj tacki po Z',
+    270: 'Odloz pusta tacke',
+    310: 'Czekaj na zgode wjazdu',
+    320: 'Wejdz do formy',
+    360: 'Wyjedz z formy',
+    380: 'Rozlicz pobranie z formy',
+    400: 'Wybierz grupe detali',
+    415: 'Probki i odrzuty',
+    428: 'Potwierdz silownik pary',
+    440: 'Zwolnij wybrana grupe',
+    460: 'Czekaj na pelny ACK',
+    470: 'Zapisz postep po ACK',
+    480: 'Wycofaj sie pionowo',
+    482: 'Potwierdz powrot silownika',
+    500: 'Koniec tacki lub warstwy',
+    540: 'Pobierz przekladke',
+    585: 'Zwolnij przekladke',
+    600: 'Rozlicz pelny stos',
+    710: 'Postoj z zachowaniem stanu',
+    900: 'Uzgodnij stan z PLC',
+}
+
 
 def template(mode="TRAY"):
     from fanuc_box import configure, extend
@@ -43,6 +69,9 @@ def template(mode="TRAY"):
     channels={ch['name']:ch for ch in cr['channels']}
     binding=json.loads((ROOT/'ROBOT/BG/bindings.json').read_text(encoding='utf-8'))
     available=(list(range(1,51))+list(range(177,201))) if mode=="TRAY" else list(range(201,331));alloc=[]
+    if mode=="TRAY":
+        # Keep the unaffected staging, active and runtime addresses stable.
+        available=[number for number in available if number not in (13,14,39,40)]
     def reg(name):
         n=available.pop(0);alloc.append(dict(name=name,bank='R',number=n));return f'R[{n}]'
     staging={n:reg('staging.'+n) for n in CFG}
@@ -55,7 +84,18 @@ def template(mode="TRAY"):
         n=fnum;fnum+=1;alloc.append(dict(name=name,bank='F',number=n));return f'F[{n}]'
     b={n:flag('control.'+n) for n in FLAGS}
     raw={n:flag('native.'+n) for n in RAW}
-    taught={str(i):flag('taught.PR'+str(i)) for i in range(1,41)}
+    entry_flag=489 if mode=='TRAY' else 490
+    raw['immEntryPermit']=f'F[{entry_flag}]'
+    alloc.append(dict(name='native.immEntryPermit',bank='F',number=entry_flag))
+    taught={}
+    for i in range(1,41):
+        if i in POINTS:
+            taught[str(i)]=flag('taught.PR'+str(i))
+    if mode=='TRAY':
+        for i in range(96,116):
+            number=301+i-96
+            taught[str(i)]=f'F[{number}]'
+            alloc.append(dict(name=f'taught.PR{i}',bank='F',number=number))
     # Dwa rejestry zegara/wyniku TEST mają jawne aliasy monitorów w LIVE.
     bg={'statusAt':c['mockClock'],'guardAt':c['testResult']}
     artifacts={};states={}
@@ -79,6 +119,14 @@ def template(mode="TRAY"):
     def state(n,title,lines):states[n]=dict(title=title,lines=lines)
     def moved(name,n):return ['CALL '+name,iff(b['motionDone'],goto(n))]
     def wait(n):return put(app['r2p.production.waitCode'],n)
+    is_tray=mode=='TRAY'
+    limit='20' if is_tray else f"{active['gridX']}*{active['gridY']}"
+    imm_clear=f"{rx['p2r.imm.valid']} AND {rx['p2r.imm.withRobot']}"
+    imm_open=f"{rx['p2r.imm.mouldOpen']} AND !{rx['p2r.imm.mouldClosed']}"
+    imm_entry=f"{raw['immEntryPermit']} AND !{rx['p2r.imm.applied.mouldClose']}"
+
+    def cylinder_digit(pair):
+        return f"({staging['pairCylinderMap']} DIV {10**(4-pair)}) MOD 10"
 
     lines=[iff('!'+b['initApproved'],'JMP LBL[999]'),
            iff(f"{b['selected']} AND {raw['taskRunning']}",'JMP LBL[999]'),
@@ -100,9 +148,9 @@ def template(mode="TRAY"):
         if name not in ['pitchX','pitchY','trayHeight','searchStep','searchLimit','speed','productClearance','spacerClearance'] and not name.endswith(('pitchX','pitchY')):cond+=f' OR (({v} MOD 1)<>0)'
         if name in ['pitchX','pitchY'] or name.endswith(('pitchX','pitchY')):cond=f'({v}<-65535) OR ({v}>65535)'
         lines.append(iff(cond,no(b['candidateValid'])))
-    for name in ['gridX','gridY','traysPerStack','trayHeight','searchStep','searchLimit','maxAttempts','speed','timeout','trayMask']:
+    for name in (['productClearance'] if is_tray else ['gridX','gridY'])+['traysPerStack','trayHeight','searchStep','searchLimit','maxAttempts','speed','timeout','trayMask']:
         lines.append(iff(f"{staging[name]}<1",no(b['candidateValid'])))
-    for cond in [f"{staging['gridX']}*{staging['gridY']}>65535",f"{staging['speed']}>100",
+    for cond in ([] if is_tray else [f"{staging['gridX']}*{staging['gridY']}>65535"])+[f"{staging['speed']}>100",
                  f"{staging['trayMask']}>31",f"{staging['searchStep']}>{staging['searchLimit']}",f"{staging['searchStep']}>{staging['trayHeight']}"]:
         lines.append(iff(cond,no(b['candidateValid'])))
     lines += [put(p['groupCount'],0),put(p['sum'],0)]
@@ -121,9 +169,26 @@ def template(mode="TRAY"):
     for name in ['cylFold','cylStraight']:
         lines.append(iff(f"!({bit(staging[name],0)}) AND !({bit(staging[name],5)})",no(b['candidateValid'])))
     lines.append(iff(f"({staging['cylFold']} MOD 2)=({staging['cylStraight']} MOD 2)",no(b['candidateValid'])))
-    lines += [iff(f"({p['groupCount']}<1) OR ({p['sum']}<1) OR ({p['sum']}>65535)",no(b['candidateValid'])),
-              iff('!'+b['candidateValid'],'JMP LBL[9000]'),
-              iff(f"({staging['gridX']}*{staging['gridY']}) MOD {p['groupCount']}<>0",'JMP LBL[9000]')]
+    if is_tray:
+        lines.append(iff(f"({staging['pairCylinderMap']}<2000) OR ({staging['pairCylinderMap']}>5999)",no(b['candidateValid'])))
+        for pair in range(1,5):
+            lines += [iff(f"{staging[f'qty{pair}']}<>2",no(b['candidateValid'])),
+                      put(p['work'],cylinder_digit(pair)),
+                      iff(f"({p['work']}<2) OR ({p['work']}>5)",no(b['candidateValid']))]
+            for previous in range(1,pair):
+                lines.append(iff(f"{p['work']}=({cylinder_digit(previous)})",no(b['candidateValid'])))
+        lines.append(iff(f"{staging['qty5']}<>0",no(b['candidateValid'])))
+        for k in range(1,5):
+            for key in ('cylFold','cylStraight'):
+                v=staging[key]
+                lines.append(iff(f"!({bit(v,k)}) AND !({bit(v,k+5)})",no(b['candidateValid'])))
+        for n in range(96,116):
+            lines.append(iff('!'+taught[str(n)],no(b['candidateValid'])))
+    else:
+        lines.append(iff(f"({p['groupCount']}<1) OR ({p['sum']}<1) OR ({p['sum']}>65535)",no(b['candidateValid'])))
+    lines.append(iff('!'+b['candidateValid'],'JMP LBL[9000]'))
+    if not is_tray:
+        lines.append(iff(f"({staging['gridX']}*{staging['gridY']}) MOD {p['groupCount']}<>0",'JMP LBL[9000]'))
     for name in CFG:lines.append(put(active[name],staging[name]))
     lines += [yes(b['cfgApplied']),no(b['stationIdleConfirmed']),'JMP LBL[999]',
               'LBL[9000]',no(b['cfgApplied']),put(app['r2p.production.faultCode'],1001),'LBL[999]']
@@ -148,8 +213,12 @@ def template(mode="TRAY"):
     lines.append(put(b['statusRouteStable'],f"{b['selected']} AND {raw['autoMode']} AND !{raw['tpEnabled']} AND {raw['taskRunning']} AND !{raw['taskPaused']}"))
     for area,exited in [('source','sourceExited'),('elevator','elevatorExited'),('storage','storageExited')]:
         lines.append(put(app[f'r2p.area.{area}.clear'],f"{b['statusValid']} AND ({raw['home']} OR ({b[exited]} AND {b['statusRouteStable']})) AND !{b['needsRecovery']} AND !{app[f'r2p.area.{area}.accessReq']}"))
-    for stamp in [bg['guardAt'],c['now']]:
-        lines.append(iff(f"{b['armed']} AND {b['alarmApproved']} AND !{b['recoveryApproved']} AND ($FAST_CLOCK-{stamp}>{c['serviceTimeout']})",'UALM[1]'))
+    # Each final BG program contains both modes, so their local labels must differ.
+    alarm_skip = 953 if is_tray else 951
+    for label, stamp in enumerate((bg['guardAt'], c['now']), start=alarm_skip):
+        # Mixed Logic IF permits a jump here. UALM must be a separate statement.
+        skip = f"!{b['armed']} OR !{b['alarmApproved']} OR {b['recoveryApproved']} OR ($FAST_CLOCK-{stamp}<={c['serviceTimeout']})"
+        lines.extend([iff(skip,f'JMP LBL[{label}]'),'UALM[1]',f'LBL[{label}]'])
     ls('RB_STATUS',lines,folder='BG')
     lines=[put(bg['guardAt'],'$FAST_CLOCK'),put(c['productionPermit'],b['cfgApplied'])]
     for cond in [b['profileApproved'],b['motionApproved'],b['alarmApproved'],b['statusValid'],c['bgHealthy'],c['session'],
@@ -163,6 +232,10 @@ def template(mode="TRAY"):
                  f"$FAST_CLOCK-{c['now']}>{c['serviceTimeout']}",f"$FAST_CLOCK-{bg['statusAt']}>{c['serviceTimeout']}"]:
         lines.append(iff(f"{b['armed']} AND ({cond})",yes(b['guardFault'])))
     lines.append(iff(f"{b['selected']} AND {b['statusValid']} AND !{raw['taskRunning']} AND !{raw['taskPaused']}",yes(b['guardFault'])))
+    lines += [put(b['guardLoaded'],f"({p['state']}>=320) AND ({p['state']}<370)"),
+              iff(f"{b['guardLoaded']} AND !({imm_clear})",yes(b['guardFault'])),
+              iff(f"{b['guardLoaded']} AND !({imm_open})",yes(b['guardFault'])),
+              iff(f"{b['guardLoaded']} AND !({imm_entry})",yes(b['guardFault']))]
     for condition in [f"!{rx['p2r.production.withRobot']}",f"!{rx['p2r.production.orderActive']}",f"{rx['p2r.production.expectedProgram']}<>2"]:
         lines.append(iff(f"{b['armed']} AND ({condition})",yes(b['guardFault'])))
     for condition in [f"!{raw['autoMode']}",raw['tpEnabled'],f"!{b['statusValid']}"]:
@@ -183,7 +256,8 @@ def template(mode="TRAY"):
     lines += [iff(f"{b['guardFault']} AND ({app['r2p.production.faultCode']}=0)",put(app['r2p.production.faultCode'],1800)),iff(b['guardFault'],yes(b['needsRecovery'])),iff(b['guardFault'],yes(c['guardRequest'])),
               iff(b['guardFault'],no(c['productionPermit'])),iff(b['guardFault'],no(c['appArm'])),iff(b['guardFault'],no(app['r2p.production.loadKnown']))]
     for name in ['sourceExited','elevatorExited','storageExited','immExited']:lines.append(iff(b['guardFault'],no(b[name])))
-    lines.append(iff(f"{b['guardFault']} AND {b['alarmApproved']} AND !{raw['fault']} AND !{b['recoveryApproved']}",'UALM[1]'))
+    skip = f"!{b['guardFault']} OR !{b['alarmApproved']} OR {raw['fault']} OR {b['recoveryApproved']}"
+    lines.extend([iff(skip,f'JMP LBL[{alarm_skip}]'),'UALM[1]',f'LBL[{alarm_skip}]'])
     ls('RB_GUARD',lines,folder='BG')
 
     # Kontrola przed każdym ruchem, również wewnątrz procedury.
@@ -199,6 +273,9 @@ def template(mode="TRAY"):
         for number,kind in points:
             lines += ['CALL RT_SAFE',iff('!'+b['safe'],'JMP LBL[999]'),
                       iff('!'+taught[str(number)],'JMP LBL[9000]')]
+            if name in ('RM_PICK','RM_RETRACT','RM_IMMOUT'):
+                for condition in (imm_clear,imm_open,imm_entry):
+                    lines.append(iff(f"!({condition})",'JMP LBL[999]'))
             if search:
                 lines += [f"PR[30]=PR[{number}]",f"PR[30,3]=PR[{number},3]-{p['searchDepth']}"]
                 lines += [iff('!'+taught['5'],'JMP LBL[9000]'),iff('PR[30,3]<PR[5,3]','JMP LBL[9000]')]
@@ -217,12 +294,36 @@ def template(mode="TRAY"):
         'RM_SAMPLEIN':[(32,'J')],'RM_SAMPLEOUT':[(33,'J')]
     }.items():motion(name,points)
     motion('RM_SEARCH',[(4,'L')],search=True)
-    for i in range(1,6):
-        motion(f'RM_PROD{i}',[(17+i,'L')],offset=True)
-        motion(f'RM_SAMP{i}',[(23+i,'L')])
-    ls('RT_OFFSET',['PR[29]=LPOS-LPOS',
-       f"PR[29,1]=({p['slot']} MOD {active['gridX']})*{active['pitchX']}",
-       f"PR[29,2]=({p['slot']} DIV {active['gridX']})*{active['pitchY']}"],motion=True)
+    if is_tray:
+        lines=[iff(f"{p['destination']}<>0",'JMP LBL[500]'),
+               iff(f"({p['slot']} MOD 4)<>({p['group']}-1)",'JMP LBL[9000]')]
+        for slot in range(20):
+            number=96+slot
+            lines += [iff(f"{p['slot']}<>{slot}",f'JMP LBL[{slot+1}]'),
+                      iff('!'+taught[str(number)],'JMP LBL[9000]'),
+                      f'PR[31]=PR[{number}]','JMP LBL[501]',f'LBL[{slot+1}]']
+        lines += ['JMP LBL[9000]','LBL[500]']
+        for i in range(1,5):
+            number=23+i
+            lines += [iff(f"{p['group']}<>{i}",f'JMP LBL[{i+30}]'),
+                      iff('!'+taught[str(number)],'JMP LBL[9000]'),
+                      f'PR[31]=PR[{number}]','JMP LBL[501]',f'LBL[{i+30}]']
+        lines += ['JMP LBL[9000]','LBL[501]','PR[29]=PR[31]',
+                  f"PR[29,3]=PR[31,3]+{active['productClearance']}",
+                  'JMP LBL[999]','LBL[9000]']+fail(1601)+['LBL[999]']
+        ls('RT_PAIRPOSE',lines,motion=True)
+        for name,target in [('RM_PAIRAPP',29),('RM_PAIRDROP',31),('RM_PAIRLIFT',29)]:
+            ls(name,[no(b['motionDone']),f"UTOOL_NUM={active['tool']}",f"UFRAME_NUM={active['frame']}",
+                     'CALL RT_SAFE',iff('!'+b['safe'],'JMP LBL[999]'),
+                     iff(f"({p['destination']}=0) AND !{rx['p2r.area.elevator.valid']}",'JMP LBL[999]'),
+                     iff(f"({p['destination']}=0) AND !{rx['p2r.area.elevator.granted']}",'JMP LBL[999]'),
+                     f"L PR[{target}] {active['speed']}mm/sec FINE",yes(b['motionDone']),'LBL[999]'],motion=True)
+    else:
+        for i in range(1,6):
+            motion(f'RM_PROD{i}',[(17+i,'L')],offset=True)
+            motion(f'RM_SAMP{i}',[(23+i,'L')])
+        # BOX replaces the tool offsets and product points in its specialization.
+        ls('RT_OFFSET',[],motion=True)
 
     for name,cfgname in [('RG_FOLD','cylFold'),('RG_STRAIGHT','cylStraight')]:
         lines=[yes(b['cylDone'])]
@@ -288,6 +389,8 @@ def template(mode="TRAY"):
     checked(lines,f"{rx['p2r.imm.cycleKnown']} AND {rx['p2r.imm.pickupPending']}",1301)
     checked(lines,f"({rx['p2r.imm.batchCount']}={p['sum']}) AND ({p['sum']}>0)",1302)
     checked(lines,f"{b['cfgApplied']} AND !{b['batchAssigned']}",1303)
+    if is_tray:
+        checked(lines,f"({p['slot']}>=0) AND ({p['slot']}<20) AND (({p['slot']} MOD 4)=0)",1601)
     lines += [put(p['cycleId'],rx['p2r.imm.cycleId']),put(p['batchCount'],rx['p2r.imm.batchCount']),
               put(p['remaining'],rx['p2r.imm.batchCount']),put(p['destination'],0),put(p['group'],1),
               yes(b['batchAssigned']),no(b['pickupConfirmed']),yes(b['cfgFrozen']),
@@ -336,7 +439,12 @@ def template(mode="TRAY"):
     checked(lines,f"{b['pickupConfirmed']} OR !{b['batchAssigned']} OR ({rx['p2r.imm.cycleId']}={p['cycleId']})",1405)
     checked(lines,f"{b['pickupConfirmed']} OR ({app['r2p.production.loadMask']}=0)",1406)
     checked(lines,f"!{b['batchAssigned']} OR {b['pickupConfirmed']} OR {rx['p2r.imm.pickupPending']}",1407)
-    checked(lines,f"({p['remaining']}<>0) OR ({p['slot']}<{active['gridX']}*{active['gridY']})",1408)
+    checked(lines,f"({p['remaining']}<>0) OR ({p['slot']}<{limit})",1408)
+    if is_tray:
+        lines += [put(b['safe'],f"({p['destination']}=0) AND {b['pickupConfirmed']}"),
+                  put(b['safe'],f"{b['safe']} AND ({p['remaining']}>0)")]
+        checked(lines,f"!{b['safe']} OR (({p['slot']} MOD 4)=({p['group']}-1))",1409)
+        checked(lines,f"({p['slot']}>=0) AND (({p['slot']} MOD 1)=0) AND ({p['slot']}<=20)",1409)
     completed=f"{b['pickupConfirmed']} AND ({p['remaining']}=0)"
     lines += [iff(completed,no(b['batchAssigned'])),iff(completed,no(b['cfgFrozen'])),iff(completed,no(b['pickupConfirmed']))]
     lines += [goto(10),iff(f"{b['batchAssigned']} AND !{b['pickupConfirmed']}",goto(300)),
@@ -414,10 +522,12 @@ def template(mode="TRAY"):
         'CALL RG_STRAIGHT',wait(40),iff('!'+b['cylDone'],'JMP LBL[999]')]+moved('RM_IMMIN',310))
     state(310,'Oczekiwanie na otwarta forme',[
         wait(30),no(app['r2p.imm.req.mouldClose']),yes(app['r2p.imm.req.mouldFullOpen']),
-        iff(f"!{rx['p2r.imm.valid']} OR !{rx['p2r.imm.withRobot']} OR !{rx['p2r.imm.mouldOpen']} OR {rx['p2r.imm.mouldClosed']}",'JMP LBL[999]'),goto(320)])
+        iff(f"!({imm_clear})",'JMP LBL[999]'),iff(f"!({imm_open})",'JMP LBL[999]'),
+        iff(f"!({imm_entry})",'JMP LBL[999]'),goto(320)])
     lines=[put(p['mask'],0)]
     for i in range(1,6):lines.append(put(p['mask'],p['mask']+'+'+active[f'mask{i}']))
-    state(320,'Wejscie i proznia detali',lines+['CALL RG_VACON',no(b['immExited'])]+moved('RM_PICK',330))
+    imm_checks=[iff(f"!({condition})",'JMP LBL[999]') for condition in (imm_clear,imm_open,imm_entry)]
+    state(320,'Wejscie i proznia detali',imm_checks+lines+['CALL RG_VACON',no(b['immExited'])]+moved('RM_PICK',330))
     state(330,'Zadanie wyrzutnika',[
         no(app['r2p.imm.req.ejectorBack']),yes(app['r2p.imm.req.ejectorForward']),goto(340)])
     state(340,'Potwierdzenie detali i wyrzutnika',[
@@ -447,7 +557,7 @@ def template(mode="TRAY"):
         iff(f"!{b['cylDone']} OR !{rx['p2r.area.elevator.valid']} OR !{rx['p2r.area.elevator.granted']}",'JMP LBL[999]'),
         yes(b['elevatorInside'])]+moved('RM_PLACEIN',430))
     lines=['CALL RT_OFFSET']
-    checked(lines,f"({p['destination']}<>0) OR ({p['slot']}<{active['gridX']}*{active['gridY']})",1601)
+    checked(lines,f"({p['destination']}<>0) OR ({p['slot']}<{limit})",1601)
     for i in range(1,6):
         lines += [iff(f"({p['group']}={i}) AND ({p['destination']}=0)",f'CALL RM_PROD{i}'),
                   iff(f"({p['group']}={i}) AND ({p['destination']}<>0)",f'CALL RM_SAMP{i}')]
@@ -471,7 +581,37 @@ def template(mode="TRAY"):
     state(490,'Partia rozliczona',[
         iff(f"{p['remaining']}<>0",'JMP LBL[9000]'),
         no(b['batchAssigned']),no(b['pickupConfirmed']),no(b['cfgFrozen']),goto(10),
-        iff(f"({p['destination']}=0) AND ({p['slot']}={active['gridX']}*{active['gridY']})",goto(500))])
+        iff(f"({p['destination']}=0) AND ({p['slot']}={limit})",goto(500))])
+    if is_tray:
+        select_pair=[iff(f"{p['group']}=5",goto(490)),iff(f"{p['group']}=5",'JMP LBL[999]')]
+        checked(select_pair,f"({p['group']}>=1) AND ({p['group']}<=4)",1601)
+        select_pair += ['CALL RT_GROUP',put(p['capacity'],active['cylFold'])]
+        for pair in range(1,5):
+            cylinder=f"({active['pairCylinderMap']} DIV {10**(4-pair)}) MOD 10"
+            select_pair.append(iff(f"{p['group']}={pair}",put(p['work'],cylinder)))
+        checked(select_pair,f"({p['work']}>=2) AND ({p['work']}<=5)",1601)
+        for index in range(1,5):
+            switch=31*(1<<index)
+            for at_home,operator in [(True,'+'),(False,'-')]:
+                condition=bit(active['cylFold'],index)
+                if not at_home:condition=f"!({condition})"
+                select_pair.append(iff(f"({p['work']}={index+1}) AND ({condition})",
+                                       put(p['capacity'],p['capacity']+operator+str(switch))))
+        state(400,'Wybor pary i jej silownika',select_pair+[
+            iff(f"{p['destination']}=0",goto(410)),iff(f"{p['destination']}<>0",goto(415))])
+        state(415,'Droga do probek lub odrzutow',[
+            'CALL RG_FOLD',iff('!'+b['cylDone'],'JMP LBL[999]')]+moved('RM_SAMPLEIN',425))
+        states[420]['lines'][-1]=iff(b['motionDone'],goto(425))
+        state(425,'Pionowy dojazd nad cel pary',[
+            'CALL RT_PAIRPOSE',iff(b['needsRecovery'],'JMP LBL[999]')]+moved('RM_PAIRAPP',428))
+        state(428,'Potwierdzenie silownika wybranej pary',['CALL RG_TARGET',iff(b['cylDone'],goto(430))])
+        state(430,'Opuszczenie pary na pozycje odlozenia',[
+            'CALL RG_TARGET',iff('!'+b['cylDone'],'JMP LBL[999]')]+moved('RM_PAIRDROP',440))
+        state(480,'Pionowe podniesienie po zwolnieniu',moved('RM_PAIRLIFT',482))
+        state(482,'Potwierdzenie powrotu silownika przed wyjazdem',['CALL RG_FOLD',iff(b['cylDone'],goto(484))])
+        state(484,'Wyjazd z obszaru odkladania',[
+            iff(f"{p['destination']}=0",'CALL RM_PLACEOUT'),
+            iff(f"{p['destination']}<>0",'CALL RM_SAMPLEOUT'),iff(b['motionDone'],goto(485))])
     state(500,'Zdarzenie pelnej tacki',['CALL RE_BLFULL',goto(510)])
     state(510,'ACK pelnej tacki',[put(p['work'],3),wait(70),'CALL RE_DONE',iff(b['eventDone'],goto(520))])
     state(520,'Nastepna tacka',[
@@ -508,7 +648,12 @@ def template(mode="TRAY"):
             'RT_FULL':[n for n in states if 500<=n<700],'RT_STOP':[700,710,720,900]}
     for name,numbers in groups.items():
         lines=[iff(f"{p['dispatch']}={n}",f'JMP LBL[{n}]') for n in numbers]+['CALL RT_BADSTATE','JMP LBL[999]']
-        for n in numbers:lines += [f'LBL[{n}]','! '+states[n]['title']]+states[n]['lines']+['JMP LBL[999]']
+        for n in numbers:
+            lines.append(f'LBL[{n}]')
+            if n in STAGE_REMARKS:
+                lines.append('! '+STAGE_REMARKS[n])
+            lines.extend(states[n]['lines'])
+            lines.append('JMP LBL[999]')
         lines += ['LBL[9000]',iff(f"{app['r2p.production.faultCode']}=0",put(app['r2p.production.faultCode'],1900)),yes(b['needsRecovery']),goto(900),'LBL[999]']
         ls(name,lines)
 
@@ -555,7 +700,7 @@ def template(mode="TRAY"):
     for index,(family,name) in enumerate([(0,'RT_IDLE'),(2,'RT_TACK'),(3,'RT_PICK'),(4,'RT_PLACE'),(5,'RT_FULL'),(6,'RT_FULL'),(7,'RT_STOP'),(9,'RT_STOP')]):
         lines.append((f"SELECT {p['work']}" if index==0 else '')+f'={family},CALL {name}')
     lines.append('ELSE,CALL RT_BADSTATE')
-    for n in [210,250,280,285,300,310,340,360,380,415,420,450,460,510,610]+([550,586,590,482] if mode=='BOX' else []):
+    for n in [210,250,280,285,300,310,320,340,360,380,415,420,450,460,510,610]+([550,586,590,482] if mode=='BOX' else [425,428,430,480,482,484]):
         cond=f"({p['dispatch']}={n}) AND ({c['now']}-{p['phaseSince']}>{active['timeout']})"
         lines += [iff(cond,yes(b['needsRecovery'])),
                   iff(cond,put(app['r2p.production.faultCode'],1700+n)),iff(cond,goto(900))]
@@ -573,6 +718,13 @@ def template(mode="TRAY"):
                   runtime=p,flags=b,native=raw,taught=taught,bg=bg,points=POINTS,allocations=alloc,
                   register_ranges=[[1,50],[177,200]],flag_range=[1,fnum-1],
                   states={str(n):{'title':v['title']} for n,v in sorted(states.items())})
+    if is_tray:
+        manifest['reserved_registers']=[13,14,39,40]
+        manifest['tray_pair_targets']=[
+            {'shot':i//4+1,'pair':i%4+1,'pr':96+i,
+             'column':i//4+1 if i<16 else 4-i%4,'row':5-i%4 if i<16 else 1}
+            for i in range(20)]
+        manifest['require_position_registers']=115
     artifacts[ROOT/'ROBOT/TRAY/resources.json']=json.dumps(manifest,ensure_ascii=False,indent=2)+'\n'
     out=io.StringIO(newline='');w=csv.writer(out,lineterminator='\n');w.writerow(['PR','name','status'])
     for n,name in POINTS.items():w.writerow([n,name,'COMPUTED' if n in [29,30,31] else 'UNTAUGHT'])

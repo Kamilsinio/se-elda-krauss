@@ -1,0 +1,70 @@
+{
+  "select": "SELECT > TYPE > Collections",
+  "subtype": "CO",
+  "collections": {
+    "PRODUKCJA": [
+      "MAIN_TRAY",
+      "MAIN_BOX"
+    ],
+    "TACKI": [
+      "MAIN_TRAY",
+      "TR_INIT",
+      "TR_APPLY",
+      "TR_EXIT",
+      "TR_CHECK",
+      "TR_READY",
+      "TR_PACK",
+      "TR_IMM",
+      "TR_DROP",
+      "TR_FULL",
+      "TR_STOP",
+      "TR_REPORT",
+      "TR_BADSTATE",
+      "TR_GUARD"
+    ],
+    "POJEMNIKI": [
+      "MAIN_BOX",
+      "BX_INIT",
+      "BX_APPLY",
+      "BX_EXIT",
+      "BX_CHECK",
+      "BX_READY",
+      "BX_PACK",
+      "BX_IMM",
+      "BX_DROP",
+      "BX_FULL",
+      "BX_STOP",
+      "BX_REPORT",
+      "BX_BADSTATE",
+      "BX_GUARD"
+    ],
+    "WSPOLNE": [
+      "PLC_INIT",
+      "PLC_LIVE",
+      "PLC_REC",
+      "PLC_SVC",
+      "PLC_AREA",
+      "PLC_CMD",
+      "PLC_CYL",
+      "PLC_IMM",
+      "PLC_LINK",
+      "PLC_RX",
+      "PLC_SMPL",
+      "PLC_TX",
+      "PLC_VAC",
+      "PLC_SCAN",
+      "PLC_EVT",
+      "PLC_LOST"
+    ],
+    "DIAGNOSTYKA": [
+      "BG_BIND",
+      "BG_STATUS",
+      "BG_GUARD",
+      "BG_PLC"
+    ]
+  },
+  "operator_programs": [
+    "MAIN_TRAY",
+    "MAIN_BOX"
+  ]
+}

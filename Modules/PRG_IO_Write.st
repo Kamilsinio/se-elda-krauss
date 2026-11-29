@@ -3,6 +3,7 @@ VAR
     encoder : FB_RobotCodec;
     iEip : INT; // Indeks slowa obrazu EtherNet/IP: 0..39.
     iVac : INT; // Obwod prozni FESTO: 1..5.
+    immWriteEnabled : BOOL;
 END_VAR
 (* DO: dout -> RAW *)
 
@@ -36,6 +37,12 @@ GVL_IO_RAW.dout.ctrl_turn_on_buzzer := GVL_IO.dout.ctrl_turn_on_buzzer;
 GVL_IO_RAW.dout.ctrl_turn_on_light_green := GVL_IO.dout.ctrl_turn_on_light_green;
 GVL_IO_RAW.dout.ctrl_turn_on_light_yellow := GVL_IO.dout.ctrl_turn_on_light_yellow;
 GVL_IO_RAW.dout.ctrl_turn_on_light_red := GVL_IO.dout.ctrl_turn_on_light_red;
+
+(* Jedyny zapis KF201/KF202 i zgody na wjazd po koncowym arbitrazu. *)
+immWriteEnabled := GVL_Robot.immOutputsVerified AND GVL_Station.LocalIoHealthy;
+GVL_IO_RAW.dout.ctrl_e67_imm_mould_area_free := immWriteEnabled AND GVL_Robot.Sts.imm.mouldAreaFree;
+GVL_IO_RAW.dout.ctrl_e67_imm_enable_mould_closure := immWriteEnabled AND GVL_Robot.Sts.imm.mouldClose;
+GVL_IO_RAW.dout.ctrl_robot_mould_entry_permit := immWriteEnabled AND GVL_Robot.Sts.imm.mouldEntryPermit;
 
 (* Robot Gripper *)
 (* BAT4: tylko Sts.vacuum[1..5], bez rownoleglego starego toru prozni 5. *)

@@ -1,5 +1,9 @@
 # SE-ELDA-Krauss
 
+Aktualizacja 2026-11-28. Krótkie main FANUC z lokalnym P[1:HOME], paletyzacja czterech par w pięciu wtryskach i blokada procesowa formy z FANUC Space Function. Docelowa cela `krauss-robot-test`. [Integracja strefy i cele odbioru](docs/station-integration.md#strefa-formy-i-wjazd-robota).
+
+[Katalog programów FANUC](ROBOT/README.md) opisuje main, podprogramy etapów, komunikację, BG i znaczenie zasobów. W LS są krótkie wskazówki dla operatora.
+
 Aktualizacja 2026-11-19: **użytkownik potwierdził zbudowanie projektu w Machine Expert V2.3 bez błędów**. Przygotowano konwersję obrazu FANUC 40 WORD ↔ 80 BYTE, wydzielono DUT I/O RAW i poprawiono odtwarzanie zajętości transportu przez wejścia FB. Audyt statyczny i 98 testów offline przeszły poprawnie. [Zapis weryfikacji i zakres potwierdzenia](docs/robot-communication-verification.md#kompilacja-machine-expert--aktualizacja-2026-11-19).
 
 Aktualizacja po review 2026-11-15: poprawiono blokady Manual, końcowe wyjścia, lokalne timeouty, recovery materiału, warunki Apply i signed RFR. Dodano jawne lokalne polityki usterek, testy regresji i CI. [Zmiany, nowe porty i migracja](docs/plc-review-fixes.md). Odbiór sprzętowy nadal niewykonany.
@@ -38,7 +42,7 @@ Aktualizacja 2026-11-15: przygotowano [kontrakt komunikacji PLC–robot](docs/ro
 | [Program BOX](ROBOT/BOX/README.md) | Kuwety/box, trzy sekcje, warstwy, przekładki i recovery |
 | [COMMON](ROBOT/COMMON/README.md) | Opisy zmiennych, właściciel, komendy operatora i inicjalizacja |
 | [Program tacek i BG](ROBOT/TRAY/README.md) | Źródła, parametry, punkty do nauczenia, recovery i warunki uruchomienia |
-| [Modernizacja FANUC](docs/robot-modernization.md) | Dwa pełne main, komentarze, zgodność instrukcji i zasoby |
+| [Modernizacja FANUC](docs/robot-modernization.md) | Programy główne i etapy, komentarze, zgodność instrukcji i zasoby |
 | [Analiza materiałów współdzielonych](docs/workspace-analysis.md) | Pneumatyka, EUROMAP, kanały potwierdzeń, backupy, rozbieżności i parametr liczby detali |
 | [Robot i kontroler — tabliczki](docs/robot-hardware.md) | Potwierdzone modele, typy, numery seryjne, daty, masy i zasilanie; odczyt 2026-11-14 |
 | [Materiały źródłowe](docs/sources/README.md) | Dokumenty klienta, pochodzenie, rewizje, kopie i sumy kontrolne |
@@ -48,7 +52,7 @@ Aktualizacja 2026-11-15: przygotowano [kontrakt komunikacji PLC–robot](docs/ro
 - `GVLs/` — obecne deklaracje I/O, robota i HMI.
 - `Modules/` — każdy FB urządzenia lub sekwencer ma własny katalog z plikiem `FB_*.st` i podkatalogiem `DUTs/` (jeden typ danych na plik ST); programy `PRG_*.st` pozostają bezpośrednio w `Modules/`.
 - `ROBOT/COMM/` — nowe źródła komunikacji FANUC, mapa i interfejs aplikacji. Archiwalne dwa main i eksporty danych użytkownik przeniósł do `../Robot M20iD/old/ROBOT` (tylko odczyt).
-- `ROBOT/TRAY/`, `ROBOT/BOX/`, `ROBOT/COMMON/`, `ROBOT/BG/` — dwa pełne main, słownik zasobów i monitorowanie; punkty i native bindings wymagają zatwierdzenia.
+- `ROBOT/TRAY/`, `ROBOT/BOX/`, `ROBOT/COMMON/`, `ROBOT/BG/` — dwa main, podprogramy etapów, kolekcje SELECT, słownik zasobów i monitorowanie. Punkty i powiązania natywne wymagają zatwierdzenia.
 - `ROBOT/TEST/` — izolowany test komunikacji, niedopuszczony do wspólnego importu z LIVE/produkcją.
 - `tools/` — generatory komunikacji/produkcji, audyt kontraktu i testy offline rzeczywistych instrukcji LS.
 - `agents/` — odsyłacze do aktualnych instrukcji oraz odziedziczony materiał Control_ATV.

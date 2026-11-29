@@ -8,6 +8,7 @@ VAR_INPUT
     CyclesKnown : BOOL;
     Quantity : UINT;
     RejectBatch : BOOL;
+    RejectResultValid : BOOL;
     StackId : UINT;
     Program_ : UINT;
     Pending : ARRAY[1..10] OF BOOL;
@@ -29,10 +30,14 @@ VAR_OUTPUT
 END_VAR
 VAR
     startEdge : R_TRIG;
+    resultEdge : R_TRIG;
+    resultSlot : INT;
+    resultCycleId : UINT;
+    resultCandidate : INT;
+    resultAfterRecovery : BOOL;
     i : INT;
     j : INT;
     slot : INT;
-    pickSlot : INT;
     newId : UINT;
     allValid : BOOL;
     total : UDINT;
@@ -40,7 +45,9 @@ VAR
     accounted : ARRAY[1..2] OF UDINT;
 END_VAR
 startEdge(CLK := StartConfirmed);
-IF Reset THEN Fault := FALSE; END_IF;
+resultEdge(CLK := RejectResultValid);
+IF Reset THEN Fault := FALSE; resultAfterRecovery := TRUE; END_IF;
+IF NOT Context.valid OR NOT Session THEN resultSlot := 0; END_IF;
 FOR i := 1 TO 10 DO
     Commit[i] := FALSE;
     IF TaskDone[i] THEN Context.tasks[i].pending := FALSE; END_IF;
@@ -79,7 +86,7 @@ IF startEdge.Q AND Context.withRobot THEN
         Context.cycles[slot].id := newId;
         Context.cycles[slot].stackId := StackId;
         Context.cycles[slot].quantity := Quantity;
-        Context.cycles[slot].reject := RejectBatch;
+        Context.cycles[slot].reject := FALSE;
         Context.cycles[slot].good := 0;
         Context.cycles[slot].samples := 0;
         Context.cycles[slot].rejects := 0;
@@ -87,6 +94,28 @@ IF startEdge.Q AND Context.withRobot THEN
         Context.nextCycleId := TO_UINT((TO_UDINT(newId) + 1) MOD 65536);
     END_IF;
 END_IF;
+(* Wynik z aktualnie otwartej formy zapisz przed publikacja przydzialu.
+   Poprzednia, juz przydzielona partia moze w tym czasie konczyc handshake. *)
+IF (resultEdge.Q OR (resultAfterRecovery AND RejectResultValid)) AND
+   NOT startEdge.Q AND Session AND CyclesKnown AND NOT Fault THEN
+    resultCandidate := 0;
+    FOR i := 1 TO 2 DO
+        IF Context.cycles[i].occupied AND NOT Context.cycles[i].picked AND
+           (NOT Context.assigned OR Context.assignedSlot <> TO_UINT(i)) THEN
+            IF resultCandidate = 0 THEN resultCandidate := i; ELSE Fault := TRUE; END_IF;
+        END_IF;
+    END_FOR;
+    IF NOT Fault AND resultCandidate > 0 THEN
+        IF resultSlot = 0 THEN
+            resultSlot := resultCandidate;
+            resultCycleId := Context.cycles[resultSlot].id;
+            Context.cycles[resultSlot].reject := RejectBatch;
+        ELSIF resultSlot <> resultCandidate OR resultCycleId <> Context.cycles[resultCandidate].id THEN
+            Fault := TRUE;
+        END_IF;
+    END_IF;
+END_IF;
+IF Session THEN resultAfterRecovery := FALSE; END_IF;
 (* Walidacja wszystkich rownoczesnych dyspozycji przed jakimkolwiek zapisem. *)
 allValid := Session AND NOT Fault;
 FOR i := 1 TO 10 DO
@@ -197,12 +226,14 @@ FOR i := 1 TO 2 DO
         Context.cycles[i].occupied := FALSE;
     END_IF;
 END_FOR;
-IF NOT Context.assigned AND NOT Fault THEN
-    pickSlot := 0;
-    FOR i := 1 TO 2 DO
-        IF Context.cycles[i].occupied AND NOT Context.cycles[i].picked AND pickSlot = 0 THEN pickSlot := i; END_IF;
-    END_FOR;
-    IF pickSlot > 0 THEN Context.assigned := TRUE; Context.assignedSlot := TO_UINT(pickSlot); END_IF;
+IF NOT Context.assigned AND NOT Fault AND resultSlot > 0 THEN
+    IF Context.cycles[resultSlot].occupied AND NOT Context.cycles[resultSlot].picked AND
+       Context.cycles[resultSlot].id = resultCycleId THEN
+        Context.assigned := TRUE;
+        Context.assignedSlot := TO_UINT(resultSlot);
+    ELSE Fault := TRUE;
+    END_IF;
+    resultSlot := 0;
 END_IF;
 Unsettled := 0;
 FreeSlot := FALSE;

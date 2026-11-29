@@ -48,6 +48,9 @@ STRUCT
     ind_low_pressure : BOOL;
     doorDeviceStatusValid : BOOL;
     doorDeviceOk : BOOL;
+    ind_robot_mould_space_clear : BOOL; // Dedykowane DO Space Function FANUC, poza obrazem v2.
+    ind_imm_mould_closing_blocked : BOOL; // Krauss: potwierdzona blokada zamkniecia bez ruchu formy.
+    ind_imm_reject_result_valid : BOOL; // Krauss: aktualny wynik mozna odczytac z KF101.
 
     // ATV320: wiązania symboliczne z natywnej konfiguracji napędu.
     ATV320_stsWord_ETA3201 : WORD;

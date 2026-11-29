@@ -29,6 +29,10 @@ class Cell:
         self.jobs=[];self.acked=set();self.active_events={};self.blow_active=set()
         self.area_block=set();self.vac_fail=set();self.suppress_events=set();self.pause_heartbeat=False
         self.fail_blow={};self.stack=10
+        self.space_clear=True
+        self.entry_enabled=True
+        self.block_cylinder=set()
+        self.motion_cylinders=[]
         self.p=self.res['runtime'];self.b=self.res['flags'];self.a=self.res['active'];self.s=self.res['staging']
         self.c=COM['controls'];self.app=COM['application'];self.native=self.res['native'];self.global_flags=COMMON['flags'];self.task=COMMON['tasks']['tray' if mode==2 else 'box']
         self.v.run('PLC_INIT')
@@ -39,17 +43,33 @@ class Cell:
         for n in map(int,self.res['taught']):
             self.v.memory[f'PR[{n}]']=core.Pose([100+n,200+n,1000,0,0,0])
             self.set(self.res['taught'],str(n),True)
+        self.v.local_points[(self.main,'P[1]')]=core.Pose([101,201,1000,0,0,0])
+        self.v.memory[self.res['local_points']['1']['approval']]=True
         self.v.memory['PR[5]' if mode==2 else 'PR[44]']=core.Pose([104,204,500,0,0,0])
-        self.v.motion_hook=lambda ref,pose:self.set(self.native,'home',ref=='PR[1]')
+        def motion(ref,pose):
+            self.set(self.native,'home',ref in ('PR[1]','P[1]'))
+            if ref == ('PR[14]' if mode==2 else 'PR[53]'):
+                self.space_clear=False
+            if ref == ('PR[17]' if mode==2 else 'PR[56]'):
+                self.space_clear=True
+            positions=tuple(n for n in range(502,506) if self.inputs.get(f'p2r.cyl.V{n}.atWork'))
+            self.motion_cylinders.append((ref,positions))
+        self.v.motion_hook=motion
         defaults={f'mask{i}':0 for i in range(1,6)}
         defaults.update({f'qty{i}':0 for i in range(1,6)})
-        defaults.update(mask1=1,mask2=2,qty1=5,qty2=2,gridX=2,gridY=2,pitchX=100,pitchY=80,
-                        trayHeight=40,traysPerStack=2,searchStep=1,searchLimit=20,maxAttempts=3,
-                        speed=10,timeout=50,tool=1,frame=1,cylFold=96,cylStraight=3,trayMask=16)
+        defaults.update(trayHeight=40,traysPerStack=2,searchStep=1,searchLimit=20,maxAttempts=3,
+                        speed=10,timeout=50,tool=1,frame=1,trayMask=16)
         if mode==1:
+            defaults.update(mask1=1,mask2=2,qty1=5,qty2=2,gridX=2,gridY=1,
+                            pitchX=100,pitchY=80,cylFold=96,cylStraight=3)
             defaults.update({f'p{j}{key}':value for j in (2,3) for key,value in [('X',2),('Y',1),('pitchX',100),('pitchY',80)]})
             defaults.update({f'cylGroup{i}':96 for i in range(1,6)})
-            defaults.update(productClearance=50,spacerClearance=50,gridX=2,gridY=1)
+            defaults.update(productClearance=50,spacerClearance=50)
+        else:
+            for i in range(1,5):
+                defaults.update({f'mask{i}':1<<(i-1),f'qty{i}':2})
+            defaults.update(pairCylinderMap=2345,productClearance=50,cylFold=62,cylStraight=31)
+        self.quantity=8 if mode==2 else 7
         defaults.update(settings or {})
         for name,value in defaults.items():self.set(self.s,name,value)
         self.set(self.c,'configured',True);self.set(self.c,'run',True)
@@ -98,7 +118,8 @@ class Cell:
     def snapshot(self):
         for key,ref in WIRE.items():
             if key.startswith('p2r.'):self.v.memory[ref]=self.inputs.get(key,0)
-    def begin(self,id,count=7,reject=False):
+    def begin(self,id,count=None,reject=False):
+        if count is None:count=self.quantity
         self.jobs.append(dict(id=id,count=count,reject=reject,picked=False,placed=0))
         self.update_jobs()
     def update_jobs(self):
@@ -119,7 +140,7 @@ class Cell:
             self.inputs[f'p2r.cyl.V{n}.valid']=True
             self.inputs[f'p2r.cyl.V{n}.acceptedHome']=h
             self.inputs[f'p2r.cyl.V{n}.acceptedWork']=w
-            if h or w:
+            if (h or w) and n not in self.block_cylinder:
                 self.inputs[f'p2r.cyl.V{n}.atHome']=h;self.inputs[f'p2r.cyl.V{n}.atWork']=w
         for n in range(1,6):
             valid=self.output(f'r2p.vac.{n}.cmdValid');hold=self.output(f'r2p.vac.{n}.hold')
@@ -135,6 +156,8 @@ class Cell:
             self.inputs[f'p2r.vac.{n}.blowResult']=self.fail_blow.get(n,1) if req else 0
         if self.output('r2p.imm.req.mouldFullOpen'):
             self.inputs['p2r.imm.mouldOpen']=True;self.inputs['p2r.imm.mouldClosed']=False
+        self.set(self.native,'immEntryPermit',self.entry_enabled and
+                 self.output('r2p.imm.req.mouldFullOpen') and self.inputs['p2r.imm.mouldOpen'])
         if self.output('r2p.imm.req.ejectorForward'):
             self.inputs['p2r.imm.ejectorForward']=True;self.inputs['p2r.imm.ejectorBack']=False
         if self.output('r2p.imm.req.ejectorBack'):
@@ -165,6 +188,7 @@ class Cell:
         if self.output('r2p.samples.ack'):self.inputs['p2r.samples.req']=False
     def scan(self,production=True,advance=1,monitors=True,service=True):
         self.t+=advance;self.v.memory['$FAST_CLOCK']=self.t
+        self.v.steps=0
         if not self.pause_heartbeat:self.inputs['p2r.link.heartbeat']=(self.inputs['p2r.link.heartbeat']+1)%65536
         self.snapshot();self.v.run('PLC_RX')
         if monitors:self.v.run('BG_STATUS');self.v.run('BG_GUARD')
@@ -198,32 +222,81 @@ class Cell:
 
 
 class TrayChecks(unittest.TestCase):
-    def test_full_stack_partial_groups_no_double_counting(self):
+    def test_bg_status_alarms_for_either_expired_watchdog(self):
+        controls = COM['controls']
+        for mode, recipe in ((1, BOX), (2, RES)):
+            flags = recipe['flags']
+            stamps = (recipe['bg']['guardAt'], controls['now'])
+            for expired in stamps:
+                with self.subTest(mode=mode, expired=expired):
+                    vm = core.VM(PROGRAMS)
+                    vm.memory.update({
+                        COMMON['owner']: mode,
+                        flags['armed']: True,
+                        flags['alarmApproved']: True,
+                        '$FAST_CLOCK': 100,
+                        controls['serviceTimeout']: 10,
+                        **dict.fromkeys(stamps, 90),
+                    })
+                    vm.run('BG_STATUS')
+                    self.assertEqual(vm.alarms, [])
+                    vm.memory[expired] = 89
+                    vm.run('BG_STATUS')
+                    self.assertEqual(vm.alarms, [1])
+                    vm.alarms.clear()
+                    vm.memory[flags['recoveryApproved']] = True
+                    vm.run('BG_STATUS')
+                    self.assertEqual(vm.alarms, [])
+
+    def test_bg_guard_retains_inhibit_when_user_alarm_is_suppressed(self):
+        controls = COM['controls']
+        for mode, recipe in ((1, BOX), (2, RES)):
+            flags = recipe['flags']
+            for alarm_already_active, recovery_approved in ((False, False), (True, False), (False, True)):
+                with self.subTest(mode=mode, fault=alarm_already_active, recovery=recovery_approved):
+                    vm = core.VM(PROGRAMS)
+                    vm.memory.update({
+                        COMMON['owner']: mode,
+                        flags['armed']: True,
+                        flags['alarmApproved']: True,
+                        flags['recoveryApproved']: recovery_approved,
+                        COMMON['native']['fault']: alarm_already_active,
+                        controls['session']: False,
+                        controls['appArm']: True,
+                    })
+                    vm.run('BG_GUARD')
+                    self.assertTrue(vm.read(flags['needsRecovery']))
+                    self.assertTrue(vm.read(controls['guardRequest']))
+                    self.assertFalse(vm.read(controls['appArm']))
+                    expected = [] if alarm_already_active or recovery_approved else [1]
+                    self.assertEqual(vm.alarms, expected)
+
+    def test_full_stack_twenty_pairs_per_tray(self):
         cell=Cell();cell.start()
-        for i in range(4):
-            cell.begin(100+i);cell.until(lambda:cell.jobs[-1]['placed']==7)
+        for i in range(10):
+            cell.begin(100+i);cell.until(lambda:cell.jobs[-1]['placed']==8)
             cell.until(lambda:not cell.get(cell.b,'batchAssigned'))
         cell.until(lambda:cell.event_count('stackFinished')==1)
         cell.until(lambda:not cell.get(cell.b,'fullStackWait') and cell.get(cell.p,'stackId')==11)
-        self.assertEqual(cell.total('productsPlaced'),28)
-        self.assertEqual(cell.event_count('productsPlaced'),8)
+        self.assertEqual(cell.total('productsPlaced'),80)
+        self.assertEqual(cell.event_count('productsPlaced'),40)
         self.assertEqual(cell.event_count('blisterFinished'),2)
-        self.assertEqual(cell.event_count('immPickupCompleted'),4)
-        self.assertEqual(cell.blow_counts[1],4);self.assertEqual(cell.blow_counts[2],4)
+        self.assertEqual(cell.event_count('immPickupCompleted'),10)
+        for i in range(1,5):self.assertEqual(cell.blow_counts[i],10)
         self.assertTrue(cell.v.motions)
 
     def test_samples_entire_next_batch_and_rejects_separate(self):
         cell=Cell();cell.inputs['p2r.samples.req']=True;cell.start();cell.begin(1)
-        cell.until(lambda:cell.total('samplesPlaced')==7)
+        cell.until(lambda:cell.total('samplesPlaced')==8)
         cell.until(lambda:not cell.get(cell.b,'batchAssigned'))
         self.assertEqual(cell.get(cell.p,'slot'),0)
         cell.inputs['p2r.samples.req']=True;cell.begin(2,reject=True)
-        cell.until(lambda:cell.total('rejectsPlaced')==7)
+        cell.until(lambda:cell.total('rejectsPlaced')==8)
         cell.until(lambda:not cell.get(cell.b,'batchAssigned'))
         self.assertEqual(cell.get(cell.p,'slot'),0)
         self.assertEqual(cell.total('productsPlaced'),0)
-        self.assertEqual(cell.event_count('samplesPlaced'),2)
-        self.assertEqual(cell.event_count('rejectsPlaced'),2)
+        self.assertEqual(cell.event_count('samplesPlaced'),4)
+        self.assertEqual(cell.event_count('rejectsPlaced'),4)
 
     def test_stop_or_order_end_while_waiting_outside_empty_source(self):
         for request in ('stopRequest', 'endOrderRequest'):
@@ -255,7 +328,7 @@ class TrayChecks(unittest.TestCase):
             self.assertTrue(cell.output('r2p.area.source.accessReq'))
         cell.area_block.remove('source')
         cell.until(lambda: cell.get(cell.p, 'state') == 710 and cell.output('r2p.production.operationsSettled'))
-        self.assertEqual(cell.total('productsPlaced'), 7)
+        self.assertEqual(cell.total('productsPlaced'), 8)
         self.assertEqual(cell.event_count('immPickupCompleted'), 1)
 
     def test_stop_finishes_n_and_already_begun_n_plus_one(self):
@@ -263,20 +336,20 @@ class TrayChecks(unittest.TestCase):
         cell.until(lambda:cell.event_count('immPickupCompleted')==1)
         cell.begin(2);cell.stop()
         cell.until(lambda:cell.get(cell.p,'state')==710 and cell.get(cell.app,'r2p.production.operationsSettled'))
-        self.assertEqual(cell.total('productsPlaced'),14)
+        self.assertEqual(cell.total('productsPlaced'),16)
         self.assertEqual(cell.event_count('immPickupCompleted'),2)
-        self.assertEqual(cell.event_count('blisterFinished'),1)
+        self.assertEqual(cell.event_count('blisterFinished'),0)
         self.assertFalse(cell.get(cell.b,'armed'))
 
     def test_stop_without_n_plus_one_keeps_partial_tray(self):
         cell=Cell();cell.start();cell.begin(1)
         cell.until(lambda:cell.event_count('immPickupCompleted')==1);cell.stop()
         cell.until(lambda:cell.get(cell.p,'state')==710)
-        self.assertEqual(cell.total('productsPlaced'),7)
+        self.assertEqual(cell.total('productsPlaced'),8)
         self.assertEqual(cell.event_count('blisterFinished'),0)
-        self.assertEqual(cell.get(cell.p,'slot'),2)
+        self.assertEqual(cell.get(cell.p,'slot'),4)
         cell.set(cell.b,'newApproved',True);cell.control('NEW')
-        self.assertEqual(cell.get(cell.p,'slot'),2)
+        self.assertEqual(cell.get(cell.p,'slot'),4)
         cell.set(cell.b,'newApproved',False)
         before=len(cell.v.motions)
         cell.inputs['p2r.production.stopRequest']=False
@@ -290,18 +363,19 @@ class TrayChecks(unittest.TestCase):
         cell.until(lambda:cell.get(cell.b,'pickupConfirmed'))
         cell.set(cell.s,'qty1',99);cell.set(cell.b,'stationIdleConfirmed',True);cell.control('APPLY')
         self.assertTrue(cell.get(cell.b,'applyDenied'))
-        self.assertEqual(cell.get(cell.a,'qty1'),5)
-        cell.until(lambda:cell.jobs[0]['placed']==7)
-        self.assertEqual(cell.total('productsPlaced'),7)
+        self.assertEqual(cell.get(cell.a,'qty1'),2)
+        cell.until(lambda:cell.jobs[0]['placed']==8)
+        self.assertEqual(cell.total('productsPlaced'),8)
 
     def test_bad_masks_quantities_capacity_and_cycle_quantity(self):
-        for changes in [dict(mask2=1),dict(qty1=0),dict(gridX=3,gridY=1),dict(trayMask=2),dict(cylFold=33)]:
+        for changes in [dict(mask2=1),dict(qty1=0),dict(qty5=1),dict(pairCylinderMap=2245),
+                        dict(productClearance=0),dict(trayMask=2),dict(cylFold=33)]:
             cell=Cell();cell.inputs['p2r.production.orderActive']=False
             cell.set(cell.b,'stationIdleConfirmed',True)
             for k,v in changes.items():cell.set(cell.s,k,v)
             cell.snapshot();cell.v.run('PLC_RX');cell.control('APPLY')
             self.assertFalse(cell.get(cell.b,'cfgApplied'),changes)
-        cell=Cell();cell.start();cell.begin(8,count=8)
+        cell=Cell();cell.start();cell.begin(8,count=7)
         for _ in range(100):
             cell.scan()
             if cell.get(cell.p,'state')==900:break
@@ -312,11 +386,11 @@ class TrayChecks(unittest.TestCase):
         cell=Cell();cell.suppress_events.add('productsPlaced');cell.start();cell.begin(1)
         cell.until(lambda:cell.get(cell.p,'state')==460)
         self.assertEqual(cell.get(cell.p,'slot'),0)
-        self.assertEqual(cell.get(cell.p,'remaining'),7)
+        self.assertEqual(cell.get(cell.p,'remaining'),8)
         cell.pause_heartbeat=True
         cell.scan(advance=cell.get(cell.c,'peerTimeout')+1)
         self.assertEqual(cell.get(cell.p,'state'),900)
-        self.assertEqual(cell.get(cell.p,'remaining'),7)
+        self.assertEqual(cell.get(cell.p,'remaining'),8)
         self.assertTrue(cell.get(cell.b,'needsRecovery'))
         before=len(cell.v.motions)
         for _ in range(3):cell.scan()
@@ -341,7 +415,7 @@ class TrayChecks(unittest.TestCase):
         for _ in range(100):cell.scan()
         self.assertEqual(cell.get(cell.p,'state'),205)
         self.assertFalse(cell.get(cell.b,'needsRecovery'))
-        self.assertFalse(cell.v.motions)
+        self.assertEqual([ref for _,_,ref,_ in cell.v.motions],['P[1]'])
         cell.area_block.clear();cell.until(lambda:cell.get(cell.b,'trayReady'))
 
     def test_unbound_untaught_and_native_abort_block_motion(self):
@@ -351,11 +425,13 @@ class TrayChecks(unittest.TestCase):
         cell=Cell();cell.set(RES['taught'],'2',False);cell.start()
         for _ in range(10):cell.scan()
         self.assertEqual(cell.get(cell.p,'state'),900)
-        self.assertFalse(cell.v.motions)
+        self.assertEqual([ref for _,_,ref,_ in cell.v.motions],['P[1]'])
         cell=Cell();cell.start();cell.set(cell.native,'taskRunning',False);cell.scan()
-        self.assertEqual(cell.get(cell.p,'state'),900)
+        self.assertTrue(cell.get(cell.b,'needsRecovery'))
         self.assertFalse(cell.get(cell.c,'appArm'))
         self.assertEqual(cell.get(cell.app,'r2p.production.program'),0)
+        cell.set(cell.native,'taskRunning',True);cell.scan()
+        self.assertEqual(cell.get(cell.p,'state'),900)
 
     def test_status_not_service_running_and_monitor_failure(self):
         cell=Cell();cell.set(cell.native,'taskRunning',False);cell.v.run('BG_STATUS')
@@ -388,12 +464,12 @@ class TrayChecks(unittest.TestCase):
         cell.control('RECOV')
         self.assertFalse(cell.get(cell.b,'armed'))
         self.assertNotEqual(cell.get(cell.p,'state'),900)
-        self.assertEqual(cell.get(cell.p,'remaining'),7)
+        self.assertEqual(cell.get(cell.p,'remaining'),8)
         before=len(cell.v.motions)
         for _ in range(3):cell.scan()
         self.assertEqual(len(cell.v.motions),before)
         self.assertFalse(cell.get(cell.b,'needsRecovery'))
-        cell.start();cell.until(lambda:cell.jobs[0]['placed']==7)
+        cell.start();cell.until(lambda:cell.jobs[0]['placed']==8)
 
     def test_closed_order_requires_new_context_and_fresh_start(self):
         cell=Cell();cell.start();cell.begin(1)
@@ -474,14 +550,16 @@ class TrayChecks(unittest.TestCase):
         self.assertFalse(cell.get(cell.b,'batchAssigned'))
         self.assertFalse(cell.get(cell.b,'pickupConfirmed'))
         cell.scan();cell.begin(2);cell.start()
-        cell.until(lambda:cell.jobs[-1]['placed']==7)
-        self.assertEqual(cell.total('productsPlaced'),14)
+        cell.until(lambda:cell.jobs[-1]['placed']==8)
+        self.assertEqual(cell.total('productsPlaced'),16)
         self.assertEqual(cell.event_count('immPickupCompleted'),2)
 
     def test_full_tray_recovery_requires_terminal_reconciliation(self):
-        cell=Cell();cell.start();cell.begin(1)
-        cell.until(lambda:not cell.get(cell.b,'batchAssigned') and cell.jobs[0]['placed']==7)
-        cell.begin(2)
+        cell=Cell();cell.start()
+        for i in range(4):
+            cell.begin(i+1)
+            cell.until(lambda:not cell.get(cell.b,'batchAssigned') and cell.jobs[-1]['placed']==8)
+        cell.begin(5)
         cell.until(lambda:cell.get(cell.p,'remaining')==0 and cell.get(cell.b,'pickupConfirmed'))
         cell.set(cell.b,'needsRecovery',True);cell.scan()
         cell.inputs['p2r.link.syncRequest']=True;cell.scan()
@@ -510,24 +588,74 @@ class TrayChecks(unittest.TestCase):
                 if any(x in expression for x in ['=(','IF ',' AND ',' OR ']):
                     self.assertLessEqual(len(re.findall(item_pattern,expression)),20,(path.name,line))
             for bank,num in re.findall(r'\b(R|F)\[(\d+)\]',text):self.assertIn((bank,int(num)),declarations)
-            for callee in re.findall(r'\b(?:CALL|RUN) (\w+)',text):self.assertIn(callee,PROGRAMS)
+            code='\n'.join(m[1] for row in text.splitlines() if (m:=re.match(r'\s*\d+:\s*(.*?)\s*;',row)) and not m[1].startswith('!'))
+            for callee in re.findall(r'\b(?:CALL|RUN) (\w+)',code):self.assertIn(callee,PROGRAMS.keys())
             if path.stem not in ['PLC_TX','BG_PLC']:
                 self.assertNotRegex(text,r'(?:DO|GO)\[\d+\]=')
             if path.stem.startswith('MAIN_'):
-                self.assertNotRegex(text,r'CALL (?:RT|RX|RF|RG|RE|RM|XM)_')
                 self.assertIn('DEFAULT_GROUP = 1,*,*,*,*;',text)
-            code='\n'.join(m[1] for row in text.splitlines() if (m:=re.match(r'\s*\d+:\s*(.*?)\s*;',row)) and not m[1].startswith('!'))
             if path.stem in ['BG_STATUS','BG_GUARD','BG_PLC']:
                 self.assertNotRegex(code,r'\b(CALL|RUN|WAIT)\b')
                 self.assertNotRegex(code,r'\b[JL] PR\[')
                 self.assertIn('DEFAULT_GROUP = *,*,*,*,*;',text)
-        # Inspect the offset reached in the actual MAIN on its fourth single-group batch.
-        cell=Cell(settings={'qty2':0,'mask2':0});cell.start()
-        for n in range(3):
-            cell.begin(n+1,count=5);cell.until(lambda:cell.jobs[-1]['placed']==5)
-            cell.until(lambda:not cell.get(cell.b,'batchAssigned'))
-        cell.begin(4,count=5);cell.until(lambda:cell.get(cell.p,'state')==440)
-        self.assertEqual(cell.v.read('PR[29,1]'),100);self.assertEqual(cell.v.read('PR[29,2]'),80)
+
+    def test_taught_targets_follow_photo_and_only_selected_cylinder_extends(self):
+        cell=Cell(settings={'pairCylinderMap':4523});cell.start()
+        expected=[]
+        for column in range(1,5):
+            expected.extend((column,row) for row in range(5,1,-1))
+        expected.extend((column,1) for column in range(4,0,-1))
+        targets=RES['tray_pair_targets']
+        self.assertEqual([(p['column'],p['row']) for p in targets],expected)
+        for target in targets:
+            x,y=target['column'],target['row']
+            cell.v.memory[f"PR[{target['pr']}]"]=core.Pose([100*x,100*y,1000,0,0,90 if y==1 else 0])
+        for n in range(5):
+            cell.begin(n+1)
+            cell.until(lambda:cell.jobs[-1]['placed']==8 and not cell.get(cell.b,'batchAssigned'))
+        cell.until(lambda:cell.event_count('blisterFinished')==1)
+        moves=[(ref,tuple(pose),cylinders) for (_,_,ref,pose),(_,cylinders) in
+               zip(cell.v.motions,cell.motion_cylinders) if ref in ('PR[29]','PR[31]')]
+        self.assertEqual(len(moves),60)
+        for i,(x,y) in enumerate(expected):
+            approach,drop,lift=moves[3*i:3*i+3]
+            self.assertEqual(approach,('PR[29]',(100*x,100*y,1050,0,0,90 if y==1 else 0),()))
+            cylinder=(504,505,502,503)[i%4]
+            self.assertEqual(drop,('PR[31]',(100*x,100*y,1000,0,0,90 if y==1 else 0),(cylinder,)))
+            self.assertEqual(lift,('PR[29]',approach[1],(cylinder,)))
+        self.assertTrue(all(not cylinders for ref,cylinders in cell.motion_cylinders if ref in ('PR[8]','PR[11]','PR[23]')))
+        payloads=[e for name,e in cell.events if name=='productsPlaced']
+        self.assertEqual([(p['cycleId'],p['stackId'],p['count']) for p in payloads],
+                         [(n,10,2) for n in range(1,6) for _ in range(4)])
+
+    def test_entry_requires_permit_and_released_close_in_both_modes(self):
+        for mode in (1,2):
+            cell=Cell(mode=mode);cell.entry_enabled=False;cell.start();cell.begin(1)
+            cell.until(lambda:cell.get(cell.p,'state')==310 and cell.inputs['p2r.imm.mouldOpen'])
+            for _ in range(4):cell.scan()
+            self.assertTrue(cell.space_clear)
+            cell.entry_enabled=True
+            cell.inputs['p2r.imm.applied.mouldClose']=True
+            for _ in range(4):cell.scan()
+            self.assertTrue(cell.space_clear)
+            self.assertEqual(cell.get(cell.p,'state'),310)
+            cell.inputs['p2r.imm.applied.mouldClose']=False
+            cell.until(lambda:not cell.space_clear)
+            cell.entry_enabled=False
+            cell.scan();cell.scan()
+            self.assertEqual(cell.get(cell.p,'state'),900)
+
+    def test_cylinder_confirmation_precedes_release(self):
+        cell=Cell();cell.start();cell.begin(1)
+        cell.until(lambda:cell.get(cell.p,'state')==428)
+        cell.block_cylinder.add(502)
+        for _ in range(10):cell.scan()
+        self.assertEqual(cell.get(cell.p,'state'),428)
+        self.assertEqual(cell.event_count('productsPlaced'),0)
+        self.assertFalse(any(ref=='PR[31]' for _,_,ref,_ in cell.v.motions))
+        self.assertEqual(cell.blow_counts[1],0)
+        cell.block_cylinder.clear()
+        cell.until(lambda:cell.event_count('productsPlaced')==1)
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

@@ -24,7 +24,7 @@ def runtime():
 
 def context(r):
     c=r.value('ST_RobotContext')
-    c.update(schema=4,valid=True,program_=2,batchCount=7,stackId=10,withRobot=True,occupancyKnown=True)
+    c.update(schema=4,valid=True,program_=2,batchCount=8,stackId=10,withRobot=True,occupancyKnown=True)
     return c
 
 def plant(r):
@@ -35,7 +35,8 @@ def plant(r):
     for a in p['areas'].values():a.update(valid=True,ready=True,recoveryClearConfirmed=True)
     p['imm'].update(configured=True,valid=True,startSignalValid=True,cycleKnown=True,
                     settled=True,processInterlocks=True,sharedSupplyVerified=True,withRobot=True,
-                    mouldClosed=True,ejectorBack=True)
+                    mouldClosed=True,ejectorBack=True,spaceConfigured=True,spaceValid=True,spaceClear=True,
+                    mouldClosingBlocked=True)
     for c in p['cylinders'].values():
         c.update(configured=True,valid=True,atHome=True,homeAllowed=True,workAllowed=True,lossPolicyVerified=True)
     for v in p['vacuum'].values():
@@ -136,6 +137,9 @@ class Checks(unittest.TestCase):
                   Pending=pending,Events=events,TaskDone={i:False for i in events})
         f.run(**args,StartConfirmed=False)
         f.run(**args,StartConfirmed=True)
+        self.assertFalse(f.v['PickupPending'])
+        f.run(**args,StartConfirmed=False,RejectResultValid=True)
+        f.run(**args,RejectResultValid=False)
         self.assertTrue(c['assigned']);self.assertEqual(f.v['BatchCount'],7)
         return f,c,args,pending,events
 
@@ -150,8 +154,12 @@ class Checks(unittest.TestCase):
         first=f.v['CycleId']
         f.run(**args,StartConfirmed=False);f.run(**args,StartConfirmed=True)
         self.assertEqual(f.v['Unsettled'],2);self.assertFalse(f.v['FreeSlot']);self.assertEqual(f.v['CycleId'],first)
+        f.run(**args,StartConfirmed=False,RejectResultValid=True,RejectBatch=True)
+        self.assertEqual(f.v['CycleId'],first)
+        self.assertFalse(f.v['BatchReject'])
         self.pickup(f,c,args,p,e)
         second=f.v['CycleId'];self.assertNotEqual(first,second)
+        self.assertTrue(f.v['BatchReject'])
         for amount in [2,5]:
             p[5]=True;e[5].update(req=True,stackId=10,cycleId=first,count=amount)
             f.run(**args);self.assertFalse(f.v['Fault']);self.assertTrue(f.v['Commit'][5])
@@ -182,6 +190,29 @@ class Checks(unittest.TestCase):
         snapshot=copy.deepcopy(c)
         g=self.r.instance('FB_RobotCycleLedger');g.run(**{**args,'Session':False},StartConfirmed=False)
         self.assertEqual(c['cycles'],snapshot['cycles']);self.assertEqual(g.v['Unsettled'],1)
+
+    def test_ledger_ignores_stale_result_until_new_validity_edge(self):
+        f=self.r.instance('FB_RobotCycleLedger');c=context(self.r)
+        args=dict(Session=True,Context=c,StartValid=True,CyclesKnown=True,Quantity=8,StackId=10,Program_=2)
+        f.run(**args,RejectResultValid=True,RejectBatch=True)
+        f.run(**args,StartConfirmed=True,RejectResultValid=True)
+        f.run(**args,StartConfirmed=False,RejectResultValid=True)
+        self.assertFalse(f.v['PickupPending'])
+        f.run(**args,RejectResultValid=False)
+        f.run(**args,RejectResultValid=True,RejectBatch=False)
+        self.assertTrue(f.v['PickupPending'])
+        self.assertFalse(f.v['BatchReject'])
+
+    def test_ledger_recovers_already_valid_result_after_explicit_reconciliation(self):
+        f=self.r.instance('FB_RobotCycleLedger');c=context(self.r)
+        args=dict(Context=c,StartValid=True,CyclesKnown=True,Quantity=8,StackId=10,Program_=2)
+        f.run(**args,Session=True,StartConfirmed=True)
+        f.run(**args,Session=False,StartConfirmed=False,RejectResultValid=True,RejectBatch=True)
+        self.assertFalse(f.v['PickupPending'])
+        f.run(**args,Session=False,Reset=True,RejectResultValid=True,RejectBatch=True)
+        f.run(**args,Session=True,Reset=False,RejectResultValid=True,RejectBatch=True)
+        self.assertTrue(f.v['PickupPending'])
+        self.assertTrue(f.v['BatchReject'])
 
     def test_areas_reserve_only_grant_or_presence_keep_on_loss(self):
         f=self.r.instance('FB_RobotAreas');c=context(self.r)
@@ -262,9 +293,20 @@ class Checks(unittest.TestCase):
         f.run(**a,PhysicalStart=False);f.run(**a,PhysicalStart=True)
         self.assertTrue(f.v['Sts']['running']);self.assertEqual(f.v['Sts']['startToken'],1)
 
+    def test_tray_order_requires_eight_per_shot_while_box_accepts_other_quantities(self):
+        f=self.r.instance('FB_OrderManager');c=context(self.r)
+        cmd=self.r.value('ST_RobotCommands');cmd.update(openOrder=True,program_=2)
+        args=dict(Context=c,Drain=self.r.value('ST_RobotDrain'),Cmd=cmd,OperationsSettled=True,AreasClear=True)
+        c['batchCount']=7;f.run(**args)
+        self.assertFalse(c['orderActive'])
+        cmd['program_']=1;f.run(**args)
+        self.assertTrue(c['orderActive'])
+
     def test_imm_standalone_and_stop_shared_supply(self):
         f=self.r.instance('FB_ImmInterface');p=plant(self.r)['imm']
-        f.run(Inp=p,HomeValid=True,WithRobot=False)
+        f.run(Inp=p,HomeValid=True,Session=True,WithRobot=False)
+        self.assertFalse(f.v['Outp']['mouldClose'])
+        f.run(Inp=p,HomeValid=True,Session=True,WithRobot=False,PhysicalStart=True)
         self.assertTrue(f.v['Outp']['mouldClose'])
         p.update(completionFullOpen=True,completionEjectorBack=True)
         f.run(Inp=p,Session=True,WithRobot=True,FinishPermit=True,Unsettled=1,ReqClose=True)
@@ -273,6 +315,62 @@ class Checks(unittest.TestCase):
         p['completionFullOpen']=False
         f.run(Inp=p,Session=True,WithRobot=True,FinishPermit=True,Unsettled=1)
         self.assertFalse(f.v['Outp']['ejectorBack'])
+
+    def test_imm_reservation_blocks_every_close_path_until_observed_exit(self):
+        f=self.r.instance('FB_ImmInterface');p=plant(self.r)['imm']
+        p.update(completionMouldClose=True,mouldClosingBlocked=False)
+        args=dict(Inp=p,Session=True,WithRobot=True,FinishPermit=True,Unsettled=1,HomeValid=True)
+        f.run(**args,PhysicalStart=True)
+        self.assertTrue(f.v['Outp']['mouldClose'])
+        f.run(**args,ReqOpen=True)
+        self.assertFalse(f.v['Outp']['mouldClose'])
+        self.assertTrue(f.v['Outp']['mouldAreaFree'])
+        self.assertFalse(f.v['Outp']['mouldEntryPermit'])
+        p.update(mouldOpen=True,mouldClosed=False,mouldClosingBlocked=True)
+        f.run(**args,ReqOpen=True)
+        self.assertTrue(f.v['Outp']['mouldEntryPermit'])
+        p['spaceClear']=False;f.run(**args,ReqOpen=True)
+        self.assertFalse(f.v['Outp']['mouldAreaFree'])
+        self.assertFalse(f.v['Outp']['mouldClose'])
+        p['spaceClear']=True;f.run(**args,ReqOpen=True)
+        self.assertFalse(f.v['Outp']['mouldClose'])
+        f.run(**args,ReqOpen=False)
+        self.assertTrue(f.v['Outp']['mouldClose'])
+
+    def test_imm_aborted_entry_or_signal_loss_requires_another_physical_start(self):
+        f=self.r.instance('FB_ImmInterface');p=plant(self.r)['imm']
+        p.update(mouldOpen=True,mouldClosed=False)
+        args=dict(Inp=p,Session=True,WithRobot=True,NewPermit=True,FreeSlot=True,HomeValid=True,ReqClose=True)
+        f.run(**args,PhysicalStart=True)
+        f.run(**args,ReqOpen=True,PhysicalStart=False)
+        self.assertFalse(f.v['Outp']['mouldEntryPermit'])
+        f.run(**args,ReqOpen=True)
+        self.assertTrue(f.v['Outp']['mouldEntryPermit'])
+        f.run(**args,ReqOpen=False)
+        self.assertFalse(f.v['Outp']['mouldClose'])
+        f.run(**args,PhysicalStart=True)
+        self.assertTrue(f.v['Outp']['mouldClose'])
+        p['spaceValid']=False;f.run(**args,PhysicalStart=True)
+        self.assertFalse(f.v['Outp']['mouldAreaFree'])
+        self.assertFalse(f.v['Outp']['mouldClose'])
+        p['spaceValid']=True;f.run(**args,PhysicalStart=True)
+        self.assertFalse(f.v['Outp']['mouldClose'])
+        f.run(**args,PhysicalStart=False);f.run(**args,PhysicalStart=True)
+        self.assertTrue(f.v['Outp']['mouldClose'])
+
+    def test_imm_space_occupancy_blocks_manual_and_standalone_even_with_home(self):
+        for manual in (False,True):
+            with self.subTest(manual=manual):
+                f=self.r.instance('FB_ImmInterface');p=plant(self.r)['imm']
+                args=dict(Inp=p,HomeValid=True,Session=True,WithRobot=False,Manual=manual)
+                f.run(**args,PhysicalStart=True)
+                p['manualMouldClose']=manual;f.run(**args,PhysicalStart=False)
+                self.assertTrue(f.v['Outp']['mouldClose'])
+                p['spaceClear']=False;f.run(**args)
+                self.assertFalse(f.v['Outp']['mouldClose'])
+                self.assertFalse(f.v['Outp']['mouldAreaFree'])
+                p['spaceClear']=True;f.run(**args)
+                self.assertFalse(f.v['Outp']['mouldClose'])
 
     def test_recovery_requires_evidence_and_preserves_partial_batch(self):
         f=self.r.instance('FB_RobotRecovery');c=context(self.r);c['goodCount']=42
@@ -392,9 +490,9 @@ class AdditionalChecks(unittest.TestCase):
 
     def test_manual_imm_old_commands_need_neutral_after_auto(self):
         f=self.r.instance('FB_ImmInterface');p=plant(self.r)['imm'];p['manualMouldClose']=True
-        a=dict(Inp=p,HomeValid=True,WithRobot=False,Manual=True)
+        a=dict(Inp=p,HomeValid=True,Session=True,WithRobot=False,Manual=True)
         f.run(**a);self.assertFalse(f.v['Outp']['mouldClose'])
-        p['manualMouldClose']=False;f.run(**a)
+        p['manualMouldClose']=False;f.run(**a,PhysicalStart=True)
         p['manualMouldClose']=True;f.run(**a);self.assertTrue(f.v['Outp']['mouldClose'])
         f.run(**{**a,'Manual':False});f.run(**a);self.assertFalse(f.v['Outp']['mouldClose'])
 
@@ -477,14 +575,14 @@ class AdditionalChecks(unittest.TestCase):
 class CoupledChecks(unittest.TestCase):
     def test_two_full_cycles_both_programs(self):
         from plc_robot_cosim import CoupledCell
-        for mode,batches in [(2,8),(1,12)]:
+        for mode,batches in [(2,20),(1,12)]:
             with self.subTest(mode=mode):
                 c=CoupledCell(mode);c.start()
                 for n in range(batches):
-                    c.begin();c.until(lambda:c.c['goodCount']==7*(n+1))
+                    c.begin();c.until(lambda:c.c['goodCount']==c.quantity*(n+1))
                     c.until(lambda:c.plc.v['Ledger'].v['Unsettled']==0)
                 c.until(lambda:c.c['stackCount']==2)
-                self.assertEqual(c.c['goodCount'],batches*7)
+                self.assertEqual(c.c['goodCount'],batches*c.quantity)
                 self.assertEqual(c.events.count('immPickupCompleted'),batches)
                 self.assertEqual(c.events.count('stackFinished'),2)
                 self.assertFalse(c.plc.v['Sts']['recoveryRequired'])
@@ -496,7 +594,7 @@ class CoupledChecks(unittest.TestCase):
             c.until(lambda:c.c['cycles'][1]['picked'])
             c.begin();c.physicalStop=True;c.scan();c.physicalStop=False
             self.assertFalse(c.plc.v['Tx']['imm_newCyclePermit'])
-            c.until(lambda:c.c['goodCount']==14)
+            c.until(lambda:c.c['goodCount']==2*c.quantity)
             c.until(lambda:c.plc.v['Sts']['order']['settled'])
             self.assertEqual(c.events.count('immPickupCompleted'),2)
             self.assertFalse(c.plc.v['Sts']['order']['running'])
@@ -506,9 +604,9 @@ class CoupledChecks(unittest.TestCase):
         from plc_robot_cosim import CoupledCell
         for mode in [1,2]:
             c=CoupledCell(mode);c.start();c.command('samples');c.begin()
-            c.until(lambda:c.c['sampleCount']==7)
+            c.until(lambda:c.c['sampleCount']==c.quantity)
             c.until(lambda:c.plc.v['Ledger'].v['Unsettled']==0)
-            c.begin(reject=True);c.until(lambda:c.c['rejectCount']==7)
+            c.begin(reject=True);c.until(lambda:c.c['rejectCount']==c.quantity)
             self.assertEqual(c.c['goodCount'],0)
             self.assertEqual(c.events.count('immPickupCompleted'),2)
             self.assertFalse(c.plc.v['Sts']['recoveryRequired'])

@@ -4,11 +4,11 @@ Data: 2026-11-15. Wynik dotyczy **źródeł i testów offline**. Import, konfigu
 
 ## Dostarczona zmiana
 
-Cała technologia znajduje się w [MAIN_TRAY](../ROBOT/TRAY/MAIN_TRAY.LS) i [MAIN_BOX](../ROBOT/BOX/MAIN_BOX.LS). Oba zawierają ruchy, chwytak, IMM, odkładanie, próbki, zdarzenia, Stop i recovery. Nie ma osobnych wykonywalnych RT/RX/RM/XM/RF/RG/RE ani runtime mailboxu. Wspólne definicje Python rozwijane są przy generowaniu.
+Aktualizacja 2026-11-28. [MAIN_TRAY](../ROBOT/TRAY/MAIN_TRAY.LS) i [MAIN_BOX](../ROBOT/BOX/MAIN_BOX.LS) zawierają nastawy, lokalny P[1:HOME] i wywołania strzeżonych etapów produkcji. Podprogramy TR_* i BX_* realizują IMM, chwytak, odkładanie, zdarzenia, Stop i recovery.
 
-Oddzielne pozostają komunikacja PLC_* i trzy BG: BG_PLC, BG_STATUS oraz BG_GUARD. BG_BIND jest inicjalizatorem powiązań. LIVE zawiera 22 LS: 2 main, 17 komunikacji (w tym BG_PLC) i 3 w katalogu BG. COMMON zawiera tylko manifest i opisy. [Migracja](../ROBOT/program-migration.csv) wskazuje stare programy i ich docelowe role.
+Komunikację obsługują PLC_* i BG_PLC. BG_STATUS oraz BG_GUARD nadzorują programy, a BG_BIND inicjalizuje powiązania. COMMON zawiera opisy oraz [kolekcje SELECT](../ROBOT/COMMON/collections.json). [Migracja](../ROBOT/program-migration.csv) wskazuje stare programy i ich docelowe role.
 
-Każdy LS ma indywidualny opis. Każdy używany zasób ma krótką etykietę i pełne objaśnienie przed pierwszym użyciem w danym programie. Opisy obejmują ON/OFF, kierunki, jednostki, maski i kody. Te same definicje są eksportowane do descriptions.csv/json oraz alokacji resources.json. Brak znaczenia przerywa generowanie.
+Każdy LS ma krótki opis programu. W treści są krótkie etykiety operandów oraz wskazówki dla kluczowych etapów, nastaw i blokad. Pełne opisy ON/OFF, kierunków, jednostek, masek i kodów trafiają do descriptions.csv/json oraz alokacji resources.json. Brak znaczenia przerywa generowanie. [Katalog programów FANUC](../ROBOT/README.md).
 
 Dostarczony HandlingTool 8.30 Rev.C wskazuje: standardowy remark 1–32 znaki (§8.19.6, PDF 961), opis programu 1–16 (§8.2.8, PDF 729), komentarz I/O do 24 (§6.2.3, PDF 554). Generator stosuje konserwatywnie do 32 znaków łącznie z prefiksem komentarza, do 16 opisu programu i do 14 etykiety operandu. Test kontroluje limity. To odniesienie składniowe; import i wyświetlanie na fizycznym V9.40 nadal są otwarte.
 
@@ -31,7 +31,7 @@ Zachowano parametry, profile grup, P1–P3, warstwy, przekładki tylko między w
 
 Łącznie **65 testów offline**. Zachowano 61 wcześniejszych scenariuszy odbioru; testy wykonują teraz pełne main i zachowują ich PC przy WAIT, bez pomocniczych programów TICK. Test offsetów BOX obserwuje rzeczywiste odkładanie w kolejnych sekcjach i warstwach.
 
-Cztery kontrole czytelności sprawdzają opisy wszystkich operandów przed pierwszym użyciem, zgodność i jednoznaczność etykiet, limity komentarzy, kompletność lokalnych skoków, brak technologicznych CALL/mailboxu oraz odmowę generowania po usunięciu znaczenia ze słownika.
+Kontrole czytelności sprawdzają pokrycie operandów w słowniku, limity komentarzy, kompletność lokalnych skoków i wywołań CALL, blokadę ręcznego wykonania podprogramów oraz odmowę generowania po usunięciu znaczenia ze słownika.
 
 Interpreter wykonuje rzeczywiste instrukcje /MN. PR/J/L rejestruje w modelu. Native, współrzędne i PLC/Festo są jawnie syntetyczne. Nie jest kompilatorem FANUC i nie odtwarza serwonapędów, kinematyki ani harmonogramu firmware/BG.
 

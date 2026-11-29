@@ -43,6 +43,25 @@ Nowy `FB_StationRecovery` oddziela uzgodnienie materiału po Manual/resetowaniu 
 
 Ręczny EUROMAP na panelu 201 korzysta z `GVL_HMI.vijeo.immManual`. Publiczne pola positive[0..3] i holdCounter[0..3] odpowiadają kolejno zamknięciu formy, pełnemu otwarciu, wyrzutnikowi w tył i wyrzutnikowi w przód. PLC wymaga tej samej sesji HMI i zwolnienia przycisku przed ponownym naciśnięciem. Przeciwstawne żądania są odrzucane. Wymagane są Manual, HOME, brak pracy z robotem, postój i blokady IMM. Polecenia manualne przekazane bezpośrednio w Plant nie obchodzą tego nadzoru. Dotychczasowe ręczne sterowanie chwytakiem i stationManual pozostaje oddzielne.
 
+## Strefa formy i wjazd robota
+
+Próby wirtualne prowadzić w `krauss-robot-test`. Plik celi wskazuje V9.40P/80 oraz grupę ARC Mate 120iD. Przed próbą geometrii potwierdzić model M‑20iD/25, narzędzie, ramy i rzeczywisty punkt odniesienia HOME. STEP `Wtryskarka plus reszta .stp` z dokumentacji mechanicznej przedstawia przybliżony obrys formy, stanowiska i tacki. Do nauczenia PR96–115 i wyznaczenia granicy strefy potrzebne są położenia gniazd, TCP oraz obwiednia chwytaka z detalem.
+
+Do dokumentacji celi wprowadzić strefę `IMM` w `SETUP → Space fnct`, z `Priority = High`. Ustalić granicę od strony dojazdu na podstawie obrysu formy, mechaniki ramienia, orientacji i wysunięcia chwytaka oraz zmierzonych opóźnień. Przypisać standardowy DO potwierdzenia wolnej strefy i DI zgody na wejście wyłącznie do odebranych kanałów poza ramką v2. Potwierdzić działanie także w T1/JOG, przy HOLD i przy utracie wejścia. FANUC może zwolnić natywny HOLD po powrocie tego wejścia. [Instrukcja FANUC, §3.14](https://www.robochallenge.pl/wp-content/uploads/2023/09/R-30iB_Plus_basic_operator_manual_B-83284EN_10-5.pdf)
+
+| Powiązanie | Źródło i reakcja |
+|---|---|
+| `GVL_IO_RAW.di.ind_robot_mould_space_clear` | Dedykowane DO Space Function. TRUE oznacza wolną strefę. Brak lub niepotwierdzona aktualność odbierają zgodę na zamknięcie. |
+| `GVL_Robot.Plant.imm.spaceConfigured`, `.spaceValid` | Odebrane mapowanie i aktualność wejścia. Domyślnie FALSE. Wiarygodność powiązać z diagnostyką urządzenia i stanem wymuszeń, a zachowanie przy błędzie sprawdzić dla każdego trybu. |
+| `GVL_IO_RAW.di.ind_imm_mould_closing_blocked` | Potwierdzenie od Krauss, że forma stoi i zamykanie jest zablokowane. Wymagane wraz z pełnym otwarciem. |
+| `GVL_IO_RAW.dout.ctrl_robot_mould_entry_permit` | Standardowe wejście FANUC do Space Function i bramki wejścia obu main. Numer wejścia po odbiorze wpisać zgodnie z instrukcją BG. |
+| `GVL_Robot.immOutputsVerified` | Odbiór właściciela i wiązania KF201, KF202 oraz wyjścia zezwolenia na wjazd. Stan domyślny FALSE blokuje ich wystawienie. |
+| `GVL_IO_RAW.di.ind_imm_reject_result_valid` | Wiarygodna ważność wyniku wtrysku od Krauss. PLC zapisuje odrzut po pełnym otwarciu dla niepobranego cyklu. |
+
+Rezerwacja z istniejącego żądania pełnego otwarcia odbiera KF202 co najmniej skan przed zgodą na wjazd. Po wejściu zajęta strefa odbiera też KF201. Przed zdjęciem rezerwacji PLC wymaga przebiegu Space Function wolna → zajęta → wolna. Utrata ważności lub przerwanie przed potwierdzonym wyjazdem kasuje uzbrojenie. Przywrócenie wymaga ważnej wolnej strefy, HOME i świeżego fizycznego Start. KF201 może również blokować otwieranie. Sprawdzić sekwencję pełnego otwarcia i wspólne zasilanie zależnych przekaźników przed dopuszczeniem wyjść. [EUROMAP 67, tabele 1–2](https://www.euromap.org/media/recommendations/67/2015/EU%2067_Ver_1.11_May2015.pdf)
+
+Wymiana źródeł wymaga pustej, rozliczonej stacji i kopii kontekstu. Nowy PLC zachowuje schemat retencji 4 i ramkę robota v2. Dotychczasowe rekordy cykli mogą zawierać wynik zapisany przed potwierdzeniem, więc przed zmianą rozliczyć wszelkie niezakończone wtryski. Po zmianie wykonać próbę granicy strefy, zaniku DO, zaniku zgody na wjazd, restartu i próby zamknięcia w Auto, Manual, Teach/JOG i trybie bez robota. Warunkiem odbioru każdego trybu jest wiarygodne potwierdzenie strefy, pokrycie obwiedni i zweryfikowana reakcja Krauss. Space Function i standardowe I/O stanowią blokadę procesu.
+
 ## Poprawki istniejących modułów
 
 | Miejsce | Zachowanie po zmianie |

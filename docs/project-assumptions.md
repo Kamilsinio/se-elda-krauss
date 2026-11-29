@@ -77,8 +77,8 @@ Zwykły bit HOME nie zastępuje funkcji bezpieczeństwa ani sygnału „obszar f
 | DEC-28 | Przekładki wyłącznie pomiędzy warstwami BOX: bez dolnej i górnej. |
 | DEC-29 | Oba main współistnieją, z osobnymi nastawami i kontekstem. Zatwierdzono rezerwację do R400; pojemność fizyczna nadal wymaga sprawdzenia. |
 | DEC-30 | Robot dodaje Z kolejnych warstw; winda utrzymuje pozycję BOX podczas napełniania. |
-| DEC-31 | Cała technologia bezpośrednio w dwóch main TRAY i BOX; osobno wyłącznie komunikacja oraz BG. Bez mikroprogramów technologicznych. |
-| DEC-32 | Wszystkie LS i każda używana zmienna mają jednoznaczne komentarze widoczne w programie; opisów nie zastępuje sam JSON. |
+| DEC-31 | TRAY i BOX mają własne main z nastawami, lokalnym P[1:HOME] i głównym przebiegiem. Etapy technologiczne są w podprogramach odpowiedniego trybu i kolekcjach SELECT. |
+| DEC-32 | LS zawierają krótkie etykiety operandów oraz komentarze tylko przy kluczowych etapach, nastawach i blokadach. Pełne opisy są w katalogu programów i słownikach CSV/JSON. |
 
 ## 4. Model zlecenia i obsługi
 
@@ -160,6 +160,10 @@ Praca z robotem:
 - utracona aktualność HOME nie jest traktowana jak zachowane HOME.
 
 Cała pneumatyka BAT4 jest sterowana przez Festo/PLC na logiczne żądania robota. Obejmuje oś pneumatyczną, siłowniki chwytaka, podciśnienia, przedmuchy i sygnały zwrotne. Wszystkie potwierdzenia trafiają do robota przez PLC według rzeczywistego mapowania, w tym z lokalnych wejść KEC3. Nie oznacza to obowiązku fizycznego przepinania tych czujników do Festo. Robot nie steruje dodatkowo starym równoległym kanałem RI/RO.
+
+Space Function jest jedynym źródłem informacji o zajęciu strefy formy. Wspólny warunek procesowy KF201/KF202 obowiązuje także w Manual, trybie bez robota i przy dokańczaniu wtrysku. Pierwsze uzbrojenie po uruchomieniu lub utracie ważności wymaga fizycznego Start w HOME i ważnej wolnej strefy. Pozwolenia trybu samodzielnego są niezależne od Startu zlecenia. [Powiązania i próby](station-integration.md#strefa-formy-i-wjazd-robota).
+
+Tacka mieści 40 detali z pięciu dobrych wtrysków, po cztery pary odkładane oddzielnymi siłownikami. Kolejność wtrysków to kolumny od lewej do prawej, każda od dołu, a na końcu górny rząd od prawej. PLC przyjmuje w TRAY ilość osiem. BOX zachowuje parametryzowaną ilość wtrysku. [Kolejność i nastawy](../ROBOT/TRAY/README.md).
 
 Pełna lista pozwoleń wtryskarki, polaryzacje i czasy podtrzymania pozostają w GAP-05. Nie zastępować ich ogólnym „wszystkie pozwolenia TRUE”.
 

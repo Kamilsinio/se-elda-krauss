@@ -1,4 +1,4 @@
-"""Compose BOX/TRAY with one BG owner and one R/F mailbox for shared helpers.
+"""Compose BOX/TRAY and their common BG owner for the TP generator.
 
 Only emitted LS runs on the robot. Python does not connect to any device.
 """
@@ -9,10 +9,10 @@ from pathlib import Path
 
 def body(text):
     return [m[1] for line in text.splitlines() if (m:=re.fullmatch(r'\s*\d+:\s*(.*?)\s*;',line))]
-def emit(name,lines,motion=False):
+def emit(name,lines,motion=False,positions=None):
     return '\n'.join(['/PROG '+name,'/ATTR','OWNER = MNEDITOR;','COMMENT = "Krauss produkcja";',
         'PROTECT = READ_WRITE;','DEFAULT_GROUP = '+('1' if motion else '*')+',*,*,*,*;',
-        'CONTROL_CODE = 00000000 00000000;','/MN']+[f'{i:4}:  {v} ;' for i,v in enumerate(lines,1)]+['/POS','/END',''])
+        'CONTROL_CODE = 00000000 00000000;','/MN']+[f'{i:4}:  {v} ;' for i,v in enumerate(lines,1)]+['/POS']+(positions.splitlines() if positions else [])+['/END',''])
 def put(ref,val):return f'{ref}=({val})'
 def yes(ref):return put(ref,'ON')
 def no(ref):return put(ref,'OFF')
@@ -37,13 +37,15 @@ def combine(tray,box):
     owner=reg('owner');snapshot=reg('api.ownerSnapshot')
     gb={n:flag(n) for n in ['sourceBound','bindingsVerified','statusValid','capacityVerified','initialized','initApproved',
         'emptyConfirmed','conflict','ownershipSafe','apiBusy','apiValid','boxRequest','trayRequest','boxRelease','trayRelease']}
-    raw={n:flag('native.'+n) for n in manifests[2]['native']}
+    raw={n:flag('native.'+n) for n in manifests[2]['native'] if n!='immEntryPermit'}
     tasks={name:{key:flag('native.'+name+'.'+key) for key in ('running','paused')} for name in ('box','tray')}
     ar={};af={}
     for name in ['mask1','mask2','mask3','mask4','mask5','trayMask','cylFold','cylStraight']:ar['active.'+name]=reg('api.active.'+name)
     for name in ['mask','qty','stackId','cycleId','trayIndex','work','state','resumeState','capacity']:ar['runtime.'+name]=reg('api.runtime.'+name)
     for name in ['safe','needsRecovery','armed','batchAssigned','pickupConfirmed','immExited','releasing','cylDone','vacDone','releaseDone','eventDone','deviceDone']:
         af[name]=flag('api.'+name)
+    if 'immEntryPermit' in manifests[2]['native']:
+        raw['immEntryPermit']=flag('native.immEntryPermit')
     assert nr<=361 and nf<=481,(nr,nf)
     # Alias native status and verification to COMMON; retain private flag numbering.
     for mode,(src,folder,prefix) in modes.items():
@@ -140,12 +142,16 @@ def combine(tray,box):
     sources=binding['sources']
     expressions=[(raw[n],sources.get(n)) for n in list(raw)[:10]]
     expressions += [(tasks[n][key],binding.get('programs',{}).get(n,{}).get(key)) for n in tasks for key in tasks[n]]
+    entry_di=binding.get('space_entry_di')
+    assert entry_di is None or (type(entry_di) is int and 0<entry_di<=4096 and not 121<=entry_di<=248),entry_di
+    if 'immEntryPermit' in raw:
+        expressions.append((raw['immEntryPermit'],f'DI[{entry_di}]' if entry_di is not None else None))
     complete=all(expr for _,expr in expressions)
     art[root/'ROBOT/BG/RB_BIND.LS']=emit('RB_BIND',[put(gb['sourceBound'],'ON' if complete else 'OFF')])
     native_lines=[]
     for ref,expr in expressions:
         if expr:
-            refs=r'(?:\$[A-Za-z_][A-Za-z0-9_.$\[\]]*|(?:UO|SI|SO|F)\[\d+\])'
+            refs=r'(?:\$[A-Za-z_][A-Za-z0-9_.$\[\]]*|(?:UO|SI|SO|F|DI)\[\d+\])'
             assert re.search(refs,expr),expr
             assert re.fullmatch(r'[\s0-9().!<>=+*/-]*(?:(?:AND|OR|MOD|DIV)[\s0-9().!<>=+*/-]*)*',re.sub(refs,' ',expr)),expr
             native_lines.append(put(ref,expr))
@@ -230,7 +236,7 @@ def combine(tray,box):
             art[item]=art[item].replace(rx['p2r.production.expectedProgram']+'=2',rx['p2r.production.expectedProgram']+'=1').replace(rx['p2r.production.expectedProgram']+'<>2',rx['p2r.production.expectedProgram']+'<>1')
     for mode,m in manifests.items():art[root/f'ROBOT/{modes[mode][1]}/resources.json']=json.dumps(m,ensure_ascii=False,indent=2)+'\n'
     common_manifest=dict(status='PREPARED_NOT_COMMISSIONED',owner=owner,flags=gb,native=raw,tasks=tasks,
-        api_registers=ar,api_flags=af,allocations=allocations,required_numeric_capacity=400,
+        api_registers=ar,api_flags=af,allocations=allocations,required_numeric_capacity=400,space_entry_di=entry_di,
         owner_values={'NONE':0,'BOX':1,'TRAY':2},reserved={'BOX_R':[201,330],'COMMON_R':[331,360],'SPARE_R':[361,400],'BOX_F':[101,300],'COMMON_F':[401,480],'BOX_PR':[41,95]})
     art[root/'ROBOT/COMMON/resources.json']=json.dumps(common_manifest,ensure_ascii=False,indent=2)+'\n'
     return art

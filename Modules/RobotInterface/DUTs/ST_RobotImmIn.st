@@ -8,9 +8,14 @@ configured : BOOL;
     settled : BOOL;
     cycleKnown : BOOL;
     reject : BOOL;
+    rejectResultValid : BOOL; // Wynik biezacego wtrysku wazny po pelnym otwarciu formy.
     mouldClosed : BOOL;
     mouldOpen : BOOL;
     mouldIntermediate : BOOL;
+    mouldClosingBlocked : BOOL; // Krauss potwierdza wstrzymany ruch i blokade zamykania.
+    spaceConfigured : BOOL; // Odebrana konfiguracja oraz mapowanie Space Function FANUC.
+    spaceValid : BOOL; // Aktualne i niewymuszone standardowe wejscie poza obrazem v2.
+    spaceClear : BOOL; // ON wylacznie dla wolnej strefy z dedykowanego DO Space Function.
     withRobot : BOOL;
     ejectorBack : BOOL;
     ejectorForward : BOOL;

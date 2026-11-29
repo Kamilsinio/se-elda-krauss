@@ -6,6 +6,8 @@ Stan: **PRZYGOTOWANE OFFLINE, NIEURUCHOMIONE**. Kontroler docelowy: R-30iB Mate 
 
 ## Transport do skonfigurowania
 
+Ścieżki ekranu i wartości do wpisania w FANUC, ROBOGUIDE oraz Machine Expert zawiera [instrukcja konfiguracji](../../docs/fanuc-konfiguracja-komunikacji.md).
+
 PLC M241: scanner; FANUC: adapter rack 89, slot 1. Profil: configuration assembly 100, PLC→robot 151, robot→PLC 101, po **80 bajtów / 40 UINT16** na kierunek. Potwierdzić zgodność identyfikacji EDS, instancji i rozmiarów na fizycznym urządzeniu. RPI pozostaje nastawą do pomiaru.
 
 | Kierunek | Słowa od 0 | FANUC | Port adaptera od 1 |

@@ -12,10 +12,8 @@
     "qty3": "R[8]",
     "qty4": "R[9]",
     "qty5": "R[10]",
-    "gridX": "R[11]",
-    "gridY": "R[12]",
-    "pitchX": "R[13]",
-    "pitchY": "R[14]",
+    "pairCylinderMap": "R[11]",
+    "productClearance": "R[12]",
     "trayHeight": "R[15]",
     "traysPerStack": "R[16]",
     "searchStep": "R[17]",
@@ -40,10 +38,8 @@
     "qty3": "R[34]",
     "qty4": "R[35]",
     "qty5": "R[36]",
-    "gridX": "R[37]",
-    "gridY": "R[38]",
-    "pitchX": "R[39]",
-    "pitchY": "R[40]",
+    "pairCylinderMap": "R[37]",
+    "productClearance": "R[38]",
     "trayHeight": "R[41]",
     "traysPerStack": "R[42]",
     "searchStep": "R[43]",
@@ -129,7 +125,10 @@
     "orderWasActive": "F[45]",
     "statusRouteStable": "F[46]",
     "applyRequest": "F[47]",
-    "exitRequest": "F[48]"
+    "exitRequest": "F[48]",
+    "dispatchReady": "F[481]",
+    "startHomeMove": "F[482]",
+    "loadRecipeRequest": "F[485]"
   },
   "native": {
     "autoMode": "F[416]",
@@ -143,10 +142,10 @@
     "outputSimulated": "F[424]",
     "home": "F[425]",
     "taskRunning": "F[426]",
-    "taskPaused": "F[427]"
+    "taskPaused": "F[427]",
+    "immEntryPermit": "F[444]"
   },
   "taught": {
-    "1": "F[59]",
     "2": "F[60]",
     "3": "F[61]",
     "4": "F[62]",
@@ -163,36 +162,45 @@
     "15": "F[73]",
     "16": "F[74]",
     "17": "F[75]",
-    "18": "F[76]",
-    "19": "F[77]",
-    "20": "F[78]",
-    "21": "F[79]",
-    "22": "F[80]",
-    "23": "F[81]",
-    "24": "F[82]",
-    "25": "F[83]",
-    "26": "F[84]",
-    "27": "F[85]",
-    "28": "F[86]",
-    "29": "F[87]",
-    "30": "F[88]",
-    "31": "F[89]",
-    "32": "F[90]",
-    "33": "F[91]",
-    "34": "F[92]",
-    "35": "F[93]",
-    "36": "F[94]",
-    "37": "F[95]",
-    "38": "F[96]",
-    "39": "F[97]",
-    "40": "F[98]"
+    "23": "F[76]",
+    "24": "F[77]",
+    "25": "F[78]",
+    "26": "F[79]",
+    "27": "F[80]",
+    "28": "F[81]",
+    "29": "F[82]",
+    "30": "F[83]",
+    "31": "F[84]",
+    "32": "F[85]",
+    "33": "F[86]",
+    "34": "F[87]",
+    "35": "F[88]",
+    "96": "F[301]",
+    "97": "F[302]",
+    "98": "F[303]",
+    "99": "F[304]",
+    "100": "F[305]",
+    "101": "F[306]",
+    "102": "F[307]",
+    "103": "F[308]",
+    "104": "F[309]",
+    "105": "F[310]",
+    "106": "F[311]",
+    "107": "F[312]",
+    "108": "F[313]",
+    "109": "F[314]",
+    "110": "F[315]",
+    "111": "F[316]",
+    "112": "F[317]",
+    "113": "F[318]",
+    "114": "F[319]",
+    "115": "F[320]"
   },
   "bg": {
     "statusAt": "R[142]",
     "guardAt": "R[146]"
   },
   "points": {
-    "1": "HOME",
     "2": "SOURCE_ENTRY",
     "3": "SOURCE_APPROACH",
     "4": "SOURCE_SEARCH_START",
@@ -209,29 +217,39 @@
     "15": "IMM_PICK",
     "16": "IMM_RETRACT",
     "17": "IMM_EXIT",
-    "18": "PRODUCT_GROUP_1",
-    "19": "PRODUCT_GROUP_2",
-    "20": "PRODUCT_GROUP_3",
-    "21": "PRODUCT_GROUP_4",
-    "22": "PRODUCT_GROUP_5",
     "23": "PRODUCT_APPROACH",
     "24": "SAMPLE_GROUP_1",
     "25": "SAMPLE_GROUP_2",
     "26": "SAMPLE_GROUP_3",
     "27": "SAMPLE_GROUP_4",
     "28": "SAMPLE_GROUP_5",
-    "29": "OFFSET_WORK",
+    "29": "PAIR_APPROACH_WORK",
     "30": "SEARCH_WORK",
-    "31": "POSE_WORK",
+    "31": "PAIR_DROP_WORK",
     "32": "SAMPLE_ENTRY",
     "33": "SAMPLE_EXIT",
     "34": "HOME_ENTRY",
     "35": "TRAY_LIFT",
-    "36": "RESERVE",
-    "37": "RESERVE",
-    "38": "RESERVE",
-    "39": "RESERVE",
-    "40": "RESERVE"
+    "96": "TRAY_PAIR_01",
+    "97": "TRAY_PAIR_02",
+    "98": "TRAY_PAIR_03",
+    "99": "TRAY_PAIR_04",
+    "100": "TRAY_PAIR_05",
+    "101": "TRAY_PAIR_06",
+    "102": "TRAY_PAIR_07",
+    "103": "TRAY_PAIR_08",
+    "104": "TRAY_PAIR_09",
+    "105": "TRAY_PAIR_10",
+    "106": "TRAY_PAIR_11",
+    "107": "TRAY_PAIR_12",
+    "108": "TRAY_PAIR_13",
+    "109": "TRAY_PAIR_14",
+    "110": "TRAY_PAIR_15",
+    "111": "TRAY_PAIR_16",
+    "112": "TRAY_PAIR_17",
+    "113": "TRAY_PAIR_18",
+    "114": "TRAY_PAIR_19",
+    "115": "TRAY_PAIR_20"
   },
   "allocations": [
     {
@@ -305,32 +323,18 @@
       "comment": "Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Liczba detali grupy 5 [szt.], niezalezna od ssawek i obwodow."
     },
     {
-      "name": "staging.gridX",
+      "name": "staging.pairCylinderMap",
       "bank": "R",
       "number": 11,
-      "label": "TSSiatkaX",
-      "comment": "Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Liczba pozycji osi X; dodatnia liczba calkowita. P2/P3: obie osie 0 wylaczaja sekcje."
+      "label": "TSMapaCylPar",
+      "comment": "Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Cztery cyfry 2..5 w kolejnosci par 1..4 wskazuja niezalezne silowniki V502..V505."
     },
     {
-      "name": "staging.gridY",
+      "name": "staging.productClearance",
       "bank": "R",
       "number": 12,
-      "label": "TSSiatkaY",
-      "comment": "Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Liczba pozycji osi Y; dodatnia liczba calkowita. P2/P3: obie osie 0 wylaczaja sekcje."
-    },
-    {
-      "name": "staging.pitchX",
-      "bank": "R",
-      "number": 13,
-      "label": "TSSkokX_mm",
-      "comment": "Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Skok pozycji po X UFRAME [mm]; moze byc ujemny."
-    },
-    {
-      "name": "staging.pitchY",
-      "bank": "R",
-      "number": 14,
-      "label": "TSSkokY_mm",
-      "comment": "Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Skok rzedow po Y UFRAME [mm]; moze byc ujemny."
+      "label": "TSWzlotDet_mm",
+      "comment": "Nastawa edytowana; wymaga APPLY przy zamknietym zleceniu i pustej stacji. Dodatnie podejscie i podniesienie nad baza grupy [mm Z UFRAME]."
     },
     {
       "name": "staging.trayHeight",
@@ -487,32 +491,18 @@
       "comment": "Aktywna kopia po APPLY; nie edytowac podczas produkcji. Liczba detali grupy 5 [szt.], niezalezna od ssawek i obwodow."
     },
     {
-      "name": "active.gridX",
+      "name": "active.pairCylinderMap",
       "bank": "R",
       "number": 37,
-      "label": "TASiatkaX",
-      "comment": "Aktywna kopia po APPLY; nie edytowac podczas produkcji. Liczba pozycji osi X; dodatnia liczba calkowita. P2/P3: obie osie 0 wylaczaja sekcje."
+      "label": "TAMapaCylPar",
+      "comment": "Aktywna kopia po APPLY; nie edytowac podczas produkcji. Cztery cyfry 2..5 w kolejnosci par 1..4 wskazuja niezalezne silowniki V502..V505."
     },
     {
-      "name": "active.gridY",
+      "name": "active.productClearance",
       "bank": "R",
       "number": 38,
-      "label": "TASiatkaY",
-      "comment": "Aktywna kopia po APPLY; nie edytowac podczas produkcji. Liczba pozycji osi Y; dodatnia liczba calkowita. P2/P3: obie osie 0 wylaczaja sekcje."
-    },
-    {
-      "name": "active.pitchX",
-      "bank": "R",
-      "number": 39,
-      "label": "TASkokX_mm",
-      "comment": "Aktywna kopia po APPLY; nie edytowac podczas produkcji. Skok pozycji po X UFRAME [mm]; moze byc ujemny."
-    },
-    {
-      "name": "active.pitchY",
-      "bank": "R",
-      "number": 40,
-      "label": "TASkokY_mm",
-      "comment": "Aktywna kopia po APPLY; nie edytowac podczas produkcji. Skok rzedow po Y UFRAME [mm]; moze byc ujemny."
+      "label": "TAWzlotDet_mm",
+      "comment": "Aktywna kopia po APPLY; nie edytowac podczas produkcji. Dodatnie podejscie i podniesienie nad baza grupy [mm Z UFRAME]."
     },
     {
       "name": "active.trayHeight",
@@ -1054,11 +1044,11 @@
       "comment": "Natywny main w AUTO bez TP/PAUSE pozwala uzyc potwierdzenia wyjazdu. ON: opisany warunek/zadanie; OFF: brak."
     },
     {
-      "name": "taught.PR1",
+      "name": "taught.HOME",
       "bank": "F",
       "number": 59,
-      "label": "TNauczPR1",
-      "comment": "Potwierdzono nauke/odbior PR1 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+      "label": "TNauczP1",
+      "comment": "Potwierdzono nauke/odbior lokalnego P[1:HOME] w MAIN_TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
       "name": "taught.PR2",
@@ -1173,165 +1163,235 @@
       "comment": "Potwierdzono nauke/odbior PR17 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
-      "name": "taught.PR18",
-      "bank": "F",
-      "number": 76,
-      "label": "TNauczPR18",
-      "comment": "Potwierdzono nauke/odbior PR18 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
-    },
-    {
-      "name": "taught.PR19",
-      "bank": "F",
-      "number": 77,
-      "label": "TNauczPR19",
-      "comment": "Potwierdzono nauke/odbior PR19 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
-    },
-    {
-      "name": "taught.PR20",
-      "bank": "F",
-      "number": 78,
-      "label": "TNauczPR20",
-      "comment": "Potwierdzono nauke/odbior PR20 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
-    },
-    {
-      "name": "taught.PR21",
-      "bank": "F",
-      "number": 79,
-      "label": "TNauczPR21",
-      "comment": "Potwierdzono nauke/odbior PR21 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
-    },
-    {
-      "name": "taught.PR22",
-      "bank": "F",
-      "number": 80,
-      "label": "TNauczPR22",
-      "comment": "Potwierdzono nauke/odbior PR22 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
-    },
-    {
       "name": "taught.PR23",
       "bank": "F",
-      "number": 81,
+      "number": 76,
       "label": "TNauczPR23",
       "comment": "Potwierdzono nauke/odbior PR23 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
       "name": "taught.PR24",
       "bank": "F",
-      "number": 82,
+      "number": 77,
       "label": "TNauczPR24",
       "comment": "Potwierdzono nauke/odbior PR24 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
       "name": "taught.PR25",
       "bank": "F",
-      "number": 83,
+      "number": 78,
       "label": "TNauczPR25",
       "comment": "Potwierdzono nauke/odbior PR25 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
       "name": "taught.PR26",
       "bank": "F",
-      "number": 84,
+      "number": 79,
       "label": "TNauczPR26",
       "comment": "Potwierdzono nauke/odbior PR26 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
       "name": "taught.PR27",
       "bank": "F",
-      "number": 85,
+      "number": 80,
       "label": "TNauczPR27",
       "comment": "Potwierdzono nauke/odbior PR27 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
       "name": "taught.PR28",
       "bank": "F",
-      "number": 86,
+      "number": 81,
       "label": "TNauczPR28",
       "comment": "Potwierdzono nauke/odbior PR28 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
       "name": "taught.PR29",
       "bank": "F",
-      "number": 87,
+      "number": 82,
       "label": "TNauczPR29",
       "comment": "Potwierdzono nauke/odbior PR29 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
       "name": "taught.PR30",
       "bank": "F",
-      "number": 88,
+      "number": 83,
       "label": "TNauczPR30",
       "comment": "Potwierdzono nauke/odbior PR30 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
       "name": "taught.PR31",
       "bank": "F",
-      "number": 89,
+      "number": 84,
       "label": "TNauczPR31",
       "comment": "Potwierdzono nauke/odbior PR31 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
       "name": "taught.PR32",
       "bank": "F",
-      "number": 90,
+      "number": 85,
       "label": "TNauczPR32",
       "comment": "Potwierdzono nauke/odbior PR32 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
       "name": "taught.PR33",
       "bank": "F",
-      "number": 91,
+      "number": 86,
       "label": "TNauczPR33",
       "comment": "Potwierdzono nauke/odbior PR33 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
       "name": "taught.PR34",
       "bank": "F",
-      "number": 92,
+      "number": 87,
       "label": "TNauczPR34",
       "comment": "Potwierdzono nauke/odbior PR34 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
       "name": "taught.PR35",
       "bank": "F",
-      "number": 93,
+      "number": 88,
       "label": "TNauczPR35",
       "comment": "Potwierdzono nauke/odbior PR35 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
-      "name": "taught.PR36",
+      "name": "taught.PR96",
       "bank": "F",
-      "number": 94,
-      "label": "TNauczPR36",
-      "comment": "Potwierdzono nauke/odbior PR36 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+      "number": 301,
+      "label": "TNauczPR96",
+      "comment": "Potwierdzono nauke/odbior PR96 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
-      "name": "taught.PR37",
+      "name": "taught.PR97",
       "bank": "F",
-      "number": 95,
-      "label": "TNauczPR37",
-      "comment": "Potwierdzono nauke/odbior PR37 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+      "number": 302,
+      "label": "TNauczPR97",
+      "comment": "Potwierdzono nauke/odbior PR97 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
-      "name": "taught.PR38",
+      "name": "taught.PR98",
       "bank": "F",
-      "number": 96,
-      "label": "TNauczPR38",
-      "comment": "Potwierdzono nauke/odbior PR38 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+      "number": 303,
+      "label": "TNauczPR98",
+      "comment": "Potwierdzono nauke/odbior PR98 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
-      "name": "taught.PR39",
+      "name": "taught.PR99",
       "bank": "F",
-      "number": 97,
-      "label": "TNauczPR39",
-      "comment": "Potwierdzono nauke/odbior PR39 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+      "number": 304,
+      "label": "TNauczPR99",
+      "comment": "Potwierdzono nauke/odbior PR99 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
-      "name": "taught.PR40",
+      "name": "taught.PR100",
       "bank": "F",
-      "number": 98,
-      "label": "TNauczPR40",
-      "comment": "Potwierdzono nauke/odbior PR40 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+      "number": 305,
+      "label": "TNauczPR100",
+      "comment": "Potwierdzono nauke/odbior PR100 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    {
+      "name": "taught.PR101",
+      "bank": "F",
+      "number": 306,
+      "label": "TNauczPR101",
+      "comment": "Potwierdzono nauke/odbior PR101 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    {
+      "name": "taught.PR102",
+      "bank": "F",
+      "number": 307,
+      "label": "TNauczPR102",
+      "comment": "Potwierdzono nauke/odbior PR102 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    {
+      "name": "taught.PR103",
+      "bank": "F",
+      "number": 308,
+      "label": "TNauczPR103",
+      "comment": "Potwierdzono nauke/odbior PR103 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    {
+      "name": "taught.PR104",
+      "bank": "F",
+      "number": 309,
+      "label": "TNauczPR104",
+      "comment": "Potwierdzono nauke/odbior PR104 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    {
+      "name": "taught.PR105",
+      "bank": "F",
+      "number": 310,
+      "label": "TNauczPR105",
+      "comment": "Potwierdzono nauke/odbior PR105 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    {
+      "name": "taught.PR106",
+      "bank": "F",
+      "number": 311,
+      "label": "TNauczPR106",
+      "comment": "Potwierdzono nauke/odbior PR106 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    {
+      "name": "taught.PR107",
+      "bank": "F",
+      "number": 312,
+      "label": "TNauczPR107",
+      "comment": "Potwierdzono nauke/odbior PR107 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    {
+      "name": "taught.PR108",
+      "bank": "F",
+      "number": 313,
+      "label": "TNauczPR108",
+      "comment": "Potwierdzono nauke/odbior PR108 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    {
+      "name": "taught.PR109",
+      "bank": "F",
+      "number": 314,
+      "label": "TNauczPR109",
+      "comment": "Potwierdzono nauke/odbior PR109 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    {
+      "name": "taught.PR110",
+      "bank": "F",
+      "number": 315,
+      "label": "TNauczPR110",
+      "comment": "Potwierdzono nauke/odbior PR110 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    {
+      "name": "taught.PR111",
+      "bank": "F",
+      "number": 316,
+      "label": "TNauczPR111",
+      "comment": "Potwierdzono nauke/odbior PR111 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    {
+      "name": "taught.PR112",
+      "bank": "F",
+      "number": 317,
+      "label": "TNauczPR112",
+      "comment": "Potwierdzono nauke/odbior PR112 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    {
+      "name": "taught.PR113",
+      "bank": "F",
+      "number": 318,
+      "label": "TNauczPR113",
+      "comment": "Potwierdzono nauke/odbior PR113 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    {
+      "name": "taught.PR114",
+      "bank": "F",
+      "number": 319,
+      "label": "TNauczPR114",
+      "comment": "Potwierdzono nauke/odbior PR114 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
+    },
+    {
+      "name": "taught.PR115",
+      "bank": "F",
+      "number": 320,
+      "label": "TNauczPR115",
+      "comment": "Potwierdzono nauke/odbior PR115 dla TRAY. ON zatwierdzony; OFF ruch zablokowany."
     },
     {
       "name": "control.applyRequest",
@@ -1346,6 +1406,27 @@
       "number": 48,
       "label": "TZadWyjscie",
       "comment": "Jednorazowe zadanie zwolnienia main; BG wymaga zamknietego pustego rozliczonego postoju. ON: opisany warunek/zadanie; OFF: brak."
+    },
+    {
+      "name": "control.dispatchReady",
+      "bank": "F",
+      "number": 481,
+      "label": "TEtapGotowy",
+      "comment": "Kontrola warunkow zakonczyla sie zgoda na wykonanie jednego kroku MAIN. ON: opisany warunek/zadanie; OFF: brak."
+    },
+    {
+      "name": "control.startHomeMove",
+      "bank": "F",
+      "number": 482,
+      "label": "TStartP1",
+      "comment": "Jednorazowy ruch lokalny do P[1:HOME] po nowym Start i potwierdzonej Reference Position. ON: opisany warunek/zadanie; OFF: brak."
+    },
+    {
+      "name": "control.loadRecipeRequest",
+      "bank": "F",
+      "number": 485,
+      "label": "TWczytaj_stawy",
+      "comment": "Jednorazowo kopiuje edytowalna recepte MAIN do staging na pustym postoju. Skasowane APPLY wymaga ponownego zadania. ON: opisany warunek/zadanie; OFF: brak."
     }
   ],
   "register_ranges": [
@@ -1360,7 +1441,7 @@
   ],
   "flag_range": [
     1,
-    98
+    88
   ],
   "states": {
     "10": {
@@ -1439,7 +1520,7 @@
       "title": "ACK pobrania IMM"
     },
     "400": {
-      "title": "Wybor kolejnej grupy"
+      "title": "Wybor pary i jej silownika"
     },
     "410": {
       "title": "Zadanie dostepu do odkladania"
@@ -1453,8 +1534,14 @@
     "420": {
       "title": "Dojazd nad tacke"
     },
+    "425": {
+      "title": "Pionowy dojazd nad cel pary"
+    },
+    "428": {
+      "title": "Potwierdzenie silownika wybranej pary"
+    },
     "430": {
-      "title": "Pozycja odlozenia grupy"
+      "title": "Opuszczenie pary na pozycje odlozenia"
     },
     "440": {
       "title": "Jednorazowe zwolnienie grupy"
@@ -1469,7 +1556,13 @@
       "title": "Zapis postepu po ACK"
     },
     "480": {
-      "title": "Wycofanie po odlozeniu"
+      "title": "Pionowe podniesienie po zwolnieniu"
+    },
+    "482": {
+      "title": "Potwierdzenie powrotu silownika przed wyjazdem"
+    },
+    "484": {
+      "title": "Wyjazd z obszaru odkladania"
     },
     "485": {
       "title": "Zwolnienie obszaru windy"
@@ -1508,14 +1601,186 @@
       "title": "Wymagane uzgodnienie stanu"
     }
   },
+  "reserved_registers": [
+    13,
+    14,
+    39,
+    40
+  ],
+  "tray_pair_targets": [
+    {
+      "shot": 1,
+      "pair": 1,
+      "pr": 96,
+      "column": 1,
+      "row": 5
+    },
+    {
+      "shot": 1,
+      "pair": 2,
+      "pr": 97,
+      "column": 1,
+      "row": 4
+    },
+    {
+      "shot": 1,
+      "pair": 3,
+      "pr": 98,
+      "column": 1,
+      "row": 3
+    },
+    {
+      "shot": 1,
+      "pair": 4,
+      "pr": 99,
+      "column": 1,
+      "row": 2
+    },
+    {
+      "shot": 2,
+      "pair": 1,
+      "pr": 100,
+      "column": 2,
+      "row": 5
+    },
+    {
+      "shot": 2,
+      "pair": 2,
+      "pr": 101,
+      "column": 2,
+      "row": 4
+    },
+    {
+      "shot": 2,
+      "pair": 3,
+      "pr": 102,
+      "column": 2,
+      "row": 3
+    },
+    {
+      "shot": 2,
+      "pair": 4,
+      "pr": 103,
+      "column": 2,
+      "row": 2
+    },
+    {
+      "shot": 3,
+      "pair": 1,
+      "pr": 104,
+      "column": 3,
+      "row": 5
+    },
+    {
+      "shot": 3,
+      "pair": 2,
+      "pr": 105,
+      "column": 3,
+      "row": 4
+    },
+    {
+      "shot": 3,
+      "pair": 3,
+      "pr": 106,
+      "column": 3,
+      "row": 3
+    },
+    {
+      "shot": 3,
+      "pair": 4,
+      "pr": 107,
+      "column": 3,
+      "row": 2
+    },
+    {
+      "shot": 4,
+      "pair": 1,
+      "pr": 108,
+      "column": 4,
+      "row": 5
+    },
+    {
+      "shot": 4,
+      "pair": 2,
+      "pr": 109,
+      "column": 4,
+      "row": 4
+    },
+    {
+      "shot": 4,
+      "pair": 3,
+      "pr": 110,
+      "column": 4,
+      "row": 3
+    },
+    {
+      "shot": 4,
+      "pair": 4,
+      "pr": 111,
+      "column": 4,
+      "row": 2
+    },
+    {
+      "shot": 5,
+      "pair": 1,
+      "pr": 112,
+      "column": 4,
+      "row": 1
+    },
+    {
+      "shot": 5,
+      "pair": 2,
+      "pr": 113,
+      "column": 3,
+      "row": 1
+    },
+    {
+      "shot": 5,
+      "pair": 3,
+      "pr": 114,
+      "column": 2,
+      "row": 1
+    },
+    {
+      "shot": 5,
+      "pair": 4,
+      "pr": 115,
+      "column": 1,
+      "row": 1
+    }
+  ],
+  "require_position_registers": 115,
   "entry_program": "MAIN_TRAY",
   "operator_commands": {
     "initApproved": "F[1]",
+    "loadRecipeRequest": "F[485]",
     "applyRequest": "F[47]",
     "newApproved": "F[2]",
     "recoveryApproved": "F[3]",
     "contextChecked": "F[4]",
     "exitRequest": "F[48]"
+  },
+  "subprograms": [
+    "TR_INIT",
+    "TR_APPLY",
+    "TR_EXIT",
+    "TR_CHECK",
+    "TR_READY",
+    "TR_PACK",
+    "TR_IMM",
+    "TR_DROP",
+    "TR_FULL",
+    "TR_STOP",
+    "TR_REPORT",
+    "TR_BADSTATE",
+    "TR_GUARD"
+  ],
+  "local_points": {
+    "1": {
+      "name": "HOME",
+      "approval": "F[59]",
+      "status": "UNTAUGHT"
+    }
   },
   "descriptions_file": "../COMMON/descriptions.csv"
 }
