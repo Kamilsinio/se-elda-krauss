@@ -1,0 +1,481 @@
+Memory Allocation Address for retained CMOS = 40500000
+Loading ROS task DLLs
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\SYIN.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\KSMON.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\SYNTITP.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\NTSERV.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\OSPPSERV.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\OSPPCONS.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\NTPORT.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\ERLOG.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\MMMEMO.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\MMMPTC.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\VMMAIN.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\VMPVAR.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\VMUTIL.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\FRSY.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\DOSFILE4.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\CHND.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\CHIF.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\SYTIMQUE.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\PMGR.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\PGPX.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\APAX.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\APAMGR.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\MGMMGR.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\MPPLAN.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\MIINTR.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\MFFLTR.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\STPMPT.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\STSRIF.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\OSTCHP.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\OSTKEY.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\TPMAIN.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\WDVD.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\WDWM.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\WDKY.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\MJOG.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\IOSCAN.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\SYSHELL.DLL
+Loading C:\Program Files (x86)\FANUC\Shared\Off Line\FRVRC\V9.40\bin\DRASKER.DLL
+[ntinit] Current locale is C
+[ntinit] Set locale to English_United States.1252
+Switching states: old = STARTUP   new = STARTUP 
+[ntinit] TmpWrk  BaseAddress: 0x10550000 RegionSize:  27648KB Protections: 0x00000004
+[ntinit] TmpWrk2 BaseAddress: 0x07D80000 RegionSize: 122880KB Protections: 0x00000004
+[ntinit] TmpWrk3 BaseAddress: 0x25000000 RegionSize: 378880KB Protections: 0x00000004
+[NTINIT] Frequency 10000000, Ticks/ms 10000 BusClock 40000000
+[IEWTQ] Count = 0 add to head/tail task: 199  cnt: 24  pri: 10
+[osppc] Virtual Clock timer device resolution discovery suceeded, min res: 1 ms
+[NTPORT] Ready for connections at 9101
+[NTPORT] Ready for connections at 9102
+[NTPORT] Ready for connections at 9103
+[OSSERV] VIRTUAL not doing multi-processing service
+[mktskmem] use static 1024 pages for tid: 159
+Console Monitor (main)
+main bus clock 40
+main PCB version 4
+[ostkinit] TPWDOG_CHK $0
+[DSFL] MAIN V8.90 PCMCIA-ATA USB RD@0x0 (-128) dfdevtbl@0x4CD5EA69
+[ksinitsk] syin continues
+Updated $MC_PATH = C:\Users\KAMILP~1\DOCUME~1\MYWORK~1\KRAUSS~2\Robot_1\MC
+Updated $MED_PATH to = C:\ProgramData\FANUC\FRVRC Media\V9.40
+Updated $UD1_PATH to = C:\Users\KAMILP~1\DOCUME~1\MYWORK~1\KRAUSS~2\Robot_1\UD1
+Updated $UD2_PATH to = C:\Users\KAMILP~1\DOCUME~1\MYWORK~1\KRAUSS~2\Robot_1\UD2
+Updated $UT1_PATH to = C:\Users\KAMILP~1\DOCUME~1\MYWORK~1\KRAUSS~2\Robot_1\UT1
+[syinit] bootrom time: 288472 ms
+[syinit] ** HOT START **
+[syinit] System Version V9.40583      8/19/2026
+[ERLOG] Waiting for UIF to start up
+[syinisb0]VIRTUAL case,setting master_p->initializing to FALSE
+[syinisb0] Load table id=0x31 typ=0x1D baud=0x31
+[syinisb0] osxsndpkt F_INIT packet 0x0
+[ostkinit] ID $31 type 1D baud 31 version P
+[ostkinit] TP Baud Rate 19200
+[NTPORT] accept connection
+[syinisb0] F_INIT complete 0x0
+[syinit] ** HOT START **
+[spinit] featuremod ptrs
+[dpinit] setting cur lang to NULL
+[dpsetlng] setting cur lang to DEFAULT     
+[tppascon_config] wait for EVB_SPINITDONE
+[syinit] start at 30-NOV-26 22:01:20 
+[sycfgmen] cfgmenu_p 0x407C4CE4
+[FRSOCK] recv failed (no pending)! 0x2745
+[NTPORT] accept connection
+[ostkinit] sending F_WRIT to 201
+[ostkinit] TPWDOG_CHK+2 $1000
+[ostkinit] sending F_READ to 201
+[syinisb0] tpid check ltp = 0x6B5C098, tpid = 49
+[NTSYIN_STEP] Startup Step #1
+VMGR for R-30iB V8.30
+[mktskmem] use static 2000 pages for tid:  52
+[mktskmem] use static 2405 pages for tid: 322
+[vmshadow_periodic] Normal power shutdown state = 0
+[vminit] Loading 2 temp 153001672 remaining of 154052528
+[vminit_loadctx] Loaded FRB:\S-SYSTEM.PRV only
+[vminit_loadctx] Loaded FRB:\S-INTERN.PRV only
+[vminit_loadctx] Done Loading Time = 29166us
+[vminit] after 2 temp 150376560 remaining of 154052528, took 0ms
+[NTSYIN_STEP] Startup Step #2
+[NTFRCPY] Did not load \TMILIB.DLL
+[NTSYIN_STEP] Startup Step #3
+[syinit] spmk2tsk(HTCG), status = $0
+[TX] Start
+[cmt_main] Comet server extension starting
+[PMON] PC Monitor Task
+[pmon] error read dblovrd_enb
+[rpcm] create TCP/IP RPC service
+[svctcp_create] RPCMAIN Server ready for connections on 3002
+[rpcm] call softparts to register service
+[rpcdaqs] register RPCDAQS service
+[rpcm] wait for connection
+[HTCG] CGTP WEB Server starting
+Web Enhancements installed
+[HTCG]: Binding to tcp port number 3080
+[HTCG] ready for connections, calling HCFC_STARTUP_C
+[PMON] Connecting to COMET
+[PMON] Connect ID is 379DCAF4
+[cmt_main_init] PMON connected $379DCAF4
+[syinit] spmk2tsk(HTTP), status = $0
+[HTTP] WEB Server starting
+Web Enhancements installed
+[HTTP]: Binding to tcp port number 9000
+[HTTP] ready for connections
+[syinisb0] Legacy 2, tpid = 49
+[dpsetlng] setting cur lang to DEFAULT     
+[tppascon_config] wait for EVB_SPINITDONE
+[dpimage_restctx] Loading DEFAULT      dictionaries pool_avail = 149900672
+[dpimage_restctx] Ref time cached:120ms nocache:620ms, Numfiles = 284 Time 0ms
+[dpimage_restctx] Dictionaries loaded pool_avail = 148483336
+[dpsetlng] setting cur lang to DEFAULT     
+[tppascon_config] wait for EVB_SPINITDONE
+[NTSYIN_STEP] Startup Step #4
+[SYINISB0] Loading main system softparts please wait ...
+[NTFRCPY] Did not load \DCSTSK.DLL
+[NTFRCPY] Did not load \DHCP.DLL
+[NTFRCPY] Did not load \DNS.DLL
+[NTFRCPY] Did not load \IOSLCTSK.DLL
+[NTFRCPY] Did not load \PWMAINSP.DLL
+[NTFRCPY] Did not load \SFCUMON.DLL
+[NTFRCPY] Did not load \SNTP.DLL
+[NTFRCPY] Did not load \SYUSRCPY.DLL
+[NTFRCPY] Did not load \TPFICD.DLL
+[NTFRCPY] Did not load \UECK.DLL
+[SYSINISB0] spspload reference time 44355 ms, This Time 237ms
+[vminit] Loading 3 temp 148393992 remaining of 154052528
+[vminit_loadctx] Loading all files (VMGR/PVAR Suspended)
+[vminit_loadctx] Done Loading Time = 39911us
+[vmshadow_cleanup] Redirected from task 187 to TID_VMSC
+[vminit] after 3 temp 144577880 remaining of 154052528, took 0ms
+[Syin] Mobo start 0xFFFFFFFF
+[NTSYIN_STEP] Startup Step #5
+[SYINISB)] total time 1382
+[NTSYIN_STEP] Startup Step #6
+[NTSYIN_STEP] Startup Step #7
+[SYINISUB] Saving user device UD1:
+[vcam] wake up
+[vcam] oschggrp(111, 4, 0) 0x00000000
+[NTSYIN_STEP] Startup Step #8
+[NTSYIN_STEP] Startup Step #9
+[syinit] : calling iosetup
+[SNPX] Client_Type 1, Port 18245
+[SNPX] Client_Type 2, Port 60008
+[PFLP] Port 49501
+open FRS:\LADDER1.PMC is failed
+[llint.c] load_ladder is failed 0
+[llinit] PMC1:load init ladder!
+[CIP] CIP I/O Server 0x4D6A1000
+[CIP] CIP Messaging Server V8.20P/03 @0x4D611000
+[tpcputl] Options loaded: lite 0 Option 0
+[EIPXML] File FRS:\EIPCFG.XML does not exist
+[CIP] CIP I/O Producer V8.20P/03 @0x4D5E1000
+[CIP] CIP I/O Consumer V8.20P/03 @0x4D5B1000
+[CIP] CIP Scanner V6.3109 @0x4D681D17
+[ripini] Initializing
+[rosip] Entering baseinit, waiting on packet rate =2
+[ripini] Sending init packet 1, 392, 0x11AD5E10
+[rosip] Initialization not successful
+[NTSYIN_STEP] Startup Step #10
+pmgr-sector set 100
+[NTSYIN_STEP] Startup Step #11
+[syinisub] Memory manager started
+[NTSYIN_STEP] Startup Step #12
+[NTSYIN_STEP] Startup Step #13
+[NTSYIN_STEP] Startup Step #14
+[NTSYIN_STEP] Startup Step #15
+[NTSYIN_STEP] Startup Step #16
+[vmfndvar] [*SYSTEM*]$AUTOMODE_OV  truncated to $AUTOMODE_OV
+[vmfndvar] [*SYSTEM*]$AP_AUTOMODE_DO truncated to $AP_AUTOMODE
+[NTSYIN_STEP] Startup Step #17
+[syinit] mosetvpr status <0>
+[NTSYIN_STEP] Startup Step #18
+[SMTPXML] DRC option not loaded
+[NTSYIN_STEP] Startup Step #19
+[ERLOG] continue stat = 0x0
+[rcmplg] RCMCFG_BASE $6B5B480, rcmcfg_p $11E3DF78
+[rcmutl] Remote Connect Manager V1.2@0x4DC557E1
+[rcmlib_parseurl] Added forward slash
+[rcmlib_parseurl] Error not in format method
+[NTSYIN_STEP] Startup Step #20
+[syinisub] VMGR called to register program with MEMO
+[NTSYIN_STEP] Startup Step #21
+[NTSYIN_STEP] Startup Step #22
+[NTSYIN_STEP] Startup Step #23
+[NTSYIN_STEP] Startup Step #24
+[NTSYIN_STEP] Startup Step #25
+[TPGL_InstID] allocated instance 0 1 0 255 
+[TPGL_InstID] allocated instance 1 2 0 255 
+[TPGL_InstID] allocated instance 2 3 0 255 
+[vmshadow_cleanup] Redirected from task 72 to TID_VMSC
+[NTSYIN_STEP] Startup Step #26
+[sytimque]: trigger loaded 0
+[CHND] Low Priority Condition Handler started.
+[CHND] init done. starting scanning
+[tpmains_start] executing legacy mode case
+[NTSYIN_STEP] Startup Step #27
+syopinsp-Jog in Auto used: 1
+sswrkset ****rspaceg_p is 11E2681C
+[sswrkset] cp installed and enabled = 1
+[SYINIT] OCTK started 380001
+[NTSYIN_STEP] Startup Step #28
+[NTSYIN_STEP] Startup Step #29
+[NTSYIN_STEP] Startup Step #30
+"cold1.com for V9.40P/91 (FD V9.40540)"
+"menu.com for V9.40P/91 (FD V9.40540)"
+"menucus.com complete"
+"menu.com complete"
+[SPRUNCMDF] status = 10B; "RUNTSK SID_HTTP" : COLD1.COM
+[ASBN] started
+[spruncmdf] +++ no abort
+[SPRUNCMDF] status = 380001; "RUNTSK SID_UCPY" : COLD1.COM
+[vxmn] wake up
+[vexe] wake up
+[vxmn] VXMNPKT_T 132, PKT_SIZ7 272
+[vexe] oschggrp(113, 4, 0) 0x00000000
+[vxmn] oschggrp(114, 4, 0) 0x00000000
+[vdat] wake up
+[vdat] oschggrp(112, 4, 0) 0x00000000
+[vlog] oschggrp(115, 4, 0) $00000000
+[vzdt] oschggrp(341, 4, 0) $00000000
+[vdat] $vis_homing vmsetlim error $100006
+[vdat] $vp2n_cfg vmsetlim error $100006
+[vdat] vision pool size = 0
+[KCL] failed to locate DEV_KCL_C but continuing
+Failed to initialize Publisher (status 0x80340000).
+[OPC UA] Port 4880
+[vtrn] wake up
+[vtrn] oschggrp(136, 4, 0) 0x00000000
+[V:\ctlrvision\plugin\cscx\cscxmain.c] stat=750313
+[spruncmdf] +++ no abort
+"cold1cus.com complete"
+"cold1.com complete"
+[NTSYIN_STEP] Startup Step #31
+[NTSYIN_STEP] Startup Step #32
+[SYINISUB] restored user device UD1:
+[FTP] FTP Interface V5.10
+[FTP] FTP debug addr = 4D28DE48
+[FTP] Ethernet event flag received.
+[SYINISUB] Saving user device UD1:
+[NTSYIN_STEP] Startup Step #33
+[DEBUG] Entering moinit
+[sfmdest] null_flg_p:E7A0AA4
+[pmgr]shakehand px01, px_starting=126
+[pmgr]shakehand px02, px_starting=124
+[pmgr]shakehand px03, px_starting=120
+[pmgr]shakehand px04, px_starting=112
+[pmgr]shakehand px05, px_starting=96
+[pmgr]shakehand px06, px_starting=64
+[pmgr]shakehand px07, px_starting=0
+[PMPT] Not Required
+[SRIF] Not Need
+[miinit][1] posted init PKT <E76172C> to task<72> (0)
+[miinit] Mount $SPL_MOR_GRP[1] fail. stat = 100006 
+ [mpinit] initialize mb_fp
+[mpinit] after mpdyinit
+[mpinit] Mount $SPL_MOR_GRP[1] fail. stat = 100006 
+[mpinit] ossndpkt <0>
+[mpinit] done mpinit
+[mfinit] start
+  [load_safety_param(MAIN)]load_address:0x11F09000, size:0x14208
+[ottask] eoat_p 11E6A008
+[tbjtkini] finish wake up stat = 0
+[nectkini] finish wake up  stat = 0
+[moinit] done
+[ostksock_timeout] g_ce_mode 0
+[ostksock_create] Socket 1636 binding to IP port # 60004
+[ostksock_create] T-X IP address <001.001.001.011>
+[mfinidsp] --- start ITP ---
+[mfinidsp] waiting for SSTB...
+[mfinidsp] all SSTB become 1
+[mfredampid] [d:1 da:1 g:1 ga:1] amp_svm: amp_psm:(ps:0) amp_svmsrl: amp_psmsrl: amp_svmver: amp_psmver:
+[mfredampid] [d:1 da:2 g:1 ga:2] amp_svm: amp_psm:(ps:0) amp_svmsrl: amp_psmsrl: amp_svmver: amp_psmver:
+[mfredampid] [d:1 da:3 g:1 ga:3] amp_svm: amp_psm:(ps:0) amp_svmsrl: amp_psmsrl: amp_svmver: amp_psmver:
+[mfredampid] [d:1 da:4 g:1 ga:4] amp_svm: amp_psm:(ps:0) amp_svmsrl: amp_psmsrl: amp_svmver: amp_psmver:
+[mfredampid] [d:1 da:5 g:1 ga:5] amp_svm: amp_psm:(ps:0) amp_svmsrl: amp_psmsrl: amp_svmver: amp_psmver:
+[mfredampid] [d:1 da:6 g:1 ga:6] amp_svm: amp_psm:(ps:0) amp_svmsrl: amp_psmsrl: amp_svmver: amp_psmver:
+[SKMG] Socket Messaging Interface V5.22 @0x4D1D1320
+[TELNET] start
+[TELNET] debug address 4D33206C
+[TELNET] Ethernet event flag received.
+[SMB] SMB Interface V7.50
+[SMB] Ethernet event flag received.
+[SMB] wins server is 0x0
+[miinit] done 
+[SYINISUB] Checking $repower.$flag
+[syinisub] TICK_OFFSET 6B5B404 to 0
+[vmshadow_cleanup] Redirected from task 72 to TID_VMSC
+[NTSYIN_STEP] Startup Step #34
+CALL G_SETCNCCYCLE()
+CALL G_SETPMCCYCLE()
+CALL G_SETUPSHAREDDATA()
+CALL G_SYSRELAY.INITIALIZE()
+CALL G_SETUPNVSIGNALS()
+CALL G_SETUPLADFUNCIF()
+CALL G_CNCIF.SETUP()
+CALL G_INITIALIZETIMERCLOCK()
+CALL G_INITTRACEATPOWERON.SETUP()
+G_PROGINFO.INITIALIZE()
+G_SETUPCNCDIMIDDLEBUFFER()
+G_SETNVMWRTFSIGNAL()
+G_SETUPSYNCSIGNALS()
+G_SETUPOVERRIDE()
+G_SETUPF0OPERATORSPANEL()
+G_INITTASKPROGRAM()
+[syinisub] TPID = 0x31 !!!!!!!!!!!!!!!!!!!!!!!!!
+[NTSYIN_STEP] Startup Step #35
+[syinit] waiting for EVF_ENB_PWF...
+[syinit] osconflg(EVF_ENB_PWF) $16A
+[SYINISUB] VIRTUAL not waiting on EVF_ENB_PWF
+[syinit] oswaiflg(EVF_ENB_PWF) $16A
+[syinit] oswaiflg(EVF_ENB_PWF) failed, status = $16A
+[NTSYIN_STEP] Startup Step #36
+[NTSYIN_STEP] Startup Step #37
+R E S E T
+[syinit] syrset(), status = $0
+[syinisub] VIRTUAL not waiting for servo on
+[NTSYIN_STEP] Startup Step #38
+INTP-127 Power fail detected
+SRVO-012 Power failure recovery
+PRIO-083 Digital I/O is not recovered
+ladder is started PMC_EXEC_PWRUP_C 0 
+[syinisub] Starting C shell 0x0
+[Shxsp] Ref positions in use
+[Shxsp] Initialize extension
+[syinisub]starting shell $0
+[NTSYIN_STEP] Startup Step #39
+"cold2.com for V9.40P/91 (FD V9.40540)"
+"cold2cus.com complete"
+"cold2.com complete"
+[syinisub] Ready to run ATSHELL
+Ready to run SHELL
+[syinisub] Start Karel shell 0x0
+[SYINISUB] restored user device UD1:
+[syinit] Setting VMGR for in-line calls
+[syinit] end
+[syinisub.c] spmk2tsk(HTTC), status = $0
+[RDM] Robot Discovery Method V6.2003 @0x4D341000
+[RDM]: Binding to udp port number 60007
+[RDM] Robot Discovery Method ready on port 60007
+[DNS Server] init err FFFFFFFF
+[PRXY] Proxy Server Starting
+[PXPMON] PMON Proxy Server ready for connections on 50005
+[PXRPCM] RPCM Proxy Server ready for connections on 60009
+[HTTC] COMM WEB Server starting
+[HTTC]: Binding to tcp port number 4080
+[COMM HTTC] ready for connections
+[SMTP] Ethernet event flag received.
+[symonutl] Getting data (3EA, 0)
+[symonutl] Fail to get mac from I2C (1)
+[vmshadow_cleanup] Redirected from task 72 to TID_VMSC
+SYINISUB TOTAL TIME 4257
+[SYINISUB] restored user device UD1:
+[NTSYIN_STEP] Startup Step #40
+[tpnvdt] Formating persistent storage
+[TPSPART] Found KAREL ATMSKCHG 200
+[TPSPART] Found KAREL EOATMENU 216
+[TPSPART] Found KAREL ATPRGADJ 930
+[TPSPART] Found KAREL ATWAITRL 931
+[TPSPART] Found KAREL ATPRSCRN 932
+[TPSPART] Found KAREL ATPASWRD 935
+[TPSPART] Found KAREL ATINSTAL 936
+[TPKSINIT] dname -K943- not found devstat = 0 cfg $1145D470
+[TPSPART] Found KAREL ATCELLIO 955
+[TPKSINIT]device_stat not found in HTSETUP CGTP problem!!!! 
+[TPKSINIT] dname -K972- not found devstat = 0 cfg $E689F70
+[TPKSINIT] dname -K973- not found devstat = 0 cfg $1145D2A8
+[TPSPART] Found KAREL ATSOFTPA 992
+Result size = 596
+[vmfndvar] [*SYSTEM*]$SYSTEM_TIMER truncated to $SYSTEM_TIME
+[tpcputl] Options loaded: lite 0 Option 0
+[FTP] getservbyname failed
+[FTP] getservbyname failed
+[NTSYIN_STEP] Startup Step #41
+[osppc] Tick time changed -1200
+[NTSYIN_STEP] Startup Step #42
+[tpmains] ready at 30-NOV-26 22:01:26 
+[PMON] Connecting to <127.000.000.001:5182>
+[PMON] Connect ID is 379DB0EC
+
+SMON(main)> xyzrate 24=>127.0.0.2:12732
+spcmd time 0 
+spcmd completed successfully.
+
+R E S E T
+
+SMON(main)> copy md:ioconfig.dg virt:\temp\ioconfig.dg
+Copy time 48 
+
+SMON(main)> tpdisc 0=>127.0.0.2:12732
+[ostkdisc] F_CANCL packet sent to 201
+[ostkdisc] F_SHUTDOWN packet sent to 201
+[ostkdisc] TP is disconnected
+[ostchp] TP is disconnected
+[ostchp] Executing tpmulti_constop mode 1
+[tpaccn] disconnect current TP
+[sytp_disc] setting CGTPFLAG_TPDISC
+[tpaccn] prepare for remote iPendant connection
+spcmd time 406 
+spcmd completed successfully.
+
+
+SMON(main)> tpconn 0=>127.0.0.2:12732
+[dpsetlng] setting cur lang to DEFAULT     
+[sytp_disc] resetting CGTPFLAG_TPDISC
+spcmd time 14 
+spcmd completed successfully.
+
+[wdwmclng]
+[ostkdisc] prepare for remote iPendant connection
+[ostkdisc] TP is connected
+[ostchp] TP is connected in graphic mode
+[tpmains] ready at 30-NOV-26 22:01:32 
+[ostchp] ignoring connect pkt
+[sfcgtp] disconnect remote iPendant
+[ostkdisc] TP is disconnected
+[ostchp] TP is disconnected
+[sfcgtp] prepare for local iPendant connection
+[ostkdisc] prepare for local iPendant connection
+[ostkdisc] TP is connected
+[ostchp] TP is connected in graphic mode
+[tpmains] ready at 30-NOV-26 22:01:34 
+[sfcgtp] request PMON connect to 127.0.0.2:60005
+[sfcgtp] ip 7F000002, port EA65
+[PMON] Connecting to <127.000.000.002:60005>
+[clnttcp_create] bind(127.000.000.002:0)
+[ostkey] recevied iPendant socket 1760 from PMON
+[ostkey] Not wired so not FTP connect
+[PMON] Sent iPendant socket 1760 to TKEY
+[PMON] Connect ID is 379CA350
+[PMEV_CONNECT_ID]S501 is not ordered
+[TXPROC] version of iPendant V9.4493
+[TXPROC] core version of iPendant V9.40P/77
+[FRSOCK] recv failed (no pending)! 0x2746
+SYST-045 TP enabled in AUTO mode
+SYST-042 DEADMAN defeated
+R E S E T
+SYST-045 TP enabled in AUTO mode
+SYST-042 DEADMAN defeated
+SRVO-003 Deadman switch released
+R E S E T
+SYST-045 TP enabled in AUTO mode
+SYST-042 DEADMAN defeated
+R E S E T
+SYST-045 TP enabled in AUTO mode
+SYST-042 DEADMAN defeated
+SRVO-003 Deadman switch released
+SYST-039 Operation mode T2 Selected
+R E S E T
+SRVO-003 Deadman switch released
+R E S E T
+SRVO-003 Deadman switch released
+R E S E T
+SRVO-003 Deadman switch released
+R E S E T
+R E S E T
+R E S E T
+SYST-178 SHIFT-RESET Pressed
+SYST-179 SHIFT-RESET Released
+[vmisavef] appending segment to MDS8:\SYSVARS.SV
+[RCMPLG] cannot open file <MDS7:\RCMCFG.XML>
+[RCMPLG] cannot open file <MDS8:\VARCHG.XML>

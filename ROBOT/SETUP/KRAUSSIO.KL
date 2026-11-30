@@ -1,5 +1,5 @@
 PROGRAM KRAUSSIO
-%COMMENT = 'Krauss IO v2'
+%COMMENT = 'Krauss IO v2 r4'
 %NOLOCKGROUP
 %ENVIRONMENT IOSETUP
 %ENVIRONMENT TPE
@@ -11,6 +11,8 @@ CONST
   apply_key = 24089
   integer_param = 1
   illegal_port = 13002
+  no_ports_of_type = 13023
+  unassigned_port = 13042
   digital_scan_limit = 8192
   group_scan_limit = 512
   uop_scan_limit = 256
@@ -31,37 +33,35 @@ BEGIN
                 '] status=', error_code::1, CR)
 END report_error
 
+ROUTINE missing_assignment(status : INTEGER) : BOOLEAN
+BEGIN
+  RETURN((status = illegal_port) OR (status = unassigned_port))
+END missing_assignment
+
 ROUTINE scan_bank(bank_name : STRING; logical_type, physical_type, last_scan,
                   bank_no, first_target, last_target, start_target,
                   width : INTEGER) : BOOLEAN
 VAR
   point_no, rack_no, slot_no, actual_type, actual_start, actual_width : INTEGER
-  status, index_no, expected_start, port_mode : INTEGER
-  comment_text : STRING[32]
+  assignment_status, status, index_no, expected_start, port_mode : INTEGER
   target, assigned, simulated : BOOLEAN
 BEGIN
   FOR point_no = 1 TO last_scan DO
     target = (bank_no > 0) AND (point_no >= first_target) AND
              (point_no <= last_target)
     GET_PORT_ASG(logical_type, point_no, rack_no, slot_no, actual_type,
-                 actual_start, actual_width, status)
+                 actual_start, actual_width, assignment_status)
     assigned = FALSE
-    IF status = 0 THEN
+    IF assignment_status = 0 THEN
       assigned = actual_type <> 0
     ELSE
-      IF status <> illegal_port THEN
-        report_error('GET', bank_name, point_no, status)
+      IF NOT missing_assignment(assignment_status) THEN
+        report_error('GET', bank_name, point_no, assignment_status)
         RETURN(FALSE)
       ENDIF
     ENDIF
 
     IF target THEN
-      -- GET_PORT_ASG also reports 13002 for an index that does not exist.
-      GET_PORT_CMT(logical_type, point_no, comment_text, status)
-      IF status <> 0 THEN
-        report_error('INDEX', bank_name, point_no, status)
-        RETURN(FALSE)
-      ENDIF
       GET_PORT_SIM(logical_type, point_no, simulated, status)
       IF status = 0 THEN
         IF simulated THEN
@@ -69,7 +69,14 @@ BEGIN
           RETURN(FALSE)
         ENDIF
       ELSE
-        IF assigned OR (status <> illegal_port) THEN
+        -- PRIO-002 can mean an invalid index as well as an unassigned port.
+        IF (assignment_status = illegal_port) AND missing_assignment(status) THEN
+          report_error('INDEX', bank_name, point_no, assignment_status)
+          RETURN(FALSE)
+        ENDIF
+        -- Empty GI/GO banks can report PRIO-023 before the first assignment.
+        IF assigned OR (NOT (missing_assignment(status) OR
+                             ((width > 1) AND (status = no_ports_of_type)))) THEN
           report_error('SIM READ', bank_name, point_no, status)
           RETURN(FALSE)
         ENDIF
@@ -82,7 +89,7 @@ BEGIN
             RETURN(FALSE)
           ENDIF
         ELSE
-          IF assigned OR (status <> illegal_port) THEN
+          IF assigned OR (NOT missing_assignment(status)) THEN
             report_error('MODE READ', bank_name, point_no, status)
             RETURN(FALSE)
           ENDIF
@@ -194,7 +201,7 @@ BEGIN
 END apply_map
 
 BEGIN
-  WRITE TPDISPLAY ('KRAUSS IO V2 - AUDIT', CR)
+  WRITE TPDISPLAY ('KRAUSS IO V2 R4 - AUDIT', CR)
   IF NOT audit_map THEN
     WRITE TPDISPLAY ('AUDIT FAILED - NO WRITES', CR)
   ELSE

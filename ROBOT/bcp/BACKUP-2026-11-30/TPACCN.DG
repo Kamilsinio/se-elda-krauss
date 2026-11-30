@@ -1,0 +1,50 @@
+                       TP Accounting
+
+F Number: E223212  
+VERSION : LR HandlingTool      
+$VERSION: V9.40583      8/19/2026
+DATE:     30-NOV-26 22:03 
+
+Menu                         Elapsed Time         #Sel       #Keys
+                     (YY-MM-DD HH:MM:SS)
+Id:  962, 1                          44            4           4
+Id:  936, 1                          10            1           0
+Hints                          05:08:24           30          42
+Id:  381, 5                 06 20:04:36           63          22
+Home                              20:16            4           6
+Host Comm                         25:06            6         228
+SELECT                            54:50           20          59
+EDIT                              17:26           23         489
+Registers                            14            2           3
+Program Setup                     06:30            3         111
+Port Init                            06            1           1
+Passwords                            06            1           0
+Flag                              01:04            1           6
+Position Reg                         18            1           2
+Ref Position                         36            1          22
+Digital                           45:40           17         589
+EtherNet/IP                       04:32            1          80
+File                              26:46            7         139
+Alarm Log                            12            6           6
+Id:  1163, 2                         14            2          11
+System Log                           22            4          15
+Appl Log                             06            2          13
+Comm Log                             08            3           8
+Motion Log                           02            1           4
+Password Log                         00            1           7
+Notifications                        14            1           1
+Group                             27:20            4          51
+Variables                         01:04            1          57
+
+Full Menus:                 07 05:07:06 
+Quick Menus:                         00 
+
+MENU Popup:                                       38
+[ TYPE ] Pullup:                                  19
+
+Functions at COLD start
+ABORT (ALL)                                        2
+SAVE                                               1
+
+Functions at CTRL start
+START (COLD)                                       2
