@@ -111,8 +111,12 @@ class Cell:
 
     def set(self,group,key,value):
         self.v.memory[group[key]]=value
-        if group is getattr(self,'native',None) and key in ('taskRunning','taskPaused'):
-            self.v.memory[self.task['running' if key=='taskRunning' else 'paused']]=value
+        if group is self.native:
+            if key=='home':
+                self.v.memory['$REFPOS1[1].$ENABLED']=True
+                self.v.memory['$REFPOS1[1].$ATPERCH']=value
+            elif key in ('taskRunning','taskPaused'):
+                self.v.memory[self.task['running' if key=='taskRunning' else 'paused']]=value
     def get(self,group,key):return self.v.read(group[key])
     def output(self,key):return self.v.read(WIRE[key])
     def snapshot(self):
@@ -417,6 +421,20 @@ class TrayChecks(unittest.TestCase):
         self.assertFalse(cell.get(cell.b,'needsRecovery'))
         self.assertEqual([ref for _,_,ref,_ in cell.v.motions],['P[1]'])
         cell.area_block.clear();cell.until(lambda:cell.get(cell.b,'trayReady'))
+
+    def test_home_tracks_enabled_reference_position_with_unbound_status(self):
+        vm=core.VM(PROGRAMS)
+        vm.run('PLC_INIT')
+        vm.run('BG_BIND')
+        for enabled,at_perch,expected in [(True,False,False),(True,True,True),
+                                           (False,True,False),(True,False,False)]:
+            with self.subTest(enabled=enabled,at_perch=at_perch):
+                vm.memory['$REFPOS1[1].$ENABLED']=enabled
+                vm.memory['$REFPOS1[1].$ATPERCH']=at_perch
+                vm.run('BG_STATUS')
+                self.assertEqual(vm.read(RES['native']['home']),expected)
+                self.assertFalse(vm.read(COM['application']['r2p.production.home']))
+        self.assertFalse(vm.read(COMMON['flags']['sourceBound']))
 
     def test_unbound_untaught_and_native_abort_block_motion(self):
         cell=Cell();cell.v.run('BG_BIND');cell.scan()

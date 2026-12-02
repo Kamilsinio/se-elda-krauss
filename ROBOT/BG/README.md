@@ -1,6 +1,6 @@
 # Logiki BG i powiązania statusów kontrolera
 
-Stan: źródła przygotowane offline, **powiązania native w bindings.json są nieuzupełnione i blokują pracę**. Nie zastępować ich stałymi TRUE ani ogólnym sygnałem pracy PLC_SVC.
+Stan: źródła przygotowane offline, z odczytem HOME do odbioru na V9.40. **Nieuzupełnione powiązania native w bindings.json blokują pracę.** Nie zastępować ich stałymi TRUE ani ogólnym sygnałem pracy PLC_SVC.
 
 ## Programy uruchamiane jako BG Logic
 
@@ -33,7 +33,7 @@ Dla każdego pola podać udokumentowany odczyt kontrolera lub wyrażenie boolows
 | programs.box.running/paused | osobne źródła zadania MAIN_BOX; niezależne od TRAY i PLC_SVC |
 | space_entry_di | numer zweryfikowanego standardowego DI z PLC poza zakresem DI121–248. ON oznacza pozwolenie wejścia po pełnym otwarciu i odebraniu KF202 |
 
-Dla HOME dostępny manual zmiennych opisuje $REFPOS1 i $atperch oraz $enabled. Dokładną składnię indeksowania, aktywność funkcji, tolerancje osi i dostępność odczytu potwierdzić na V9.40. Nie ustawiać HOME z flagi ostatnio ukończonego ruchu. Nie przypisywać automatycznie wyjścia Reference Position do któregoś DO/GO kontraktu — miałoby drugiego writera.
+`BG_STATUS` zapisuje `F[425:W_HOME]` z pól `$REFPOS1[1].$ENABLED` i `$REFPOS1[1].$ATPERCH`. Na docelowej rewizji FANUC potwierdź import Mixed Logic i zmianę `F[425]` po wejściu w tolerancję oraz wyjściu poza nią. Publikacja HOME do PLC wymaga ważności `F[403]`. `PLC_TX` zapisuje `DO[156]` na podstawie przygotowanej ramki v2.
 
 Dla statusów zadań nie używać ogólnego „program działa”, jeżeli może oznaczać PLC_SVC. Trzeba sprawdzić oddzielnie MAIN_TRAY i MAIN_BOX podczas pracy, WAIT, PAUSE, ABORT i po zakończeniu. Jeśli natywny odczyt nie jest dostępny w potwierdzonej formie, pozostawić pole nieuzupełnione; odbiór ruchu pozostaje zablokowany.
 
@@ -41,7 +41,7 @@ Po zmianie bindings.json odtworzyć źródła i przeprowadzić import właściwy
 
 ## Reakcje i ograniczenia
 
-[COMMON](../COMMON/README.md) opisuje właściciela R331 i procedurę inicjalizacji/zmiany trybu. Właściciela zapisuje wyłącznie BG_STATUS. Po przyznaniu main i jego etapy korzystają z prywatnych banków. Oba natywnie aktywne/paused main lub oba żądania powodują konflikt, blokadę appArm/productionPermit i konieczność jawnego uzgodnienia.
+[Właściciel i recovery](../README.md#właściciel-i-recovery) opisuje właściciela R331 i procedurę inicjalizacji/zmiany trybu. Właściciela zapisuje wyłącznie BG_STATUS. Po przyznaniu main i jego etapy korzystają z prywatnych banków. Oba natywnie aktywne/paused main lub oba żądania powodują konflikt, blokadę appArm/productionPermit i konieczność jawnego uzgodnienia.
 
 BG_GUARD sprawdza sesję, aktualność BG, tryb i status kontrolera, wybrany program, zlecenie, ważność używanych obwodów, ładunek i potwierdzenia siłowników oraz dostęp do zajętych obszarów. Celowe zwalnianie grupy jest odróżnione od utraty pozostałych niesionych detali.
 

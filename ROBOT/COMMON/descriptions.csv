@@ -1,5 +1,7 @@
 address,label,description
 $FAST_CLOCK,ZegarSys,Odczyt zegara systemowego FANUC [surowe ticki]; czestotliwosc i zawijanie do odbioru V9.40.
+$REFPOS1[1].$ATPERCH,RefHomePos,Aktualna pozycja osi w tolerancji Reference Position 1 grupy G1. Odczyt do odbioru na docelowej rewizji FANUC.
+$REFPOS1[1].$ENABLED,RefHomeOn,Wlaczenie Reference Position 1 w grupie G1. Odczyt do odbioru na docelowej rewizji FANUC.
 AR[1],TrybWywolania,"Id trybu przekazany przez MAIN przy CALL etapu; 1 BOX, 2 TRAY. Wybranie samego etapu nie uruchamia procesu."
 F[101],BZezInit,Jawne zadanie wyzerowania prywatnej konfiguracji/kontekstu przy potwierdzonym pustym postoju. ON: opisany warunek/zadanie; OFF: brak.
 F[102],BNowyKontekst,Jawna deklaracja nowego pustego kontekstu po oproznieniu i uzgodnieniu stacji. ON: opisany warunek/zadanie; OFF: brak.

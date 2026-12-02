@@ -1,5 +1,5 @@
 Krauss | Symbole PLC wymagane przez projekt Vijeo
-1880 zmiennych, z rozwiniętymi indeksami i polami wszystkich 28 transakcji.
+Wykaz rozwija indeksy tablic i pola transakcji.
 
 R  = panel odczytuje pole.
 RW = pole używane do zapisu przez panel.

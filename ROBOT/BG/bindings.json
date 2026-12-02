@@ -12,7 +12,7 @@
     "fault": null,
     "inputSimulated": null,
     "outputSimulated": null,
-    "home": null
+    "home": "($REFPOS1[1].$ENABLED=1) AND ($REFPOS1[1].$ATPERCH=1)"
   },
   "programs": {
     "box": {

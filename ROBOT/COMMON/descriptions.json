@@ -6,6 +6,16 @@
       "label": "ZegarSys",
       "description": "Odczyt zegara systemowego FANUC [surowe ticki]; czestotliwosc i zawijanie do odbioru V9.40."
     },
+    "$REFPOS1[1].$ATPERCH": {
+      "address": "$REFPOS1[1].$ATPERCH",
+      "label": "RefHomePos",
+      "description": "Aktualna pozycja osi w tolerancji Reference Position 1 grupy G1. Odczyt do odbioru na docelowej rewizji FANUC."
+    },
+    "$REFPOS1[1].$ENABLED": {
+      "address": "$REFPOS1[1].$ENABLED",
+      "label": "RefHomeOn",
+      "description": "Wlaczenie Reference Position 1 w grupie G1. Odczyt do odbioru na docelowej rewizji FANUC."
+    },
     "AR[1]": {
       "address": "AR[1]",
       "label": "TrybWywolania",

@@ -1,13 +1,13 @@
 TYPE ST_TraySeqIn :
 STRUCT
-    TopFlow_OccP3 : BOOL; // LEGACY: nieuzywane w v4; patrz docs/plc-review-fixes.md.
+    TopFlow_OccP3 : BOOL; // LEGACY: nieuzywane w v4.
     TopFlow_StackReadyAtP3 : BOOL;
-    TopFlow_Busy : BOOL; // LEGACY: nieuzywane w v4; patrz docs/plc-review-fixes.md.
-    TopFlow_Fault : BOOL; // LEGACY: nieuzywane w v4; patrz docs/plc-review-fixes.md.
-    TopFlow_ElevDeliveredAtP4 : BOOL; // LEGACY: nieuzywane w v4; patrz docs/plc-review-fixes.md.
+    TopFlow_Busy : BOOL; // LEGACY: nieuzywane w v4.
+    TopFlow_Fault : BOOL; // LEGACY: nieuzywane w v4.
+    TopFlow_ElevDeliveredAtP4 : BOOL; // LEGACY: nieuzywane w v4.
     Elev_AtTop : BOOL;
     Elev_AtBottom : BOOL;
-    Elev_AtTarget : BOOL; // LEGACY: nieuzywane w v4; patrz docs/plc-review-fixes.md.
+    Elev_AtTarget : BOOL; // LEGACY: nieuzywane w v4.
     Elev_Busy : BOOL;
     Elev_CommandReady : BOOL;
     Elev_Fault : BOOL;

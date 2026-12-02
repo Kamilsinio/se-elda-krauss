@@ -174,6 +174,8 @@ def dictionary(manifests,com,mapping):
             add(f'DI[{m["space_entry_di"]}]','WejscieFormy','Dedykowane standardowe wejscie z PLC dla zgody na wjazd po potwierdzeniu otwarcia i zdjeciu zezwolenia zamkniecia.')
     if manifests:
         add('AR[1]','TrybWywolania','Id trybu przekazany przez MAIN przy CALL etapu; 1 BOX, 2 TRAY. Wybranie samego etapu nie uruchamia procesu.')
+        add('$REFPOS1[1].$ENABLED','RefHomeOn','Wlaczenie Reference Position 1 w grupie G1. Odczyt do odbioru na docelowej rewizji FANUC.')
+        add('$REFPOS1[1].$ATPERCH','RefHomePos','Aktualna pozycja osi w tolerancji Reference Position 1 grupy G1. Odczyt do odbioru na docelowej rewizji FANUC.')
     add('$FAST_CLOCK','ZegarSys','Odczyt zegara systemowego FANUC [surowe ticki]; czestotliwosc i zawijanie do odbioru V9.40.')
     for key,(label,meaning) in BUILTINS.items():
         add(key,label,meaning)

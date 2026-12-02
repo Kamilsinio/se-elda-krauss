@@ -1,6 +1,6 @@
 {
-  "date": "2026-11-29",
-  "verification": "FANUC native-loader syntax corrections in BG and BOX, compact LS, TRAY placement and PLC Space Function. See station-verification.md.",
+  "date": "2026-12-01",
+  "verification": "Offline source checks. Native build evidence and hardware acceptance are recorded in station-integration.md.",
   "hashNormalization": "UTF-8 source with LF line endings",
   "contextSchema": 4,
   "hmiVersion": 4,
@@ -112,11 +112,11 @@
     },
     {
       "path": "Modules/BoxSequencer/DUTs/ST_BoxSeqCfg.st",
-      "sha256": "8ba17bb180525203fff35e53b2e6ee0e42f63227a2a15b6a5119bc32433037d2"
+      "sha256": "458d504fbb623b451ed5b56497d813eddf86b2f1692e0eee2992a0b2f0732d6c"
     },
     {
       "path": "Modules/BoxSequencer/DUTs/ST_BoxSeqCmd.st",
-      "sha256": "a535d688a614a8c2b5e2ea38471bcb85e2eca804c77e2e30ea7f02edb5e4d809"
+      "sha256": "fb97cf9715d414e6d5b06735a4e0ea7dc77e3693d44917d5654bf280e2f8a574"
     },
     {
       "path": "Modules/BoxSequencer/DUTs/ST_BoxSeqDiag.st",
@@ -124,11 +124,11 @@
     },
     {
       "path": "Modules/BoxSequencer/DUTs/ST_BoxSeqIn.st",
-      "sha256": "335c6ebeb09be99bd029415eb4e1b063f4bb04c623bec54e29d77b3517256ba9"
+      "sha256": "039534eb6e824b477baa70448423cb9ff7ae086e148e8da0e170303b7f56b982"
     },
     {
       "path": "Modules/BoxSequencer/DUTs/ST_BoxSeqOut.st",
-      "sha256": "474969088fca9b3e1884da4113e1c0f7e008df109baf8ebb04e1282c65e8762c"
+      "sha256": "1b37373173ab943192b24fc9113d24e1ed35f1fbefdf69123a789a123397dd1c"
     },
     {
       "path": "Modules/BoxSequencer/DUTs/ST_BoxSeqStatus.st",
@@ -788,11 +788,11 @@
     },
     {
       "path": "Modules/TraySequencer/DUTs/ST_TraySeqCfg.st",
-      "sha256": "2fad5055226ab61c77863641d7ecbd91d8bb22f861185b053377c1cb735ede49"
+      "sha256": "87b9ef658cfa28ccd4a9cb6930984c793a4fd357a81043e8aae15b048f2b50d7"
     },
     {
       "path": "Modules/TraySequencer/DUTs/ST_TraySeqCmd.st",
-      "sha256": "1ca75391f2bb1dd00ad36c088a111cb7c4ba5f640f69489882f4cf50587e41e0"
+      "sha256": "0713f5469c8d54c31988bc3b8355496395cc88f53f4e4e080a8fa05f82704fcf"
     },
     {
       "path": "Modules/TraySequencer/DUTs/ST_TraySeqDiag.st",
@@ -800,11 +800,11 @@
     },
     {
       "path": "Modules/TraySequencer/DUTs/ST_TraySeqIn.st",
-      "sha256": "e3735ef5cf64211a9dee773cf3dfdc71ba11921cc32f93723232463d8ce4f9bb"
+      "sha256": "5deb4ecdc60f3e8b57179c0016fb44f36ecc7afb1f977764423229e41e0a80b2"
     },
     {
       "path": "Modules/TraySequencer/DUTs/ST_TraySeqOut.st",
-      "sha256": "4d6cec7862893835d350c9be96036f60577d0afd0c747525c3ff8432868673d5"
+      "sha256": "b8d04fd8fcbccdcfd559a448b473bb22bbd0d0d9abea1dc859f6c40cfb6c094d"
     },
     {
       "path": "Modules/TraySequencer/DUTs/ST_TraySeqStatus.st",
@@ -900,11 +900,11 @@
     },
     {
       "path": "ROBOT/BG/BG_STATUS.LS",
-      "sha256": "28465082876b1bf9c745946a8a7dd834b399bf3546d99153ae02e8a69ae06315"
+      "sha256": "ee13519d3202ff80db58167353b984ecc0f3b537b6f48c2f2c37d7ac2564e32b"
     },
     {
       "path": "ROBOT/BG/bindings.json",
-      "sha256": "2b5fd0fea3dc36243ac2fb1553f2724570cbf8e393c14a5c6a9e72ee333975b7"
+      "sha256": "a45ce3198fb894f53f1147ccc1072b9f3c046d58002b07faf16ad370b4979acb"
     },
     {
       "path": "ROBOT/BOX/BX_APPLY.LS",
@@ -1059,20 +1059,16 @@
       "sha256": "c0cd09fbf757e64c1de32cb99cc5ce079efe0b42588c8391be7843eeed89a79e"
     },
     {
-      "path": "ROBOT/COMMON/README.md",
-      "sha256": "1134bb0ebe31dd44d1b093b46e24debf997168892b481c88b827e480316ea372"
-    },
-    {
       "path": "ROBOT/COMMON/collections.json",
       "sha256": "9d49c705eab9e0a6e4fe5fb698517b9664627410a4b36d86cc198477dadb7fb0"
     },
     {
       "path": "ROBOT/COMMON/descriptions.csv",
-      "sha256": "c6fe5290ab8de2b57481b52c513fb7b5e2bfcf38a968baaf26b6c7abc9669534"
+      "sha256": "2f3e92b9ce6c23e5a85dc7e6a819088c7c32968556d548bc67ebb2131cc76328"
     },
     {
       "path": "ROBOT/COMMON/descriptions.json",
-      "sha256": "a7ba8f8dc998d8d206de6d5f8cbf10cd8b2baeaa33ad37b1e8766e6dfd4349b8"
+      "sha256": "9b3194324b02de3cf6ed2fb0289bd27e3b32ff6853e89d69aa10556aca8e4803"
     },
     {
       "path": "ROBOT/COMMON/resources.json",
@@ -1080,7 +1076,7 @@
     },
     {
       "path": "ROBOT/README.md",
-      "sha256": "0b9b2d4a91dbfc45ca1589bda005a29f97c1a7e62c489fe40e08165061525a5e"
+      "sha256": "96c8a178e1c555116754deb9ff29345a8f5368b46ba800b75db3051d1e9805b9"
     },
     {
       "path": "ROBOT/TEST/COMM/BG_PLC.LS",
@@ -1268,7 +1264,7 @@
     },
     {
       "path": "tools/check_fanuc_tray.py",
-      "sha256": "bb9874327d21fcc400c1752b35a6328bf1c1dcb745ed64f9ea00974c33c2149f"
+      "sha256": "17dbbe95c6dd9a04b33378c0fc40e09a1dca7ea05e3c52b24928193d1af1fa27"
     },
     {
       "path": "tools/check_plc_release.py",
@@ -1288,7 +1284,7 @@
     },
     {
       "path": "tools/check_robot_contract.py",
-      "sha256": "3fe4f7470d1211720522c1b45da203f4699c97cf8665585e4a1090bd68d8677e"
+      "sha256": "fcad5b2fc02d8b00d8b7306536c8f481aba61125a96d458ab10ed09e06d91846"
     },
     {
       "path": "tools/check_station.py",
@@ -1308,7 +1304,7 @@
     },
     {
       "path": "tools/fanuc_descriptions.py",
-      "sha256": "8bfff3a43c0953c831db899ec7325ec2a8bd88d8432432d656969569ccf02c56"
+      "sha256": "54bbd10bfc6c9fc59200c81f9bbe02fa28c2e4f9240ec6c15b9458d053dfd053"
     },
     {
       "path": "tools/fanuc_main.py",
@@ -1340,7 +1336,7 @@
     }
   ],
   "checksPassed": 13,
-  "behaviorReadabilityTestsPassed": 210,
-  "nativeCompile": "PASS: Machine Expert V2.3 Generate Code on a copy of plc_soft.project with elevator service and the Vijeo symbol export. 0 errors and 1 Industrial Ethernet Manager warning.",
+  "behaviorReadabilityTestsPassed": 226,
+  "nativeCompile": "2026-11-24: Machine Expert V2.3 Generate Code on the elevator-service copy with Vijeo symbols: 0 errors, 1 Industrial Ethernet Manager warning. Later mould-area integration has no confirmed native build.",
   "fatSat": "NOT RUN"
 }

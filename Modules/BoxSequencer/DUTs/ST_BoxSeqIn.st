@@ -1,13 +1,13 @@
 TYPE ST_BoxSeqIn :
 STRUCT
-    TopFlow_OccP3 : BOOL; // LEGACY: nieuzywane w v4; patrz docs/plc-review-fixes.md.
-    TopFlow_StackReadyAtP3 : BOOL; // LEGACY: nieuzywane w v4; patrz docs/plc-review-fixes.md.
+    TopFlow_OccP3 : BOOL; // LEGACY: nieuzywane w v4.
+    TopFlow_StackReadyAtP3 : BOOL; // LEGACY: nieuzywane w v4.
     TopFlow_Busy : BOOL;
-    TopFlow_Fault : BOOL; // LEGACY: nieuzywane w v4; patrz docs/plc-review-fixes.md.
+    TopFlow_Fault : BOOL; // LEGACY: nieuzywane w v4.
     TopFlow_ElevDeliveredAtP4 : BOOL;
     Elev_AtTop : BOOL;
     Elev_AtBottom : BOOL;
-    Elev_AtTarget : BOOL; // LEGACY: nieuzywane w v4; patrz docs/plc-review-fixes.md.
+    Elev_AtTarget : BOOL; // LEGACY: nieuzywane w v4.
     Elev_Busy : BOOL;
     Elev_CommandReady : BOOL;
     LoadAtFillPosition : BOOL; // Znany pojemnik na P4, potwierdzona krawedz i postoj osi
@@ -22,11 +22,11 @@ STRUCT
     Session : BOOL;
     RobotReserved : BOOL;
     RobotClear : BOOL;
-    TaskPicked : BOOL; // LEGACY: nieuzywane w v4; patrz docs/plc-review-fixes.md.
+    TaskPicked : BOOL; // LEGACY: nieuzywane w v4.
     TaskPlaced : BOOL;
-    TaskFinished : BOOL; // LEGACY: nieuzywane w v4; patrz docs/plc-review-fixes.md.
+    TaskFinished : BOOL; // LEGACY: nieuzywane w v4.
     TaskStack : BOOL;
-    SourceEmptyConfirmed : BOOL; // LEGACY: nieuzywane w v4; patrz docs/plc-review-fixes.md.
+    SourceEmptyConfirmed : BOOL; // LEGACY: nieuzywane w v4.
     Warning : BOOL;
 END_STRUCT
 END_TYPE
