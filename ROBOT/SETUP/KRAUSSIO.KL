@@ -1,5 +1,5 @@
 PROGRAM KRAUSSIO
-%COMMENT = 'Krauss IO v2 r5'
+%COMMENT = 'Krauss IO v2 r7'
 %NOLOCKGROUP
 %ENVIRONMENT IOSETUP
 %ENVIRONMENT TPE
@@ -19,9 +19,12 @@ CONST
   digital_batch = 8
   entry_port = 577
   clear_port = 513
+  bank_stride = 129
+  pending_size = 516
 
 VAR
-  pending : ARRAY[4,129] OF BOOLEAN
+  -- Osobna zmienna statyczna dla aktualizacji ze starszym PENDING w pliku VR.
+  map_pending : ARRAY[pending_size] OF BOOLEAN
   missing_count, changed_count : INTEGER
   param_type, param_int, param_status : INTEGER
   param_real : REAL
@@ -98,7 +101,7 @@ BEGIN
         ENDIF
       ENDIF
       index_no = point_no - first_target + 1
-      pending[bank_no,index_no] = NOT assigned
+      map_pending[(bank_no - 1) * bank_stride + index_no] = NOT assigned
       IF assigned THEN
         expected_start = start_target + (index_no - 1) * width
         IF (tail_start > 0) AND (point_no = last_target) THEN
@@ -132,6 +135,10 @@ END scan_bank
 
 ROUTINE audit_map : BOOLEAN
 BEGIN
+  IF ARRAY_LEN(map_pending) <> pending_size THEN
+    report_error('ARRAY SIZE', 'MAP_PENDING', 0, ARRAY_LEN(map_pending))
+    RETURN(FALSE)
+  ENDIF
   missing_count = 0
   IF NOT scan_bank('DI', io_din, io_din, digital_scan_limit, 1, 121, 249, 1, 1, entry_port) THEN
     RETURN(FALSE)
@@ -155,8 +162,10 @@ ROUTINE apply_bank(bank_name : STRING; logical_type, physical_type, bank_no,
                    first_target, count_target, start_target, width, tail_start : INTEGER) : BOOLEAN
 VAR
   index_no, run_length, next_point, max_run, status, last_batch_point, port_start : INTEGER
+  bank_offset : INTEGER
   extend_run : BOOLEAN
 BEGIN
+  bank_offset = (bank_no - 1) * bank_stride
   max_run = 1
   IF width = 1 THEN
     max_run = digital_batch
@@ -167,12 +176,12 @@ BEGIN
   ENDIF
   index_no = 1
   WHILE index_no <= count_target DO
-    IF pending[bank_no,index_no] THEN
+    IF map_pending[bank_offset + index_no] THEN
       run_length = 1
       next_point = index_no + 1
       extend_run = TRUE
       WHILE extend_run AND (run_length < max_run) AND (next_point <= last_batch_point) DO
-        extend_run = pending[bank_no,next_point]
+        extend_run = map_pending[bank_offset + next_point]
         IF extend_run THEN
           run_length = run_length + 1
           next_point = next_point + 1
@@ -214,7 +223,7 @@ BEGIN
 END apply_map
 
 BEGIN
-  WRITE TPDISPLAY ('KRAUSS IO V2 R5 - AUDIT', CR)
+  WRITE TPDISPLAY ('KRAUSS IO V2 R7 - AUDIT', CR)
   IF NOT audit_map THEN
     WRITE TPDISPLAY ('AUDIT FAILED - NO WRITES', CR)
   ELSE
