@@ -48,6 +48,13 @@ VAR
     areasClearNow : BOOL;
     programOK : BOOL;
     homeValid : BOOL;
+    manualGripperPermit : BOOL;
+    macroPermit : BOOL;
+    macroRequested : BOOL;
+    macroArmed : BOOL;
+    macroReply : UINT;
+    macroAxis : BOOL;
+    macroVacuum : BOOL;
     criticalNow : BOOL;
     processOK : BOOL;
     replyReason : UINT;
@@ -134,8 +141,10 @@ FOR i := 1 TO 10 DO neutral := neutral AND NOT inputEvents[i].req; END_FOR;
 neutral := neutral AND NOT Rx.samples_ack AND NOT sampleReq;
 FOR i := 1 TO 5 DO neutral := neutral AND NOT cylHome[i] AND NOT cylWork[i] AND NOT vacValid[i]; END_FOR;
 FOR i := 1 TO 3 DO neutral := neutral AND NOT accessReq[i]; END_FOR;
+(* GO24 w postoju: 601 zmienia pozycje V501, 602 zmienia ssanie V509-V512. *)
+macroRequested := (Rx.production_waitCode = 601) OR (Rx.production_waitCode = 602);
 neutral := neutral AND NOT Rx.imm_req_mouldClose AND NOT Rx.imm_req_mouldFullOpen AND
-    NOT Rx.imm_req_ejectorBack AND NOT Rx.imm_req_ejectorForward;
+    NOT Rx.imm_req_ejectorBack AND NOT Rx.imm_req_ejectorForward AND NOT macroRequested;
 criticalNow := Plant.critical OR NOT Plant.safetyValid OR NOT Plant.safetyOK OR
     (Rx.production_fault AND Rx.production_phase <> 900) OR Rx.production_estopActive OR Rx.production_inputSimulated OR Rx.production_outputSimulated OR
     (Plant.imm.spaceConfigured AND NOT Plant.imm.spaceValid);
@@ -198,7 +207,7 @@ IF Recovery.Approved AND Ledger.Unsettled = 0 AND allTasksIdle AND Plant.station
    Plant.loadsConfirmed AND Plant.cyclesConfirmed AND Plant.robotContextConfirmed AND Rx.production_loadMask = 0 THEN
     reconciledIdle := TRUE;
 END_IF;
-quantityIdle := Plant.stationIdleConfirmed AND Plant.physicalIdle AND NOT Plant.transferBusy;
+quantityIdle := Plant.stationIdleConfirmed AND Plant.physicalIdle AND NOT Plant.transferBusy AND NOT macroRequested;
 FOR i := 1 TO 5 DO
  quantityIdle := quantityIdle AND Plant.cylinders[i].valid AND
   (Plant.cylinders[i].atHome XOR Plant.cylinders[i].atWork) AND NOT Gripper.Cyl[i].busy AND
@@ -235,21 +244,56 @@ IF Link.Session AND sampleState = 10 AND Rx.samples_ack THEN
 END_IF;
 IF Link.Session AND sampleState = 20 AND NOT Rx.samples_ack THEN sampleState := 0; END_IF;
 FOR i := 1 TO 5 DO manualBlowAck[i] := Gripper.Vac[i].blowAck AND NOT PreviousOutputBlocked; END_FOR;
+manualGripperPermit := Order.Sts.manual AND NOT Context.withRobot AND
+    Plant.manualGripperHandover AND homeValid AND areasClearNow AND NOT Plant.transferBusy;
 Manual(Cmd := Hmi.manual, SessionId := Hmi.link.udiSessionId, Armed := Hmi.link.xArmed,
-    ActivePanel := Hmi.link.uiActivePanel, Permit := Order.Sts.manual AND NOT Context.withRobot AND
-    Plant.manualGripperHandover AND homeValid AND areasClearNow AND NOT Plant.transferBusy,
+    ActivePanel := Hmi.link.uiActivePanel, Permit := manualGripperPermit,
     Timeout := Cfg.hmiTimeout, BlowAck := manualBlowAck);
 IF Order.Sts.manual THEN
     cylHome := Manual.CylHome; cylWork := Manual.CylWork;
     vacValid := Manual.VacValid; vacHold := Manual.VacHold; blowReq := Manual.BlowReq;
 END_IF;
+macroPermit := manualGripperPermit AND Plant.mappingVerified AND Plant.stationIdleConfirmed AND Plant.physicalIdle AND
+    NOT Context.orderActive AND NOT Recovery.Required AND NOT Plant.stationRecoveryRequired AND
+    NOT protocolFault AND NOT criticalNow AND NOT PreviousOutputBlocked AND
+    Rx.production_t1Mode AND Rx.production_tpEnabled AND NOT Rx.production_autoMode AND NOT Rx.production_t2Mode AND
+    NOT Rx.production_running AND (Rx.production_program = 0);
+FOR i := 1 TO 5 DO
+    macroPermit := macroPermit AND NOT cylHome[i] AND NOT cylWork[i] AND NOT vacValid[i] AND NOT blowReq[i];
+END_FOR;
+macroAxis := FALSE;
+macroVacuum := FALSE;
+IF NOT macroRequested THEN
+    macroArmed := macroPermit;
+    macroReply := 0;
+ELSIF macroReply = 0 THEN
+    (* Jeden skan polecenia. Odpowiedz pozostaje do wycofania zadania przez FANUC. *)
+    macroReply := 619;
+    IF macroArmed AND macroPermit THEN
+        IF Rx.production_waitCode = 601 THEN
+            macroAxis := Gripper.Cyl[1].valid AND NOT Gripper.Cyl[1].busy AND
+                (Gripper.Cyl[1].atHome XOR Gripper.Cyl[1].atWork) AND
+                (Gripper.Cyl[1].atHome = Plant.cylinders[1].atHome) AND
+                (Gripper.Cyl[1].atWork = Plant.cylinders[1].atWork);
+            cylHome[1] := macroAxis AND Gripper.Cyl[1].atWork;
+            cylWork[1] := macroAxis AND Gripper.Cyl[1].atHome;
+        ELSE
+            macroVacuum := TRUE;
+        END_IF;
+    END_IF;
+    macroArmed := FALSE;
+END_IF;
 Gripper(Cfg := Cfg.gripper, Session := Link.Session AND NOT Recovery.Required AND NOT protocolFault,
-    Permit := Order.Sts.newPermit OR Order.Sts.finishPermit OR (Order.Sts.manual AND NOT Context.withRobot AND
-        Plant.manualGripperHandover AND homeValid AND areasClearNow AND NOT Plant.transferBusy), Critical := criticalNow OR PreviousOutputBlocked,
+    Permit := Order.Sts.newPermit OR Order.Sts.finishPermit OR manualGripperPermit,
+    Critical := criticalNow OR PreviousOutputBlocked,
     RestoreApplied := PreviousOutputBlocked, AppliedHold := AppliedVacuumHold,
     Reset := Recovery.Approved, CylHome := cylHome, CylWork := cylWork,
     VacValid := vacValid, VacHold := vacHold, BlowReq := blowReq,
+    TogglePartsVacuum := macroVacuum,
     CylIn := Plant.cylinders, VacIn := Plant.vacuum);
+IF macroAxis AND (Gripper.Cyl[1].acceptedHome OR Gripper.Cyl[1].acceptedWork) THEN macroReply := 611; END_IF;
+IF macroVacuum AND Gripper.Vac[1].accepted AND Gripper.Vac[2].accepted AND
+    Gripper.Vac[3].accepted AND Gripper.Vac[4].accepted THEN macroReply := 612; END_IF;
 IF Gripper.Fault THEN protocolFault := TRUE; END_IF;
 Areas(Session := Link.Session AND NOT Recovery.Required AND NOT protocolFault,
     Permit := (Order.Sts.newPermit OR Order.Sts.finishPermit) AND NOT criticalNow,
@@ -296,6 +340,13 @@ Tx.production_endOrderRequest := Context.ending;
 Tx.production_criticalBlock := criticalNow OR protocolFault;
 Tx.production_recoveryRequired := Sts.recoveryRequired;
 Tx.production_blockCode := Sts.diag.code;
+IF Sts.session AND NOT Sts.recoveryRequired THEN
+    IF macroRequested THEN
+        Tx.production_blockCode := macroReply;
+    ELSIF macroArmed THEN
+        Tx.production_blockCode := 610;
+    END_IF;
+END_IF;
 Tx.production_startToken := Order.Sts.startToken;
 Tx.production_stackId := Context.stackId;
 Tx.samples_req := sampleReq AND Sts.session;

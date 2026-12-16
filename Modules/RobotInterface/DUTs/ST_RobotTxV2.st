@@ -239,7 +239,7 @@ STRUCT
     imm_reason : UINT;
     (* p2r.imm.unsettledCount: Liczba rozpoczętych wtrysków, których robot jeszcze nie rozliczył; prowadzi PLC. *)
     imm_unsettledCount : UINT;
-    (* p2r.production.blockCode: 0: brak; kody diagnostyczne według kontraktu. *)
+    (* p2r.production.blockCode: 0: brak; kody diagnostyczne według kontraktu. 610: gotowość makr; 611: przyjęto 601; 612: przyjęto 602; 619: odmowa. *)
     production_blockCode : UINT;
     (* p2r.production.expectedProgram: 0: brak wyboru; 1: Pojemniki; 2: Blistry. Nie wybiera programu na FANUC. *)
     production_expectedProgram : UINT;

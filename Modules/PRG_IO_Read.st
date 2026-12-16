@@ -164,3 +164,7 @@ END_FOR;
 
 decoder(RawIn := GVL_Robot.RawIn);
 GVL_Robot.Rx := decoder.Rx;
+
+(* SPACE_CLEAR: assembly 101, W32.0, FANUC DO[185]. *)
+GVL_IO_RAW.di.ind_robot_mould_space_clear := GVL_Robot.ScannerHealthy AND GVL_Robot.ImageFresh AND
+    (GVL_Robot.RawIn[64] AND 1) <> 0;

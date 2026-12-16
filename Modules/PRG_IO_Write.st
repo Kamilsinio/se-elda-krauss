@@ -42,17 +42,20 @@ GVL_IO_RAW.dout.ctrl_turn_on_light_red := GVL_IO.dout.ctrl_turn_on_light_red;
 immWriteEnabled := GVL_Robot.immOutputsVerified AND GVL_Station.LocalIoHealthy;
 GVL_IO_RAW.dout.ctrl_e67_imm_mould_area_free := immWriteEnabled AND GVL_Robot.Sts.imm.mouldAreaFree;
 GVL_IO_RAW.dout.ctrl_e67_imm_enable_mould_closure := immWriteEnabled AND GVL_Robot.Sts.imm.mouldClose;
-GVL_IO_RAW.dout.ctrl_robot_mould_entry_permit := immWriteEnabled AND GVL_Robot.Sts.imm.mouldEntryPermit;
+GVL_IO_RAW.dout.ctrl_robot_mould_entry_permit := immWriteEnabled AND GVL_Robot.Sts.imm.mouldEntryPermit AND
+    GVL_Robot.ScannerHealthy AND GVL_Robot.ImageFresh AND GVL_Robot.Sts.session;
 
 (* Robot Gripper *)
 (* BAT4: tylko Sts.vacuum[1..5], bez rownoleglego starego toru prozni 5. *)
 
 encoder(Tx := GVL_Robot.Tx);
 GVL_Robot.RawOut := encoder.RawOut;
+(* SPACE_ENTRY: assembly 151, W36.0, FANUC DI[249]. *)
+GVL_Robot.RawOut[72] := TO_BYTE(GVL_IO_RAW.dout.ctrl_robot_mould_entry_permit);
 
 (* PLC -> FANUC: po kodowaniu biezacego Tx przepisujemy 80 BYTE do 40 WORD.
    Little endian: pierwszy bajt pary zajmuje bity 0..7, drugi bity 8..15.
-   Zapis calej ramki obejmuje rowniez rezerwy wyzerowane przez kodek. *)
+   Pozostale bity rezerwy zeruje kodek. *)
 FOR iEip := 0 TO 39 DO
     GVL_Robot.EipOutWords[iEip] := UINT_TO_WORD(
         TO_UINT(GVL_Robot.RawOut[2 * iEip])

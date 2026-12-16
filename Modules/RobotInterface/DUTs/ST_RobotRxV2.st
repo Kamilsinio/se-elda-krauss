@@ -173,7 +173,7 @@ STRUCT
     production_program : UINT;
     (* r2p.production.step: Kod miejsca w procedurze wg robot-modernization.md. *)
     production_step : UINT;
-    (* r2p.production.waitCode: 0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 siłownik; 50 próżnia; 60 obszar; 70 ACK; 80 operator. *)
+    (* r2p.production.waitCode: 0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 siłownik; 50 próżnia; 60 obszar; 70 ACK; 80 operator. 601: przełącz V501; 602: przełącz próżnię detali V509–V512. *)
     production_waitCode : UINT;
     (* r2p.samples.result: 0 brak; 1 przyjęto; 2 odrzucono; stabilne przy samples.ack=1. *)
     samples_result : UINT;

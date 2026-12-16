@@ -1543,6 +1543,9 @@ END_IF;
 IF currentCritical THEN
  Outp.robot_Tx.production_newOperationPermit := FALSE; Outp.robot_Tx.production_finishPermit := FALSE;
  Outp.robot_Tx.production_criticalBlock := TRUE; Outp.robot_Tx.production_stopRequest := TRUE;
+ IF Outp.robot_Tx.production_blockCode >= 610 AND Outp.robot_Tx.production_blockCode <= 612 THEN
+  Outp.robot_Tx.production_blockCode := 619;
+ END_IF;
  Outp.robot_Tx.imm_newCyclePermit := FALSE;
  Outp.robot_Tx.area_source_granted := FALSE; Outp.robot_Tx.area_elevator_granted := FALSE; Outp.robot_Tx.area_storage_granted := FALSE;
  Outp.robot_Sts.order.newPermit := FALSE; Outp.robot_Sts.order.finishPermit := FALSE;

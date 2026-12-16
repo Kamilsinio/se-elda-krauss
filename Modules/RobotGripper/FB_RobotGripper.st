@@ -13,6 +13,7 @@ VAR_INPUT
     VacValid : ARRAY[1..5] OF BOOL;
     VacHold : ARRAY[1..5] OF BOOL;
     BlowReq : ARRAY[1..5] OF BOOL;
+    TogglePartsVacuum : BOOL;
     CylIn : ARRAY[1..5] OF ST_RobotCylinderIn;
     VacIn : ARRAY[1..5] OF ST_RobotVacuumIn;
 END_VAR
@@ -39,9 +40,24 @@ VAR
     releaseTimer : ARRAY[1..5] OF TON;
     healthy : BOOL;
     active : BOOL;
+    groupAllowed : BOOL;
+    groupHold : BOOL;
+    vacCommand : BOOL;
+    holdCommand : BOOL;
 END_VAR
 IF Reset THEN Fault := FALSE; END_IF;
 Neutral := TRUE;
+groupAllowed := FALSE;
+IF TogglePartsVacuum THEN
+    (* W stanie mieszanym zalacz komplet. Wylacz dopiero, gdy wszystkie cztery komendy sa zalaczone. *)
+    groupHold := NOT (AppliedHold[1] AND AppliedHold[2] AND AppliedHold[3] AND AppliedHold[4]);
+    groupAllowed := Session AND Permit AND NOT Critical AND NOT Fault AND (Cfg.vacuumTimeout > T#0ms);
+    FOR i := 1 TO 4 DO
+        groupAllowed := groupAllowed AND VacIn[i].configured AND VacIn[i].valid AND VacIn[i].lossPolicyVerified AND
+            (blowState[i] = 0) AND NOT BlowReq[i] AND
+            ((groupHold AND VacIn[i].onAllowed) OR (NOT groupHold AND VacIn[i].offAllowed));
+    END_FOR;
+END_IF;
 FOR i := 1 TO 5 DO
     IF Reset THEN
         Cyl[i].fault := FALSE; Cyl[i].faultCode := 0;
@@ -137,10 +153,16 @@ FOR i := 1 TO 5 DO
             Vac[i].blowAck := FALSE;
         END_IF;
     ELSE
-        IF VacValid[i] THEN
-            IF VacHold[i] AND VacIn[i].onAllowed AND blowState[i] <> 10 THEN
+        vacCommand := VacValid[i];
+        holdCommand := VacHold[i];
+        IF groupAllowed AND i <= 4 THEN
+            vacCommand := TRUE;
+            holdCommand := groupHold;
+        END_IF;
+        IF vacCommand THEN
+            IF holdCommand AND VacIn[i].onAllowed AND blowState[i] <> 10 THEN
                 Vac[i].hold := TRUE; Vac[i].accepted := TRUE;
-            ELSIF NOT VacHold[i] AND VacIn[i].offAllowed THEN
+            ELSIF NOT holdCommand AND VacIn[i].offAllowed THEN
                 Vac[i].hold := FALSE; Vac[i].accepted := TRUE;
             ELSE Vac[i].reason := 30;
             END_IF;
