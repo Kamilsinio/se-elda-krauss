@@ -28,6 +28,6 @@ STRUCT
     // KEC11: zapis zezwolen po odbiorze mapowania i polaryzacji w GAP-05.
     ctrl_e67_imm_mould_area_free AT %QX4.0 : BOOL; // KF201
     ctrl_e67_imm_enable_mould_closure AT %QX4.1 : BOOL; // KF202
-    ctrl_robot_mould_entry_permit : BOOL; // Powiazanie symboliczne ze standardowym DI FANUC poza obrazem v2.
+    ctrl_robot_mould_entry_permit : BOOL; // EtherNet/IP 151 W36.0, FANUC DI[249] Space Function.
 END_STRUCT
 END_TYPE
