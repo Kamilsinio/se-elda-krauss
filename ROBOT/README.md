@@ -64,7 +64,7 @@ Makra są dostępne przy aktywnym pendancie w T1, w trybie Manual PLC z wyłącz
 
 ## Makro ruchowe HOME
 
-`MC_HOME` ma podtyp Macro i grupę ruchu 1. Ustawia globalny `OVERRIDE=1%` i wykonuje jeden ruch osiowy `J P[1:HOME] 100% FINE`. Punkt lokalny ma UF 0, UT 1 i osie 0°, −40°, 0°, 0°, −90°, 0°. Globalna korekta prędkości pozostaje na 1% po wykonaniu makra. [MC_HOME](COMM/MC_HOME.LS)
+`MC_HOME` ma podtyp Macro i grupę ruchu 1. Wybiera `UTOOL_NUM=1` i wykonuje jeden ruch osiowy `J P[1:HOME] 100% FINE`. Linia `//OVERRIDE=1%` jest wyłączona, więc ruch odbywa się z aktualną globalną korektą prędkości. Punkt lokalny ma UF 0, UT 1 i osie 0°, −38,977°, 20,720°, 0°, −110,720°, 0°. [MC_HOME](COMM/MC_HOME.LS)
 
 W `MENU → SETUP → Macro` przypisz program do wybranego `SU[n]`. Przy pracy w T1 z aktywnym pendantem trzymaj `SHIFT` do końca ruchu. [FANUC Basic Function B-83284EN/10, §9.1](https://www.robochallenge.pl/wp-content/uploads/2023/09/R-30iB_Plus_basic_operator_manual_B-83284EN_10-5.pdf#page=561)
 

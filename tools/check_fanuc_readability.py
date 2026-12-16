@@ -119,4 +119,28 @@ class ReadabilityChecks(unittest.TestCase):
         full=descriptions.catalogue();del full['field','state']
         with patch.object(descriptions,'catalogue',return_value=full):
             with self.assertRaises(KeyError):build_fanuc_tray.build()
+
+    def test_pendant_home_macro_matches_screenshot(self):
+        folder = ROOT/'ROBOT/COMM'
+        text = (folder/'MC_HOME.LS').read_text(encoding='ascii')
+        self.assertIn('/PROG MC_HOME Macro\n', text)
+        self.assertIn('DEFAULT_GROUP = 1,*,*,*,*;', text)
+        instructions = re.findall(r'^\s*\d+:\s+(.*?)\s*;$', text, re.M)
+        self.assertEqual(instructions, ['//OVERRIDE=1%', 'UTOOL_NUM=1', 'J P[1:HOME] 100% FINE'])
+        position = text.split('/POS\n', 1)[1]
+        self.assertRegex(position, r'P\[1:"HOME"\]\{\s+GP1:\s+UF : 0, UT : 1,')
+        joints = re.findall(r'J([1-6])=\s+(-?\d+\.\d+) deg', position)
+        self.assertEqual(joints, [('1','0.000'),('2','-38.977'),('3','20.720'),
+                                  ('4','0.000'),('5','-110.720'),('6','0.000')])
+        target = tuple(float(value) for _,value in joints)
+        vm = VM(load_programs([folder]))
+        vm.local_points[('MC_HOME','P[1]')] = target
+        vm.memory.update(OVERRIDE=25, UTOOL_NUM=2)
+        motion_settings = []
+        vm.motion_hook = lambda _ref,_target: motion_settings.append((vm.read('OVERRIDE'), vm.read('UTOOL_NUM')))
+        vm.run('MC_HOME')
+        self.assertEqual(vm.motions, [('MC_HOME','J','P[1]',target)])
+        self.assertEqual(motion_settings, [(25, 1)])
+        self.assertEqual(vm.read('OVERRIDE'), 25)
+        self.assertNotIn('MC_HOME', load_programs([ROOT/'ROBOT/TEST/COMM']))
 if __name__=='__main__':unittest.main(verbosity=2)

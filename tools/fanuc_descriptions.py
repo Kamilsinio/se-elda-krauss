@@ -60,14 +60,16 @@ PROGRAMS={
 'PLC_EVT':'Kanaly zdarzen i ACK','PLC_CMD':'Walidacja komend PLC','PLC_CYL':'Zadania silownikow',
 'PLC_VAC':'Zadania podcisnienia','PLC_IMM':'Zadania EUROMAP do PLC','PLC_AREA':'Rezerwacje obszarow',
 'PLC_SMPL':'Zadanie i ACK probek','PLC_TEST':'Izolowany test lacza','BG_PLC':'Watchdog i heartbeat PLC',
-'BG_STATUS':'Native i wybor main','BG_GUARD':'Blokady i alarm procesu','BG_BIND':'Komplet zrodel native'}
+'BG_STATUS':'Native i wybor main','BG_GUARD':'Blokady i alarm procesu','BG_BIND':'Komplet zrodel native',
+'MC_HOME':'Reczny przejazd osiowy do HOME'}
 ATTRIBUTES={
 'MAIN_TRAY':'Produkcja TRAY','MAIN_BOX':'Produkcja BOX','PLC_INIT':'Init lacza','PLC_RX':'Odbior PLC',
 'PLC_TX':'Wysylanie PLC','PLC_SCAN':'Cykl komunikacji','PLC_SVC':'Serwis PLC','PLC_LINK':'Sesja i SYNC',
 'PLC_LOST':'Utrata lacza','PLC_REC':'Recovery lacza','PLC_LIVE':'Start serwisu','PLC_EVT':'Zdarzenia i ACK',
 'PLC_CMD':'Walidacja komend','PLC_CYL':'Cele silownikow','PLC_VAC':'Podcisnienie','PLC_IMM':'Zadania IMM',
 'PLC_AREA':'Dostep obszarow','PLC_SMPL':'Obsluga probek','PLC_TEST':'Test izolowany',
-'BG_PLC':'Watchdog PLC','BG_STATUS':'Status i wybor','BG_GUARD':'Blokady procesu','BG_BIND':'Zrodla native'}
+'BG_PLC':'Watchdog PLC','BG_STATUS':'Status i wybor','BG_GUARD':'Blokady procesu','BG_BIND':'Zrodla native',
+'MC_HOME':'Przejazd HOME'}
 
 def point_meaning(name):
     if name in POINTS:return POINTS[name]
@@ -176,6 +178,8 @@ def dictionary(manifests,com,mapping):
         add('AR[1]','TrybWywolania','Id trybu przekazany przez MAIN przy CALL etapu; 1 BOX, 2 TRAY. Wybranie samego etapu nie uruchamia procesu.')
         add('$REFPOS1[1].$ENABLED','RefHomeOn','Wlaczenie Reference Position 1 w grupie G1. Odczyt do odbioru na docelowej rewizji FANUC.')
         add('$REFPOS1[1].$ATPERCH','RefHomePos','Aktualna pozycja osi w tolerancji Reference Position 1 grupy G1. Odczyt do odbioru na docelowej rewizji FANUC.')
+    else:
+        add('P[1]','HOME','Punkt osiowy makra MC_HOME przepisany z ekranu. Wymaga porownania z Reference Position 1.')
     add('$FAST_CLOCK','ZegarSys','Odczyt zegara systemowego FANUC [surowe ticki]; czestotliwosc i zawijanie do odbioru V9.40.')
     for key,(label,meaning) in BUILTINS.items():
         add(key,label,meaning)

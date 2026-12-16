@@ -975,6 +975,10 @@
       "sha256": "cd9f88ba1f22e9784b20fd8c5cd6bd5c3924dd7d3347527dc56f26d6b06e2f95"
     },
     {
+      "path": "ROBOT/COMM/MC_HOME.LS",
+      "sha256": "b625f126a4cec5017586d74aa0ad4a7a2f5049db1b3052b611de5e7393259782"
+    },
+    {
       "path": "ROBOT/COMM/PLC_AREA.LS",
       "sha256": "03abbec4b36e9e532028524443bff5da9a230ffc9d5ef723808955b595170ab6"
     },
@@ -1040,11 +1044,11 @@
     },
     {
       "path": "ROBOT/COMM/descriptions.csv",
-      "sha256": "0e8d7ffa90736a3388d663181b0ba0030421b9c3a0087ea0623417cea3e611c5"
+      "sha256": "0e638fe422bd46ffd7ba9b62eff142f4209b14110153d13bd04830e57cbe4e74"
     },
     {
       "path": "ROBOT/COMM/descriptions.json",
-      "sha256": "816aecff53ca10c19a43a56d8925dd5893e87e509d789a98dc92faa2512fbd11"
+      "sha256": "e5873cbe738922a1690af3e7752fc621f2911167b6de30518935f09767af47fb"
     },
     {
       "path": "ROBOT/COMM/mapping.csv",
@@ -1076,7 +1080,7 @@
     },
     {
       "path": "ROBOT/README.md",
-      "sha256": "96c8a178e1c555116754deb9ff29345a8f5368b46ba800b75db3051d1e9805b9"
+      "sha256": "da05d17b55e4c691df57a05d151fd05701aaf54683406720d83f8498bee18cff"
     },
     {
       "path": "ROBOT/TEST/COMM/BG_PLC.LS",
@@ -1240,7 +1244,7 @@
     },
     {
       "path": "tools/build_fanuc_comm.py",
-      "sha256": "b816a173db9d61cc7a12b935de28b60d0c0926969d4553a384befe70f29fea91"
+      "sha256": "eec2b9d88e41d5e5319760e9a4c30c2b501d783de388af3dbfa8f9744bcae30a"
     },
     {
       "path": "tools/build_fanuc_tray.py",
@@ -1256,11 +1260,11 @@
     },
     {
       "path": "tools/check_fanuc_comm.py",
-      "sha256": "ae12357ad188a743e9c65a98c99fb83e1b8f4b5170e1496b34c729199f282089"
+      "sha256": "e3ac042c2bbbc94387a46a208325fd7b1ee283aed3f650f0ea2cb09952377f72"
     },
     {
       "path": "tools/check_fanuc_readability.py",
-      "sha256": "08e946e368ed1aa9117eea5083390abd19bbd38a4c3b6ca437cc9a79b2643115"
+      "sha256": "352097d31697103c9007078a7d02e4506d8c6c08bae9abd18da6a44b238e5ba1"
     },
     {
       "path": "tools/check_fanuc_tray.py",
@@ -1304,7 +1308,7 @@
     },
     {
       "path": "tools/fanuc_descriptions.py",
-      "sha256": "54bbd10bfc6c9fc59200c81f9bbe02fa28c2e4f9240ec6c15b9458d053dfd053"
+      "sha256": "b4be3a3dea2fdee1667fd6ffeac56e8fe540d53fd5140e4613104499d7eb00dd"
     },
     {
       "path": "tools/fanuc_main.py",

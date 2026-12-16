@@ -9,6 +9,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+from fanuc_common import emit
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'ROBOT/COMM'
@@ -215,6 +216,16 @@ def build(test=False):
     program('RC_LIVE',(['JMP LBL[90]'] if test else [])+['! Start po konfiguracji',iff('!'+ctl['configured'],'JMP LBL[90]'),off(ctl['test']),on(ctl['run']),'RUN RC_SVC','LBL[90]'])
     # Recovery is an explicit manual/application decision, not a RESET side effect.
     program('RC_RECOV',[iff(f"{ctl['state']}<>30",'JMP LBL[90]'),off(ctl['protocolFault']),on(ctl['recover']),'LBL[90]'])
+    if not test:
+        # Lokalny punkt osiowy przepisany z ekranu P[1] (UF 0, UT 1).
+        home_position = """P[1:"HOME"]{
+   GP1:
+    UF : 0, UT : 1,
+    J1=     0.000 deg, J2=   -38.977 deg, J3=     20.720 deg,
+    J4=     0.000 deg, J5=   -110.720 deg, J6=     0.000 deg
+};"""
+        artifacts[out/'MC_HOME.LS'] = emit('MC_HOME Macro',
+            ['//OVERRIDE=1%', 'UTOOL_NUM=1', 'J P[1] 100% FINE'], motion=True, positions=home_position)
     if test:
         # Real LS smoke test against the internal mock image; leaves network disabled.
         products=next(ch for ch in channels if ch['name']=='productsPlaced')

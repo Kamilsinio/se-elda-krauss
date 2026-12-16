@@ -43,7 +43,8 @@ def expression(source):
 
 
 def instruction(line):
-    if line.startswith('!'):return ('comment',)
+    if line.startswith(('!', '//')):return ('comment',)
+    if re.fullmatch(r'MESSAGE\[[^\]]+\]',line):return ('message',)
     line=re.sub(r'((?:PR|P|R|F|DI|DO|GI|GO|UO|SI|SO)\[\d+(?:,\d+)?):[^\]]+\]',r'\1]',line)
     m=re.fullmatch(r'SELECT (R\[\d+\])=(\d+),CALL (\w+)',line)
     if m:return ('selection_start',m[1],int(m[2]),m[3])
@@ -63,10 +64,10 @@ def instruction(line):
     if m:return ('jmp' if m[1]=='JMP LBL' else 'label',int(m[2]))
     m=re.fullmatch(r'(PR\[\d+(?:,\d+)?\])=(.*)',line)
     if m:return ('set',m[1],expression(m[2]))
-    m=re.fullmatch(r'(UTOOL_NUM|UFRAME_NUM)=(R\[\d+\])',line)
-    if m:return ('setting',m[1],m[2])
-    m=re.fullmatch(r'([JL]) (PR?\[\d+\]) (R\[\d+\])(%|mm/sec) FINE(?: Offset,(PR\[\d+\]))?',line)
-    if m:return ('move',m[1],m[2],m[3],m[5])
+    m=re.fullmatch(r'(UTOOL_NUM|UFRAME_NUM)=(R\[\d+\]|\d+)',line)
+    if m:return ('setting',m[1],int(m[2]) if m[2].isdigit() else m[2])
+    m=re.fullmatch(r'([JL]) (PR?\[\d+\]) (R\[\d+\]|\d+)(%|mm/sec) FINE(?: Offset,(PR\[\d+\]))?',line)
+    if m:return ('move',m[1],m[2],int(m[3]) if m[3].isdigit() else m[3],m[5])
     m=re.fullmatch(r'UALM\[(\d+)\]',line)
     if m:return ('alarm',int(m[1]))
     if re.fullmatch(r'WAIT\s+\.02\(sec\)',line):return ('wait',)
@@ -77,7 +78,7 @@ def load_programs(directories=None):
     programs={}
     for path in [p for d in (directories or [COMM]) for p in d.glob('*.LS')]:
         text=path.read_text(encoding='ascii')
-        assert text.startswith('/PROG '+path.stem+'\n')
+        assert text.splitlines()[0] in ('/PROG '+path.stem, '/PROG '+path.stem+' Macro')
         assert re.search(r'DEFAULT_GROUP = [1*],\*,\*,\*,\*;',text)
         body=text.split('/MN\n')[1].split('/POS')[0]
         lines=[]
@@ -177,16 +178,17 @@ class VM:
         elif op=='call':self.run(s[1],s[2] if len(s)>2 else ())
         elif op=='jmp':return s[1]
         elif op=='select':self.run(s[2].get(self.read(s[1]),s[3]))
-        elif op=='setting':self.memory[s[1]]=self.read(s[2])
+        elif op=='setting':self.memory[s[1]]=s[2] if isinstance(s[2],int) else self.read(s[2])
         elif op=='move':
-            assert self.read(s[3])>0,'Nonpositive motion speed'
+            speed=s[3] if isinstance(s[3],int) else self.read(s[3])
+            assert speed>0,'Nonpositive motion speed'
             pose=self.read(s[2]);pose=pose+self.read(s[4]) if s[4] else pose
             self.motions.append((self.program,s[1],s[2],pose))
             if self.motion_hook:self.motion_hook(s[2],pose)
         elif op=='alarm':self.alarms.append(s[1])
         elif op=='run':raise AssertionError('Background task launch requires controller')
         elif op=='wait':raise AssertionError('Real-time wait requires controller')
-        else:assert op in ('label','comment'),op
+        else:assert op in ('label','comment','message'),op
         return None
 
 

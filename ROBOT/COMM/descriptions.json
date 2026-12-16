@@ -3085,6 +3085,11 @@
       "address": "R[99]",
       "label": "CmdProdFaza",
       "description": "Lokalne zadanie lub status aplikacji. 0 nieznana; 10 oczekiwanie; 20 pobranie IMM; 30 odkladanie; 40 blister/przekladka; 50 probki; 60 zatrzymywanie; 70 zatrzymany; 900 blad/odzyskiwanie. Kierunek: Robot do PLC. 10 gotowosc; 20 IMM; 30 odkladanie; 40 pusty nosnik/przekladki/koniec; 50 probki/odrzuty; 60 powrot HOME; 70 postoj; 900 recovery."
+    },
+    "UTOOL_NUM": {
+      "address": "UTOOL_NUM",
+      "label": "AktywneUT",
+      "description": "Aktywny numer zatwierdzonego narzedzia."
     }
   },
   "programs": {
