@@ -6,6 +6,11 @@
       "label": "ZegarSys",
       "description": "Odczyt zegara systemowego FANUC [surowe ticki]; czestotliwosc i zawijanie do odbioru V9.40."
     },
+    "$MOR.$SAFETY_STAT": {
+      "address": "$MOR.$SAFETY_STAT",
+      "label": "StopDiagSys",
+      "description": "Natywne bity diagnostyczne zatrzyman i blokad FANUC."
+    },
     "$REFPOS1[1].$ATPERCH": {
       "address": "$REFPOS1[1].$ATPERCH",
       "label": "RefHomePos",
@@ -20,6 +25,11 @@
       "address": "AR[1]",
       "label": "TrybWywolania",
       "description": "Id trybu przekazany przez MAIN przy CALL etapu; 1 BOX, 2 TRAY. Wybranie samego etapu nie uruchamia procesu."
+    },
+    "DI[249]": {
+      "address": "DI[249]",
+      "label": "WejscieFormy",
+      "description": "Dedykowane standardowe wejscie z PLC dla zgody na wjazd po potwierdzeniu otwarcia i zdjeciu zezwolenia zamkniecia."
     },
     "F[101]": {
       "address": "F[101]",
@@ -774,7 +784,7 @@
     "F[401]": {
       "address": "F[401]",
       "label": "NativeKompl",
-      "description": "BG_BIND ma zdefiniowane wszystkie 14 natywnych zrodel; nie dowod odbioru. ON tak/zadanie; OFF nie."
+      "description": "BG_BIND ma komplet zrodel statusow i potwierdzony numer DI SPACE_ENTRY. ON tak/zadanie; OFF nie."
     },
     "F[402]": {
       "address": "F[402]",
@@ -784,7 +794,7 @@
     "F[403]": {
       "address": "F[403]",
       "label": "NativeWazne",
-      "description": "Komplet odebranych native i zweryfikowane zasoby; statusy moga byc publikowane. ON tak/zadanie; OFF nie."
+      "description": "Komplet odebranych zrodel, zweryfikowane zasoby i swieza probka KRSTAT. ON tak/zadanie; OFF nie."
     },
     "F[404]": {
       "address": "F[404]",
@@ -931,6 +941,31 @@
       "label": "TRAYPauza",
       "description": "Natywny MAIN_TRAY: PAUSE. ON tak, OFF nie; nie status PLC_SVC."
     },
+    "F[432]": {
+      "address": "F[432]",
+      "label": "SysTrybAUTO",
+      "description": "Wewnetrzne wyjscie diagnostyczne skonfigurowane w SYSTEM Config. Rzeczywisty selektor kontrolera w AUTO."
+    },
+    "F[433]": {
+      "address": "F[433]",
+      "label": "SysTrybT1",
+      "description": "Wewnetrzne wyjscie diagnostyczne skonfigurowane w SYSTEM Config. Rzeczywisty selektor kontrolera w T1."
+    },
+    "F[434]": {
+      "address": "F[434]",
+      "label": "SysTrybT2",
+      "description": "Wewnetrzne wyjscie diagnostyczne skonfigurowane w SYSTEM Config. Rzeczywisty selektor kontrolera w T2."
+    },
+    "F[435]": {
+      "address": "F[435]",
+      "label": "SysSymWejsc",
+      "description": "Wewnetrzne wyjscie diagnostyczne skonfigurowane w SYSTEM Config. Aktywna symulacja wejsc na kontrolerze; blokuje produkcje."
+    },
+    "F[436]": {
+      "address": "F[436]",
+      "label": "SysSymWyjsc",
+      "description": "Wewnetrzne wyjscie diagnostyczne skonfigurowane w SYSTEM Config. Aktywna symulacja wyjsc na kontrolerze; blokuje produkcje."
+    },
     "F[43]": {
       "address": "F[43]",
       "label": "TPomLadBG",
@@ -940,6 +975,11 @@
       "address": "F[444]",
       "label": "ZezWejFormy",
       "description": "Dedykowana zgoda PLC poza ramka EIP v2 po potwierdzeniu pelnego otwarcia i zdjeciu KF202. ON tak; OFF nie. Wymaga odbioru V9.40."
+    },
+    "F[445]": {
+      "address": "F[445]",
+      "label": "KRSTATSwiezy",
+      "description": "BG_STATUS widzi poprawna, aktualna probke z KRSTAT."
     },
     "F[44]": {
       "address": "F[44]",
@@ -2424,7 +2464,7 @@
     "R[102]": {
       "address": "R[102]",
       "label": "CmdProdC_kaKod",
-      "description": "Lokalne zadanie lub status aplikacji. 0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start."
+      "description": "Lokalne zadanie lub status aplikacji. 0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. 601: przelacz V501; 602: przelacz proznie detali V509V512. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start."
     },
     "R[103]": {
       "address": "R[103]",
@@ -3416,6 +3456,41 @@
       "label": "TASztG4",
       "description": "Aktywna kopia po APPLY; nie edytowac podczas produkcji. Liczba detali grupy 4 [szt.], niezalezna od ssawek i obwodow."
     },
+    "R[361]": {
+      "address": "R[361]",
+      "label": "KRSTATDane",
+      "description": "Jedyny pisarz KRSTAT. Licznik razy 64 plus bity zadan i UOP. 0 oznacza odczyt niewazny."
+    },
+    "R[362]": {
+      "address": "R[362]",
+      "label": "KRSTATProbka",
+      "description": "Jednorazowy odczyt publikacji w biezacym skanie BG_STATUS."
+    },
+    "R[363]": {
+      "address": "R[363]",
+      "label": "KRSTATLicznik",
+      "description": "Numer biezacej probki w zakresie 1..65535."
+    },
+    "R[364]": {
+      "address": "R[364]",
+      "label": "KRSTATPoprz",
+      "description": "Ostatni numer probki zaobserwowany przez BG_STATUS."
+    },
+    "R[365]": {
+      "address": "R[365]",
+      "label": "KRSTATZmiana",
+      "description": "Ostatnia zmiana numeru probki [ticki FAST_CLOCK]."
+    },
+    "R[366]": {
+      "address": "R[366]",
+      "label": "KRSTATZegar",
+      "description": "Zegar skanu nadzoru KRSTAT [ticki FAST_CLOCK]."
+    },
+    "R[367]": {
+      "address": "R[367]",
+      "label": "StopDiagBity",
+      "description": "Probka MOR.SAFETY_STAT: diagnostyka E-STOP z panelu, TP i toru zewnetrznego."
+    },
     "R[36]": {
       "address": "R[36]",
       "label": "TASztG5",
@@ -3651,6 +3726,21 @@
       "label": "AktywneUF",
       "description": "Aktywny numer zatwierdzonego ukladu wspolrzednych."
     },
+    "UO[2]": {
+      "address": "UO[2]",
+      "label": "SYSRDY",
+      "description": "Gotowosc kontrolera FANUC do pracy, do odbioru w konfiguracji UOP."
+    },
+    "UO[6]": {
+      "address": "UO[6]",
+      "label": "FAULT",
+      "description": "Natywny alarm FANUC, do odbioru w konfiguracji UOP."
+    },
+    "UO[8]": {
+      "address": "UO[8]",
+      "label": "TPENBL",
+      "description": "Natywny stan wlaczenia Teach Pendanta."
+    },
     "UTOOL_NUM": {
       "address": "UTOOL_NUM",
       "label": "AktywneUT",
@@ -3681,6 +3771,10 @@
     "BG_STATUS": "Native i wybor main",
     "BG_GUARD": "Blokady i alarm procesu",
     "BG_BIND": "Komplet zrodel native",
+    "MC_AXIS7": "Przelaczenie pneumatycznej osi 7",
+    "MC_VAC4": "Wspolne przelaczenie prozni detali",
+    "MC_HOME": "Reczny przejazd osiowy do HOME",
+    "KRSTAT_ON": "Start monitora zadan",
     "TR_INIT": "Inicjalizacja prywatnego kontekstu",
     "TR_APPLY": "Walidacja i zastosowanie nastaw",
     "TR_EXIT": "Zwolnienie wyboru programu",

@@ -444,7 +444,7 @@ GO[20],ProdMaskLad,Bity 0..4: zajecie fizycznych obwodow prozni 1..5 wedlug potw
 GO[21],ProdFaza,0 nieznana; 10 oczekiwanie; 20 pobranie IMM; 30 odkladanie; 40 blister/przekladka; 50 probki; 60 zatrzymywanie; 70 zatrzymany; 900 blad/odzyskiwanie. Kierunek: Robot do PLC. 10 gotowosc; 20 IMM; 30 odkladanie; 40 pusty nosnik/przekladki/koniec; 50 probki/odrzuty; 60 powrot HOME; 70 postoj; 900 recovery. Transport EIP; fizyczne przypisanie do odbioru.
 GO[22],ProdProgram,0: zaden/nieznany; 1: Pojemniki; 2: Blistry; identyfikacja programu faktycznie uruchomionego. Kierunek: Robot do PLC. Transport EIP; fizyczne przypisanie do odbioru.
 GO[23],ProdKrok,Kod miejsca w procedurze wg robot-modernization.md. Kierunek: Robot do PLC. Transport EIP; fizyczne przypisanie do odbioru.
-GO[24],ProdCzekaKod,0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start. Transport EIP; fizyczne przypisanie do odbioru.
+GO[24],ProdCzekaKod,0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. 601: przelacz V501; 602: przelacz proznie detali V509V512. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start. Transport EIP; fizyczne przypisanie do odbioru.
 GO[25],ProbkiWynik,0 brak; 1 przyjeto; 2 odrzucono; stabilne przy samples.ack=1. Kierunek: Robot do PLC. Transport EIP; fizyczne przypisanie do odbioru.
 GO[26],OdrzutSzt,Potwierdzona ilosc odlozonej grupy odrzutow 1..65535; nie wiecej niz pozostala ilosc partii. Stabilne od REQ=1 do ACK=0. Kierunek: Robot do PLC. Transport EIP; fizyczne przypisanie do odbioru.
 GO[27],OdrzutCykl,Identyfikator partii odrzutow przypisany przed pobraniem. Stabilne od REQ=1 do ACK=0. Kierunek: Robot do PLC. Transport EIP; fizyczne przypisanie do odbioru.
@@ -459,7 +459,7 @@ GO[8],PobrIMLad,Identyfikator stosu/pojemnika nadany przez PLC; echo production.
 GO[9],WarstwIdx,Indeks ukonczonej warstwy od 0. Stabilne przed REQ=1 az do ACK=0; osobny payload kazdego kanalu. Kierunek: Robot do PLC. Transport EIP; fizyczne przypisanie do odbioru.
 R[100],CmdProdProgram,Lokalne zadanie lub status aplikacji. 0: zaden/nieznany; 1: Pojemniki; 2: Blistry; identyfikacja programu faktycznie uruchomionego. Kierunek: Robot do PLC.
 R[101],CmdProdKrok,Lokalne zadanie lub status aplikacji. Kod miejsca w procedurze wg robot-modernization.md. Kierunek: Robot do PLC.
-R[102],CmdProdC_kaKod,Lokalne zadanie lub status aplikacji. 0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start.
+R[102],CmdProdC_kaKod,Lokalne zadanie lub status aplikacji. 0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. 601: przelacz V501; 602: przelacz proznie detali V509V512. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start.
 R[103],CmdProbkiWynik,Lokalne zadanie lub status aplikacji. 0 brak; 1 przyjeto; 2 odrzucono; stabilne przy samples.ack=1. Kierunek: Robot do PLC.
 R[104],CmdOdrzutSzt,Lokalne zadanie lub status aplikacji. Potwierdzona ilosc odlozonej grupy odrzutow 1..65535; nie wiecej niz pozostala ilosc partii. Stabilne od REQ=1 do ACK=0. Kierunek: Robot do PLC.
 R[105],CmdOdrzutCykl,Lokalne zadanie lub status aplikacji. Identyfikator partii odrzutow przypisany przed pobraniem. Stabilne od REQ=1 do ACK=0. Kierunek: Robot do PLC.
@@ -511,7 +511,7 @@ R[146],CzasGuard_t,"LIVE: czas ostatniego BG_GUARD [ticki]. TEST: 1 PASS, 900 FA
 R[147],PobrTackStan,Kanal: pobranie pustej tacki. Stan wymiany: 0 bezczynna; 10 REQ=1 czeka ACK=1; 20 REQ=0 czeka ACK=0.
 R[148],PobrTackWynik,Kanal: pobranie pustej tacki. Wynik: 0 brak; 10 trwa; 20 sukces (wymaga stanu 0); 30 odrzucono; 40 blad wykonania; 900 utrata sesji; 901 brak pozwolenia; 903 zastane ACK=1; 904 bledny payload.
 R[149],OdlTackStan,Kanal: odlozenie pustej tacki. Stan wymiany: 0 bezczynna; 10 REQ=1 czeka ACK=1; 20 REQ=0 czeka ACK=0.
-R[14],MProdKodBlok,Syntetyczne wejscie tylko izolowanego TEST. 0: brak; kody diagnostyczne wedlug kontraktu. Kierunek: PLC do robota.
+R[14],MProdKodBlok,Syntetyczne wejscie tylko izolowanego TEST. 0: brak; kody diagnostyczne wedlug kontraktu. 610: gotowosc makr; 611: przyjeto 601; 612: przyjeto 602; 619: odmowa. Kierunek: PLC do robota.
 R[150],OdlTackWynik,Kanal: odlozenie pustej tacki. Wynik: 0 brak; 10 trwa; 20 sukces (wymaga stanu 0); 30 odrzucono; 40 blad wykonania; 900 utrata sesji; 901 brak pozwolenia; 903 zastane ACK=1; 904 bledny payload.
 R[151],PelTackStan,Kanal: napelnienie pojedynczej tacki. Stan wymiany: 0 bezczynna; 10 REQ=1 czeka ACK=1; 20 REQ=0 czeka ACK=0.
 R[152],PelTackWynik,Kanal: napelnienie pojedynczej tacki. Wynik: 0 brak; 10 trwa; 20 sukces (wymaga stanu 0); 30 odrzucono; 40 blad wykonania; 900 utrata sesji; 901 brak pozwolenia; 903 zastane ACK=1; 904 bledny payload.
@@ -571,7 +571,7 @@ R[60],RxV505Pr_czyna,Snapshot odebrany przez PLC_RX. 0 brak; 10 brak sesji; 20 t
 R[61],RxIMMCykl,Snapshot odebrany przez PLC_RX. Identyfikator rzeczywiscie rozpoczetego cyklu przydzielonego do pobrania; utrzymac do konca handshake immPickupCompleted. Nastepne starty PLC zapisuje osobno. Modulo 65536. Kierunek: PLC do robota.
 R[62],RxIMMPrzyczyna,Snapshot odebrany przez PLC_RX. Kod blokady w ImmInterface; jak dla urzadzen. Kierunek: PLC do robota.
 R[63],RxIMMNie_zlicz,"Snapshot odebrany przez PLC_RX. Liczba rozpoczetych wtryskow, ktorych robot jeszcze nie rozliczyl; prowadzi PLC. Kierunek: PLC do robota."
-R[64],RxProdKodBlok,Snapshot odebrany przez PLC_RX. 0: brak; kody diagnostyczne wedlug kontraktu. Kierunek: PLC do robota.
+R[64],RxProdKodBlok,Snapshot odebrany przez PLC_RX. 0: brak; kody diagnostyczne wedlug kontraktu. 610: gotowosc makr; 611: przyjeto 601; 612: przyjeto 602; 619: odmowa. Kierunek: PLC do robota.
 R[65],RxProdProgram,Snapshot odebrany przez PLC_RX. 0: brak wyboru; 1: Pojemniki; 2: Blistry. Nie wybiera programu na FANUC. Kierunek: PLC do robota.
 R[66],RxProdLad,Snapshot odebrany przez PLC_RX. Identyfikator aktualnego stosu/pojemnika nadany przez PLC; nie zmieniac przed zakonczeniem wymian tego stosu. Kierunek: PLC do robota.
 R[67],RxVac1DmWyn,Snapshot odebrany przez PLC_RX. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota.

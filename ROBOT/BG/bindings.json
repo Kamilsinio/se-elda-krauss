@@ -1,31 +1,18 @@
 {
   "status": "UNBOUND_VERIFY_ON_V9_40",
-  "description": "Brak zweryfikowanych zrodel V9.40 blokuje ruch. Oddzielne statusy MAIN_TRAY i MAIN_BOX, nigdy PLC_SVC ani expectedProgram. Bez stalych TRUE.",
-  "space_entry_di": null,
+  "description": "Zrodla przygotowane do odbioru V9.40. SPACE_ENTRY jest na EtherNet/IP 89/1/577. Stany obu main dostarcza KRSTAT.",
+  "space_entry_di": 249,
   "sources": {
-    "autoMode": null,
-    "t1Mode": null,
-    "t2Mode": null,
-    "tpEnabled": null,
-    "systemReady": null,
-    "estopActive": null,
-    "fault": null,
-    "inputSimulated": null,
-    "outputSimulated": null,
+    "autoMode": "F[432] AND !F[433] AND !F[434]",
+    "t1Mode": "F[433] AND !F[432] AND !F[434]",
+    "t2Mode": "F[434] AND !F[432] AND !F[433]",
+    "tpEnabled": "UO[8]",
+    "systemReady": "UO[2]",
+    "estopActive": "$MOR.$SAFETY_STAT",
+    "fault": "UO[6]",
+    "inputSimulated": "F[435]",
+    "outputSimulated": "F[436]",
     "home": "($REFPOS1[1].$ENABLED=1) AND ($REFPOS1[1].$ATPERCH=1)"
   },
-  "programs": {
-    "box": {
-      "running": null,
-      "paused": null
-    },
-    "tray": {
-      "running": null,
-      "paused": null
-    }
-  },
-  "program_names": {
-    "tray": "MAIN_TRAY",
-    "box": "MAIN_BOX"
-  }
+  "task_monitor": "KRSTAT"
 }

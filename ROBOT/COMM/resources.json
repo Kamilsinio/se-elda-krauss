@@ -1528,7 +1528,7 @@
       "number": 64,
       "owner": "PLC_RX",
       "label": "RxProdKodBlok",
-      "comment": "Snapshot odebrany przez PLC_RX. 0: brak; kody diagnostyczne wedlug kontraktu. Kierunek: PLC do robota."
+      "comment": "Snapshot odebrany przez PLC_RX. 0: brak; kody diagnostyczne wedlug kontraktu. 610: gotowosc makr; 611: przyjeto 601; 612: przyjeto 602; 619: odmowa. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.production.expectedProgram",
@@ -2344,7 +2344,7 @@
       "number": 102,
       "owner": "APPLICATION",
       "label": "CmdProdC_kaKod",
-      "comment": "Lokalne zadanie lub status aplikacji. 0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start."
+      "comment": "Lokalne zadanie lub status aplikacji. 0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. 601: przelacz V501; 602: przelacz proznie detali V509V512. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start."
     },
     {
       "name": "app.r2p.samples.result",
@@ -3649,7 +3649,27 @@
       "owner": "PLC_EVT",
       "label": "Dm5Wynik",
       "comment": "Kanal: przedmuch obwodu 5. Wynik: 0 brak; 10 trwa; 20 sukces (wymaga stanu 0); 30 odrzucono; 40 blad wykonania; 900 utrata sesji; 901 brak pozwolenia; 903 zastane ACK=1; 904 bledny payload."
+    },
+    {
+      "name": "control.manualMacro",
+      "bank": "R",
+      "number": 359,
+      "owner": "PLC_TX",
+      "label": "MakroChwyt",
+      "comment": "Zadanie z klawisza: 0 brak, 601 przelacz os 7, 602 przelacz proznie detali. PLC_TX wysyla w GO24."
+    },
+    {
+      "name": "control.manualMacroStart",
+      "bank": "R",
+      "number": 360,
+      "owner": "PLC_TX",
+      "label": "MakroCzas",
+      "comment": "Czas wyslania polecenia z klawisza [ticki zegara]. PLC_TX wygasza przeterminowane zadanie."
     }
+  ],
+  "manual_macro_register_range": [
+    359,
+    360
   ],
   "descriptions_file": "descriptions.csv"
 }

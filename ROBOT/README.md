@@ -39,7 +39,7 @@ Zwykły Stop zachowuje częściowo napełniony nośnik i pozwala dokończyć roz
 PLC rozstrzyga wyjścia EUROMAP 67 oraz pneumatykę chwytaka. Ramka v2 ma **227 pól i 80 B w każdym kierunku**. PLC `PRG_IO_Read/Write` przenoszą 40 WORD ↔ 80 BYTE w kolejności little endian. Pola i ich semantykę określa [katalog sygnałów v2](../docs/robot-plc-signals.json), a offsety [mapa FANUC](COMM/mapping.csv) i [layout PLC](../docs/plc-robot-wire.json).
 
 - `PLC_LIVE` uruchamia `PLC_SVC`, który wywołuje `PLC_SCAN` dla RX, linku, walidacji żądań i TX. Po obu wymianach sync REQ/ACK oraz uzgodnieniu następuje READY. Heartbeat i aktualność grup warunkują ważność danych. Utrata sesji cofa uzbrojenie i zachowuje dane wymagające uzgodnienia.
-- `BG_PLC` zapisuje wyłącznie swój heartbeat GO i nadzoruje łącze, serwis oraz pozostałe BG. `PLC_TX` zapisuje pozostałe DO/GO. `BG_STATUS` obsługuje statusy natywne i wybór main. `BG_GUARD` odbiera dopuszczenie i żąda uzgodnienia przy krytycznym przerwaniu. `BG_BIND` wywołuje się jawnie przy konfiguracji.
+- `BG_PLC` zapisuje wyłącznie swój heartbeat GO i nadzoruje łącze, serwis oraz pozostałe BG. `PLC_TX` zapisuje pozostałe DO/GO. `BG_STATUS` odczytuje statusy kontrolera oraz świeżą próbkę `KRSTAT` dla obu main. `BG_GUARD` odbiera dopuszczenie i żąda uzgodnienia przy krytycznym przerwaniu. `BG_BIND` i `KRSTAT_ON` wywołuje się jawnie przy rozruchu. [Powiązania i odbiór BG](BG/README.md).
 - PLC rejestruje wtrysk na potwierdzonym fizycznym starcie. `cycleId`, `batchCount` i wynik są związane z przydzieloną partią. Pobranie rejestruje `immPickupCompleted` po wyjeździe z formy. Rozliczenie dobrych detali, próbek i odrzutów korzysta z osobnych kanałów z `count/cycleId/stackId`. Warstwa i stos mają odrębne zdarzenia. Stop kończy również rozpoczęty fizycznie N+1, jeśli N jest odkładany.
 - Wymiana zdarzenia przebiega `REQ=1 → ACK=1 → REQ=0 → ACK=0`. Nadajnik utrzymuje payload do końca wymiany, odbiorca wystawia ACK po zapisaniu skutku. Niepewny ACK po utracie sesji wymaga uzgodnienia. Przedmuch daje ACK dopiero po wyniku terminalnym, a utrzymane żądanie nie powtarza impulsu.
 - Przy wjeździe do obszaru utrzymuj `accessReq` i korzystaj z ważnego `granted`. `clear` pochodzi z faktycznego wyjazdu. Przed wjazdem do formy wymagane są pełne otwarcie, zdjęta zgoda na zamknięcie i osobny sprzętowy DI `SPACE_ENTRY`. `SPACE_CLEAR` pochodzi ze Space Function, poza ramką v2.
@@ -49,6 +49,27 @@ PLC rozstrzyga wyjścia EUROMAP 67 oraz pneumatykę chwytaka. Ramka v2 ma **227 
 
 Na HMI i pendancie szukaj przyczyny z bieżącym krokiem i `faultCode`. W obu main 1001 oznacza nastawy, 1100–1102 dopuszczenie ruchu, punkt lub stan, 1201 przedmuch, 1301–1303 przyjęcie partii, 1401–1409 uzgodnienie, 1501–1502 szukanie i potwierdzenie próżni, 1601 grupę/cel odkładania, 1700 + numer kroku timeout, 1800 blokadę BG, a 1900 niespójny stan sekwencji. Kody przypisane poszczególnym warunkom odczytasz w podprogramach wskazanych przez aktywny krok.
 
+## Makra chwytaka pod User Key
+
+| Program | Działanie po naciśnięciu |
+|---|---|
+| [MC_AXIS7](COMM/MC_AXIS7.LS) | Przełącza V501 między potwierdzoną pozycją prostą (HOME) a złamaną (WORK). |
+| [MC_VAC4](COMM/MC_VAC4.LS) | Przełącza ssanie detali V509–V512 w jednym skanie PLC. Jeśli wszystkie cztery komendy ssania są włączone, wyłącza komplet. W pozostałych stanach załącza komplet. Obwód tacki V513 jest niezależny. |
+
+Wczytaj oba makra z aktualnym pakietem LIVE `COMM` i odpowiadającą mu wersją PLC. Oba programy mają pustą maskę grup ruchu. W `MENU → SETUP → Macro` przypisz każdy program do wybranego `UK[n]`. [FANUC Basic Function B-83284EN/10, §9.1](https://www.robochallenge.pl/wp-content/uploads/2023/09/R-30iB_Plus_basic_operator_manual_B-83284EN_10-5.pdf#page=561)
+
+Makra są dostępne przy aktywnym pendancie w T1, w trybie Manual PLC z wyłączoną współpracą, przy HOME robota, zamkniętym zleceniu, postoju i potwierdzonym przekazaniu chwytaka (`manualGripperHandover`). PLC weryfikuje komunikację, blokady i pozwolenia poszczególnych obwodów. Komunikat „Chwytak: brak potwierdzenia” oznacza brak potwierdzonego przyjęcia z PLC. Położenie osi i poziom podciśnienia odczytuje się z istniejących potwierdzeń chwytaka.
+
+`PLC_TX` przekazuje żądanie 601 lub 602 przez GO24. PLC odpowiada w GI14 kodem 610 (gotowość), 611 (przyjęto 601), 612 (przyjęto 602) lub 619 (odmowa). Po zakończeniu makro zwalnia żądanie. Następna zmiana wymaga ponownego stanu gotowości. Bieżące adresy EtherNet/IP i rozmiar ramki pozostają wspólne z produkcją.
+
+## Makro ruchowe HOME
+
+`MC_HOME` ma podtyp Macro i grupę ruchu 1. Ustawia globalny `OVERRIDE=1%` i wykonuje jeden ruch osiowy `J P[1:HOME] 100% FINE`. Punkt lokalny ma UF 0, UT 1 i osie 0°, −40°, 0°, 0°, −90°, 0°. Globalna korekta prędkości pozostaje na 1% po wykonaniu makra. [MC_HOME](COMM/MC_HOME.LS)
+
+W `MENU → SETUP → Macro` przypisz program do wybranego `SU[n]`. Przy pracy w T1 z aktywnym pendantem trzymaj `SHIFT` do końca ruchu. [FANUC Basic Function B-83284EN/10, §9.1](https://www.robochallenge.pl/wp-content/uploads/2023/09/R-30iB_Plus_basic_operator_manual_B-83284EN_10-5.pdf#page=561)
+
+Przed użyciem potwierdź zgodność punktu z Reference Position 1 i sprawdź całą trajektorię od planowanej pozycji startowej z rzeczywistym chwytakiem i ładunkiem. Makro jedzie bezpośrednio do punktu HOME w osiach.
+
 ## Źródła i weryfikacja
 
 | Potrzeba | Źródło |
@@ -57,6 +78,6 @@ Na HMI i pendancie szukaj przyczyny z bieżącym krokiem i `faultCode`. W obu ma
 | Znaczenia operandów na pendancie, jednostki i kody | [Produkcja CSV](COMMON/descriptions.csv) · [Produkcja JSON](COMMON/descriptions.json) · [COMM CSV](COMM/descriptions.csv) · [COMM JSON](COMM/descriptions.json) |
 | Zmiana pakietu programów na istniejącym kontrolerze | [Migracja nazw](program-migration.csv) · [Odbiór i backup](../docs/fanuc-konfiguracja-komunikacji.md) |
 
-Na kontrolerze sprawdź R1–400, flagi do F759 i PR do PR115 oraz zajętość przez inne programy. COMM/TRAY używają R1–200, BOX R201–330, wybór i dane wspólne R331–360. R361–400 są rezerwą. Konfiguracja pozostawia zatwierdzenia zasobów, wiązań, ruchu i uczenia wyłączone do odbioru.
+Na kontrolerze sprawdź R1–400, flagi do F759 i PR do PR115 oraz zajętość przez inne programy. COMM/TRAY używają R1–200, BOX R201–330, wybór i dane wspólne R331–360, w tym R359–360 dla makr. R361–367 obsługują statusy BG i monitor zadań. R368–400 są rezerwą. Konfiguracja pozostawia zatwierdzenia zasobów, wiązań, ruchu i uczenia wyłączone do odbioru.
 
 Źródła LIVE i słowniki odtwarzają [generator COMM](../tools/build_fanuc_comm.py), [generator produkcji i BG](../tools/build_fanuc_tray.py) oraz [generator kodeka PLC](../tools/build_plc_robot.py). Zmieniaj definicje generatorów i opisy operandów u źródła. Weryfikuj przez `python -B tools/check_plc_release.py` z katalogu repozytorium. Zestaw obejmuje wykonanie ST/LS z modelami sygnałów i urządzeń oraz porównanie plików generowanych.

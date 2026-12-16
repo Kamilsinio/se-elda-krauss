@@ -95,5 +95,6 @@ CONTROL_CODE = 00000000 00000000;
   87:  R[173:Dm4Stan]=(0) ;
   88:  IF (R[175:Dm5Stan]<>0),R[176:Dm5Wynik]=(900) ;
   89:  R[175:Dm5Stan]=(0) ;
+  90:  R[359:MakroChwyt]=(0) ;
 /POS
 /END

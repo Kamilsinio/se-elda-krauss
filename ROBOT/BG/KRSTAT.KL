@@ -1,0 +1,81 @@
+PROGRAM KRSTAT
+%COMMENT = 'Status BOX TRAY'
+%NOLOCKGROUP
+%NOBUSYLAMP
+%NOPAUSE = ERROR + COMMAND + TPENABLE
+%NOPAUSESHFT
+%ENVIRONMENT REGOPE
+%INCLUDE kliouop
+
+CONST
+  snapshot_register = 361
+  snapshot_radix = 64
+  max_sequence = 65535
+  period_ms = 20
+  state_unknown = -1
+  state_idle = 0
+  state_running = 1
+  state_paused = 2
+
+VAR
+  absent_status : INTEGER -- Kod potwierdzony na zaladowanym i zatrzymanym main.
+  box_status, tray_status, write_status : INTEGER
+  box_state, tray_state : INTEGER
+  sequence_no, payload, snapshot : INTEGER
+
+ROUTINE read_main(main_name : STRING; api_status : INTEGER) : INTEGER
+VAR
+  task_no, task_state, attr_value, attr_status : INTEGER
+  actual_name : STRING[16]
+  text_value : STRING[32]
+BEGIN
+  -- Numer zerowy wymusza wyszukanie po nazwie zadania, rowniez w CALL.
+  actual_name = main_name
+  task_no = 0
+  GET_TSK_INFO(actual_name, task_no, TSK_STATUS, task_state, text_value, api_status)
+  IF api_status = 0 THEN
+    SELECT task_state OF
+      CASE (PG_RUNNING): RETURN(state_running)
+      CASE (PG_PAUSED): RETURN(state_paused)
+      CASE (PG_ABORTED): RETURN(state_idle)
+      ELSE: RETURN(state_unknown)
+    ENDSELECT
+  ENDIF
+
+  -- Dopuszczamy tylko odebrany kod braku zadania i tylko przy istniejacym main.
+  IF (absent_status > 0) AND (api_status = absent_status) THEN
+    GET_ATTR_PRG(main_name, AT_COMMENT, attr_value, text_value, attr_status)
+    IF attr_status = 0 THEN
+      RETURN(state_idle)
+    ENDIF
+  ENDIF
+  RETURN(state_unknown)
+END read_main
+
+BEGIN
+  IF UNINIT(absent_status) THEN
+    absent_status = 0
+  ENDIF
+  sequence_no = 0
+  SET_INT_REG(snapshot_register, 0, write_status)
+  DELAY(period_ms)
+  WHILE TRUE DO
+    box_state = read_main('MAIN_BOX', box_status)
+    tray_state = read_main('MAIN_TRAY', tray_status)
+    snapshot = 0
+    IF (box_state <> state_unknown) AND (tray_state <> state_unknown) THEN
+      sequence_no = (sequence_no MOD max_sequence) + 1
+      payload = box_state + 4 * tray_state
+      IF OPOUT[uopo_sysrdy + 15] THEN
+        payload = payload + 16
+      ENDIF
+      IF OPOUT[uopo_fault + 15] THEN
+        payload = payload + 32
+      ENDIF
+      snapshot = sequence_no * snapshot_radix + payload
+    ENDIF
+    -- Jeden zapis publikuje stan obu zadan i numer tej samej probki.
+    SET_INT_REG(snapshot_register, snapshot, write_status)
+    DELAY(period_ms)
+  ENDWHILE
+END KRSTAT

@@ -2179,7 +2179,7 @@
     "GI[14]": {
       "address": "GI[14]",
       "label": "ProdKodBlok",
-      "description": "0: brak; kody diagnostyczne wedlug kontraktu. Kierunek: PLC do robota. Transport EIP; fizyczne przypisanie do odbioru."
+      "description": "0: brak; kody diagnostyczne wedlug kontraktu. 610: gotowosc makr; 611: przyjeto 601; 612: przyjeto 602; 619: odmowa. Kierunek: PLC do robota. Transport EIP; fizyczne przypisanie do odbioru."
     },
     "GI[15]": {
       "address": "GI[15]",
@@ -2374,7 +2374,7 @@
     "GO[24]": {
       "address": "GO[24]",
       "label": "ProdCzekaKod",
-      "description": "0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start. Transport EIP; fizyczne przypisanie do odbioru."
+      "description": "0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. 601: przelacz V501; 602: przelacz proznie detali V509V512. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start. Transport EIP; fizyczne przypisanie do odbioru."
     },
     "GO[25]": {
       "address": "GO[25]",
@@ -2436,6 +2436,16 @@
       "label": "WarstwIdx",
       "description": "Indeks ukonczonej warstwy od 0. Stabilne przed REQ=1 az do ACK=0; osobny payload kazdego kanalu. Kierunek: Robot do PLC. Transport EIP; fizyczne przypisanie do odbioru."
     },
+    "OVERRIDE": {
+      "address": "OVERRIDE",
+      "label": "KorektaPredk",
+      "description": "Globalna korekta predkosci programu FANUC w procentach."
+    },
+    "P[1]": {
+      "address": "P[1]",
+      "label": "HOME",
+      "description": "Punkt osiowy makra MC_HOME przepisany z ekranu. Wymaga porownania z Reference Position 1."
+    },
     "R[100]": {
       "address": "R[100]",
       "label": "CmdProdProgram",
@@ -2449,7 +2459,7 @@
     "R[102]": {
       "address": "R[102]",
       "label": "CmdProdC_kaKod",
-      "description": "Lokalne zadanie lub status aplikacji. 0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start."
+      "description": "Lokalne zadanie lub status aplikacji. 0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. 601: przelacz V501; 602: przelacz proznie detali V509V512. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start."
     },
     "R[103]": {
       "address": "R[103]",
@@ -2821,6 +2831,16 @@
       "label": "Dm5Wynik",
       "description": "Kanal: przedmuch obwodu 5. Wynik: 0 brak; 10 trwa; 20 sukces (wymaga stanu 0); 30 odrzucono; 40 blad wykonania; 900 utrata sesji; 901 brak pozwolenia; 903 zastane ACK=1; 904 bledny payload."
     },
+    "R[359]": {
+      "address": "R[359]",
+      "label": "MakroChwyt",
+      "description": "Zadanie z klawisza: 0 brak, 601 przelacz os 7, 602 przelacz proznie detali. PLC_TX wysyla w GO24."
+    },
+    "R[360]": {
+      "address": "R[360]",
+      "label": "MakroCzas",
+      "description": "Czas wyslania polecenia z klawisza [ticki zegara]. PLC_TX wygasza przeterminowane zadanie."
+    },
     "R[51]": {
       "address": "R[51]",
       "label": "RxLaczWers",
@@ -2889,7 +2909,7 @@
     "R[64]": {
       "address": "R[64]",
       "label": "RxProdKodBlok",
-      "description": "Snapshot odebrany przez PLC_RX. 0: brak; kody diagnostyczne wedlug kontraktu. Kierunek: PLC do robota."
+      "description": "Snapshot odebrany przez PLC_RX. 0: brak; kody diagnostyczne wedlug kontraktu. 610: gotowosc makr; 611: przyjeto 601; 612: przyjeto 602; 619: odmowa. Kierunek: PLC do robota."
     },
     "R[65]": {
       "address": "R[65]",
@@ -3090,6 +3110,9 @@
     "BG_PLC": "Watchdog i heartbeat PLC",
     "BG_STATUS": "Native i wybor main",
     "BG_GUARD": "Blokady i alarm procesu",
-    "BG_BIND": "Komplet zrodel native"
+    "BG_BIND": "Komplet zrodel native",
+    "MC_AXIS7": "Przelaczenie pneumatycznej osi 7",
+    "MC_VAC4": "Wspolne przelaczenie prozni detali",
+    "MC_HOME": "Reczny przejazd osiowy do HOME"
   }
 }

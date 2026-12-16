@@ -6,6 +6,6 @@ PROTECT = READ_WRITE;
 DEFAULT_GROUP = *,*,*,*,*;
 CONTROL_CODE = 00000000 00000000;
 /MN
-   1:  F[401:NativeKompl]=(OFF) ;
+   1:  F[401:NativeKompl]=(ON) ;
 /POS
 /END

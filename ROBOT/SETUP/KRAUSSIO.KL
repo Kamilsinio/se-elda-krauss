@@ -1,5 +1,5 @@
 PROGRAM KRAUSSIO
-%COMMENT = 'Krauss IO v2 r4'
+%COMMENT = 'Krauss IO v2 r5'
 %NOLOCKGROUP
 %ENVIRONMENT IOSETUP
 %ENVIRONMENT TPE
@@ -17,9 +17,11 @@ CONST
   group_scan_limit = 512
   uop_scan_limit = 256
   digital_batch = 8
+  entry_port = 577
+  clear_port = 513
 
 VAR
-  pending : ARRAY[4,128] OF BOOLEAN
+  pending : ARRAY[4,129] OF BOOLEAN
   missing_count, changed_count : INTEGER
   param_type, param_int, param_status : INTEGER
   param_real : REAL
@@ -40,7 +42,7 @@ END missing_assignment
 
 ROUTINE scan_bank(bank_name : STRING; logical_type, physical_type, last_scan,
                   bank_no, first_target, last_target, start_target,
-                  width : INTEGER) : BOOLEAN
+                  width, tail_start : INTEGER) : BOOLEAN
 VAR
   point_no, rack_no, slot_no, actual_type, actual_start, actual_width : INTEGER
   assignment_status, status, index_no, expected_start, port_mode : INTEGER
@@ -99,6 +101,9 @@ BEGIN
       pending[bank_no,index_no] = NOT assigned
       IF assigned THEN
         expected_start = start_target + (index_no - 1) * width
+        IF (tail_start > 0) AND (point_no = last_target) THEN
+          expected_start = tail_start
+        ENDIF
         IF (rack_no <> adapter_rack) OR (slot_no <> adapter_slot) OR
            (actual_type <> physical_type) OR (actual_start <> expected_start) OR
            (actual_width <> width) THEN
@@ -128,33 +133,37 @@ END scan_bank
 ROUTINE audit_map : BOOLEAN
 BEGIN
   missing_count = 0
-  IF NOT scan_bank('DI', io_din, io_din, digital_scan_limit, 1, 121, 248, 1, 1) THEN
+  IF NOT scan_bank('DI', io_din, io_din, digital_scan_limit, 1, 121, 249, 1, 1, entry_port) THEN
     RETURN(FALSE)
   ENDIF
-  IF NOT scan_bank('DO', io_dout, io_dout, digital_scan_limit, 2, 121, 184, 1, 1) THEN
+  IF NOT scan_bank('DO', io_dout, io_dout, digital_scan_limit, 2, 121, 185, 1, 1, clear_port) THEN
     RETURN(FALSE)
   ENDIF
-  IF NOT scan_bank('GI', io_gpin, io_din, group_scan_limit, 3, 1, 28, 129, 16) THEN
+  IF NOT scan_bank('GI', io_gpin, io_din, group_scan_limit, 3, 1, 28, 129, 16, 0) THEN
     RETURN(FALSE)
   ENDIF
-  IF NOT scan_bank('GO', io_gpout, io_dout, group_scan_limit, 4, 1, 28, 65, 16) THEN
+  IF NOT scan_bank('GO', io_gpout, io_dout, group_scan_limit, 4, 1, 28, 65, 16, 0) THEN
     RETURN(FALSE)
   ENDIF
-  IF NOT scan_bank('UI', io_uopin, 0, uop_scan_limit, 0, 0, 0, 0, 0) THEN
+  IF NOT scan_bank('UI', io_uopin, 0, uop_scan_limit, 0, 0, 0, 0, 0, 0) THEN
     RETURN(FALSE)
   ENDIF
-  RETURN(scan_bank('UO', io_uopout, 0, uop_scan_limit, 0, 0, 0, 0, 0))
+  RETURN(scan_bank('UO', io_uopout, 0, uop_scan_limit, 0, 0, 0, 0, 0, 0))
 END audit_map
 
 ROUTINE apply_bank(bank_name : STRING; logical_type, physical_type, bank_no,
-                   first_target, count_target, start_target, width : INTEGER) : BOOLEAN
+                   first_target, count_target, start_target, width, tail_start : INTEGER) : BOOLEAN
 VAR
-  index_no, run_length, next_point, max_run, status : INTEGER
+  index_no, run_length, next_point, max_run, status, last_batch_point, port_start : INTEGER
   extend_run : BOOLEAN
 BEGIN
   max_run = 1
   IF width = 1 THEN
     max_run = digital_batch
+  ENDIF
+  last_batch_point = count_target
+  IF tail_start > 0 THEN
+    last_batch_point = count_target - 1
   ENDIF
   index_no = 1
   WHILE index_no <= count_target DO
@@ -162,15 +171,19 @@ BEGIN
       run_length = 1
       next_point = index_no + 1
       extend_run = TRUE
-      WHILE extend_run AND (run_length < max_run) AND (next_point <= count_target) DO
+      WHILE extend_run AND (run_length < max_run) AND (next_point <= last_batch_point) DO
         extend_run = pending[bank_no,next_point]
         IF extend_run THEN
           run_length = run_length + 1
           next_point = next_point + 1
         ENDIF
       ENDWHILE
+      port_start = start_target + (index_no - 1) * width
+      IF (tail_start > 0) AND (index_no = count_target) THEN
+        port_start = tail_start
+      ENDIF
       SET_PORT_ASG(logical_type, first_target + index_no - 1, adapter_rack,
-                   adapter_slot, physical_type, start_target + (index_no - 1) * width,
+                   adapter_slot, physical_type, port_start,
                    run_length * width, status)
       IF status <> 0 THEN
         report_error('SET', bank_name, first_target + index_no - 1, status)
@@ -188,26 +201,26 @@ END apply_bank
 ROUTINE apply_map : BOOLEAN
 BEGIN
   changed_count = 0
-  IF NOT apply_bank('DI', io_din, io_din, 1, 121, 128, 1, 1) THEN
+  IF NOT apply_bank('DI', io_din, io_din, 1, 121, 129, 1, 1, entry_port) THEN
     RETURN(FALSE)
   ENDIF
-  IF NOT apply_bank('DO', io_dout, io_dout, 2, 121, 64, 1, 1) THEN
+  IF NOT apply_bank('DO', io_dout, io_dout, 2, 121, 65, 1, 1, clear_port) THEN
     RETURN(FALSE)
   ENDIF
-  IF NOT apply_bank('GI', io_gpin, io_din, 3, 1, 28, 129, 16) THEN
+  IF NOT apply_bank('GI', io_gpin, io_din, 3, 1, 28, 129, 16, 0) THEN
     RETURN(FALSE)
   ENDIF
-  RETURN(apply_bank('GO', io_gpout, io_dout, 4, 1, 28, 65, 16))
+  RETURN(apply_bank('GO', io_gpout, io_dout, 4, 1, 28, 65, 16, 0))
 END apply_map
 
 BEGIN
-  WRITE TPDISPLAY ('KRAUSS IO V2 R4 - AUDIT', CR)
+  WRITE TPDISPLAY ('KRAUSS IO V2 R5 - AUDIT', CR)
   IF NOT audit_map THEN
     WRITE TPDISPLAY ('AUDIT FAILED - NO WRITES', CR)
   ELSE
     IF missing_count = 0 THEN
-      WRITE TPDISPLAY ('MAP OK - 248 ITEMS', CR)
-      WRITE TPERROR ('MAP OK - 248 ITEMS', CR)
+      WRITE TPDISPLAY ('MAP OK - 250 ITEMS', CR)
+      WRITE TPERROR ('MAP OK - 250 ITEMS', CR)
     ELSE
       WRITE TPDISPLAY ('AUDIT OK - MISSING ', missing_count::1, CR)
       WRITE TPERROR ('AUDIT OK - MISSING ', missing_count::1, CR)

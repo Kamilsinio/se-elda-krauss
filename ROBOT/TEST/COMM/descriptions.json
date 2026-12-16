@@ -2229,7 +2229,7 @@
     "GO[24]": {
       "address": "GO[24]",
       "label": "ProdCzekaKod",
-      "description": "0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start. Transport EIP; fizyczne przypisanie do odbioru."
+      "description": "0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. 601: przelacz V501; 602: przelacz proznie detali V509V512. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start. Transport EIP; fizyczne przypisanie do odbioru."
     },
     "GO[25]": {
       "address": "GO[25]",
@@ -2304,7 +2304,7 @@
     "R[102]": {
       "address": "R[102]",
       "label": "CmdProdC_kaKod",
-      "description": "Lokalne zadanie lub status aplikacji. 0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start."
+      "description": "Lokalne zadanie lub status aplikacji. 0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. 601: przelacz V501; 602: przelacz proznie detali V509V512. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start."
     },
     "R[103]": {
       "address": "R[103]",
@@ -2564,7 +2564,7 @@
     "R[14]": {
       "address": "R[14]",
       "label": "MProdKodBlok",
-      "description": "Syntetyczne wejscie tylko izolowanego TEST. 0: brak; kody diagnostyczne wedlug kontraktu. Kierunek: PLC do robota."
+      "description": "Syntetyczne wejscie tylko izolowanego TEST. 0: brak; kody diagnostyczne wedlug kontraktu. 610: gotowosc makr; 611: przyjeto 601; 612: przyjeto 602; 619: odmowa. Kierunek: PLC do robota."
     },
     "R[150]": {
       "address": "R[150]",
@@ -2864,7 +2864,7 @@
     "R[64]": {
       "address": "R[64]",
       "label": "RxProdKodBlok",
-      "description": "Snapshot odebrany przez PLC_RX. 0: brak; kody diagnostyczne wedlug kontraktu. Kierunek: PLC do robota."
+      "description": "Snapshot odebrany przez PLC_RX. 0: brak; kody diagnostyczne wedlug kontraktu. 610: gotowosc makr; 611: przyjeto 601; 612: przyjeto 602; 619: odmowa. Kierunek: PLC do robota."
     },
     "R[65]": {
       "address": "R[65]",
@@ -3085,6 +3085,9 @@
     "BG_PLC": "Watchdog i heartbeat PLC",
     "BG_STATUS": "Native i wybor main",
     "BG_GUARD": "Blokady i alarm procesu",
-    "BG_BIND": "Komplet zrodel native"
+    "BG_BIND": "Komplet zrodel native",
+    "MC_AXIS7": "Przelaczenie pneumatycznej osi 7",
+    "MC_VAC4": "Wspolne przelaczenie prozni detali",
+    "MC_HOME": "Reczny przejazd osiowy do HOME"
   }
 }

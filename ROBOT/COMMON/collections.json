@@ -60,7 +60,8 @@
       "BG_BIND",
       "BG_STATUS",
       "BG_GUARD",
-      "BG_PLC"
+      "BG_PLC",
+      "KRSTAT_ON"
     ]
   },
   "operator_programs": [

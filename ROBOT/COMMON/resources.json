@@ -54,7 +54,7 @@
       "bank": "F",
       "number": 401,
       "label": "NativeKompl",
-      "comment": "BG_BIND ma zdefiniowane wszystkie 14 natywnych zrodel; nie dowod odbioru. ON tak/zadanie; OFF nie."
+      "comment": "BG_BIND ma komplet zrodel statusow i potwierdzony numer DI SPACE_ENTRY. ON tak/zadanie; OFF nie."
     },
     {
       "name": "bindingsVerified",
@@ -68,7 +68,7 @@
       "bank": "F",
       "number": 403,
       "label": "NativeWazne",
-      "comment": "Komplet odebranych native i zweryfikowane zasoby; statusy moga byc publikowane. ON tak/zadanie; OFF nie."
+      "comment": "Komplet odebranych zrodel, zweryfikowane zasoby i swieza probka KRSTAT. ON tak/zadanie; OFF nie."
     },
     {
       "name": "capacityVerified",
@@ -258,10 +258,108 @@
       "number": 444,
       "label": "ZezWejFormy",
       "comment": "Dedykowana zgoda PLC poza ramka EIP v2 po potwierdzeniu pelnego otwarcia i zdjeciu KF202. ON tak; OFF nie. Wymaga odbioru V9.40."
+    },
+    {
+      "name": "monitorRegister.publication",
+      "bank": "R",
+      "number": 361,
+      "label": "KRSTATDane",
+      "comment": "Jedyny pisarz KRSTAT. Licznik razy 64 plus bity zadan i UOP. 0 oznacza odczyt niewazny."
+    },
+    {
+      "name": "monitorRegister.sample",
+      "bank": "R",
+      "number": 362,
+      "label": "KRSTATProbka",
+      "comment": "Jednorazowy odczyt publikacji w biezacym skanie BG_STATUS."
+    },
+    {
+      "name": "monitorRegister.sequence",
+      "bank": "R",
+      "number": 363,
+      "label": "KRSTATLicznik",
+      "comment": "Numer biezacej probki w zakresie 1..65535."
+    },
+    {
+      "name": "monitorRegister.previousSequence",
+      "bank": "R",
+      "number": 364,
+      "label": "KRSTATPoprz",
+      "comment": "Ostatni numer probki zaobserwowany przez BG_STATUS."
+    },
+    {
+      "name": "monitorRegister.changedAt",
+      "bank": "R",
+      "number": 365,
+      "label": "KRSTATZmiana",
+      "comment": "Ostatnia zmiana numeru probki [ticki FAST_CLOCK]."
+    },
+    {
+      "name": "monitorRegister.clock",
+      "bank": "R",
+      "number": 366,
+      "label": "KRSTATZegar",
+      "comment": "Zegar skanu nadzoru KRSTAT [ticki FAST_CLOCK]."
+    },
+    {
+      "name": "monitorRegister.safetyStatus",
+      "bank": "R",
+      "number": 367,
+      "label": "StopDiagBity",
+      "comment": "Probka MOR.SAFETY_STAT: diagnostyka E-STOP z panelu, TP i toru zewnetrznego."
+    },
+    {
+      "name": "monitorFlag.autoMode",
+      "bank": "F",
+      "number": 432,
+      "label": "SysTrybAUTO",
+      "comment": "Wewnetrzne wyjscie diagnostyczne skonfigurowane w SYSTEM Config. Rzeczywisty selektor kontrolera w AUTO."
+    },
+    {
+      "name": "monitorFlag.t1Mode",
+      "bank": "F",
+      "number": 433,
+      "label": "SysTrybT1",
+      "comment": "Wewnetrzne wyjscie diagnostyczne skonfigurowane w SYSTEM Config. Rzeczywisty selektor kontrolera w T1."
+    },
+    {
+      "name": "monitorFlag.t2Mode",
+      "bank": "F",
+      "number": 434,
+      "label": "SysTrybT2",
+      "comment": "Wewnetrzne wyjscie diagnostyczne skonfigurowane w SYSTEM Config. Rzeczywisty selektor kontrolera w T2."
+    },
+    {
+      "name": "monitorFlag.inputSimulated",
+      "bank": "F",
+      "number": 435,
+      "label": "SysSymWejsc",
+      "comment": "Wewnetrzne wyjscie diagnostyczne skonfigurowane w SYSTEM Config. Aktywna symulacja wejsc na kontrolerze; blokuje produkcje."
+    },
+    {
+      "name": "monitorFlag.outputSimulated",
+      "bank": "F",
+      "number": 436,
+      "label": "SysSymWyjsc",
+      "comment": "Wewnetrzne wyjscie diagnostyczne skonfigurowane w SYSTEM Config. Aktywna symulacja wyjsc na kontrolerze; blokuje produkcje."
+    },
+    {
+      "name": "monitorFlag.estopActive",
+      "bank": "F",
+      "number": 437,
+      "label": "SysEStopAkt",
+      "comment": "Wewnetrzne wyjscie diagnostyczne skonfigurowane w SYSTEM Config. Diagnostyczny E-STOP; nie zastepuje ukladu bezpieczenstwa."
+    },
+    {
+      "name": "monitorFlag.fresh",
+      "bank": "F",
+      "number": 445,
+      "label": "KRSTATSwiezy",
+      "comment": "BG_STATUS widzi poprawna, aktualna probke z KRSTAT."
     }
   ],
   "required_numeric_capacity": 400,
-  "space_entry_di": null,
+  "space_entry_di": 249,
   "owner_values": {
     "NONE": 0,
     "BOX": 1,
@@ -274,10 +372,10 @@
     ],
     "COMMON_R": [
       331,
-      360
+      367
     ],
     "SPARE_R": [
-      361,
+      368,
       400
     ],
     "BOX_F": [
@@ -293,6 +391,28 @@
       95
     ]
   },
+  "task_monitor": {
+    "program": "KRSTAT",
+    "launcher": "KRSTAT_ON",
+    "registers": {
+      "publication": "R[361]",
+      "sample": "R[362]",
+      "sequence": "R[363]",
+      "previousSequence": "R[364]",
+      "changedAt": "R[365]",
+      "clock": "R[366]",
+      "safetyStatus": "R[367]"
+    },
+    "flags": {
+      "autoMode": "F[432]",
+      "t1Mode": "F[433]",
+      "t2Mode": "F[434]",
+      "inputSimulated": "F[435]",
+      "outputSimulated": "F[436]",
+      "estopActive": "F[437]",
+      "fresh": "F[445]"
+    }
+  },
   "unused_reserved": {
     "R_ranges": [
       [
@@ -306,7 +426,7 @@
         411
       ],
       [
-        432,
+        438,
         443
       ]
     ]

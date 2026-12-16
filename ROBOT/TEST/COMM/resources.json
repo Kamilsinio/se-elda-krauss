@@ -1667,7 +1667,7 @@
       "number": 64,
       "owner": "PLC_RX",
       "label": "RxProdKodBlok",
-      "comment": "Snapshot odebrany przez PLC_RX. 0: brak; kody diagnostyczne wedlug kontraktu. Kierunek: PLC do robota."
+      "comment": "Snapshot odebrany przez PLC_RX. 0: brak; kody diagnostyczne wedlug kontraktu. 610: gotowosc makr; 611: przyjeto 601; 612: przyjeto 602; 619: odmowa. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.production.expectedProgram",
@@ -2483,7 +2483,7 @@
       "number": 102,
       "owner": "APPLICATION",
       "label": "CmdProdC_kaKod",
-      "comment": "Lokalne zadanie lub status aplikacji. 0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start."
+      "comment": "Lokalne zadanie lub status aplikacji. 0 brak; 10 synchronizacja; 20 pozwolenie; 30 IMM; 40 silownik; 50 proznia; 60 obszar; 70 ACK; 80 operator. 601: przelacz V501; 602: przelacz proznie detali V509V512. Kierunek: Robot do PLC. 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start."
     },
     {
       "name": "app.r2p.samples.result",
@@ -4747,7 +4747,7 @@
       "number": 14,
       "owner": "TEST_ONLY",
       "label": "MProdKodBlok",
-      "comment": "Syntetyczne wejscie tylko izolowanego TEST. 0: brak; kody diagnostyczne wedlug kontraktu. Kierunek: PLC do robota."
+      "comment": "Syntetyczne wejscie tylko izolowanego TEST. 0: brak; kody diagnostyczne wedlug kontraktu. 610: gotowosc makr; 611: przyjeto 601; 612: przyjeto 602; 619: odmowa. Kierunek: PLC do robota."
     },
     {
       "name": "mock.p2r.production.expectedProgram",

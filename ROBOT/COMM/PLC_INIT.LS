@@ -393,10 +393,12 @@ CONTROL_CODE = 00000000 00000000;
  385:  R[174:Dm4Wynik]=(0) ;
  386:  R[175:Dm5Stan]=(0) ;
  387:  R[176:Dm5Wynik]=(0) ;
- 388:  F[737:WariantTEST]=(OFF) ;
- 389:  R[136:HBokres_t]=(64) ;
- 390:  R[137:PLCczasMax_t]=(512) ;
- 391:  R[138:SVCczasMax_t]=(256) ;
- 392:  R[139:SYNCmax_t]=(2048) ;
+ 388:  R[359:MakroChwyt]=(0) ;
+ 389:  R[360:MakroCzas]=(0) ;
+ 390:  F[737:WariantTEST]=(OFF) ;
+ 391:  R[136:HBokres_t]=(64) ;
+ 392:  R[137:PLCczasMax_t]=(512) ;
+ 393:  R[138:SVCczasMax_t]=(256) ;
+ 394:  R[139:SYNCmax_t]=(2048) ;
 /POS
 /END
