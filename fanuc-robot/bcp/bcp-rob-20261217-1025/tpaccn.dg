@@ -1,0 +1,51 @@
+                       TP Accounting
+
+F Number: E223212  
+VERSION : LR HandlingTool      
+$VERSION: V9.40509     10/10/2025
+DATE:     17-DEC-26 18:21 
+
+Menu                         Elapsed Time         #Sel       #Keys
+                     (YY-MM-DD HH:MM:SS)
+Id:  962, 1                       01:00            3          49
+File                        13 23:42:26           22         547
+Id:  381, 5                          06            5           0
+Home                              06:28            4           2
+Config                      05 02:15:36            8         637
+Alarm Log                10-18 11:57:40           26         281
+Version ID                        01:14           14          24
+Variables                            34            2          48
+DCS                                  26            3          33
+Position Display               04:11:14            3         417
+Customer Register        01-03 05:59:12           27         854
+Host Comm                         06:26            7         174
+General                              20            1           0
+Digital                        17:06:40           15        2233
+UOP                               16:44            4          64
+Hints                             02:18            1          12
+Space fnct.                          34            2          26
+SELECT                            13:10           32         131
+EDIT                              21:08           16         142
+Id:  1163, 2                      03:06            1           1
+Registers                            02            1           0
+Tool1                                18            2           0
+Flag                              25:10            4         272
+Stop Signal                       01:24            3          36
+Program                              36            1          53
+EtherNet/IP                          42            1          10
+PMC Display                          00            1           0
+PMC                                  58            1          45
+BG Logic                          01:44            2          18
+
+Full Menus:           01-00-06 18:57:16 
+Quick Menus:                         00 
+
+MENU Popup:                                       74
+[ TYPE ] Pullup:                                   9
+
+Functions at COLD start
+ABORT (ALL)                                        7
+START MODE                                         1
+
+Functions at CTRL start
+START (COLD)                                       3

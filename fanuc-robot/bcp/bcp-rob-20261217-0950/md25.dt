@@ -1,0 +1,14 @@
+tb_cart 1           -- cartesian 1. cycle priority 2. path priority 3. cycle priority (f
+tb_jnt 1            -- joint 1. cycle priority 2. path priority 3. cycle priority (for 
+angle  0.00000E+00             -- mount angle
+angle2  0.00000E+00            -- inclined direction 0: Angle (Front-Back) 90: Angle (S
+payload 25          -- max payload
+torch 0             -- torch type setting  
+!MME>flange_type 1  -- Generated Automatically
+!MME>cable_type 1   -- cable dress-out type setting
+!MME>j1_range 1     -- J1 Range setting
+stop_type 1         -- Stop type selection acording to the Tool 1. Standard 2. For arc wel
+flange_type 1 -- Generated Automatically
+cable_type 1 -- Generated Automatically
+j1_range 1 -- Generated Automatically
+ENDOFL              -- end of the file
