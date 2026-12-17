@@ -160,7 +160,7 @@ class CoupledCell:
         self.codec.run(RawIn=raw,Tx=self.tx)
         rx=copy.deepcopy(self.codec.v['Rx'])
         self.hmi['link']['uiHmiHeartbeat']=(self.hmi['link']['uiHmiHeartbeat']+1)%65536
-        self.p.update(physicalStart=self.physicalStart,physicalStop=self.physicalStop)
+        self.p.update(physicalStart=self.physicalStart,physicalStop=self.physicalStop,physicalStopSignal=self.physicalStop)
         self.p['imm']['spaceClear']=rob.space_clear
         self.plc.run(Cfg=self.cfg,ScannerHealthy=True,ImageFresh=True,Rx=rx,Plant=self.p,
                      Context=self.c,Proposal=self.proposal,Drain=self.drain,Hmi=self.hmi)

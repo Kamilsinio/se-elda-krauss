@@ -10,9 +10,11 @@ STRUCT
     contextRestored : BOOL;
     stationCommandComplete : BOOL;
     stationCommandReason : UINT;
+    stationCommandText : STRING[80];
     stationRecoveryRequired : BOOL;
     physicalStart : BOOL;
     physicalStop : BOOL;
+    physicalStopSignal : BOOL;
     sampleButton : BOOL;
     transferBusy : BOOL;
     transfersConfirmedIdle : BOOL;
@@ -31,6 +33,6 @@ STRUCT
     imm : ST_RobotImmIn;
     physicalIdle : BOOL;
     stationIdleConfirmed : BOOL; // Controller: postoj stacji i brak aktualnych zadan Manual.
-    stationRecoveryConfirmed : BOOL;
+    stationRecoveryBlocked : BOOL;
 END_STRUCT
 END_TYPE

@@ -17,6 +17,7 @@ VAR_GLOBAL
     Sts : ST_RobotStatus;
     Proposal : ST_RobotContext;
     Drain : ST_RobotDrain;
+    FanucConnectionId : UINT; // Id połączenia 10.0.1.21 z projektu natywnego, 0 do czasu odbioru.
     ScannerHealthy : BOOL;
     ImageFresh : BOOL;
     stationIoBound : BOOL;

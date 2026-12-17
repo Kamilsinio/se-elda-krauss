@@ -132,6 +132,9 @@ VAR
     topWasBusy : BOOL;
     manualMoved : BOOL;
     stationCommandReason : UINT;
+    stationCommandText : STRING[80];
+    stationResetAllowed : BOOL;
+    parameterBlockText : ARRAY[1..4] OF STRING[80];
     stationReset : UINT;
 
  Drain : ST_RobotDrain;
@@ -142,6 +145,11 @@ VAR
  stationRecovery : FB_StationRecovery;
  reconciledNow : BOOL;
  physicalIdle : BOOL;
+ stationRecoveryInvalidated : BOOL;
+ buttonsBlinkActive : BOOL;
+ buttonsBlinkOn : BOOL;
+ buttonsBlinkTimer : TON;
+ stopStandstillConfirmed : BOOL;
  valveCommandValid : ARRAY[1..10] OF BOOL;
  materialEvents : ARRAY[1..8] OF ST_StationMaterialEvent;
  emptyMaterialEvent : ST_StationMaterialEvent;
@@ -196,9 +204,9 @@ plantNow := Inp.robot_Plant;
 plantNow.taskDone := taskDoneNext;
 plantNow.stationCommandComplete := stationCommandComplete;
 plantNow.stationCommandReason := stationCommandResult;
-plantNow.stationRecoveryConfirmed := stationRecovery.Approved;
+plantNow.stationCommandText := stationCommandText;
 plantNow.physicalStart := Inp.io_di.ind_button_start_process AND Cfg.robot_stationIoBound;
-(* physicalStop pozostaje osobnym, niewypelnionym bindingiem. Nie uzywamy starego Continue. *)
+(* S4 trafia do logiki procesu po normalizacji i ocenie ważności w PRG_IO_Read. *)
 plantNow.sampleButton := Inp.io_di.ind_button_samples AND Cfg.robot_stationIoBound;
 plantNow.processOK := plantNow.processOK AND xGlobalEnable AND alarms.Sts.policyReady AND stationParametersReady;
 physicalIdle := Inp.station_Inputs.beltsStopped[1] AND Inp.station_Inputs.beltsStopped[2] AND
@@ -219,8 +227,13 @@ FOR i := 1 TO 16 DO
   NOT Hmi.immManual.positive[i] AND NOT Hmi.immManual.negative[i];
 END_FOR;
 plantNow.stationIdleConfirmed := stationIdle;
-plantNow.stationRecoveryRequired := Context.valid AND stationRecovery.Required;
-IF material.Sts.known THEN plantNow.stationEmptyConfirmed := material.Sts.emptyConfirmed; END_IF;
+stationRecoveryInvalidated := NOT io.Sts.valid OR NOT Inp.drive.valid OR NOT Inp.drive.commHealthy OR
+ manual.Sts.active OR reconcileRequired OR transport.Sts.fault;
+plantNow.stationRecoveryRequired := Context.valid AND (stationRecovery.Required OR stationRecoveryInvalidated);
+plantNow.stationRecoveryBlocked := NOT io.Sts.valid OR NOT Inp.drive.valid OR NOT Inp.drive.commHealthy OR
+ manual.Sts.active OR NOT xSafetyOK OR plantNow.critical;
+plantNow.stationEmptyConfirmed := plantNow.stationEmptyConfirmed AND
+ (NOT material.Sts.known OR material.Sts.emptyConfirmed);
 plantNow.imm.processInterlocks := plantNow.imm.processInterlocks AND xGlobalEnable;
 topTransferActive := fbTopFlow.Sts.State <> E_TopFlowState.IDLE AND fbTopFlow.Sts.State <> E_TopFlowState.INIT;
 plantNow.transferBusy := plantNow.transferBusy OR (topTransferActive AND NOT physicalIdle) OR (elevStat.xBusy AND NOT physicalIdle) OR
@@ -251,7 +264,7 @@ immManualIn.armed := Hmi.link.xArmed;
 immManualIn.sessionId := Hmi.link.udiSessionId; immManualIn.panel := Hmi.link.uiActivePanel;
 immManualIn.panelOverride := 201; immManualIn.manual := robot.Sts.order.manual;
 immManualIn.idle := physicalIdle; immManualIn.safe := io.Sts.valid AND xSafetyOK AND
- robot.Sts.session AND Inp.robot_Rx.production_home AND NOT Context.withRobot;
+ robot.Sts.session AND Inp.robot_Rx.production_home AND NOT Context.withRobot AND NOT Inp.robot_Plant.physicalStop;
 immManualIn.timeout := Cfg.robot_Cfg.hmiTimeout;
 FOR i := 1 TO 4 DO
  immManualIn.allowPositive[i] := plantNow.imm.configured AND plantNow.imm.valid AND plantNow.imm.processInterlocks;
@@ -265,16 +278,11 @@ robot(Cfg := Cfg.robot_Cfg, ScannerHealthy := Inp.robot_ScannerHealthy, ImageFre
     Rx := Inp.robot_Rx, Plant := plantNow, PreviousOutputBlocked := currentCritical,
     AppliedVacuumHold := appliedVacuumHold, Context := Context, Proposal := Proposal,
     Drain := Drain, Hmi := Hmi);
-stationRecovery(Invalidate := NOT io.Sts.valid OR NOT Inp.drive.valid OR NOT Inp.drive.commHealthy OR manual.Sts.active OR reconcileRequired OR transport.Sts.fault,
- Blocked := NOT io.Sts.valid OR NOT Inp.drive.valid OR NOT Inp.drive.commHealthy OR manual.Sts.active OR NOT xSafetyOK OR plantNow.critical,
- PhysicalIdle := physicalIdle, Confirm := robot.Panel.Cmd.recover,
- RobotApproved := robot.Recovery.Approved, RobotReady := robot.Sts.session OR robot.Recovery.Approved,
- Proposal := Proposal, Context := Context);
-reconciledNow := robot.Recovery.Approved OR stationRecovery.Approved;
+stationRecovery(Invalidate := stationRecoveryInvalidated, Committed := robot.Recovery.Approved);
+reconciledNow := robot.Recovery.Approved;
 Outp.robot_Sts := robot.Sts;
 Outp.robot_Tx := robot.Tx;
 IF reconciledNow THEN
-    Context.station.lastMaterialEventId := Context.station.nextMaterialEventId;
     productionTopId := 0; productionDischargeId := 0; productionAdvanceId := 0; productionElevatorId := 0;
     (* Operator uzgodnil transfery w postoju; odtwarzamy model, nie ruch w polowie kroku. *)
     (* Odtworzenie statusow transportu przez Inp.Reconcile/Restored
@@ -766,7 +774,7 @@ manualIn.manual := xHmiManualMode;
 manualIn.idle := NOT productionPermit AND NOT Drain.runPermit AND
  (transport.Sts.owner = E_StationOwner.NONE OR transport.Sts.owner = E_StationOwner.MANUAL);
 manualIn.safe := xGlobalEnable AND stationParametersReady AND robot.Sts.session AND Inp.robot_Rx.production_home AND
- Inp.robot_Rx.production_loadKnown AND Cfg.station_ManualReleaseVerified;
+ Inp.robot_Rx.production_loadKnown AND Cfg.station_ManualReleaseVerified AND NOT Inp.robot_Plant.physicalStop;
 FOR i := 1 TO 16 DO
  IF i >= 5 AND i <= 9 THEN
   manualIn.allowPositive[i] := manualIn.allowPositive[i] AND Inp.station_Inputs.beltsStopped[1] AND NOT robot.Sts.areas[1].reserved;
@@ -1114,8 +1122,6 @@ Outp.io_dout.ctrl_turn_on_light_red := plantNow.critical OR robot.Sts.diag.fault
 Outp.io_dout.ctrl_turn_on_light_yellow := plantNow.warning OR robot.Sts.order.stopping;
 Outp.io_dout.ctrl_turn_on_light_green := robot.Sts.order.running AND NOT Outp.io_dout.ctrl_turn_on_light_red;
 Outp.io_dout.ctrl_turn_on_buzzer := Outp.io_dout.ctrl_turn_on_light_red;
-Outp.io_dout.ctrl_LED_button_start_process := robot.Sts.order.canStart;
-Outp.io_dout.ctrl_LED_button_continue_process := FALSE;
 Outp.io_dout.ctrl_LED_button_samples := Hmi.permit.samples.xAllowed;
 Outp.io_dout.ctrl_LED_button_start_emptying_process := FALSE;
 (* Odpowiedz granted moze zostac tylko odebrana po zmianie gotowosci urzadzen. *)
@@ -1300,9 +1306,16 @@ IF robot.Panel.StationKey = 20 THEN
 END_IF;
 IF robot.Panel.StationKey >= 21 AND robot.Panel.StationKey <= 25 THEN stationReset := TO_UINT(robot.Panel.StationKey - 20); END_IF;
 parameters(Cfg := Cfg.station_ParameterCfg, Inp := parameterIn, Snapshot := robot.Panel.StationSnapshot,
- Edit := Hmi.stationEdit, Active := Context.stationParameters,
+ Edit := Hmi.stationEdit, EditRevision := Hmi.stationEditRevision, Active := Context.stationParameters,
  Revision := Context.stationParamRevision);
 stationCommandReason := parameters.Sts.reason;
+stationCommandText := '';
+FOR i := 1 TO 4 DO
+ parameterBlockText[i] := '';
+ IF parameters.Sts.applyReason[i] = 30 THEN parameterBlockText[i] := 'Wymagany potwierdzony postoj i uzgodnienie.';
+ ELSIF parameters.Sts.applyReason[i] = 50 THEN parameterBlockText[i] := 'Sprawdz rewizje i zakres nastaw.'; END_IF;
+END_FOR;
+IF parameterIn.apply > 0 THEN stationCommandText := parameterBlockText[parameterIn.apply]; END_IF;
 Outp.hmi_reloadedStation := parameterIn.reload;
 IF robot.Panel.StationKey = 20 THEN Outp.hmi_reloadedStation := 5; END_IF;
 IF parameterIn.reload > 0 THEN
@@ -1310,8 +1323,10 @@ IF parameterIn.reload > 0 THEN
 END_IF;
 Hmi.stationActual := parameters.Sts.actual;
 Hmi.stationRevision := parameters.Sts.revision;
+stationResetAllowed := xHmiManualMode AND stationIdle AND NOT Drain.runPermit;
 IF stationReset > 0 THEN
- IF NOT xHmiManualMode OR NOT stationIdle OR Drain.runPermit THEN stationCommandReason := 30;
+ IF NOT stationResetAllowed THEN
+  stationCommandReason := 30; stationCommandText := 'Wymagany Manual i potwierdzony postoj.';
  ELSE
   (* Reset kroku nie usuwa ladunkow, licznikow, ACK ani zobowiazan. *)
   reconcileRequired := TRUE;
@@ -1390,8 +1405,7 @@ elevatorMaintenanceCanEnter := elevatorMaintenanceHold AND Hmi.link.uiActivePane
  NOT robot.Sts.areas[2].reserved AND NOT fbConvElev.Sts.Running AND
  NOT fbConvElev.Outp.Q_Fwd AND NOT fbConvElev.Outp.Q_Bwd AND
  NOT Hmi.stationManual.positive[4] AND NOT Hmi.stationManual.negative[4] AND
- (Inp.elevatorServiceMotionPermitted OR
-  (io.Sts.valid AND Inp.station_Inputs.beltsStopped[2] AND robot.Sts.session AND Inp.robot_Rx.area_elevator_clear));
+ Inp.elevatorServiceMotionPermitted;
 elevCmd.udiMaintenanceSessionId := 0;
 IF elevatorMaintenanceHold THEN elevCmd.udiMaintenanceSessionId := Hmi.link.udiSessionId; END_IF;
 elevCmd.xMaintenanceCanEnter := elevatorMaintenanceCanEnter;
@@ -1464,7 +1478,9 @@ Outp.station_Alarms := alarms.Sts;
 
 currentCritical := plantNow.critical OR alarms.Sts.critical OR robot.Tx.production_criticalBlock OR
  NOT xSafetyOK OR NOT io.Sts.valid;
-stationCoils(NewPermit := outputPermit, RestartPulse := localRestart.Q, LocalFault := localValveFault, LocalFaultPolicyVerified := Cfg.station_LocalFaultPolicyVerified,
+stationCoils(NewPermit := outputPermit,
+    RestartPulse := robot.Sts.order.physicalStartAccepted OR (xHmiManualMode AND localRestart.Q AND NOT Inp.robot_Plant.physicalStop),
+    LocalFault := localValveFault, LocalFaultPolicyVerified := Cfg.station_LocalFaultPolicyVerified,
     LocalFaultPolicy := Cfg.station_LocalFaultPolicy, UseCommandValid := TRUE, CommandValid := valveCommandValid, GateChanges := TRUE, ChangeAllowed := changeAllowed,
     Manual := xHmiManualMode, ManualActive := manualCoilActive,
     ReleaseVerified := Cfg.station_ManualReleaseVerified, ReleasePolicy := Cfg.station_ManualRelease, Critical := currentCritical OR robot.Recovery.Required,
@@ -1500,6 +1516,7 @@ panelIn.transport := transport.Sts; panelIn.localReady := Outp.robot_singleUnloa
 panelIn.waitingPickup := fbBottom567.Sts.WaitingPickup; panelIn.idle := parameterIn.idle;
 panelIn.manual := xHmiManualMode; panelIn.recovery := robot.Sts.recoveryRequired;
 stationPanel(Inp := panelIn); Hmi.station := stationPanel.Sts;
+Hmi.station.canResetState := stationResetAllowed;
 Outp.hmi_hmiIo.dataValid := io.Sts.valid;
 Outp.hmi_hmiIo.modules := io.Sts.moduleValid;
 Outp.hmi_hmiIo.positionsValid := io.Sts.positionValid;
@@ -1508,28 +1525,28 @@ Outp.hmi_hmiIo.barrierValid := io.Sts.barrierValid;
 Outp.hmi_hmiIo.barrierBlocked := io.Sts.barrierBlocked;
 Outp.hmi_hmiIo.appliedCoils := stationCoils.Applied;
 Outp.hmi_hmiIo.alarms := alarms.Sts;
-Hmi.permit.station1ParamApply.xAllowed := Hmi.link.xArmed AND stationPanel.Sts.canApply;
-Hmi.permit.station1ParamApply.sReason := 'Wymagany potwierdzony postoj, zgodna rewizja i zakres nastaw.';
-Hmi.permit.station2ParamApply.xAllowed := Hmi.link.xArmed AND stationPanel.Sts.canApply;
-Hmi.permit.station2ParamApply.sReason := 'Wymagany potwierdzony postoj, zgodna rewizja i zakres nastaw.';
-Hmi.permit.station3ParamApply.xAllowed := Hmi.link.xArmed AND stationPanel.Sts.canApply;
-Hmi.permit.station3ParamApply.sReason := 'Wymagany potwierdzony postoj, zgodna rewizja i zakres nastaw.';
-Hmi.permit.station4ParamApply.xAllowed := Hmi.link.xArmed AND stationPanel.Sts.canApply;
-Hmi.permit.station4ParamApply.sReason := 'Wymagany potwierdzony postoj, zgodna rewizja i zakres nastaw.';
+Hmi.permit.station1ParamApply.xAllowed := Hmi.link.xArmed AND parameters.Sts.canApply[1];
+Hmi.permit.station1ParamApply.sReason := parameterBlockText[1];
+Hmi.permit.station2ParamApply.xAllowed := Hmi.link.xArmed AND parameters.Sts.canApply[2];
+Hmi.permit.station2ParamApply.sReason := parameterBlockText[2];
+Hmi.permit.station3ParamApply.xAllowed := Hmi.link.xArmed AND parameters.Sts.canApply[3];
+Hmi.permit.station3ParamApply.sReason := parameterBlockText[3];
+Hmi.permit.station4ParamApply.xAllowed := Hmi.link.xArmed AND parameters.Sts.canApply[4];
+Hmi.permit.station4ParamApply.sReason := parameterBlockText[4];
 Hmi.permit.station1ParamReload.xAllowed := Hmi.link.xArmed;
-Hmi.permit.station1ResetState.xAllowed := Hmi.link.xArmed AND stationPanel.Sts.canResetState;
+Hmi.permit.station1ResetState.xAllowed := Hmi.link.xArmed AND stationResetAllowed;
 Hmi.permit.station1ResetState.sReason := 'Manual i postoj; po resecie wymagane uzgodnienie ladunkow.';
 Hmi.permit.station2ParamReload.xAllowed := Hmi.link.xArmed;
-Hmi.permit.station2ResetState.xAllowed := Hmi.link.xArmed AND stationPanel.Sts.canResetState;
+Hmi.permit.station2ResetState.xAllowed := Hmi.link.xArmed AND stationResetAllowed;
 Hmi.permit.station2ResetState.sReason := 'Manual i postoj; po resecie wymagane uzgodnienie ladunkow.';
 Hmi.permit.station3ParamReload.xAllowed := Hmi.link.xArmed;
-Hmi.permit.station3ResetState.xAllowed := Hmi.link.xArmed AND stationPanel.Sts.canResetState;
+Hmi.permit.station3ResetState.xAllowed := Hmi.link.xArmed AND stationResetAllowed;
 Hmi.permit.station3ResetState.sReason := 'Manual i postoj; po resecie wymagane uzgodnienie ladunkow.';
 Hmi.permit.station4ParamReload.xAllowed := Hmi.link.xArmed;
-Hmi.permit.station4ResetState.xAllowed := Hmi.link.xArmed AND stationPanel.Sts.canResetState;
+Hmi.permit.station4ResetState.xAllowed := Hmi.link.xArmed AND stationResetAllowed;
 Hmi.permit.station4ResetState.sReason := 'Manual i postoj; po resecie wymagane uzgodnienie ladunkow.';
 Hmi.permit.station5ParamReload.xAllowed := Hmi.link.xArmed;
-Hmi.permit.station5ResetState.xAllowed := Hmi.link.xArmed AND stationPanel.Sts.canResetState;
+Hmi.permit.station5ResetState.xAllowed := Hmi.link.xArmed AND stationResetAllowed;
 Hmi.permit.station5ResetState.sReason := 'Manual i postoj; po resecie wymagane uzgodnienie ladunkow.';
 
 (* Koncowa blokada transportu przed zapisem wyjsc, z biezacej diagnozy. *)
@@ -1811,8 +1828,8 @@ Outp.hmi_hmiIo.value.ind_button_open_close_spacer_storage := Inp.station_Diagnos
 Outp.hmi_hmiIo.valid.ind_button_open_close_spacer_storage := Inp.station_DiagnosticValid.ind_button_open_close_spacer_storage;
 Outp.hmi_hmiIo.value.ind_button_samples := Inp.station_DiagnosticValue.ind_button_samples;
 Outp.hmi_hmiIo.valid.ind_button_samples := Inp.station_DiagnosticValid.ind_button_samples;
-Outp.hmi_hmiIo.value.ind_button_continue_process := Inp.station_DiagnosticValue.ind_button_continue_process;
-Outp.hmi_hmiIo.valid.ind_button_continue_process := Inp.station_DiagnosticValid.ind_button_continue_process;
+Outp.hmi_hmiIo.value.ind_button_stop_process := Inp.station_DiagnosticValue.ind_button_stop_process;
+Outp.hmi_hmiIo.valid.ind_button_stop_process := Inp.station_DiagnosticValid.ind_button_stop_process;
 Outp.hmi_hmiIo.value.ind_button_start_process := Inp.station_DiagnosticValue.ind_button_start_process;
 Outp.hmi_hmiIo.valid.ind_button_start_process := Inp.station_DiagnosticValid.ind_button_start_process;
 Outp.hmi_hmiIo.value.ind_button_container_ready := Inp.station_DiagnosticValue.ind_button_container_ready;
@@ -1917,8 +1934,31 @@ Outp.hmi_hmiIo.value.ctrl_led_button_open_close_spacer_storage := Outp.io_dout.c
 Outp.hmi_hmiIo.valid.ctrl_led_button_open_close_spacer_storage := io.Sts.valid AND Cfg.robot_stationIoBound;
 Outp.hmi_hmiIo.value.ctrl_led_button_samples := Outp.io_dout.ctrl_LED_button_samples;
 Outp.hmi_hmiIo.valid.ctrl_led_button_samples := io.Sts.valid AND Cfg.robot_stationIoBound;
-Outp.hmi_hmiIo.value.ctrl_led_button_continue_process := Outp.io_dout.ctrl_LED_button_continue_process;
-Outp.hmi_hmiIo.valid.ctrl_led_button_continue_process := io.Sts.valid AND Cfg.robot_stationIoBound;
+(* Sygnały S4/S5 są publikowane po końcowym arbitrażu bieżącego skanu. *)
+IF currentCritical AND Hmi.state.xCanPhysicalStart THEN
+ Hmi.state.xCanPhysicalStart := FALSE;
+ Hmi.state.sStartBlockReason := 'Brak biezacego dopuszczenia stacji.';
+END_IF;
+stopStandstillConfirmed := Outp.robot_Sts.order.stopped AND physicalIdle AND Inp.drive.commHealthy AND Outp.robot_Sts.session;
+buttonsBlinkActive := Inp.physicalStopValid AND NOT currentCritical AND
+ (Hmi.state.xCanPhysicalStart OR (Outp.robot_Sts.order.physicalStopRequested AND
+  Outp.robot_Sts.session AND NOT stopStandstillConfirmed));
+buttonsBlinkTimer(IN := buttonsBlinkActive, PT := T#500ms);
+IF NOT buttonsBlinkActive THEN
+ buttonsBlinkOn := TRUE;
+ELSIF buttonsBlinkTimer.Q THEN
+ buttonsBlinkOn := NOT buttonsBlinkOn;
+ buttonsBlinkTimer(IN := FALSE);
+END_IF;
+Outp.io_dout.ctrl_LED_button_start_process := Inp.physicalStopValid AND NOT currentCritical AND
+ ((Hmi.state.xCanPhysicalStart AND buttonsBlinkOn) OR
+  ((Outp.robot_Sts.order.running AND Outp.robot_Sts.order.productionConfirmed AND NOT Outp.robot_Sts.order.stopping) OR
+   (Drain.runPermit AND Drain.accepted)) AND NOT Outp.robot_Sts.order.physicalStopRequested);
+Outp.io_dout.ctrl_LED_button_stop_process := Inp.physicalStopValid AND NOT currentCritical AND
+ Outp.robot_Sts.session AND Outp.robot_Sts.order.physicalStopRequested AND
+ (stopStandstillConfirmed OR buttonsBlinkOn);
+Outp.hmi_hmiIo.value.ctrl_led_button_stop_process := Outp.io_dout.ctrl_LED_button_stop_process;
+Outp.hmi_hmiIo.valid.ctrl_led_button_stop_process := Inp.physicalStopValid;
 Outp.hmi_hmiIo.value.ctrl_led_button_start_process := Outp.io_dout.ctrl_LED_button_start_process;
 Outp.hmi_hmiIo.valid.ctrl_led_button_start_process := io.Sts.valid AND Cfg.robot_stationIoBound;
 Outp.hmi_hmiIo.value.ctrl_led_button_container_ready := FALSE;

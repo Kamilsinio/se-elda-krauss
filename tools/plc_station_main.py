@@ -36,4 +36,14 @@ class MainCell:
             for child in children:bind(child)
         bind(self.main)
         for name in ['PRG_IO_Read','PRG_IO_Write']:bind(self.g[name])
+    def connect_robot_scanner(self):
+        plc = self.g['GVL_Robot']
+        plc['FanucConnectionId'] = 258
+        self.eip_health[258] = 1
+        plc['EipInWords'][4] = 2
+        plc['Cfg']['link'].update(configured=True, heartbeatPeriod=20, peerTimeout=100, syncTimeout=300)
+        self.scan()
+        plc['EipInWords'][5] += 1
+        self.scan()
+
     def scan(self):self.main.run()

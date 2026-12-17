@@ -6,6 +6,7 @@ VAR_INPUT
     Timeout : TIME;
     Complete : BOOL;
     CompleteReason : UINT;
+    CompleteText : STRING[80];
 END_VAR
 VAR_IN_OUT
     Hmi : ST_RobotHmiV2;
@@ -40,6 +41,8 @@ VAR
     selected : INT;
 END_VAR
 Cmd := emptyCmd;
+Cmd.program_ := Hmi.edit.uiProgram;
+Cmd.quantity := Hmi.edit.uiBatchCount;
 StationKey := 0;
 Hmi.link.uiContractVersion := 4;
 Hmi.link.uiPlcHeartbeat := TO_UINT((TO_UDINT(Hmi.link.uiPlcHeartbeat) + 1) MOD 65536);
@@ -148,6 +151,7 @@ IF Pending AND Complete THEN
     IF Key = 29 AND CompleteReason <> 0 THEN
         rsp[Key].sReason := 'Tryb serwisowy: sprawdz Manual, postoj i lokalne I/O.';
     END_IF;
+    IF CompleteReason <> 0 AND CompleteText <> '' THEN rsp[Key].sReason := CompleteText; END_IF;
     Pending := FALSE;
 END_IF;
 newCount := 0; selected := 0;
@@ -177,8 +181,6 @@ IF newCount > 0 AND NOT Pending THEN
             ELSE
                 lastId[i] := req[i].udiRequestId;
                 Key := i; Pending := TRUE;
-                Cmd.program_ := Hmi.edit.uiProgram;
-                Cmd.quantity := Hmi.edit.uiBatchCount;
             END_IF;
         END_IF;
     END_FOR;

@@ -11,6 +11,11 @@ VAR
  festoValid : ARRAY[1..12] OF BOOL;
  moduleIndex : INT;
  cylinderIndex : INT;
+ vacuumIndex : INT;
+ vacuumByte : INT;
+ vacuumCfg : ST_FestoVacuumFeedbackCfg;
+ vacuumValue : INT;
+ vacuumThresholdsValid : BOOL;
  startInputArmed : BOOL;
 END_VAR
 PRG_IO_Read();
@@ -30,7 +35,9 @@ cfg.station_ManualRelease := GVL_Station.ManualRelease;
 inp.robot_ScannerHealthy := GVL_Robot.ScannerHealthy;
 inp.robot_ImageFresh := GVL_Robot.ImageFresh;
 inp.robot_Plant := GVL_Robot.Plant;
-inp.robot_Plant.physicalStop := inp.robot_Plant.physicalStop OR NOT GVL_Station.PhysicalStopValid;
+inp.robot_Plant.physicalStopSignal := GVL_IO.di.ind_button_stop_process;
+inp.robot_Plant.physicalStop := inp.robot_Plant.physicalStopSignal OR NOT GVL_Station.PhysicalStopValid;
+inp.physicalStopValid := GVL_Station.PhysicalStopValid;
 inp.robot_Plant.processOK := inp.robot_Plant.processOK AND GVL_Station.PhysicalStopValid;
 inp.robot_Rx := GVL_Robot.Rx;
 inp.robot_storageIn := GVL_Robot.storageIn;
@@ -40,7 +47,8 @@ inp.station_AlarmInputs := GVL_Station.AlarmInputs;
 inp.station_DiagnosticValue := GVL_Station.DiagnosticValue;
 inp.station_DiagnosticValid := GVL_Station.DiagnosticValid;
 inp.station_ManualInterlocks := GVL_Station.ManualInterlocks;
-inp.elevatorServiceMotionPermitted := GVL_Station.ElevatorServiceMotionPermitted;
+inp.elevatorServiceMotionPermitted := GVL_Station.ElevatorServiceMotionPermitValid AND
+ GVL_Station.ElevatorServiceMotionPermitted;
 inp.io_di := GVL_IO.di;
 
 (* Diagnostyka modułów pochodzi z adaptera natywnego. Indeksy według tabeli BAT. *)
@@ -110,6 +118,29 @@ FOR cylinderIndex := 2 TO 5 DO
  inp.robot_Plant.cylinders[cylinderIndex].valid := cfg.robot_stationIoBound;
  inp.robot_Plant.cylinders[cylinderIndex].atHome := cfg.robot_stationIoBound AND inp.io_di.gripperHome[cylinderIndex];
  inp.robot_Plant.cylinders[cylinderIndex].atWork := cfg.robot_stationIoBound AND inp.io_di.gripperWork[cylinderIndex];
+END_FOR;
+
+(* AP18–AP22: INT, status i jakość. Polaryzacja, progi i maski wymagają odbioru dla danego VBH. *)
+FOR vacuumIndex := 1 TO 5 DO
+ vacuumCfg := GVL_Festo.VacuumFeedbackCfg[vacuumIndex];
+ vacuumByte := 13 + 4 * (vacuumIndex - 1);
+ IF vacuumCfg.highByteFirst THEN
+  vacuumValue := WORD_TO_INT(SHL(UINT_TO_WORD(TO_UINT(GVL_Festo.EipInBytes[vacuumByte])), 8) OR UINT_TO_WORD(TO_UINT(GVL_Festo.EipInBytes[vacuumByte + 1])));
+ ELSE
+  vacuumValue := WORD_TO_INT(SHL(UINT_TO_WORD(TO_UINT(GVL_Festo.EipInBytes[vacuumByte + 1])), 8) OR UINT_TO_WORD(TO_UINT(GVL_Festo.EipInBytes[vacuumByte])));
+ END_IF;
+ vacuumThresholdsValid := (vacuumCfg.vacuumBelowThreshold AND vacuumCfg.holdThreshold < vacuumCfg.releaseThreshold) OR
+  (NOT vacuumCfg.vacuumBelowThreshold AND vacuumCfg.holdThreshold > vacuumCfg.releaseThreshold);
+ inp.robot_Plant.vacuum[vacuumIndex].valid := festoImageValid AND vacuumCfg.verified AND vacuumThresholdsValid AND
+  GVL_Festo.VacuumModuleHealthy[vacuumIndex] AND
+  (GVL_Festo.EipInBytes[vacuumByte + 2] AND vacuumCfg.statusMask) = vacuumCfg.statusExpected AND
+  (GVL_Festo.EipInBytes[vacuumByte + 3] AND vacuumCfg.qualityMask) = vacuumCfg.qualityExpected;
+ inp.robot_Plant.vacuum[vacuumIndex].ok := inp.robot_Plant.vacuum[vacuumIndex].valid AND
+  ((vacuumCfg.vacuumBelowThreshold AND vacuumValue <= vacuumCfg.holdThreshold) OR
+   (NOT vacuumCfg.vacuumBelowThreshold AND vacuumValue >= vacuumCfg.holdThreshold));
+ inp.robot_Plant.vacuum[vacuumIndex].releaseConfirmed := inp.robot_Plant.vacuum[vacuumIndex].valid AND
+  ((vacuumCfg.vacuumBelowThreshold AND vacuumValue >= vacuumCfg.releaseThreshold) OR
+   (NOT vacuumCfg.vacuumBelowThreshold AND vacuumValue <= vacuumCfg.releaseThreshold));
 END_FOR;
 
 (* EUROMAP 67: potwierdzenia fizyczne. GAP-05 nadal ocenia ważność cyklu i zezwoleń. *)
@@ -282,8 +313,8 @@ inp.station_DiagnosticValue.ind_button_open_close_robot_cell_doors := inp.io_di.
 inp.station_DiagnosticValid.ind_button_open_close_robot_cell_doors := cfg.robot_stationIoBound;
 inp.station_DiagnosticValue.ind_button_samples := inp.io_di.ind_button_samples;
 inp.station_DiagnosticValid.ind_button_samples := cfg.robot_stationIoBound;
-inp.station_DiagnosticValue.ind_button_continue_process := inp.io_di.ind_button_continue_process;
-inp.station_DiagnosticValid.ind_button_continue_process := cfg.robot_stationIoBound;
+inp.station_DiagnosticValue.ind_button_stop_process := inp.io_di.ind_button_stop_process;
+inp.station_DiagnosticValid.ind_button_stop_process := GVL_Station.PhysicalStopValid;
 inp.station_DiagnosticValue.ind_button_start_process := inp.io_di.ind_button_start_process;
 inp.station_DiagnosticValid.ind_button_start_process := cfg.robot_stationIoBound;
 inp.station_DiagnosticValue.ind_button_container_ready := inp.io_di.ind_button_container_ready;

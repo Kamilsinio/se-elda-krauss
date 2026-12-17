@@ -3,7 +3,7 @@ STRUCT
     // KEB1: lampki S1, S3–S7 i styczniki taśm.
     ctrl_LED_button_open_close_spacer_storage AT %QX0.0 : BOOL; // podświetlenie przycisku "Otwórz/Zamknij magazyn" - załącz, magazyn
     ctrl_LED_button_samples AT %QX0.1 : BOOL; // podświetlenie przycisku "Podaj próbki" - załącz, robot
-    ctrl_LED_button_continue_process AT %QX0.2 : BOOL; // podświetlenie przycisku "Kontynuuj proces" - załącz, robot
+    ctrl_LED_button_stop_process AT %QX0.2 : BOOL; // podświetlenie procesowego Stop S4 (H4)
     ctrl_LED_button_start_process AT %QX0.3 : BOOL; // podświetlenie przycisku "Rozpocznij pracę/START" - załącz, utils
     ctrl_LED_button_container_ready AT %QX0.4 : BOOL; // podświetlenie przycisku "Pojemnik gotowy" - załącz, załadunek
     ctrl_LED_button_start_emptying_process AT %QX0.5 : BOOL; // podświetlenie przycisku "Opróżnij stację" - załącz, utils

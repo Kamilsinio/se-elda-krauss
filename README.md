@@ -6,7 +6,7 @@ PLC Schneider Electric M241 steruje transportem, windą ATV320 i pneumatyką chw
 
 ## Stan uruchomienia
 
-- **PLC.** Kopia projektu z obsługą serwisową windy i eksportem Vijeo przeszła Generate Code w Machine Expert V2.3 24 listopada 2026. Kompilacja źródeł z późniejszą integracją strefy formy pozostaje do potwierdzenia. [Zakres kompilacji](docs/station-integration.md)
+- **PLC.** Robocza kopia projektu ze zmianami S4/S5, komunikacji i uzgodnienia przeszła Generate Code w Machine Expert V2.3 17 grudnia 2026 z wynikiem 0 błędów i 1 ostrzeżenie Industrial Ethernet Manager. Odbiór stanowiskowy pozostaje otwarty. [Zakres kompilacji](docs/station-integration.md)
 - **Festo.** Wymianę cykliczną i topologię potwierdzono na stanowisku 23 listopada 2026. Weryfikacji wymagają m.in. diagnostyka modułów i zachowanie pneumatyki przy utracie danych. [Festo](festo-remote-io/README.md)
 - **FANUC.** Fizyczny backup `bcp-rob-20261216-1732` potwierdza V9.40P/80, mapę EtherNet/IP i przypisania rack 34. Odbiór fizyczny obejmuje przejścia statusów, nauczone punkty i współpracę z PLC oraz wtryskarką. [Konfiguracja FANUC–PLC](docs/fanuc-konfiguracja-komunikacji.md)
 - **Stanowisko.** Otwarte są powiązania sprzętowe i próby odbiorcze, w tym strefa formy, Stop, recovery i HMI. [Proces i odbiór](docs/station-integration.md)

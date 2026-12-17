@@ -6,6 +6,8 @@
 VAR_GLOBAL
     // Festo -> PLC: kolejne bajty obrazu wejsciowego.
     EipInBytes : ARRAY[0..32] OF BYTE;
+    VacuumFeedbackCfg : ARRAY[1..5] OF ST_FestoVacuumFeedbackCfg; // AP18–AP22, progi w jednostkach obrazu.
+    VacuumModuleHealthy : ARRAY[1..5] OF BOOL; // Oddzielna diagnostyka aktualna dla AP18–AP22.
 
     // PLC -> Festo: 8 slow = 16 bajtow; komendy z koncowej logiki wyjsc.
     EipOutWords : ARRAY[0..7] OF WORD;

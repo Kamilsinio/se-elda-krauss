@@ -293,6 +293,40 @@ class Checks(unittest.TestCase):
         f.run(**a,PhysicalStart=False);f.run(**a,PhysicalStart=True)
         self.assertTrue(f.v['Sts']['running']);self.assertEqual(f.v['Sts']['startToken'],1)
 
+    def test_pause_during_startup_requires_new_s5_and_never_queues_one(self):
+        order = self.r.instance('FB_OrderManager')
+        c = context(self.r)
+        cmd = self.r.value('ST_RobotCommands')
+        a = dict(Context=c, Drain=self.r.value('ST_RobotDrain'), Cmd=cmd, Session=True, ProgramOK=True,
+                 HomeValid=True, ProcessOK=True, AreasClear=True, OperationsSettled=True)
+        cmd.update(openOrder=True, program_=2)
+        order.run(**a, PhysicalStart=True, ProductionEvidence=True)
+        self.assertTrue(c['orderActive'])
+        self.assertEqual(order.v['Sts']['startToken'], 0)
+        cmd['openOrder'] = False
+        order.run(**a, PhysicalStart=True)
+        self.assertEqual(order.v['Sts']['startToken'], 0)
+        order.run(**a, PhysicalStart=False)
+        order.run(**a, PhysicalStart=True, ProductionEvidence=True)
+        self.assertTrue(order.v['Sts']['starting'])
+        self.assertFalse(order.v['Sts']['productionConfirmed'])
+        cmd['pause'] = True
+        order.run(**{**a, 'OperationsSettled': False}, PhysicalStart=False)
+        cmd['pause'] = False
+        order.run(**{**a, 'OperationsSettled': False}, PhysicalStart=True)
+        order.run(**a, PhysicalStart=True)
+        self.assertTrue(order.v['Sts']['paused'])
+        cmd['resume'] = True
+        order.run(**a, PhysicalStart=True)
+        self.assertEqual(order.v['Permits']['resume']['sReason'], 'Nacisnij S5.')
+        self.assertEqual(order.v['Sts']['startToken'], 1)
+        cmd['resume'] = False
+        order.run(**a, PhysicalStart=False)
+        order.run(**a, PhysicalStart=True)
+        self.assertEqual(order.v['Sts']['startToken'], 2)
+        order.run(**a, PhysicalStart=False, ProductionEvidence=True)
+        self.assertTrue(order.v['Sts']['productionConfirmed'])
+
     def test_tray_order_requires_eight_per_shot_while_box_accepts_other_quantities(self):
         f=self.r.instance('FB_OrderManager');c=context(self.r)
         cmd=self.r.value('ST_RobotCommands');cmd.update(openOrder=True,program_=2)
@@ -436,7 +470,9 @@ class AdditionalChecks(unittest.TestCase):
 
     def test_manual_per_device_watchdogs_and_no_replay_after_page_change(self):
         f=self.r.instance('FB_RobotManual');c=self.r.value('ST_RobotManual')
-        a=dict(Cmd=c,SessionId=3,Armed=True,ActivePanel=115,Permit=True,Timeout=30)
+        feedback=plant(self.r)
+        a=dict(Cmd=c,SessionId=3,Armed=True,ActivePanel=115,Permit=True,Timeout=30,
+               CylIn=feedback['cylinders'],VacIn=feedback['vacuum'])
         c['udiSessionId']=3;f.run(**a)
         c['cylWork'][1]=True;c['holdCounter'][1]=1;f.run(**a)
         self.assertTrue(f.v['CylWork'][1])
@@ -448,6 +484,12 @@ class AdditionalChecks(unittest.TestCase):
         c['cylWork'][1]=True;c['holdCounter'][1]+=1;f.run(**a);self.assertTrue(f.v['CylWork'][1])
         f.run(**{**a,'ActivePanel':105})
         c['holdCounter'][1]+=1;f.run(**a);self.assertFalse(f.v['CylWork'][1])
+        c['cylWork'][1]=False;f.run(**a)
+        c['cylWork'][1]=True;c['holdCounter'][1]+=1;f.run(**a)
+        self.assertTrue(f.v['CylWork'][1])
+        feedback['cylinders'][1]['valid']=False;f.run(**a)
+        feedback['cylinders'][1]['valid']=True;c['holdCounter'][1]+=1;f.run(**a)
+        self.assertFalse(f.v['CylWork'][1])
 
     def test_recovery_cannot_roll_back_hmi_generation(self):
         f=self.r.instance('FB_RobotRecovery');c=context(self.r);c['hmiGeneration']=45
@@ -508,7 +550,9 @@ class AdditionalChecks(unittest.TestCase):
     def test_manual_blow_is_finite_transaction_after_button_release(self):
         f=self.r.instance('FB_RobotManual');cmd=self.r.value('ST_RobotManual');cmd['udiSessionId']=2
         ack={i:False for i in range(1,6)}
-        a=dict(Cmd=cmd,SessionId=2,Armed=True,ActivePanel=115,Permit=True,Timeout=30,BlowAck=ack)
+        feedback=plant(self.r)
+        a=dict(Cmd=cmd,SessionId=2,Armed=True,ActivePanel=115,Permit=True,Timeout=30,BlowAck=ack,
+               CylIn=feedback['cylinders'],VacIn=feedback['vacuum'])
         f.run(**a);cmd['vacValid'][1]=True;cmd['blowReq'][1]=True;cmd['holdCounter'][6]=1
         f.run(**a);self.assertTrue(f.v['BlowReq'][1])
         cmd['vacValid'][1]=False;cmd['blowReq'][1]=False

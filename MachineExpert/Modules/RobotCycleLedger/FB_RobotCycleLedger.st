@@ -25,6 +25,7 @@ VAR_OUTPUT
     FreeSlot : BOOL;
     PickupPending : BOOL;
     CycleId : UINT;
+    CycleRegistered : BOOL;
     BatchCount : UINT;
     BatchReject : BOOL;
 END_VAR
@@ -44,6 +45,7 @@ VAR
     delta : ARRAY[1..2] OF UDINT;
     accounted : ARRAY[1..2] OF UDINT;
 END_VAR
+CycleRegistered := FALSE;
 startEdge(CLK := StartConfirmed);
 resultEdge(CLK := RejectResultValid);
 IF Reset THEN Fault := FALSE; resultAfterRecovery := TRUE; END_IF;
@@ -92,6 +94,7 @@ IF startEdge.Q AND Context.withRobot THEN
         Context.cycles[slot].rejects := 0;
         accounted[slot] := 0;
         Context.nextCycleId := TO_UINT((TO_UDINT(newId) + 1) MOD 65536);
+        CycleRegistered := TRUE;
     END_IF;
 END_IF;
 (* Wynik z aktualnie otwartej formy zapisz przed publikacja przydzialu.

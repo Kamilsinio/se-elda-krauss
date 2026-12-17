@@ -93,11 +93,30 @@ class ResourceAndLedgerTests(unittest.TestCase):
         self.assertEqual(f.v['Sts']['resources'][4]['id'],beltId)
         self.assertTrue(f.v['Sts']['resources'][4]['accepted']);self.assertFalse(f.v['Sts']['resources'][5]['accepted'])
     def test_latched_reconciliation_fault_does_not_block_physical_idle_recovery(self):
-        r=self.r;f=r.instance('FB_StationRecovery');c=context(r);p=copy.deepcopy(c)
-        f.run(Context=c,Proposal=p,Invalidate=True,Blocked=True,PhysicalIdle=True,RobotReady=True,Confirm=True)
-        self.assertFalse(f.v['Approved'])
-        f.run(Context=c,Proposal=p,Invalidate=True,Blocked=False,PhysicalIdle=True,RobotReady=True,Confirm=True)
-        self.assertTrue(f.v['Approved']);self.assertFalse(f.v['Required'])
+        r = self.r
+        station = r.instance('FB_StationRecovery')
+        robot = r.instance('FB_RobotRecovery')
+        c = context(r)
+        proposal = copy.deepcopy(c)
+        proposal['occupied'][1] = True
+        rx = r.value('ST_RobotRxV2')
+        rx.update(production_home=True, production_loadKnown=True)
+        cmd = r.value('ST_RobotCommands')
+        cmd['recover'] = True
+        p = plant(r)
+        p.update(stationRecoveryRequired=True, stationRecoveryBlocked=True)
+        args = dict(Context=c, Proposal=proposal, Plant=p, Rx=rx, Cmd=cmd, AtRecovery=True, Neutral=True)
+        robot.run(**args)
+        station.run(Invalidate=True, Committed=robot.v['Approved'])
+        self.assertFalse(robot.v['Approved'])
+        self.assertTrue(station.v['Required'])
+        self.assertFalse(c['occupied'][1])
+        p['stationRecoveryBlocked'] = False
+        robot.run(**args)
+        station.run(Invalidate=True, Committed=robot.v['Approved'])
+        self.assertTrue(robot.v['Approved'])
+        self.assertFalse(station.v['Required'])
+        self.assertTrue(c['occupied'][1])
     def test_old_completion_cannot_release_new_operation(self):
         r=self.r;f=r.instance('FB_StationTransport');a=r.value('ST_StationTransportIn')
         a.update(permit=True,resourcesUsed=True,localRequest=True,localReady=True,localAllowed=True,requireIds=True)
@@ -116,13 +135,34 @@ class ResourceAndLedgerTests(unittest.TestCase):
         a['events'][1].update(id=3,source=5,target=6);a['events'][2].update(id=4,source=4,target=1)
         f.run(Inp=a);self.assertTrue(f.v['Sts']['fault']);self.assertEqual(f.v['Sts']['occupied'],snapshot)
     def test_station_recovery_preserves_generations_and_operation_ids(self):
-        r=self.r;f=r.instance('FB_StationRecovery');c=context(r);p=copy.deepcopy(c)
-        c['hmiGeneration']=42;c['station']['nextOperationId']=100
-        p['hmiGeneration']=1;p['occupied'][4]=True;p['elevatorLoadPresent']=False
-        a=dict(Context=c,Proposal=p,PhysicalIdle=True,RobotReady=True,Confirm=True)
-        f.run(**a);self.assertFalse(f.v['Approved'])
-        p['elevatorLoadPresent']=True;f.run(**a);self.assertTrue(f.v['Approved'])
-        self.assertEqual(c['hmiGeneration'],42);self.assertEqual(c['station']['nextOperationId'],100)
+        r = self.r
+        robot = r.instance('FB_RobotRecovery')
+        c = context(r)
+        proposal = copy.deepcopy(c)
+        c['hmiGeneration'] = 42
+        c['station']['nextOperationId'] = 100
+        proposal['hmiGeneration'] = 1
+        proposal['occupied'][4] = True
+        proposal['elevatorLoadPresent'] = False
+        rx = r.value('ST_RobotRxV2')
+        rx.update(production_home=True, production_loadKnown=True, production_loadMask=1)
+        cmd = r.value('ST_RobotCommands')
+        p = plant(r)
+        args = dict(Context=c, Proposal=proposal, Plant=p, Rx=rx, Cmd=cmd, AtRecovery=True, Neutral=True)
+        cmd['newEmptyContext'] = True
+        robot.run(**args)
+        self.assertFalse(robot.v['Approved'])
+        self.assertFalse(c['occupied'][4])
+        cmd.update(newEmptyContext=False, recover=True)
+        robot.run(**args)
+        self.assertFalse(robot.v['Approved'])
+        self.assertFalse(c['occupied'][4])
+        proposal['elevatorLoadPresent'] = True
+        robot.run(**args)
+        self.assertTrue(robot.v['Approved'])
+        self.assertTrue(c['occupied'][4])
+        self.assertEqual(c['hmiGeneration'], 42)
+        self.assertEqual(c['station']['nextOperationId'], 100)
     def test_driver_ignores_unverified_mapping(self):
         from plc_station_main import MainCell
         cell=MainCell();f=cell.r.instance('FB_ElevatorDriveAdapter');f.v['Altivar_320']=False
@@ -383,7 +423,10 @@ class FullStationTests(unittest.TestCase):
                 self.assertTrue(c.c['orderActive'])
                 self.assertEqual(c.c['goodCount'], c.quantity)
                 c.until(lambda: c.hmi['permit']['resume']['xAllowed'])
-                c.command('resume')
+                if mode == 1:
+                    c.start()
+                else:
+                    c.command('resume')
                 self.assertFalse(c.hmi['state']['xHmiPaused'])
                 self.assertTrue(c.controller.v['Outp']['robot_Sts']['order']['newPermit'])
                 self.assertEqual(c.c['goodCount'], c.quantity)
@@ -416,7 +459,9 @@ class FullStationTests(unittest.TestCase):
         for _ in range(8):c.scan()
         self.assertFalse(c.controller.v['Outp']['drain']['runPermit'])
         self.assertTrue(c.c['orderActive']);self.assertIsNotNone(c.positions[4])
+        self.assertTrue(c.controller.v['Outp']['io_dout']['ctrl_LED_button_stop_process'])
         c.autoPickup=False;c.start()
+        self.assertFalse(c.controller.v['Outp']['io_dout']['ctrl_LED_button_stop_process'])
         c.until(lambda:c.controller.v['fbBottom567'].v['Sts']['WaitingPickup'])
         for _ in range(8):c.scan()
         self.assertTrue(c.c['orderActive']);self.assertFalse(c.controller.v['Outp']['drain']['done'])
@@ -496,8 +541,8 @@ class EtherNetIpImageTests(unittest.TestCase):
         self.robot['stationIoBound'] = True
         self.robot['Cfg']['hmiTimeout'] = 60
         self.robot['Plant'].update(retentionVerified=True, safetyValid=True, safetyOK=True)
-        station.update(LocalIoHealthy=True, PhysicalStopValid=True, ElevatorCfgVerified=True,
-                       DriveFrequencyValid=True, ElevatorServiceMotionPermitted=True)
+        station.update(LocalIoHealthy=True, StopPolarityVerified=True, StopHighWhenPressed=True, ElevatorCfgVerified=True,
+                       DriveFrequencyValid=True, ElevatorServiceMotionPermitted=True, ElevatorServiceMotionPermitValid=True)
         station['ElevatorCfg'].update(xFwdIsUp=True, rMaxSpeed_Hz=40, rStopSpeedThreshold_Hz=1,
                                       wStsMask_Fault=8, tVfdResetPulse=20)
         context['stationParameters'][2].update(verified=True, slowHz=5, sensorStableMs=10,
@@ -574,11 +619,11 @@ class EtherNetIpImageTests(unittest.TestCase):
         manual['negativeFrom2'][2] = True
         scan()
         assert_direction(down=True)
-        station['ElevatorServiceMotionPermitted'] = False
+        station['ElevatorServiceMotionPermitValid'] = False
         scan()
         assert_direction()
         self.assertTrue(raw['dout'][relay])
-        station['ElevatorServiceMotionPermitted'] = True
+        station['ElevatorServiceMotionPermitValid'] = True
         for _ in range(3):
             scan()
         assert_direction()
@@ -702,7 +747,7 @@ class EtherNetIpImageTests(unittest.TestCase):
         station['IoCfg'].update(configured=True, stable=10)
         station['Inputs'].update(mappingVerified=True, gatewayHealthy=True, imageFresh=True)
         station['Inputs']['moduleHealthy'].update({i: True for i in range(1, 12)})
-        station.update(LocalIoHealthy=True, PhysicalStopValid=True)
+        station.update(LocalIoHealthy=True, StopPolarityVerified=True, StopHighWhenPressed=True)
         self.robot['stationIoBound'] = True
         self.robot['storageIn']['Left']['configured'] = True
         self.robot['storageIn']['Right']['configured'] = True
@@ -747,7 +792,7 @@ class EtherNetIpImageTests(unittest.TestCase):
         station['Inputs']['moduleHealthy'][8] = False
         station['Inputs']['moduleHealthy'][11] = False
         station['LocalIoHealthy'] = False
-        station['PhysicalStopValid'] = False
+        station['StopPolarityVerified'] = False
         self.cell.scan()
         inp = self.cell.main.v['inp']
         self.assertFalse(hmi['valid']['ind_B301'])
@@ -767,7 +812,7 @@ class EtherNetIpImageTests(unittest.TestCase):
         raw = self.cell.g['GVL_IO_RAW']['di']
         raw['ind_button_start_process'] = True
         self.cell.scan()
-        station.update(LocalIoHealthy=True, PhysicalStopValid=True)
+        station.update(LocalIoHealthy=True, StopPolarityVerified=True, StopHighWhenPressed=True)
         self.cell.scan()
         self.assertFalse(self.cell.main.v['inp']['io_di']['ind_button_start_process'])
         self.assertTrue(self.cell.g['GVL_HMI']['vijeo']['value']['ind_S5'])
@@ -776,6 +821,51 @@ class EtherNetIpImageTests(unittest.TestCase):
         raw['ind_button_start_process'] = True
         self.cell.scan()
         self.assertTrue(self.cell.main.v['inp']['io_di']['ind_button_start_process'])
+
+    def test_s4_is_process_stop_and_invalid_input_cannot_authorize_start(self):
+        station = self.cell.g['GVL_Station']
+        raw = self.cell.g['GVL_IO_RAW']['di']
+        self.robot['stationIoBound'] = True
+        station.update(LocalIoHealthy=True, StopHighWhenPressed=False)
+        raw['ind_button_stop_process'] = True
+        self.cell.scan()
+        self.assertTrue(self.cell.main.v['inp']['robot_Plant']['physicalStop'])
+        station['StopPolarityVerified'] = True
+        self.cell.scan()
+        self.assertFalse(self.cell.main.v['inp']['robot_Plant']['physicalStop'])
+        raw['ind_button_stop_process'] = False
+        self.cell.scan()
+        self.assertTrue(self.cell.main.v['inp']['robot_Plant']['physicalStop'])
+        self.assertTrue(self.cell.g['GVL_HMI']['vijeo']['value']['ind_S4'])
+        station['LocalIoHealthy'] = False
+        self.cell.scan()
+        self.assertTrue(self.cell.main.v['inp']['robot_Plant']['physicalStop'])
+        self.assertFalse(self.cell.g['GVL_HMI']['vijeo']['valid']['ind_S4'])
+
+    def test_vacuum_feedback_needs_valid_status_and_live_process_image(self):
+        station = self.cell.g['GVL_Station']
+        festo = self.cell.g['GVL_Festo']
+        station['Inputs'].update(mappingVerified=True, gatewayHealthy=True, imageFresh=True)
+        festo['VacuumFeedbackCfg'][1].update(verified=True, vacuumBelowThreshold=True,
+            holdThreshold=-300, releaseThreshold=-20, statusMask=1, statusExpected=1,
+            qualityMask=3, qualityExpected=2)
+        festo['VacuumModuleHealthy'][1] = True
+        festo['EipInBytes'].update({13: 0x70, 14: 0xFE, 15: 1, 16: 2})
+        self.cell.scan()
+        def feedback():
+            return self.cell.main.v['inp']['robot_Plant']['vacuum'][1]
+        self.assertTrue(feedback()['valid'] and feedback()['ok'])
+        self.assertFalse(feedback()['releaseConfirmed'])
+        festo['EipInBytes'].update({13: 0, 14: 0})
+        self.cell.scan()
+        self.assertTrue(feedback()['releaseConfirmed'])
+        festo['EipInBytes'][16] = 0
+        self.cell.scan()
+        self.assertFalse(feedback()['valid'] or feedback()['releaseConfirmed'])
+        festo['EipInBytes'][16] = 2
+        station['Inputs']['imageFresh'] = False
+        self.cell.scan()
+        self.assertFalse(feedback()['valid'] or feedback()['releaseConfirmed'])
 
     def test_wired_output_addresses_are_unique_and_leave_sto_out(self):
         import re
@@ -838,9 +928,13 @@ class EtherNetIpImageTests(unittest.TestCase):
         for health, fresh, session in ((True, True, True), (False, True, True),
                                        (True, False, True), (True, True, False)):
             with self.subTest(health=health, fresh=fresh, session=session):
-                robot['ScannerHealthy']=health
-                robot['ImageFresh']=fresh
+                self.cell.connect_robot_scanner()
+                self.cell.eip_health[258] = int(health)
+                if not fresh:
+                    for _ in range(11):
+                        g['PRG_IO_Read'].run()
                 robot['Sts']['session']=session
+                robot['Sts']['imm']['mouldEntryPermit']=True
                 robot['EipInWords'][32]=0xFFFE
                 g['PRG_IO_Read'].run()
                 self.assertFalse(raw['ind_robot_mould_space_clear'])
@@ -850,6 +944,20 @@ class EtherNetIpImageTests(unittest.TestCase):
                 g['PRG_IO_Write'].run()
                 self.assertEqual(robot['EipOutWords'][36], int(health and fresh and session))
                 self.assertEqual([robot['EipOutWords'][word] for word in (37, 38, 39)], [0, 0, 0])
+
+    def test_reconnected_scanner_waits_for_a_new_heartbeat(self):
+        self.cell.connect_robot_scanner()
+        self.assertTrue(self.robot['ImageFresh'])
+        self.cell.eip_health[258] = 0
+        self.cell.scan()
+        self.assertFalse(self.robot['ImageFresh'])
+        self.cell.eip_health[258] = 1
+        self.cell.scan()
+        self.assertTrue(self.robot['ScannerHealthy'])
+        self.assertFalse(self.robot['ImageFresh'])
+        self.robot['EipInWords'][5] += 1
+        self.cell.scan()
+        self.assertTrue(self.robot['ImageFresh'])
 
     def test_festo_output_bits_have_independent_owners_and_clear_reserves(self):
         coil_order = (

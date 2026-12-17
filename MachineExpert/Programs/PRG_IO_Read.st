@@ -2,6 +2,11 @@ PROGRAM PRG_IO_Read
 VAR
     decoder : FB_RobotCodec;
     iEip : INT; // Indeks slowa obrazu EtherNet/IP: 0..39.
+    robotImageSeen : BOOL;
+    robotHeartbeatChanged : BOOL;
+    robotHeartbeatPreviouslySeen : BOOL;
+    lastRobotHeartbeat : UINT;
+    robotImageTimeout : TON;
 END_VAR
 (**************************)	
 (********* INPUTS *********)	
@@ -101,7 +106,10 @@ GVL_IO.di.ind_spacer_storage_empty := (GVL_Festo.RawDiByModule[2] AND 32) <> 0;
 GVL_IO.di.ind_button_open_close_spacer_storage := GVL_IO_RAW.di.ind_button_open_close_spacer_storage;
 GVL_IO.di.ind_button_open_close_robot_cell_doors := GVL_IO_RAW.di.ind_button_open_close_robot_cell_doors;
 GVL_IO.di.ind_button_samples := GVL_IO_RAW.di.ind_button_samples;
-GVL_IO.di.ind_button_continue_process := GVL_IO_RAW.di.ind_button_continue_process;
+GVL_Station.PhysicalStopValid := GVL_Station.StopPolarityVerified AND GVL_Station.LocalIoHealthy AND
+    GVL_Robot.stationIoBound;
+GVL_IO.di.ind_button_stop_process := GVL_Station.PhysicalStopValid AND
+    (GVL_IO_RAW.di.ind_button_stop_process = GVL_Station.StopHighWhenPressed);
 GVL_IO.di.ind_button_start_process := GVL_IO_RAW.di.ind_button_start_process;
 GVL_IO.di.ind_button_container_ready := GVL_IO_RAW.di.ind_button_container_ready;
 
@@ -164,6 +172,25 @@ END_FOR;
 
 decoder(RawIn := GVL_Robot.RawIn);
 GVL_Robot.Rx := decoder.Rx;
+
+(* Sama kondycja połączenia nie potwierdza, że BG wysyła nowy obraz. *)
+GVL_Robot.ScannerHealthy := FALSE;
+IF GVL_Robot.FanucConnectionId <> 0 AND GVL_Robot.FanucConnectionId <> 257 THEN
+    GVL_Robot.ScannerHealthy := EIPSC.EipGetHealth(GVL_Robot.FanucConnectionId) = 1;
+END_IF;
+robotHeartbeatChanged := robotImageSeen AND GVL_Robot.Rx.link_heartbeat <> lastRobotHeartbeat;
+lastRobotHeartbeat := GVL_Robot.Rx.link_heartbeat;
+robotImageSeen := GVL_Robot.ScannerHealthy AND GVL_Robot.Rx.link_version = 2 AND
+    GVL_Robot.Cfg.link.configured AND GVL_Robot.Cfg.link.heartbeatPeriod > T#0ms AND
+    GVL_Robot.Cfg.link.peerTimeout > GVL_Robot.Cfg.link.heartbeatPeriod AND
+    GVL_Robot.Cfg.link.syncTimeout > GVL_Robot.Cfg.link.peerTimeout;
+robotImageTimeout(IN := robotImageSeen AND NOT robotHeartbeatChanged, PT := GVL_Robot.Cfg.link.peerTimeout);
+IF NOT robotImageSeen OR robotImageTimeout.Q THEN
+    robotHeartbeatPreviouslySeen := FALSE;
+ELSIF robotHeartbeatChanged THEN
+    robotHeartbeatPreviouslySeen := TRUE;
+END_IF;
+GVL_Robot.ImageFresh := robotHeartbeatPreviouslySeen;
 
 (* SPACE_CLEAR: assembly 101, W32.0, FANUC DO[185]. *)
 GVL_IO_RAW.di.ind_robot_mould_space_clear := GVL_Robot.ScannerHealthy AND GVL_Robot.ImageFresh AND

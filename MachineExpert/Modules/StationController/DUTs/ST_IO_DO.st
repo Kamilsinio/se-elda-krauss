@@ -3,7 +3,7 @@ STRUCT
     (* --- LED przycisków --- *)
     ctrl_LED_button_open_close_spacer_storage : BOOL;
     ctrl_LED_button_samples : BOOL;
-    ctrl_LED_button_continue_process : BOOL;
+    ctrl_LED_button_stop_process : BOOL;
     ctrl_LED_button_start_process : BOOL;
     ctrl_LED_button_container_ready : BOOL;
     ctrl_LED_button_start_emptying_process : BOOL;

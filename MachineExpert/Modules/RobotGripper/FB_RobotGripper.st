@@ -7,6 +7,7 @@ VAR_INPUT
     Critical : BOOL;
     RestoreApplied : BOOL;
     AppliedHold : ARRAY[1..5] OF BOOL;
+    CancelBlow : BOOL;
     Reset : BOOL;
     CylHome : ARRAY[1..5] OF BOOL;
     CylWork : ARRAY[1..5] OF BOOL;
@@ -182,6 +183,11 @@ FOR i := 1 TO 5 DO
             ELSE blowState[i] := 10;
             END_IF;
         END_IF;
+    END_IF;
+    IF CancelBlow THEN
+        blowState[i] := 0;
+        blowNeutral[i] := NOT BlowReq[i];
+        Vac[i].blowResult := 0;
     END_IF;
     blowTimer[i](IN := blowState[i] = 10, PT := Cfg.blowTime);
     releaseTimer[i](IN := blowState[i] = 10, PT := Cfg.releaseTimeout);

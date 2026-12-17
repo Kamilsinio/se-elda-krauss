@@ -340,7 +340,7 @@ class IntegrationTests(unittest.TestCase):
         shared = cell.g['GVL_HMI']
         hmi, vijeo = shared['hmiV2'], shared['vijeo']
         plc = cell.g['GVL_Robot']
-        plc['ScannerHealthy'] = plc['ImageFresh'] = True
+        cell.connect_robot_scanner()
         plc['Plant']['retentionVerified'] = True
         plc['Cfg']['hmiTimeout'] = 500
         ctx = cell.g['GVL_RobotRetain']['Context']
@@ -466,7 +466,7 @@ class IntegrationTests(unittest.TestCase):
         from plc_station_main import MainCell
         cell = MainCell()
         plc = cell.g['GVL_Robot']
-        plc['ScannerHealthy'] = plc['ImageFresh'] = True
+        cell.connect_robot_scanner()
         plc['Plant']['retentionVerified'] = True
         plc['Cfg']['hmiTimeout'] = 500
         ctx = cell.g['GVL_RobotRetain']['Context']
@@ -558,6 +558,7 @@ class IntegrationTests(unittest.TestCase):
         cmd['resume'] = False
         order.run(**args, PhysicalStart=True)
         self.assertTrue(order.v['Sts']['newPermit'])
+        order.run(**args, PhysicalStart=False, ProductionEvidence=True)
         args['OperationsSettled'] = False
         cmd['pause'] = True
         order.run(**args, PhysicalStart=False)

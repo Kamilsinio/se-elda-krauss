@@ -27,7 +27,7 @@ class StationCell:
             rStopSpeedThreshold_Hz=1,tStopTimeout=1000)
         for n in range(1,5):self.c['stationParameters'][n].update(verified=True,sensorStableMs=10,
             stopDelayMs=30,moveTimeoutMs=10000,actuatorTimeoutMs=3000,slowHz=5,fastHz=20)
-        self.inp.update(robot_ScannerHealthy=True,robot_ImageFresh=True,robot_vfdCommHealthy=True)
+        self.inp.update(robot_ScannerHealthy=True,robot_ImageFresh=True,robot_vfdCommHealthy=True,physicalStopValid=True)
         self.inp['robot_Plant']=plant(r)
         self.inp['station_Inputs'].update(mappingVerified=True,gatewayHealthy=True,imageFresh=True,
             barrierValid=True,lowerFeedbackValid=True,b301Valid=True)
@@ -143,7 +143,7 @@ class StationCell:
         a['occupied']={i:self.positions[i] is not None for i in range(1,8)}
         a['occupied'][4]=self.positions[4] is not None and self.axis<=self.p4edge
         self.inp['io_di']['ind_button_start_process']=self.physicalStart
-        self.inp['robot_Plant']['physicalStop']=self.physicalStop
+        self.inp['robot_Plant'].update(physicalStop=self.physicalStop, physicalStopSignal=self.physicalStop)
         status=out['robot_Sts'];p=self.inp['robot_Plant']
         for i in range(1,6):
             c=status['cylinders'][i]

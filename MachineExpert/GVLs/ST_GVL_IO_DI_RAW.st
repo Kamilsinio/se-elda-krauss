@@ -4,7 +4,7 @@ STRUCT
     ind_button_open_close_spacer_storage AT %IX0.0 : BOOL;
     ind_button_open_close_robot_cell_doors AT %IX0.1 : BOOL;
     ind_button_samples AT %IX0.2 : BOOL;
-    ind_button_continue_process AT %IX0.3 : BOOL;
+    ind_button_stop_process AT %IX0.3 : BOOL;
     ind_button_start_process AT %IX0.4 : BOOL;
     ind_button_container_ready AT %IX0.5 : BOOL;
     ind_button_start_emptying_process AT %IX0.6 : BOOL;

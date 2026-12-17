@@ -58,11 +58,13 @@ VAR
     criticalNow : BOOL;
     processOK : BOOL;
     replyReason : UINT;
+    replyText : STRING[80];
     replyComplete : BOOL;
     sampleReq : BOOL;
     sampleState : UINT;
     reconciledIdle : BOOL;
     resumeReady : BOOL;
+    samplesAllowed : BOOL;
     quantityIdle : BOOL;
     sampleEdge : R_TRIG;
     i : INT;
@@ -161,13 +163,14 @@ processOK := processOK AND Cfg.gripper.stable > T#0ms AND Cfg.gripper.motionTime
 IF Panel.Pending AND ((Panel.Key >= 12 AND Panel.Key <= 26) OR Panel.Key = 29) THEN
  replyComplete := Plant.stationCommandComplete;
  replyReason := Plant.stationCommandReason;
+ replyText := Plant.stationCommandText;
 END_IF;
-IF Panel.Pending AND Panel.Key = 8 AND Plant.stationRecoveryConfirmed THEN replyReason := 0; END_IF;
 Panel(DataValid := ScannerHealthy AND ImageFresh, GenerationValid := Plant.retentionVerified,
-    Timeout := Cfg.hmiTimeout, Complete := replyComplete, CompleteReason := replyReason,
+    Timeout := Cfg.hmiTimeout, Complete := replyComplete, CompleteReason := replyReason, CompleteText := replyText,
     Hmi := Hmi, Context := Context);
 replyComplete := Panel.Pending;
 replyReason := 0;
+replyText := '';
 (* Sesja jest uniewazniana w tym samym skanie co bledy wejscia. *)
 Link(Cfg := Cfg.link, ScannerHealthy := ScannerHealthy, ImageFresh := ImageFresh, Rx := Rx,
     Recover := Recovery.Approved, Neutral := neutral,
@@ -176,10 +179,12 @@ IF wasSession AND NOT Link.Session THEN sampleReq := FALSE; sampleState := 0; EN
 IF Recovery.Required AND NOT wasRecovery THEN Proposal := Context; END_IF;
 Recovery(Invalidate := (wasSession AND NOT Link.Session) OR criticalNow OR (protocolFault AND NOT Recovery.Required) OR
         (NOT Recovery.Required AND Link.State <> E_RobotLinkState.READY),
-    AtRecovery := Link.State = E_RobotLinkState.RECOVERY, Neutral := neutral,
+    AtRecovery := Link.State = E_RobotLinkState.RECOVERY OR (Plant.stationRecoveryRequired AND Link.Session),
+    Neutral := neutral,
     Cmd := Panel.Cmd, Plant := Plant, Rx := Rx, Proposal := Proposal, Context := Context);
 wasRecovery := Recovery.Required;
-IF (Panel.Cmd.recover OR Panel.Cmd.newEmptyContext) AND NOT Recovery.Approved THEN replyReason := 80; END_IF;
+IF Panel.Cmd.recover AND NOT Recovery.Approved THEN replyReason := 80; replyText := Recovery.RecoverReason; END_IF;
+IF Panel.Cmd.newEmptyContext AND NOT Recovery.Approved THEN replyReason := 80; replyText := Recovery.EmptyReason; END_IF;
 IF Recovery.Approved THEN protocolFault := FALSE; END_IF;
 IF Recovery.Required OR criticalNow OR NOT Link.HeaderValid THEN reconciledIdle := FALSE; resumeReady := FALSE; END_IF;
 IF Recovery.Approved THEN resumeReady := TRUE; END_IF;
@@ -215,6 +220,13 @@ FOR i := 1 TO 5 DO
   (Hmi.manual.cylHome[i] OR Hmi.manual.cylWork[i] OR Hmi.manual.vacValid[i] OR Hmi.manual.blowReq[i]);
 END_FOR;
 Order(Cmd := Panel.Cmd, PhysicalStart := Plant.physicalStart, PhysicalStop := Plant.physicalStop,
+    PhysicalStopSignal := Plant.physicalStopSignal, CommunicationValid := Link.HeaderValid,
+    RobotAuto := Rx.production_autoMode AND NOT Rx.production_tpEnabled,
+    SafetyBlocked := NOT Plant.safetyValid OR NOT Plant.safetyOK OR (Link.HeaderValid AND Rx.production_estopActive),
+    ProductionEvidence := Link.Session AND programOK AND NOT Ledger.Fault AND
+        (Ledger.CycleRegistered OR (Rx.production_running AND Rx.production_autoMode AND Rx.production_systemReady AND
+        NOT Rx.production_tpEnabled AND NOT Rx.production_fault AND NOT Rx.production_inputSimulated AND
+        NOT Rx.production_outputSimulated AND NOT Rx.production_home AND Rx.production_step >= 200 AND Rx.production_step <= 699)),
     Session := Link.Session, ProgramOK := programOK, HomeValid := homeValid,
     ProcessOK := processOK AND NOT Rx.production_fault AND Rx.production_autoMode AND
         Rx.production_systemReady AND Rx.production_running AND NOT Rx.production_tpEnabled,
@@ -227,10 +239,14 @@ Order(Cmd := Panel.Cmd, PhysicalStart := Plant.physicalStart, PhysicalStop := Pl
     RecoveryResumeAllowed := resumeReady AND Rx.production_loadKnown AND Plant.robotContextConfirmed AND Plant.loadsConfirmed,
     Context := Context, Drain := Drain);
 IF Order.Sts.startAccepted THEN reconciledIdle := FALSE; resumeReady := FALSE; END_IF;
-IF Order.Sts.reason <> 0 THEN replyReason := Order.Sts.reason; END_IF;
+IF Order.Sts.reason <> 0 THEN
+ replyReason := Order.Sts.reason;
+ IF Panel.Cmd.resume THEN replyText := Order.Permits.resume.sReason; END_IF;
+END_IF;
 sampleEdge(CLK := Plant.sampleButton);
+samplesAllowed := Order.Sts.newPermit AND NOT Context.sampleAccepted AND sampleState = 0 AND NOT Rx.samples_ack;
 IF (Panel.Cmd.samples OR sampleEdge.Q) THEN
-    IF Order.Sts.newPermit AND NOT Context.sampleAccepted AND sampleState = 0 AND NOT Rx.samples_ack THEN
+    IF samplesAllowed THEN
         sampleReq := TRUE; sampleState := 10;
     ELSE replyReason := 30;
     END_IF;
@@ -245,10 +261,11 @@ END_IF;
 IF Link.Session AND sampleState = 20 AND NOT Rx.samples_ack THEN sampleState := 0; END_IF;
 FOR i := 1 TO 5 DO manualBlowAck[i] := Gripper.Vac[i].blowAck AND NOT PreviousOutputBlocked; END_FOR;
 manualGripperPermit := Order.Sts.manual AND NOT Context.withRobot AND
-    Plant.manualGripperHandover AND homeValid AND areasClearNow AND NOT Plant.transferBusy;
+    Plant.manualGripperHandover AND homeValid AND areasClearNow AND NOT Plant.transferBusy AND
+    NOT Plant.physicalStop AND NOT criticalNow AND NOT PreviousOutputBlocked;
 Manual(Cmd := Hmi.manual, SessionId := Hmi.link.udiSessionId, Armed := Hmi.link.xArmed,
     ActivePanel := Hmi.link.uiActivePanel, Permit := manualGripperPermit,
-    Timeout := Cfg.hmiTimeout, BlowAck := manualBlowAck);
+    Timeout := Cfg.hmiTimeout, BlowAck := manualBlowAck, CylIn := Plant.cylinders, VacIn := Plant.vacuum);
 IF Order.Sts.manual THEN
     cylHome := Manual.CylHome; cylWork := Manual.CylWork;
     vacValid := Manual.VacValid; vacHold := Manual.VacHold; blowReq := Manual.BlowReq;
@@ -288,6 +305,7 @@ Gripper(Cfg := Cfg.gripper, Session := Link.Session AND NOT Recovery.Required AN
     Critical := criticalNow OR PreviousOutputBlocked,
     RestoreApplied := PreviousOutputBlocked, AppliedHold := AppliedVacuumHold,
     Reset := Recovery.Approved, CylHome := cylHome, CylWork := cylWork,
+    CancelBlow := Order.Sts.startupInterrupted AND NOT Order.Sts.manual,
     VacValid := vacValid, VacHold := vacHold, BlowReq := blowReq,
     TogglePartsVacuum := macroVacuum,
     CylIn := Plant.cylinders, VacIn := Plant.vacuum);
@@ -479,7 +497,7 @@ IF Drain.request THEN Hmi.state.uiOrderState := 30; END_IF;
 IF Sts.recoveryRequired THEN Hmi.state.uiOrderState := 90; END_IF;
 Hmi.state.uiExecutionState := 0;
 IF Order.Sts.canStart THEN Hmi.state.uiExecutionState := 10; END_IF;
-IF Order.Sts.running THEN Hmi.state.uiExecutionState := 20; END_IF;
+IF Order.Sts.running AND Order.Sts.productionConfirmed THEN Hmi.state.uiExecutionState := 20; END_IF;
 IF Order.Sts.stopping THEN Hmi.state.uiExecutionState := 30; END_IF;
 IF Order.Sts.stopped THEN Hmi.state.uiExecutionState := 40; END_IF;
 IF Drain.request THEN Hmi.state.uiExecutionState := 50; END_IF;
@@ -500,48 +518,35 @@ Hmi.state.uiUnsettled := Ledger.Unsettled;
 Hmi.state.udiGood := Context.goodCount;
 Hmi.state.udiSamples := Context.sampleCount;
 Hmi.state.udiRejects := Context.rejectCount;
-Hmi.state.sStartBlockReason := '';
-IF NOT Order.Sts.canStart THEN Hmi.state.sStartBlockReason := 'Sprawdz zlecenie, program, postoj, lacze, konfiguracje i recovery.'; END_IF;
-Hmi.permit.orderOpen.xAllowed := Hmi.link.xArmed;
-Hmi.permit.orderOpen.sReason := '';
-Hmi.permit.orderEnd.xAllowed := Hmi.link.xArmed;
-Hmi.permit.orderEnd.sReason := '';
-Hmi.permit.modeManual.xAllowed := Hmi.link.xArmed;
-Hmi.permit.modeManual.sReason := '';
-Hmi.permit.modeAuto.xAllowed := Hmi.link.xArmed;
-Hmi.permit.modeAuto.sReason := '';
-Hmi.permit.robotEnable.xAllowed := Hmi.link.xArmed;
-Hmi.permit.robotEnable.sReason := '';
-Hmi.permit.robotDisable.xAllowed := Hmi.link.xArmed;
-Hmi.permit.robotDisable.sReason := '';
+Hmi.state.sStartBlockReason := Order.StartBlockReason;
 Hmi.permit.resetFaults.xAllowed := Hmi.link.xArmed;
 Hmi.permit.resetFaults.sReason := '';
-Hmi.permit.recoveryConfirm.xAllowed := Hmi.link.xArmed;
-Hmi.permit.recoveryConfirm.sReason := '';
-Hmi.permit.newEmptyContext.xAllowed := Hmi.link.xArmed;
-Hmi.permit.newEmptyContext.sReason := '';
-Hmi.permit.station5ParamApply.xAllowed := Hmi.link.xArmed;
+IF NOT Hmi.link.xArmed THEN Hmi.permit.resetFaults.sReason := 'Uzbroj sesje HMI.'; END_IF;
+Hmi.permit.orderOpen.sReason := '';
+Hmi.permit.orderEnd.sReason := '';
+Hmi.permit.modeManual.sReason := '';
+Hmi.permit.modeAuto.sReason := '';
+Hmi.permit.robotEnable.sReason := '';
+Hmi.permit.robotDisable.sReason := '';
 Hmi.permit.station5ParamApply.sReason := '';
-Hmi.permit.samples.xAllowed := Hmi.link.xArmed;
 Hmi.permit.samples.sReason := '';
-Hmi.permit.orderOpen.xAllowed := Hmi.link.xArmed AND NOT Order.AwaitingNew AND NOT Context.orderActive AND NOT Sts.recoveryRequired AND Sts.settled AND Context.batchCount > 0;
-Hmi.permit.orderOpen.xAllowed := Hmi.permit.orderOpen.xAllowed AND NOT Order.Sts.manual AND
-    ((Hmi.edit.uiProgram = 1) OR (Hmi.edit.uiProgram = 2 AND Context.batchCount = 8));
-Hmi.permit.orderEnd.xAllowed := Hmi.link.xArmed AND Context.orderActive AND NOT Context.ending;
+Hmi.permit.orderOpen.xAllowed := Hmi.link.xArmed AND Order.Permits.orderOpen.xAllowed;
+Hmi.permit.orderEnd.xAllowed := Hmi.link.xArmed AND Order.Permits.orderEnd.xAllowed;
 Hmi.permit.pause.xAllowed := Hmi.link.xArmed AND Order.Sts.canPause;
 Hmi.permit.pause.sReason := '';
 IF NOT Hmi.permit.pause.xAllowed THEN Hmi.permit.pause.sReason := 'Pauza wymaga pracy w Auto lub oprozniania.'; END_IF;
 Hmi.permit.resume.xAllowed := Hmi.link.xArmed AND Order.Sts.canResume;
-Hmi.permit.resume.sReason := '';
-IF NOT Hmi.permit.resume.xAllowed THEN Hmi.permit.resume.sReason := 'Wymagana zakonczona pauza HMI i gotowosc do Startu.'; END_IF;
-Hmi.permit.modeManual.xAllowed := Hmi.link.xArmed AND NOT Order.Sts.running AND Sts.settled AND NOT Drain.runPermit;
-Hmi.permit.modeAuto.xAllowed := Hmi.link.xArmed AND NOT Order.Sts.running AND Sts.settled;
-Hmi.permit.robotEnable.xAllowed := Hmi.link.xArmed AND NOT Order.Sts.running AND Sts.settled AND homeValid;
-Hmi.permit.robotDisable.xAllowed := Hmi.permit.robotEnable.xAllowed;
-Hmi.permit.station5ParamApply.xAllowed := Hmi.link.xArmed AND quantityIdle AND NOT Context.orderActive AND Sts.settled AND NOT Sts.recoveryRequired;
-Hmi.permit.recoveryConfirm.xAllowed := Hmi.link.xArmed AND (Link.State = E_RobotLinkState.RECOVERY OR (Plant.stationRecoveryRequired AND Plant.physicalIdle));
-Hmi.permit.newEmptyContext.xAllowed := Hmi.permit.recoveryConfirm.xAllowed AND Plant.stationEmptyConfirmed;
-Hmi.permit.samples.xAllowed := Hmi.link.xArmed AND Sts.order.newPermit AND NOT Context.sampleAccepted AND sampleState = 0;
+Hmi.permit.resume.sReason := Order.Permits.resume.sReason;
+Hmi.permit.modeManual.xAllowed := Hmi.link.xArmed AND Order.Permits.modeManual.xAllowed;
+Hmi.permit.modeAuto.xAllowed := Hmi.link.xArmed AND Order.Permits.modeAuto.xAllowed;
+Hmi.permit.robotEnable.xAllowed := Hmi.link.xArmed AND Order.Permits.robotEnable.xAllowed;
+Hmi.permit.robotDisable.xAllowed := Hmi.link.xArmed AND Order.Permits.robotDisable.xAllowed;
+Hmi.permit.station5ParamApply.xAllowed := Hmi.link.xArmed AND Order.Permits.station5ParamApply.xAllowed;
+Hmi.permit.recoveryConfirm.xAllowed := Hmi.link.xArmed AND Recovery.RecoverAllowed AND NOT Recovery.Approved;
+Hmi.permit.recoveryConfirm.sReason := Recovery.RecoverReason;
+Hmi.permit.newEmptyContext.xAllowed := Hmi.link.xArmed AND Recovery.EmptyAllowed AND NOT Recovery.Approved;
+Hmi.permit.newEmptyContext.sReason := Recovery.EmptyReason;
+Hmi.permit.samples.xAllowed := Hmi.link.xArmed AND Sts.order.newPermit AND samplesAllowed AND sampleState = 0;
 IF Order.AwaitingNew THEN Hmi.permit.orderOpen.sReason := 'Oczekiwanie na lokalne NEW robota po zamknieciu zlecenia.';
 ELSIF Hmi.edit.uiProgram = 2 AND Context.batchCount <> 8 THEN Hmi.permit.orderOpen.sReason := 'Blistry wymagaja zastosowania 8 detali na wtrysk.';
 ELSIF NOT Hmi.permit.orderOpen.xAllowed THEN Hmi.permit.orderOpen.sReason := 'Wymagany zamkniety uzgodniony postoj, Auto, ilosc i wybor produkcji.'; END_IF;
@@ -549,4 +554,18 @@ IF NOT Hmi.permit.modeManual.xAllowed THEN Hmi.permit.modeManual.sReason := 'Naj
 IF NOT Hmi.permit.robotEnable.xAllowed THEN Hmi.permit.robotEnable.sReason := 'Wymagane aktualne HOME i rozliczone operacje.'; END_IF;
 IF NOT Hmi.permit.robotDisable.xAllowed THEN Hmi.permit.robotDisable.sReason := 'Wymagane aktualne HOME i zakonczony Stop.'; END_IF;
 IF NOT Hmi.permit.station5ParamApply.xAllowed THEN Hmi.permit.station5ParamApply.sReason := 'Zamknij zlecenie i potwierdz niepracujaca stacje.'; END_IF;
+IF NOT Hmi.permit.orderEnd.xAllowed THEN Hmi.permit.orderEnd.sReason := 'Wymagane otwarte zlecenie bez rozpoczetego konczenia.'; END_IF;
+IF NOT Hmi.permit.modeAuto.xAllowed THEN Hmi.permit.modeAuto.sReason := 'Poczekaj na potwierdzony postoj.'; END_IF;
+IF NOT Hmi.permit.samples.xAllowed THEN Hmi.permit.samples.sReason := 'Wymagana praca w Auto i wolna kolejka probek.'; END_IF;
+IF replyReason <> 0 AND replyText = '' THEN
+ IF Panel.Cmd.openOrder THEN replyText := Hmi.permit.orderOpen.sReason;
+ ELSIF Panel.Cmd.endOrder THEN replyText := Hmi.permit.orderEnd.sReason;
+ ELSIF Panel.Cmd.manual THEN replyText := Hmi.permit.modeManual.sReason;
+ ELSIF Panel.Cmd.automatic THEN replyText := Hmi.permit.modeAuto.sReason;
+ ELSIF Panel.Cmd.robotEnable THEN replyText := Hmi.permit.robotEnable.sReason;
+ ELSIF Panel.Cmd.robotDisable THEN replyText := Hmi.permit.robotDisable.sReason;
+ ELSIF Panel.Cmd.applyQuantity THEN replyText := Hmi.permit.station5ParamApply.sReason;
+ ELSIF Panel.Cmd.samples THEN replyText := Hmi.permit.samples.sReason;
+ ELSIF Panel.Cmd.pause THEN replyText := Hmi.permit.pause.sReason; END_IF;
+END_IF;
 wasSession := Link.Session;

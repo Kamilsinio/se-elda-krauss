@@ -128,7 +128,7 @@ STRUCT
     ind_robot_reserved_output_5 : BOOL;
     ind_button_open_close_spacer_storage : BOOL;
     ind_button_samples : BOOL;
-    ind_button_continue_process : BOOL;
+    ind_button_stop_process : BOOL;
     ind_button_start_process : BOOL;
     ind_button_container_ready : BOOL;
     ind_button_start_emptying_process : BOOL;
@@ -139,7 +139,7 @@ STRUCT
     ind_spacer_storage_operator_side_doors_opening_permission : BOOL;
     ctrl_led_button_open_close_spacer_storage : BOOL;
     ctrl_led_button_samples : BOOL;
-    ctrl_led_button_continue_process : BOOL;
+    ctrl_led_button_stop_process : BOOL;
     ctrl_led_button_start_process : BOOL;
     ctrl_led_button_container_ready : BOOL;
     ctrl_led_button_start_emptying_process : BOOL;

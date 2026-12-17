@@ -12,7 +12,7 @@
     },
     {
       "path": "MachineExpert/GVLs/GVL_Festo.st",
-      "sha256": "414b94eb0cdb363bf799e33c6f8ce8bd971c95ca7d923ea0be585430408bee8c"
+      "sha256": "3112e1c6992333818097bec17f400d4b4b8a8a0b032b6fd9d70c0a789a554c0c"
     },
     {
       "path": "MachineExpert/GVLs/GVL_HMI.st",
@@ -28,7 +28,7 @@
     },
     {
       "path": "MachineExpert/GVLs/GVL_Robot.st",
-      "sha256": "02d904ce400ae9e52f6a483d5fb3512a6b7148c862bc1e9bd12bfc532877bb7e"
+      "sha256": "9c81c1daeead33515bb67b0ef386612e361ce9181eae0a84632668a36b523564"
     },
     {
       "path": "MachineExpert/GVLs/GVL_RobotRetain.st",
@@ -36,15 +36,15 @@
     },
     {
       "path": "MachineExpert/GVLs/GVL_Station.st",
-      "sha256": "397f5ddae66108c55f7aebf370f3f4ebb3be3d4bd1a08bb46b592025de873209"
+      "sha256": "4497e137431c469ba597370467a35221ddfa0c938703deb5c11efe718d9735a7"
     },
     {
       "path": "MachineExpert/GVLs/ST_GVL_IO_DI_RAW.st",
-      "sha256": "5598f3b463d51cd630d21ece03e3c61a5802e9c9e1191e53ceb522996ea8d35f"
+      "sha256": "550d73412a8b9e1787febca957ab5e9861b448a8948537fd97823a01afeb68f9"
     },
     {
       "path": "MachineExpert/GVLs/ST_GVL_IO_DO_RAW.st",
-      "sha256": "fe828eae38ee9e3f877c34ba185df65ecb18617af518913daf3e343255ddf9ea"
+      "sha256": "69cd5c9552848f931dcd86564ad9ae65fc9693fa821e975c803ae21504e4d0e1"
     },
     {
       "path": "MachineExpert/Modules/AlarmManager/DUTs/ST_StationAlarmCfg.st",
@@ -264,7 +264,7 @@
     },
     {
       "path": "MachineExpert/Modules/OrderManager/FB_OrderManager.st",
-      "sha256": "34a955a56b40f1a246ff1b19a00d6fd02f7c15cca166e8c80dd3691dae582624"
+      "sha256": "48eebfdc5c4d8a1428362cacdde49eb056a46b7142d1ded78ce4187d91e278aa"
     },
     {
       "path": "MachineExpert/Modules/RobotAreas/FB_RobotAreas.st",
@@ -276,23 +276,27 @@
     },
     {
       "path": "MachineExpert/Modules/RobotController/FB_RobotController.st",
-      "sha256": "103b08ba7b29f1c0f03840ec73daa7f2bc8bfb3c8e12a5bf0dfdc8f0348800f7"
+      "sha256": "7ba4fcd36951721ea06ab1a658454b40db9eef5cc8ae02f2718d20e9840652cb"
     },
     {
       "path": "MachineExpert/Modules/RobotCycleLedger/FB_RobotCycleLedger.st",
-      "sha256": "fdf5608958f85df513b77487deb1c4ccbed9ee3ea14acd8ae065585520ab65a5"
+      "sha256": "a198494927bc417381ea45c73327b634b7061985a1d74c32e68e536417328e96"
     },
     {
       "path": "MachineExpert/Modules/RobotEvents/FB_RobotEvents.st",
       "sha256": "8d87a31a2b28290f0060703e10680d2721075b944d6011d679de0cb504753c95"
     },
     {
+      "path": "MachineExpert/Modules/RobotGripper/DUTs/ST_FestoVacuumFeedbackCfg.st",
+      "sha256": "b0db57330bcb904a9f445320217f5fcf3e8fe84adb4389ae76e1ff762ea440f4"
+    },
+    {
       "path": "MachineExpert/Modules/RobotGripper/FB_RobotGripper.st",
-      "sha256": "8d1ab899e78a3f83d1266c309bafa823821893171dd07f0d8e8acd0e9d02cd0d"
+      "sha256": "509a86623492b1b504ba9cc91f3253c899ab8b745c71bfd18718aa7af919918e"
     },
     {
       "path": "MachineExpert/Modules/RobotHmi/FB_RobotHmi.st",
-      "sha256": "809da792f83022833f9ac211d9afe1e809cda9af212fd32a74f3521a64c23484"
+      "sha256": "f75c99e93c158d2834d933d6ca36966f3a5c40b0a63a6581255f445ab16bec55"
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/E_RobotLinkState.st",
@@ -404,11 +408,11 @@
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/ST_RobotOrderStatus.st",
-      "sha256": "42ce59a83ed469d326062cf7ffdecf889c753ae690ecdfe07770d0590e0991c3"
+      "sha256": "2752a03a26d40eb1ee8dc5b1215b027b53b3b934628e11b9eedd95953c76e086"
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/ST_RobotPlant.st",
-      "sha256": "832377220ef017b51f1a08e1da0364c483e56e1d85e1d79dbf623967cae1fa87"
+      "sha256": "306cc8c5d60dd2a263f248307225bb11b32add7ef2fa0fd9562b54f71a3e0acd"
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/ST_RobotRxV2.st",
@@ -444,11 +448,11 @@
     },
     {
       "path": "MachineExpert/Modules/RobotManual/FB_RobotManual.st",
-      "sha256": "3c90021453e54d1d362cf383b9746ace028379d1313ddbe0f8252e85b7908390"
+      "sha256": "5c10d470fb9905609b1023c40cb15217669cae2b25310da7e6b37002ea6ece58"
     },
     {
       "path": "MachineExpert/Modules/RobotRecovery/FB_RobotRecovery.st",
-      "sha256": "527966892bb7f890f34e18b79dadead85bab2bff15e439711201a8120e32e702"
+      "sha256": "02c87ef26264b6a60780b74ab284583641a591735ce0bc15211b35f140fa9170"
     },
     {
       "path": "MachineExpert/Modules/SafetyDoor/DUTs/E_SafetyDoorFault.st",
@@ -492,11 +496,11 @@
     },
     {
       "path": "MachineExpert/Modules/StationController/DUTs/ST_IO_DI.st",
-      "sha256": "c2e03badb5ef52acb34881f2c326ea7644e4b8d4e16ef7bc0219ad93e50945fd"
+      "sha256": "fe919d20e3fe0bb046a3ed715d7438942dcf0c24f60cbd1d70dcdcd23d7d2579"
     },
     {
       "path": "MachineExpert/Modules/StationController/DUTs/ST_IO_DO.st",
-      "sha256": "b186ab330e7278cbfe6d8c5a290bcc60bb0700eec83b1fc5bad8bb4a6d01cf0a"
+      "sha256": "e1f8809786db623fd4e241b7cfefb185bb49ea754c27c68e91442dc486d2c757"
     },
     {
       "path": "MachineExpert/Modules/StationController/DUTs/ST_StationCfg.st",
@@ -508,7 +512,7 @@
     },
     {
       "path": "MachineExpert/Modules/StationController/DUTs/ST_StationInputs.st",
-      "sha256": "89085b1efc250a8f7faaf3c2225a0de14f8898955198a77acc5f8f09368d2342"
+      "sha256": "6d77a900fb4928f8bfa2b4afa05dab80bcbc8e52691476297f89b7f9f457ea8e"
     },
     {
       "path": "MachineExpert/Modules/StationController/DUTs/ST_StationOutputs.st",
@@ -516,7 +520,7 @@
     },
     {
       "path": "MachineExpert/Modules/StationController/FB_StationController.st",
-      "sha256": "42e033cb1d98d267ddc0a7ec49ce9a587fb599e06e75c42ee2be457fd16f0c5b"
+      "sha256": "c855c8eb7b1dc3cacd1f950198028d67b6ee6ffa7d4f88541ccff375337a7f46"
     },
     {
       "path": "MachineExpert/Modules/StationDrain/DUTs/E_StationDrainState.st",
@@ -552,7 +556,7 @@
     },
     {
       "path": "MachineExpert/Modules/StationHmi/DUTs/ST_StationIoValues.st",
-      "sha256": "d15c56e140074d1dbbeabc9935295d1bb49ba4c1296af7c37d8ce4ecdbce8175"
+      "sha256": "8fe7cbe71c63574eed620beb05e831231e12ceafec86333cc9e64f17188f6e06"
     },
     {
       "path": "MachineExpert/Modules/StationHmi/FB_StationHmi.st",
@@ -624,15 +628,15 @@
     },
     {
       "path": "MachineExpert/Modules/StationParameters/DUTs/ST_StationParametersStatus.st",
-      "sha256": "7485a2946142fa1f8b568925094a62451ecaeb418bc30d37571e75b911aad9bd"
+      "sha256": "14e80d01ed9e9c3e7ca51b6dca25380213c336c7ccdacd8e304f186de313e4c1"
     },
     {
       "path": "MachineExpert/Modules/StationParameters/FB_StationParameters.st",
-      "sha256": "a4d9d881b3d8349331f441a51c1c73420244f2e0f65a2dce79cff3035b46ebfd"
+      "sha256": "1c662dd519d7ac72fd2a04e20998bbd2c1016f80f1dbc2319023de75340d66b1"
     },
     {
       "path": "MachineExpert/Modules/StationRecovery/FB_StationRecovery.st",
-      "sha256": "013e9845f05ee7b9520e1e01cea0f11b3da315bfd26cd4c20f36cb4b98baad67"
+      "sha256": "976dffe6dffb2ff55ebaca71c4960cc167d18c1d17e1fd7156010f989ef750c2"
     },
     {
       "path": "MachineExpert/Modules/StationTransport/DUTs/E_StationAction.st",
@@ -872,7 +876,7 @@
     },
     {
       "path": "MachineExpert/Modules/Vijeo/FB_VijeoPublish.st",
-      "sha256": "fc4025cc00e1f0d5de99114152fb455a5abde808831818ca1861b3a91db09e9a"
+      "sha256": "a98fc0b47395f920cb1a7365546f3e7f54e029fd570a0614d1d456cad42c9278"
     },
     {
       "path": "MachineExpert/Modules/Vijeo/FB_VijeoRead.st",
@@ -880,15 +884,15 @@
     },
     {
       "path": "MachineExpert/Programs/PRG_IO_Read.st",
-      "sha256": "1abbf64e113915dacd718fb9a516aa35ba3291a40ffa215430cdd16ebf576946"
+      "sha256": "048b48100768fb131c16e61f10774c96955732308dd049acbf356bb0b7490262"
     },
     {
       "path": "MachineExpert/Programs/PRG_IO_Write.st",
-      "sha256": "847e90a48028a37e7763504545c5417358020d60522b24c3005767a1e5f22066"
+      "sha256": "29e724b1237d8d2bd0a5b4d0b0bc90fe00f5787669cdd83b51d702815a18c1d7"
     },
     {
       "path": "MachineExpert/Programs/PRG_Main.st",
-      "sha256": "94cff37a66a4ddc9c5d6eb8d1cd648a769cf5860e8e3445151ca31e9f56c571c"
+      "sha256": "ad1d8f8667ec83cf568c041465d631be1d3b48bfbd4bfb87e3d115eb29ff6282"
     },
     {
       "path": "fanuc-robot/BG/BG_GUARD.LS",
@@ -1200,11 +1204,11 @@
     },
     {
       "path": "tools/check_plc_review.py",
-      "sha256": "7a69435a0ddd1af8aeddc0e0e4a949d36bf237634f8db6e6525b77dfaf7ab13d"
+      "sha256": "ec3cc20e167118ce3d150f07a2ebe9ee02f709f6e70b82dbe8154a4027e269eb"
     },
     {
       "path": "tools/check_plc_robot.py",
-      "sha256": "019e8865f54639ac698e92ea0a27d30f008908707710560ec456df22e4cb8dca"
+      "sha256": "f7829c6ecfd193584a568a3fb48cad891c3866844d22da6e390493e212b5cc3c"
     },
     {
       "path": "tools/check_plc_structure.py",
@@ -1216,11 +1220,11 @@
     },
     {
       "path": "tools/check_station.py",
-      "sha256": "38e0c5c486f55f870595a61982a45c88b657c5490ced6876b925d1910fa24632"
+      "sha256": "ce8b1ee3a183fca71081a827534c245389044b57a4745239aa83968fee5f9476"
     },
     {
       "path": "tools/check_station_integration.py",
-      "sha256": "3276a84faa542cdccd323377589e25a6a62251973502ef09a2a9cc67464333da"
+      "sha256": "85c9283e3666b32b9a20febdecfb56151ec916d79efae5296be28ee0f814fcdf"
     },
     {
       "path": "tools/fanuc_bg.py",
@@ -1252,7 +1256,7 @@
     },
     {
       "path": "tools/plc_robot_cosim.py",
-      "sha256": "a886fb8e69ec21906598d57c161e7ae29c8e5277ea0dc533dbb7a086ab0e43bd"
+      "sha256": "139b78c2c491c7ec09555ec8fe9410e049411cf7321e1c8401937915ed7fef15"
     },
     {
       "path": "tools/plc_st_runtime.py",
@@ -1260,15 +1264,15 @@
     },
     {
       "path": "tools/plc_station_cosim.py",
-      "sha256": "62233493d3bd14f8de5e134a49de3a342ca2d31f095e5f7f26ddd556cfe6d61c"
+      "sha256": "933dd380463cbc90505a10d989e4f83f251a06a353b775f6b9555b6b0913ce32"
     },
     {
       "path": "tools/plc_station_main.py",
-      "sha256": "e0550fd3b7d9cce573031d70d73cc9ae9abb8ada96e8bf87201aea72a763e858"
+      "sha256": "21c5c0387d0a3622aabd55f5b20513b2768260005a6e6f74654666874239bce7"
     }
   ],
   "checksPassed": 13,
   "behaviorReadabilityTestsPassed": 226,
-  "nativeCompile": "2026-11-24: Machine Expert V2.3 Generate Code on the elevator-service copy with Vijeo symbols: 0 errors, 1 Industrial Ethernet Manager warning. Later mould-area integration has no confirmed native build.",
+  "nativeCompile": "2026-12-17: Machine Expert V2.3 Generate Code on the baseline and updated project copies: 0 errors and 1 Industrial Ethernet Manager warning each. Published symbol layouts match. Native FANUC import and physical acceptance are open.",
   "fatSat": "NOT RUN"
 }

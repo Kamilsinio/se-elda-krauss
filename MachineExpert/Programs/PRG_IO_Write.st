@@ -10,7 +10,7 @@ END_VAR
 (* LED Buttons *)
 GVL_IO_RAW.dout.ctrl_LED_button_open_close_spacer_storage := GVL_IO.dout.ctrl_LED_button_open_close_spacer_storage;
 GVL_IO_RAW.dout.ctrl_LED_button_samples := GVL_IO.dout.ctrl_LED_button_samples;
-GVL_IO_RAW.dout.ctrl_LED_button_continue_process := GVL_IO.dout.ctrl_LED_button_continue_process;
+GVL_IO_RAW.dout.ctrl_LED_button_stop_process := GVL_IO.dout.ctrl_LED_button_stop_process;
 GVL_IO_RAW.dout.ctrl_LED_button_start_process := GVL_IO.dout.ctrl_LED_button_start_process;
 GVL_IO_RAW.dout.ctrl_LED_button_container_ready := GVL_IO.dout.ctrl_LED_button_container_ready;
 GVL_IO_RAW.dout.ctrl_LED_button_start_emptying_process := GVL_IO.dout.ctrl_LED_button_start_emptying_process;

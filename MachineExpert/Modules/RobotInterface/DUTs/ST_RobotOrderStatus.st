@@ -3,6 +3,11 @@ TYPE ST_RobotOrderStatus :
 STRUCT
 manual : BOOL;
     running : BOOL;
+    productionConfirmed : BOOL;
+    starting : BOOL;
+    startupInterrupted : BOOL;
+    physicalStopRequested : BOOL;
+    physicalStartAccepted : BOOL;
     stopping : BOOL;
     stopped : BOOL;
     newPermit : BOOL;

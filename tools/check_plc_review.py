@@ -61,11 +61,13 @@ class DeviceReviewTests(unittest.TestCase):
         f = self.r.instance('FB_RobotManual')
         cmd = self.r.value('ST_RobotManual')
         cmd['udiSessionId'] = 5
+        feedback = plant(self.r)
         def scan(held, fresh=False, session=5):
             cmd['cylWork'][1] = held
             if fresh:
                 cmd['holdCounter'][1] += 1
-            f.run(Cmd=cmd, Armed=True, Permit=True, ActivePanel=115, SessionId=session, Timeout=30)
+            f.run(Cmd=cmd, Armed=True, Permit=True, ActivePanel=115, SessionId=session, Timeout=30,
+                  CylIn=feedback['cylinders'], VacIn=feedback['vacuum'])
             return f.v['CylWork'][1]
         for _ in range(10):
             self.assertFalse(scan(False))

@@ -568,7 +568,7 @@ Dla każdego wiersza utwórz etykietę Text oraz trójstanową Lamp. W pole wart
 | Etykieta | Wskazanie | Alias N |
 |---|---|---|
 | S1 — przycisk osłon magazynu | Wejście | `ind_S1` |
-| S5 — fizyczny Start / wznowienie | Wejście | `ind_S5` |
+| S5 — fizyczny Start / wznowienie po pauzie | Wejście | `ind_S5` |
 | S6 — potwierdzenie załadunku | Wejście | `ind_S6` |
 | S7 — żądanie pojedynczego wydania ST.3 | Wejście | `ind_S7` |
 | LCK1-X2:7 — przycisk drzwi celi | Wejście | `ind_LCK1_X2_7` |
@@ -591,7 +591,7 @@ Dla każdego wiersza utwórz etykietę Text oraz trójstanową Lamp. W pole wart
 | PFA10-R — andon czerwony | Komenda PLC | `ctrl_PFA10_R` |
 | PFA10-5 — sygnał dźwiękowy andon | Komenda PLC | `ctrl_PFA10_5` |
 
-Przy niezatwierdzonym module, czujniku lub mapie pokaż „Brak danych”. Dotyczy to m.in. bariery ST.1, B205, polaryzacji B301 oraz połączeń IMM. Fizyczny Stop wymaga potwierdzenia niezależnego źródła i ważności. S4 pozostaje odczytem historycznego przycisku Kontynuuj.
+Przy niezatwierdzonym module, czujniku lub mapie pokaż „Brak danych”. Dotyczy to m.in. bariery ST.1, B205, polaryzacji B301 oraz połączeń IMM. S4 jest procesowym Stopem z KEB1/I3. `ind_S4` pokazuje znormalizowane naciśnięcie przy ważnym wejściu, a `ctrl_H4` stan wyjścia lampki Stop.
 
 <a id="zasoby-tekstowe"></a>
 

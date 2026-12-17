@@ -4,8 +4,11 @@ VAR_GLOBAL
  ElevatorCfgVerified : BOOL;
  DriveFrequencyValid : BOOL;
  LocalIoHealthy : BOOL; // Stan lokalnych I/O KEB1/TM3 z diagnostyki projektu natywnego.
- PhysicalStopValid : BOOL; // Ważność niezależnego źródła GVL_Robot.Plant.physicalStop.
- ElevatorServiceMotionPermitted : BOOL := TRUE; // Ważna zgoda układu bezpieczeństwa: wolna strefa i postój taśmy windy.
+ StopPolarityVerified : BOOL; // Odbiór rzeczywistego S4 na KEB1/I3.
+ StopHighWhenPressed : BOOL; // Stan wejścia wciśniętego S4 po potwierdzeniu polaryzacji.
+ PhysicalStopValid : BOOL; // Bieżąca ważność S4 wyliczona w PRG_IO_Read.
+ ElevatorServiceMotionPermitted : BOOL; // Osobna zgoda: wolna strefa i postój taśmy windy.
+ ElevatorServiceMotionPermitValid : BOOL; // Bieżąca ważność zweryfikowanego źródła zgody.
  B301PolarityVerified : BOOL; // Odbiór fizyczny BAT205 X0.
  B301HighWhenOccupied : BOOL := TRUE; // Wartość używana po potwierdzeniu polaryzacji.
     DiagnosticValue : ST_StationIoValues;
