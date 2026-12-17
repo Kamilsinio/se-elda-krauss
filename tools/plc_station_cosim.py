@@ -34,7 +34,7 @@ class StationCell:
         self.inp['station_Inputs']['positionValid']={i:True for i in range(1,8)}
         self.inp['station_Inputs']['moduleHealthy']={i:True for i in range(1,13)}
         self.inp['io_di'].update(ind_robot_cell_doors_closed=True,ind_robot_cell_doors_locked=True,
-                                 doorDeviceStatusValid=True,doorDeviceOk=True,pressureValid=True)
+                                 doorDeviceStatusValid=True,doorDeviceOk=True,doorLockStatusValid=True,pressureValid=True)
         self.inp['drive'].update(valid=True,commHealthy=True,statusword=513,actualHz=0)
         self.inp['robot_storageIn']['Left']=copy.deepcopy(self.inp['robot_Plant']['cylinders'][1])
         self.inp['robot_storageIn']['Right']=copy.deepcopy(self.inp['robot_Plant']['cylinders'][1])

@@ -53,6 +53,14 @@ KF201/KF202 i zgoda na wjazd mają warunkowy zapis w `PRG_IO_Write`. Dla KF203�
 
 ## Przekazanie do odbioru
 
+### Nastawy po próbach komunikacji
+
+- Projekt M241 inicjalizuje identyfikatory ATV320/FANUC/Festo jako 257/258/260. Nastawy FANUC 100 ms / 1 s / 5 s przywróciły ważność obrazu podczas próby bez ruchu. Watchdog sesji HMI 3 s i osobny watchdog przytrzymania Manual 500 ms wymagają prób na docelowym Vijeo z heartbeat 1 s i aktualizacją przytrzymania co 100 ms.
+- %IX1.0 przenosi OD, a %IX1.1 przenosi OI z LCK1. Dla rygla i gotowości zewnętrznego safety M241 wymaga osobnych, zweryfikowanych źródeł. Obecne okablowanie ich nie dostarcza. Stany w diagnostyce i dopuszczenie ruchu odzwierciedlają ten brak. W HMI alias `ind_LCK1_X5_4` wskazuje błąd klamki.
+- Kandydatem do odbioru wznowienia Auto jest wyłącznie postój pomiędzy rozliczonymi operacjami w niedostępnej strefie, z ważnym kontekstem i zgodnymi odczytami urządzeń. Brak rozróżnienia przyczyny postoju w M241 pozostawia automatyczne wznowienie nieaktywne. W aktualnej implementacji jedyną ścieżką ruchu po uzgodnieniu pozostaje odrębna komenda Start, a w Manual nowe przytrzymanie po zwolnieniu przycisku.
+
+### Próby odbiorcze
+
 1. Zachować kopię projektu, danych retencyjnych i konfiguracji FANUC. Importować DUT przed FB, potem GVL i PRG. Przenosić zweryfikowany stan do jawnego Proposal `schema=4` z zachowaniem ID i generacji HMI. Konteksty 2/3 wymagają migracji danych.
 2. Zbudować aktualne źródła z natywnymi bibliotekami i sprawdzić konfigurację według otwartych GAP. Następnie zweryfikować symbole i sesje Vijeo, wymianę FANUC oraz pojedyncze wejścia, wyjścia i urządzenia.
 3. Odebrać AT-01–15 w obu produkcjach tam, gdzie mają zastosowanie. Uwzględnić rozliczenie N/N+1, pełne bufory, błędne lub opóźnione ACK, Stop/Start/Pauza, opróżnianie z oczekiwaniem na B304, utratę danych i energii w ruchu i z ładunkiem, restart oraz granicę strefy formy w Auto, Manual, Teach/JOG i pracy bez robota. Do zamknięcia potrzebny jest wynik próby wraz z wersją projektu i konfiguracją sprzętu.

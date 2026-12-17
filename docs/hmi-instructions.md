@@ -36,7 +36,7 @@ Twórz osobny obiekt dla każdej wskazanej wartości i każdego indeksu. Przy nu
 
 ## Sesja i polecenia
 
-**Sesja.** Przy dobrej jakości łącza i zgodnej wersji cyklicznie zwiększaj `GVL_HMI.hmiV2.link.uiHmiHeartbeat` (UINT, 65535 → 0). Po uruchomieniu lub utracie sesji wyzeruj `xArmReq`, wszystkie `GVL_HMI.hmiV2.cmd.*.xReq` i bity żądań w `GVL_HMI.vijeo.manual`, `stationManual` oraz `immManual`. Przy neutralnych przyciskach, zerowych `GVL_HMI.hmiV2.rsp.*.xAck` i świeżym heartbeat ustaw zbocze na `GVL_HMI.hmiV2.link.xArmReq`. Poczekaj na `xArmed` i nowe `udiSessionId`, po czym wyzeruj `xArmReq`. Po odtworzeniu łączności wymagaj świeżego gestu. Okres heartbeat i przytrzymania dobierz z zapasem poniżej `GVL_HMI.vijeo.hmiTimeoutMs`. [Osobna sesja serwisowa windy](#panel-112).
+**Sesja.** Przy dobrej jakości łącza i zgodnej wersji zwiększaj `GVL_HMI.hmiV2.link.uiHmiHeartbeat` co 1 s (UINT, 65535 → 0). W akcji globalnej Vijeo `Word → Add` ustaw źródło `1` i cel `uiHmiHeartbeat`. Akcja działa również przed uzbrojeniem. PLC nadzoruje sesję przez 3 s i publikuje ten czas w `GVL_HMI.vijeo.hmiTimeoutMs`. Po uruchomieniu lub utracie sesji wyzeruj `xArmReq`, wszystkie `GVL_HMI.hmiV2.cmd.*.xReq` i bity żądań w `GVL_HMI.vijeo.manual`, `stationManual` oraz `immManual`. Przy neutralnych przyciskach, zerowych `GVL_HMI.hmiV2.rsp.*.xAck` oraz świeżym heartbeat, na świadomy gest operatora ustaw zbocze `GVL_HMI.hmiV2.link.xArmReq`. Poczekaj na `xArmed` i nowe `udiSessionId`, po czym wyzeruj `xArmReq`. Po odtworzeniu łączności wymagaj świeżego gestu. [Osobna sesja serwisowa windy](#panel-112).
 
 **Transakcja.** Obsługuj jedną naraz. W tabelach `K` to klucz ze ścieżki `GVL_HMI.hmiV2.cmd.K.xReq`.
 
@@ -47,7 +47,7 @@ Twórz osobny obiekt dla każdej wskazanej wartości i każdego indeksu. Przy nu
 | ACK | Przy `GVL_HMI.hmiV2.rsp.K.xAck=1` sprawdź oba ID. Pokaż `uiResult` (1 Przyjęto, 2 Odmowa), `uiReason` i `sReason`. Czynność potwierdza właściwy stan procesu. |
 | Koniec | Wyzeruj `xReq` i poczekaj na `xAck=0`. Przy utracie połączenia pokaż brak potwierdzenia. Po uzbrojeniu nowej sesji sprawdź aktualny stan procesu. |
 
-**Przytrzymanie.** Przed żądaniem wpisz `udiSessionId` z łącza do `GVL_HMI.vijeo.stationManual.sessionId` (111–113), `GVL_HMI.vijeo.manual.udiSessionId` (115) lub `GVL_HMI.vijeo.immManual.sessionId` (201). Zacznij od stanu neutralnego. Zwiększaj UINT `holdCounter` danego kanału tylko podczas przytrzymania. Zwolnienie, zmiana ekranu lub utrata sesji kończą żądanie i licznik. Po utracie zgody lub konflikcie wymagaj zwolnienia i nowego naciśnięcia. W Auto wyszarz przyciski. Położenie po zwolnieniu wynika z logiki PLC.
+**Przytrzymanie.** Przed żądaniem wpisz `udiSessionId` z łącza do `GVL_HMI.vijeo.stationManual.sessionId` (111–113), `GVL_HMI.vijeo.manual.udiSessionId` (115) lub `GVL_HMI.vijeo.immManual.sessionId` (201). Zacznij od stanu neutralnego. Zwiększaj UINT `holdCounter` danego kanału co 100 ms tylko podczas przytrzymania. PLC nadzoruje każdy licznik osobno przez 500 ms. Zwolnienie, zmiana ekranu lub utrata sesji kończą żądanie i licznik. Po utracie zgody lub konflikcie wymagaj zwolnienia i nowego naciśnięcia. W Auto wyszarz przyciski. Położenie po zwolnieniu wynika z logiki PLC.
 
 Dla kanału PLC `n` na panelach 111–113 użyj `GVL_HMI.vijeo.allowManualPositive[n-1]` lub `allowManualNegative[n-1]`. W `GVL_HMI.vijeo.stationManual` dodatni kierunek to `positive[n-1]`, ujemny `negativeFrom2[n-2]`, a licznik obu kierunków to `holdCounter[n-1]`. Szczególne dopuszczenia serwisowe osi podano na 112.
 
@@ -573,7 +573,7 @@ Dla każdego wiersza utwórz etykietę Text oraz trójstanową Lamp. W pole wart
 | S7 — żądanie pojedynczego wydania ST.3 | Wejście | `ind_S7` |
 | LCK1-X2:7 — przycisk drzwi celi | Wejście | `ind_LCK1_X2_7` |
 | LCK1-X5:1 — drzwi celi zamknięte | Wejście | `ind_LCK1_X5_1` |
-| LCK1-X5:4 — drzwi celi zaryglowane | Wejście | `ind_LCK1_X5_4` |
+| LCK1-X5:4 — błąd klamki Euchner (OI) | Wejście | `ind_LCK1_X5_4` |
 | KF9/KF10 — pozwolenie otwarcia magazynu od strony robota | Wejście | `ind_KF9_KF10` |
 | KF11/KF12 — pozwolenie otwarcia magazynu od strony operatora | Wejście | `ind_KF11_KF12` |
 | H1 — podświetlenie przycisku osłon magazynu | Komenda PLC | `ctrl_H1` |

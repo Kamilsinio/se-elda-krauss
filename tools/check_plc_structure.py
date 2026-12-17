@@ -54,7 +54,8 @@ def validate():
             raise ValueError('Unknown name '+e[1])
         if k=='member':
             base=infer(e[1],env);name=e[2]
-            if base=='external' or (isinstance(base,str) and '.' in base):return 'external'
+            if base=='external' or (isinstance(base,str) and '.' in base and
+                                    base not in r.types and base not in r.definitions):return 'external'
             if isinstance(base,tuple) and base[0] in ('fields','enum'):fields=base[1]
             elif base in r.types:fields={n:t for n,t,_ in r.types[base]}
             elif base in r.definitions:fields={n:t for n,t,_ in r.definitions[base][0]}

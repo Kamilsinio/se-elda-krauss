@@ -227,7 +227,7 @@ class FullStationTests(unittest.TestCase):
         from plc_station_cosim import StationCell
         c=StationCell(2);c.command('robotDisable');c.command('modeManual')
         c.start()
-        c.cfg['robot_Cfg']['hmiTimeout']=30
+        c.cfg['robot_Cfg']['manualHoldTimeout']=30
         c.hmi['link']['uiActivePanel']=201;c.hmi['immManual']['sessionId']=c.hmi['link']['udiSessionId'];c.scan()
         c.hmi['immManual']['positive'][1]=True;c.hmi['immManual']['holdCounter'][1]+=1;c.scan()
         self.assertTrue(c.controller.v['Outp']['robot_Sts']['imm']['mouldClose'])
@@ -540,6 +540,7 @@ class EtherNetIpImageTests(unittest.TestCase):
 
         self.robot['stationIoBound'] = True
         self.robot['Cfg']['hmiTimeout'] = 60
+        self.robot['Cfg']['manualHoldTimeout'] = 60
         self.robot['Plant'].update(retentionVerified=True, safetyValid=True, safetyOK=True)
         station.update(LocalIoHealthy=True, StopPolarityVerified=True, StopHighWhenPressed=True, ElevatorCfgVerified=True,
                        DriveFrequencyValid=True, ElevatorServiceMotionPermitted=True, ElevatorServiceMotionPermitValid=True)
@@ -549,7 +550,7 @@ class EtherNetIpImageTests(unittest.TestCase):
                                               moveTimeoutMs=1000, stopDelayMs=30)
         self.cell.eip_health[257] = 1
         raw['di'].update(ind_robot_cell_doors_closed=True, ind_robot_cell_doors_locked=True,
-                         doorDeviceStatusValid=True, doorDeviceOk=True)
+                         doorDeviceStatusValid=True, doorLockStatusValid=True)
         controller.v['fbSafetyDoor'].v['Cfg']['tStable'] = 10
         # Manual zostało wybrane przed utratą łącza z robotem.
         controller.v['robot'].v['Order'].v['manualMode'] = True
@@ -705,9 +706,7 @@ class EtherNetIpImageTests(unittest.TestCase):
             9: limit_switches(201, 203),
             11: limit_switches(501, 501),
         }
-        station = self.cell.g['GVL_Station']
-        station['Inputs'].update(mappingVerified=True, gatewayHealthy=True, imageFresh=True)
-        station['Inputs']['moduleHealthy'].update({i: True for i in range(1, 12)})
+        self.cell.connect_festo_scanner()
         image = self.cell.g['GVL_Festo']['EipInBytes']
         hmi = self.cell.g['GVL_HMI']['vijeo']
         all_signals = {f'ind_{alias}' for aliases in expected.values() for alias in aliases if alias}
@@ -745,8 +744,7 @@ class EtherNetIpImageTests(unittest.TestCase):
     def test_feedback_reaches_consumers_and_stale_values_lose_validity(self):
         station = self.cell.g['GVL_Station']
         station['IoCfg'].update(configured=True, stable=10)
-        station['Inputs'].update(mappingVerified=True, gatewayHealthy=True, imageFresh=True)
-        station['Inputs']['moduleHealthy'].update({i: True for i in range(1, 12)})
+        self.cell.connect_festo_scanner()
         station.update(LocalIoHealthy=True, StopPolarityVerified=True, StopHighWhenPressed=True)
         self.robot['stationIoBound'] = True
         self.robot['storageIn']['Left']['configured'] = True
@@ -789,11 +787,12 @@ class EtherNetIpImageTests(unittest.TestCase):
         self.cell.scan()
         self.assertTrue(bottom.v['Inp']['sElevatorEmptied_raw'])
         self.assertFalse(hmi['value']['ind_B301'])
-        station['Inputs']['moduleHealthy'][8] = False
-        station['Inputs']['moduleHealthy'][11] = False
+        exchange = self.cell.g['PRG_IO_Read'].v['festoDiag'].v['exchange'].v
+        exchange['q_abyResponseData'][12 + (9 - 1) * 12 + 4] = 0
+        exchange['q_abyResponseData'][12 + (16 - 1) * 12 + 4] = 0
         station['LocalIoHealthy'] = False
         station['StopPolarityVerified'] = False
-        self.cell.scan()
+        self.cell.wait_festo_poll()
         inp = self.cell.main.v['inp']
         self.assertFalse(hmi['valid']['ind_B301'])
         self.assertFalse(hmi['value']['ind_B301'])
@@ -843,13 +842,11 @@ class EtherNetIpImageTests(unittest.TestCase):
         self.assertFalse(self.cell.g['GVL_HMI']['vijeo']['valid']['ind_S4'])
 
     def test_vacuum_feedback_needs_valid_status_and_live_process_image(self):
-        station = self.cell.g['GVL_Station']
         festo = self.cell.g['GVL_Festo']
-        station['Inputs'].update(mappingVerified=True, gatewayHealthy=True, imageFresh=True)
+        self.cell.connect_festo_scanner()
         festo['VacuumFeedbackCfg'][1].update(verified=True, vacuumBelowThreshold=True,
             holdThreshold=-300, releaseThreshold=-20, statusMask=1, statusExpected=1,
             qualityMask=3, qualityExpected=2)
-        festo['VacuumModuleHealthy'][1] = True
         festo['EipInBytes'].update({13: 0x70, 14: 0xFE, 15: 1, 16: 2})
         self.cell.scan()
         def feedback():
@@ -863,9 +860,47 @@ class EtherNetIpImageTests(unittest.TestCase):
         self.cell.scan()
         self.assertFalse(feedback()['valid'] or feedback()['releaseConfirmed'])
         festo['EipInBytes'][16] = 2
-        station['Inputs']['imageFresh'] = False
+        self.cell.eip_health[260] = 0
         self.cell.scan()
         self.assertFalse(feedback()['valid'] or feedback()['releaseConfirmed'])
+
+    def test_oi_fault_is_never_used_as_lock_confirmation(self):
+        station = self.cell.g['GVL_Station']
+        raw = self.cell.g['GVL_IO_RAW']['di']
+        shared = self.cell.g['GVL_HMI']
+        station['LocalIoHealthy'] = True
+        self.robot['stationIoBound'] = True
+        raw.update(ind_robot_cell_doors_closed=True, doorDeviceStatusValid=True)
+        for fault in (False, True):
+            raw['ind_robot_cell_door_fault'] = fault
+            self.cell.scan()
+            self.assertTrue(shared['vijeo']['valid']['ind_LCK1_X5_4'])
+            self.assertEqual(shared['vijeo']['value']['ind_LCK1_X5_4'], fault)
+            self.assertFalse(shared['hmiIo']['valid']['ind_robot_cell_doors_locked'])
+            self.assertFalse(self.cell.main.v['station'].v['fbSafetyDoor'].v['Sts']['ReadyToRun'])
+        self.assertIn('OI', shared['hmiV2']['permit']['recoveryConfirm']['sReason'])
+
+    def test_festo_diagnostics_validate_module_numbers_and_expire(self):
+        self.cell.connect_festo_scanner()
+        festo = self.cell.g['GVL_Station']['Inputs']
+        diag = self.cell.g['PRG_IO_Read'].v['festoDiag']
+        exchange = diag.v['exchange'].v
+        self.assertTrue(festo['moduleHealthy'][10])
+        self.assertEqual((exchange['i_byService'], exchange['i_dwClass'],
+                          exchange['i_dwInstance'], exchange['i_dwAttribute']), (14, 4, 129, 3))
+        exchange['q_wDataSize'] += 1
+        self.cell.wait_festo_poll()
+        self.assertTrue(festo['gatewayHealthy'])
+        self.assertFalse(diag.v['Valid'])
+        self.assertFalse(festo['moduleHealthy'][10])
+
+        self.cell.connect_festo_scanner()
+        self.assertTrue(diag.v['Valid'])
+        exchange['replyAvailable'] = False
+        for _ in range(110):
+            self.cell.scan()
+        self.assertFalse(diag.v['Valid'])
+        self.assertFalse(festo['moduleHealthy'][10])
 
     def test_wired_output_addresses_are_unique_and_leave_sto_out(self):
         import re

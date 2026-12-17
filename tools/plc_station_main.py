@@ -46,4 +46,20 @@ class MainCell:
         plc['EipInWords'][5] += 1
         self.scan()
 
+    def connect_festo_scanner(self):
+        self.g['GVL_Station']['Inputs']['mappingVerified'] = True
+        self.eip_health[260] = 1
+        exchange = self.g['PRG_IO_Read'].v['festoDiag'].v['exchange'].v
+        exchange['replyAvailable'] = True
+        exchange['q_wDataSize'] = 12 + 22 * 12
+        for module in range(1, 23):
+            offset = 12 + (module - 1) * 12
+            exchange['q_abyResponseData'][offset] = module
+            exchange['q_abyResponseData'][offset + 4] = 1
+        self.wait_festo_poll()
+
+    def wait_festo_poll(self):
+        for _ in range(28):
+            self.scan()
+
     def scan(self):self.main.run()

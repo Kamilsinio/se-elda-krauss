@@ -18,9 +18,15 @@ POUS += ['MachineExpert/Modules/StationCoils/FB_StationCoils.st','MachineExpert/
 POUS += [f'MachineExpert/Modules/{n}/FB_{n}.st' for n in ('StationIo','StationMaterial','StationTransport','StationDrain','AlarmManager','StationManual','StationParameters','StationHmi')]
 POUS += [f'MachineExpert/Modules/{n}/FB_{n}.st' for n in ('Cyl2Pos','StopperPair','Conveyor','TopFlowManager','Elevator','SafetyDoor','StationController','ElevatorDriveAdapter','StationRecovery')]
 POUS += ['MachineExpert/Modules/BottomAccumulator/FB_BottomAccumulator_567.st']
+POUS += ['MachineExpert/Modules/FestoDiagnostics/FB_FestoDiagnostics.st']
 
 def runtime():
-    r=Runtime(ROOT);r.load(*POUS);return r
+    r=Runtime(ROOT)
+    r.types['EIPSC.TCP_ADDR'] = [(name, 'BYTE', None) for name in ('A', 'B', 'C', 'D')] + [('port', 'WORD', None)]
+    r.load('tools/fixtures/NativeEip.st')
+    r.definitions['EIPSC.EipDataExch'] = r.definitions['NativeEip']
+    r.load(*POUS)
+    return r
 
 def context(r):
     c=r.value('ST_RobotContext')

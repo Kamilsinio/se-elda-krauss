@@ -382,11 +382,13 @@ class IntegrationTests(unittest.TestCase):
         assignments = re.findall(
             r'GVL_HMI\.vijeo\.value\.(\w+) := Io\.value\.(\w+);', source)
         aliases = {name: alias for alias, name in assignments}
-        self.assertEqual(len(assignments), 159)
-        self.assertEqual(len(aliases), 159)
-        self.assertEqual(set(aliases), set(io['value']))
-        self.assertEqual(set(aliases.values()), set(vijeo['value']))
-        self.assertEqual(len({alias.lower() for alias in aliases.values()}), 159)
+        # Rygiel ma osobne pole w hmiIo, a historyczny alias X5:4 publikuje stan OI.
+        self.assertEqual(len(assignments), 158)
+        self.assertEqual(len(aliases), 158)
+        self.assertEqual(set(aliases) | {'ind_robot_cell_doors_locked'}, set(io['value']))
+        all_aliases = set(aliases.values()) | {'ind_LCK1_X5_4'}
+        self.assertEqual(all_aliases, set(vijeo['value']))
+        self.assertEqual(len({alias.lower() for alias in all_aliases}), 159)
         self.assertTrue(all(len(alias) <= 32 for alias in aliases.values()))
         guide = (cell.r.root / 'docs/hmi-instructions.md').read_text(encoding='utf-8')
         rows = re.findall(r'^\| [^|]+ \| (?:Wejście|Komenda PLC) \| `(\w+)` \|$', guide, re.M)
@@ -394,7 +396,8 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(len(rows), len(set(rows)))
         controller = (cell.r.root / 'MachineExpert/Modules/StationController/FB_StationController.st').read_text(encoding='utf-8')
         unavailable = set(re.findall(r'Outp\.hmi_hmiIo\.valid\.(\w+) := FALSE;', controller))
-        self.assertTrue(set(rows) <= {alias for name, alias in aliases.items() if name not in unavailable})
+        self.assertTrue(set(rows) <= {alias for name, alias in aliases.items() if name not in unavailable} |
+                        {'ind_LCK1_X5_4'})
         publisher = cell.main.v['vijeoPublish']
         io['dataValid'] = True
         io['barrierBlocked'] = True
