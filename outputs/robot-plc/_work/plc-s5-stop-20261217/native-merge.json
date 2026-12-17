@@ -1,0 +1,7 @@
+{
+  "conflicts": [], 
+  "updates": 38, 
+  "new_types": [
+    "ST_FestoVacuumFeedbackCfg"
+  ]
+}

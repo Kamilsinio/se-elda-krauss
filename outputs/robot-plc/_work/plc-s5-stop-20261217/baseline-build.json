@@ -1,0 +1,9 @@
+{
+  "errors": [], 
+  "warnings": [
+    {
+      "severity": "Warning", 
+      "text": "If the Industrial Ethernet Manager is used, the post configuration of the Ethernet port is ignored (even if set by the Controller Assistant)."
+    }
+  ]
+}

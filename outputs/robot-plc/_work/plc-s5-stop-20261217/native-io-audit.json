@@ -1,0 +1,210 @@
+{
+  "baseline.project": {
+    "task": [
+      {
+        "pous": [
+          "PRG_Main"
+        ], 
+        "interval": "10", 
+        "priority": "15"
+      }
+    ], 
+    "devices": {
+      "Altivar_320": [
+        {
+          "parameters": [], 
+          "connectors": [
+            {
+              "identifier": null
+            }
+          ]
+        }
+      ], 
+      "Industrial_Ethernet_Manager": [
+        {
+          "parameters": [
+            {
+              "value": "0", 
+              "id": "1000", 
+              "name": "Prefered Protocol", 
+              "identifier": "1000"
+            }, 
+            {
+              "value": "50", 
+              "id": "1001", 
+              "name": "TCP Load Alone", 
+              "identifier": "1001"
+            }, 
+            {
+              "value": "200", 
+              "id": "1002", 
+              "name": "TCP Load With EIP", 
+              "identifier": "1002"
+            }, 
+            {
+              "value": "5", 
+              "id": "1003", 
+              "name": "EIP Penality Threshold", 
+              "identifier": "1003"
+            }, 
+            {
+              "value": "62.5", 
+              "id": "1004", 
+              "name": "EIP Load", 
+              "identifier": "1004"
+            }, 
+            {
+              "value": "100", 
+              "id": "1005", 
+              "name": "EIP Load with penality", 
+              "identifier": "1005"
+            }, 
+            {
+              "value": "128", 
+              "id": "1006", 
+              "name": "Max devices under scanner", 
+              "identifier": "1006"
+            }, 
+            {
+              "value": "16", 
+              "id": "1007", 
+              "name": "Max connections with eip and modbus", 
+              "identifier": "1007"
+            }
+          ], 
+          "connectors": [
+            {
+              "identifier": null
+            }, 
+            {
+              "identifier": null
+            }, 
+            {
+              "identifier": null
+            }, 
+            {
+              "identifier": null
+            }, 
+            {
+              "identifier": null
+            }
+          ]
+        }
+      ], 
+      "FANUC_Robot_R30iB_Plus": [
+        {
+          "parameters": [], 
+          "connectors": [
+            {
+              "identifier": null
+            }
+          ]
+        }
+      ]
+    }
+  }, 
+  "plc-revised.project": {
+    "task": [
+      {
+        "pous": [
+          "PRG_Main"
+        ], 
+        "interval": "10", 
+        "priority": "15"
+      }
+    ], 
+    "devices": {
+      "Altivar_320": [
+        {
+          "parameters": [], 
+          "connectors": [
+            {
+              "identifier": null
+            }
+          ]
+        }
+      ], 
+      "Industrial_Ethernet_Manager": [
+        {
+          "parameters": [
+            {
+              "value": "0", 
+              "id": "1000", 
+              "name": "Prefered Protocol", 
+              "identifier": "1000"
+            }, 
+            {
+              "value": "50", 
+              "id": "1001", 
+              "name": "TCP Load Alone", 
+              "identifier": "1001"
+            }, 
+            {
+              "value": "200", 
+              "id": "1002", 
+              "name": "TCP Load With EIP", 
+              "identifier": "1002"
+            }, 
+            {
+              "value": "5", 
+              "id": "1003", 
+              "name": "EIP Penality Threshold", 
+              "identifier": "1003"
+            }, 
+            {
+              "value": "62.5", 
+              "id": "1004", 
+              "name": "EIP Load", 
+              "identifier": "1004"
+            }, 
+            {
+              "value": "100", 
+              "id": "1005", 
+              "name": "EIP Load with penality", 
+              "identifier": "1005"
+            }, 
+            {
+              "value": "128", 
+              "id": "1006", 
+              "name": "Max devices under scanner", 
+              "identifier": "1006"
+            }, 
+            {
+              "value": "16", 
+              "id": "1007", 
+              "name": "Max connections with eip and modbus", 
+              "identifier": "1007"
+            }
+          ], 
+          "connectors": [
+            {
+              "identifier": null
+            }, 
+            {
+              "identifier": null
+            }, 
+            {
+              "identifier": null
+            }, 
+            {
+              "identifier": null
+            }, 
+            {
+              "identifier": null
+            }
+          ]
+        }
+      ], 
+      "FANUC_Robot_R30iB_Plus": [
+        {
+          "parameters": [], 
+          "connectors": [
+            {
+              "identifier": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
