@@ -34,5 +34,6 @@ STRUCT
     physicalIdle : BOOL;
     stationIdleConfirmed : BOOL; // Controller: postoj stacji i brak aktualnych zadan Manual.
     stationRecoveryBlocked : BOOL;
+    stationInterlockReason : STRING[80];
 END_STRUCT
 END_TYPE

@@ -82,6 +82,7 @@ STRUCT
     doorDeviceOk : BOOL;
     ind_robot_cell_doors_closed : BOOL;
     ind_robot_cell_doors_locked : BOOL;
+    doorLockStatusValid : BOOL;
 
     (* --- Zezwolenia / robot --- *)
     ind_spacer_storage_robot_side_doors_opening_permission : BOOL;

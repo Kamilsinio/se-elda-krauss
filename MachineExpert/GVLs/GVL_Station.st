@@ -1,5 +1,6 @@
 {attribute 'qualified_only'}
 VAR_GLOBAL
+ AltivarConnectionId : UINT := 257; // ATV320, połączenie Native Drive Control.
  ElevatorCfg : ST_ElevatorPar;
  ElevatorCfgVerified : BOOL;
  DriveFrequencyValid : BOOL;

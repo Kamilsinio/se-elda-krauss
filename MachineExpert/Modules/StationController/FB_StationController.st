@@ -91,7 +91,7 @@ VAR
     xElevTransferDone : BOOL;
 
     (* --- Pomocnicze --- *)
-    xSafetyOK      : BOOL;          // TRUE gdy Euchner OD potwierdza rygiel drzwi celi
+    xSafetyOK      : BOOL;          // Gotowość zewnętrzna oraz ważne potwierdzenie drzwi i rygla.
     xGlobalEnable  : BOOL;
     xResetAll      : BOOL;          // globalny reset błędów (tylko HMI Reset)
     xAutoActive    : BOOL;          // TRUE gdy którykolwiek sekwencer jest aktywny
@@ -188,7 +188,7 @@ stationIdle := Inp.drive.valid AND Inp.drive.commHealthy AND
  NOT elevStat.xBusy AND NOT elevStat.xVfdRunning AND NOT fbTopFlow.Sts.Busy AND NOT fbBottom567.Sts.Busy;
 
 xResetAll := robot.Panel.Cmd.reset AND Hmi.link.xArmed;
-fbSafetyDoor.Enable := Cfg.robot_stationIoBound AND Inp.io_di.doorDeviceStatusValid;
+fbSafetyDoor.Enable := Cfg.robot_stationIoBound AND Inp.io_di.doorDeviceStatusValid AND Inp.io_di.doorLockStatusValid;
 fbSafetyDoor.ResetFault := xResetAll;
 fbSafetyDoor.Inp.BtnOpenClose := Inp.io_di.ind_button_open_close_robot_cell_doors;
 fbSafetyDoor.Inp.DoorClosed := Inp.io_di.ind_robot_cell_doors_closed;
@@ -201,6 +201,20 @@ Outp.io_dout.ctrl_open_robot_cell_doors_lock := fbSafetyDoor.Outp.Q_Unlock;
 Outp.io_dout.ctrl_robot_cell_doors_LED_open_close := fbSafetyDoor.Outp.Q_LEDOpenClose;
 Outp.io_dout.ctrl_reset_robot_cell_doors := fbSafetyDoor.Outp.Q_DeviceReset;
 plantNow := Inp.robot_Plant;
+plantNow.stationInterlockReason := '';
+IF Inp.io_di.doorDeviceStatusValid AND NOT Inp.io_di.doorDeviceOk THEN
+ plantNow.stationInterlockReason := 'Klamka Euchner: aktywny sygnal bledu OI.';
+ELSIF NOT plantNow.safetyValid THEN
+ plantNow.stationInterlockReason := 'Brak waznego statusu sterownika safety w M241.';
+ELSIF NOT plantNow.safetyOK THEN
+ plantNow.stationInterlockReason := 'Sterownik safety nie potwierdza gotowosci.';
+ELSIF NOT Inp.io_di.doorLockStatusValid THEN
+ plantNow.stationInterlockReason := 'Brak waznego potwierdzenia rygla drzwi.';
+ELSIF NOT Inp.io_di.doorDeviceStatusValid THEN
+ plantNow.stationInterlockReason := 'Brak waznej diagnostyki klamki Euchner.';
+ELSIF NOT fbSafetyDoor.Sts.ReadyToRun THEN
+ plantNow.stationInterlockReason := 'Drzwi lub rygiel nie potwierdzaja gotowosci.';
+END_IF;
 plantNow.taskDone := taskDoneNext;
 plantNow.stationCommandComplete := stationCommandComplete;
 plantNow.stationCommandReason := stationCommandResult;
@@ -265,7 +279,7 @@ immManualIn.sessionId := Hmi.link.udiSessionId; immManualIn.panel := Hmi.link.ui
 immManualIn.panelOverride := 201; immManualIn.manual := robot.Sts.order.manual;
 immManualIn.idle := physicalIdle; immManualIn.safe := io.Sts.valid AND xSafetyOK AND
  robot.Sts.session AND Inp.robot_Rx.production_home AND NOT Context.withRobot AND NOT Inp.robot_Plant.physicalStop;
-immManualIn.timeout := Cfg.robot_Cfg.hmiTimeout;
+immManualIn.timeout := Cfg.robot_Cfg.manualHoldTimeout;
 FOR i := 1 TO 4 DO
  immManualIn.allowPositive[i] := plantNow.imm.configured AND plantNow.imm.valid AND plantNow.imm.processInterlocks;
 END_FOR;
@@ -769,7 +783,7 @@ manualIn := Inp.station_ManualInterlocks;
 manualIn.armed := Hmi.link.xArmed;
 manualIn.sessionId := Hmi.link.udiSessionId;
 manualIn.panel := Hmi.link.uiActivePanel;
-manualIn.timeout := Cfg.robot_Cfg.hmiTimeout;
+manualIn.timeout := Cfg.robot_Cfg.manualHoldTimeout;
 manualIn.manual := xHmiManualMode;
 manualIn.idle := NOT productionPermit AND NOT Drain.runPermit AND
  (transport.Sts.owner = E_StationOwner.NONE OR transport.Sts.owner = E_StationOwner.MANUAL);

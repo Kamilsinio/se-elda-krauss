@@ -214,7 +214,21 @@ Hmi.link.xDataValid := DataValid;
 Hmi.link.uiSessionState := 0;
 IF active THEN Hmi.link.uiSessionState := 20; END_IF;
 Hmi.link.sDiag := '';
-IF NOT active THEN Hmi.link.sDiag := 'HMI nieuzbrojone: sprawdz heartbeat, retencje i neutralna nowa sekwencje ARM.'; END_IF;
+IF NOT active THEN
+    IF Timeout <= T#0ms THEN
+        Hmi.link.sDiag := 'HMI: brak ustawionego czasu nadzoru sesji.';
+    ELSIF NOT seen OR watchdog.Q THEN
+        Hmi.link.sDiag := 'HMI: brak aktualnego heartbeat z panelu.';
+    ELSIF NOT GenerationValid THEN
+        Hmi.link.sDiag := 'HMI: retencja PLC niepotwierdzona.';
+    ELSIF NOT DataValid THEN
+        Hmi.link.sDiag := 'HMI: brak aktualnego obrazu FANUC.';
+    ELSIF NOT neutral THEN
+        Hmi.link.sDiag := 'HMI: zwolnij polecenia i sprawdz potwierdzenia.';
+    ELSE
+        Hmi.link.sDiag := 'HMI: wymagane nowe zadanie ARM.';
+    END_IF;
+END_IF;
 IF Context.hmiGeneration = 16#FFFFFFFF THEN Hmi.link.sDiag := 'Wyczerpana generacja sesji HMI; wymagane uzgodnienie retencji.'; END_IF;
 Hmi.rsp.orderOpen := rsp[1];
 Hmi.rsp.orderEnd := rsp[2];

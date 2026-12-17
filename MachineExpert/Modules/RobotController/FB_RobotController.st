@@ -265,7 +265,7 @@ manualGripperPermit := Order.Sts.manual AND NOT Context.withRobot AND
     NOT Plant.physicalStop AND NOT criticalNow AND NOT PreviousOutputBlocked;
 Manual(Cmd := Hmi.manual, SessionId := Hmi.link.udiSessionId, Armed := Hmi.link.xArmed,
     ActivePanel := Hmi.link.uiActivePanel, Permit := manualGripperPermit,
-    Timeout := Cfg.hmiTimeout, BlowAck := manualBlowAck, CylIn := Plant.cylinders, VacIn := Plant.vacuum);
+    Timeout := Cfg.manualHoldTimeout, BlowAck := manualBlowAck, CylIn := Plant.cylinders, VacIn := Plant.vacuum);
 IF Order.Sts.manual THEN
     cylHome := Manual.CylHome; cylWork := Manual.CylWork;
     vacValid := Manual.VacValid; vacHold := Manual.VacHold; blowReq := Manual.BlowReq;
@@ -339,7 +339,19 @@ Sts.cylinders := Gripper.Cyl;
 Sts.vacuum := Gripper.Vac;
 Sts.imm := Imm.Outp;
 Sts.diag := Link.Diag;
-IF protocolFault THEN Sts.diag.fault := TRUE; Sts.diag.code := 120; Sts.diag.text := 'Wymagane uzgodnienie protokolu, partii lub chwytaka.'; END_IF;
+IF protocolFault THEN
+    Sts.diag.fault := TRUE;
+    Sts.diag.code := 120;
+    IF NOT Context.valid OR Context.schema <> 4 THEN
+        Sts.diag.text := 'Brak waznego kontekstu cykli. Uzgodnij stan stacji.';
+    ELSIF Ledger.Fault THEN
+        Sts.diag.text := 'Blad rozliczenia cykli. Uzgodnij partie i wtryski.';
+    ELSIF Gripper.Fault THEN
+        Sts.diag.text := 'Blad chwytaka. Sprawdz potwierdzenia i ladunek.';
+    ELSE
+        Sts.diag.text := 'Blad zdarzen FANUC. Uzgodnij stan protokolu.';
+    END_IF;
+END_IF;
 IF NOT Sts.session THEN
     FOR i := 1 TO 3 DO Sts.areas[i].granted := FALSE; END_FOR;
 END_IF;

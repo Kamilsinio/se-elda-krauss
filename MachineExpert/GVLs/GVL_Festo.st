@@ -4,6 +4,7 @@
    Przypisania czujnikow/cewek i reakcje na utrate danych wymagaja potwierdzenia GAP-03/08. *)
 {attribute 'qualified_only'}
 VAR_GLOBAL
+    ConnectionId : UINT := 260; // CPX-AP-A-EP 10.0.1.41, profil Exact I/O size.
     // Festo -> PLC: kolejne bajty obrazu wejsciowego.
     EipInBytes : ARRAY[0..32] OF BYTE;
     VacuumFeedbackCfg : ARRAY[1..5] OF ST_FestoVacuumFeedbackCfg; // AP18–AP22, progi w jednostkach obrazu.

@@ -9,7 +9,7 @@ STRUCT
     ind_button_container_ready AT %IX0.5 : BOOL;
     ind_button_start_emptying_process AT %IX0.6 : BOOL;
     ind_robot_cell_doors_closed AT %IX1.0 : BOOL;
-    ind_robot_cell_doors_locked AT %IX1.1 : BOOL;
+    ind_robot_cell_door_fault AT %IX1.1 : BOOL; // LCK1 X5:4 (OI), arkusz 104.
     ind_spacer_storage_robot_side_doors_opening_permission AT %IX1.2 : BOOL;
     ind_spacer_storage_operator_side_doors_opening_permission AT %IX1.3 : BOOL;
 
@@ -47,7 +47,8 @@ STRUCT
     pressureValid : BOOL;
     ind_low_pressure : BOOL;
     doorDeviceStatusValid : BOOL;
-    doorDeviceOk : BOOL;
+    ind_robot_cell_doors_locked : BOOL; // Osobne, zweryfikowane potwierdzenie rygla.
+    doorLockStatusValid : BOOL;
     ind_robot_mould_space_clear : BOOL; // EtherNet/IP 101 W32.0, FANUC DO[185] Space Function.
     ind_imm_mould_closing_blocked : BOOL; // Krauss: potwierdzona blokada zamkniecia bez ruchu formy.
     ind_imm_reject_result_valid : BOOL; // Krauss: aktualny wynik mozna odczytac z KF101.

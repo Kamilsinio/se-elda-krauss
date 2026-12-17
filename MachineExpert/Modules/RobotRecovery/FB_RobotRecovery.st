@@ -53,7 +53,9 @@ IF Proposal.cycles[1].occupied AND Proposal.cycles[2].occupied AND
    Proposal.cycles[1].id = Proposal.cycles[2].id THEN validProposal := FALSE; END_IF;
 IF Proposal.assigned AND ((Proposal.assignedSlot < 1) OR (Proposal.assignedSlot > 2)) THEN validProposal := FALSE; END_IF;
 RecoverReason := '';
-IF Invalidate OR NOT Plant.safetyValid OR NOT Plant.safetyOK OR Plant.critical THEN
+IF Plant.stationInterlockReason <> '' THEN
+    RecoverReason := Plant.stationInterlockReason;
+ELSIF Invalidate OR NOT Plant.safetyValid OR NOT Plant.safetyOK OR Plant.critical THEN
     RecoverReason := 'Sprawdz warunki bezpieczenstwa stacji.';
 ELSIF NOT (Required OR Plant.stationRecoveryRequired) OR NOT AtRecovery THEN
     RecoverReason := 'Czekaj na synchronizacje albo wymagane uzgodnienie.';

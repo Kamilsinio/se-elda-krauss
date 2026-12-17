@@ -1,9 +1,9 @@
-(* PLC v2; brak przypisania sprzetowego. *)
+(* Nastawy sprawdzone przy wymianie cyklicznej FANUC na stanowisku Krauss. *)
 TYPE ST_RobotLinkCfg :
 STRUCT
-configured : BOOL;
-    heartbeatPeriod : TIME;
-    peerTimeout : TIME;
-    syncTimeout : TIME;
+    configured : BOOL := TRUE;
+    heartbeatPeriod : TIME := T#100ms;
+    peerTimeout : TIME := T#1s;
+    syncTimeout : TIME := T#5s;
 END_STRUCT
 END_TYPE

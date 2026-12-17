@@ -7,6 +7,8 @@ VAR
     robotHeartbeatPreviouslySeen : BOOL;
     lastRobotHeartbeat : UINT;
     robotImageTimeout : TON;
+    festoDiag : FB_FestoDiagnostics;
+    vacuumIndex : INT;
 END_VAR
 (**************************)	
 (********* INPUTS *********)	
@@ -14,6 +16,32 @@ END_VAR
 
 (* Assembly 100: bajty wejsc CPX-AP-A-8DI-M8-3P wedlug numeru modulu AP.
    Waznosc danych jest oceniana w PRG_Main i FB_StationIo. *)
+GVL_Station.Inputs.gatewayHealthy := FALSE;
+IF GVL_Festo.ConnectionId <> 0 AND GVL_Festo.ConnectionId <> GVL_Robot.FanucConnectionId AND
+    GVL_Festo.ConnectionId <> GVL_Station.AltivarConnectionId THEN
+    GVL_Station.Inputs.gatewayHealthy := EIPSC.EipGetHealth(GVL_Festo.ConnectionId) = 1;
+END_IF;
+// Health Bit skanera nadzoruje terminowość wymiany; obraz może mieć stałą wartość.
+GVL_Station.Inputs.imageFresh := GVL_Station.Inputs.gatewayHealthy AND GVL_Station.Inputs.mappingVerified;
+festoDiag(LinkHealthy := GVL_Station.Inputs.gatewayHealthy);
+
+// Indeksy BAT w aplikacji nie są numerami AP.
+GVL_Station.Inputs.moduleHealthy[1] := festoDiag.GatewayOk;
+GVL_Station.Inputs.moduleHealthy[2] := festoDiag.ModuleHealthy[2];
+GVL_Station.Inputs.moduleHealthy[3] := festoDiag.ModuleHealthy[10] AND festoDiag.ModuleHealthy[11];
+GVL_Station.Inputs.moduleHealthy[4] := festoDiag.ModuleHealthy[5];
+GVL_Station.Inputs.moduleHealthy[5] := festoDiag.ModuleHealthy[6];
+GVL_Station.Inputs.moduleHealthy[6] := festoDiag.ModuleHealthy[7];
+GVL_Station.Inputs.moduleHealthy[7] := festoDiag.ModuleHealthy[8];
+GVL_Station.Inputs.moduleHealthy[8] := festoDiag.ModuleHealthy[9];
+GVL_Station.Inputs.moduleHealthy[9] := festoDiag.ModuleHealthy[14];
+GVL_Station.Inputs.moduleHealthy[10] := festoDiag.ModuleHealthy[13];
+GVL_Station.Inputs.moduleHealthy[11] := festoDiag.ModuleHealthy[16] AND festoDiag.ModuleHealthy[17];
+GVL_Station.Inputs.moduleHealthy[12] := FALSE; // Brak osobnego BAT401.
+FOR vacuumIndex := 1 TO 5 DO
+    GVL_Festo.VacuumModuleHealthy[vacuumIndex] := festoDiag.ModuleHealthy[17 + vacuumIndex];
+END_FOR;
+
 GVL_Festo.RawDiByModule[2] := GVL_Festo.EipInBytes[0];
 GVL_Festo.RawDiByModule[5] := GVL_Festo.EipInBytes[2];
 GVL_Festo.RawDiByModule[6] := GVL_Festo.EipInBytes[3];
@@ -117,7 +145,8 @@ GVL_IO.di.ind_button_start_emptying_process := GVL_IO_RAW.di.ind_button_start_em
 
 (* KEB1: stany klamki i zezwolenia magazynu. *)
 GVL_IO.di.ind_robot_cell_doors_closed := GVL_IO_RAW.di.ind_robot_cell_doors_closed;
-GVL_IO.di.ind_robot_cell_doors_locked := GVL_IO_RAW.di.ind_robot_cell_doors_locked;
+GVL_IO.di.doorLockStatusValid := GVL_Station.LocalIoHealthy AND GVL_IO_RAW.di.doorLockStatusValid;
+GVL_IO.di.ind_robot_cell_doors_locked := GVL_IO.di.doorLockStatusValid AND GVL_IO_RAW.di.ind_robot_cell_doors_locked;
 GVL_IO.di.ind_spacer_storage_robot_side_doors_opening_permission := GVL_IO_RAW.di.ind_spacer_storage_robot_side_doors_opening_permission;
 GVL_IO.di.ind_spacer_storage_operator_side_doors_opening_permission := GVL_IO_RAW.di.ind_spacer_storage_operator_side_doors_opening_permission;
 
@@ -149,12 +178,11 @@ GVL_IO.di.ind_e67_imm_core_2_in_position_2 := GVL_IO_RAW.di.ind_e67_imm_core_2_i
 (* Zweryfikowane wiązania symboliczne projektu natywnego. *)
 GVL_IO.di.pressureValid := GVL_IO_RAW.di.pressureValid;
 GVL_IO.di.ind_low_pressure := GVL_IO_RAW.di.ind_low_pressure;
-GVL_IO.di.doorDeviceStatusValid := GVL_IO_RAW.di.doorDeviceStatusValid;
-GVL_IO.di.doorDeviceOk := GVL_IO_RAW.di.doorDeviceOk;
+GVL_IO.di.doorDeviceStatusValid := GVL_Station.LocalIoHealthy AND GVL_IO_RAW.di.doorDeviceStatusValid;
+GVL_IO.di.doorDeviceOk := GVL_IO.di.doorDeviceStatusValid AND NOT GVL_IO_RAW.di.ind_robot_cell_door_fault;
 
 // --- ATV320 ---
-// Altivar_320 → Connections: 257 (Native Drive Control).
-GVL_Robot.vfdCommHealthy := EIPSC.EipGetHealth(257) = 1;
+GVL_Robot.vfdCommHealthy := EIPSC.EipGetHealth(GVL_Station.AltivarConnectionId) = 1;
 // Status główny pobiera FB_Elevator z Control_ATV; częstotliwość zostaje diagnostyczna.
 GVL_IO.di.ATV320_stsWord := GVL_IO_RAW.di.ATV320_stsWord_ETA3201;
 GVL_IO.di.ATV320_currentFreq := GVL_IO_RAW.di.ATV320_currentFrequency_RFR3202;
@@ -175,7 +203,8 @@ GVL_Robot.Rx := decoder.Rx;
 
 (* Sama kondycja połączenia nie potwierdza, że BG wysyła nowy obraz. *)
 GVL_Robot.ScannerHealthy := FALSE;
-IF GVL_Robot.FanucConnectionId <> 0 AND GVL_Robot.FanucConnectionId <> 257 THEN
+IF GVL_Robot.FanucConnectionId <> 0 AND GVL_Robot.FanucConnectionId <> GVL_Station.AltivarConnectionId AND
+    GVL_Robot.FanucConnectionId <> GVL_Festo.ConnectionId THEN
     GVL_Robot.ScannerHealthy := EIPSC.EipGetHealth(GVL_Robot.FanucConnectionId) = 1;
 END_IF;
 robotHeartbeatChanged := robotImageSeen AND GVL_Robot.Rx.link_heartbeat <> lastRobotHeartbeat;
