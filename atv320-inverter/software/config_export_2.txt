@@ -1,0 +1,1669 @@
+﻿
+Configuration:
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Characteristics :     = 
+Max Transient Current = 3.5 A
+Nominal Current       = 2.3 A
+Supply Voltage        = 400 V
+Nominal Power         = 0.75 KW
+Structure             = 
+Device                = ATV320U07N4C
+Serial Number         = XX X6 17 401 096
+Version               = V3.9IEXX
+Vendor Name           = Schneider Electric
+Control Board         = 
+Serial Number         = XX X6 15 231 031
+Version               = V1.7IE18
+Vendor Name           = 
+Power Board           = 
+Serial Number         = XX X6 15 231 031
+Version               = V1.7IE18
+Vendor Name           = 
+Option Board          = Modbus TCP - EtherNet IP
+Serial Number         = XX X0 00 000 000
+Version               = V1.FIE21
+Vendor Name           = Schneider Electric
+Motor                 = NONE
+Configuration         = 
+Software Release      = 3.9.1.0
+Safety State          = STD
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Parameter List:
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ > FullMenu
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Code  Long Label                                              Conf0                               Default Value                       Min Value  Max Value      Logical address  
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+LAC   Access level                                            Standard access                     Standard access                                               3006             
+
+ > Simply start
+
+TCC   2/3-wire control                                        2-wire control                      2-wire control                                                11101            
+
+CFG   Macro configuration                                     Standard Start/Stop                 Standard Start/Stop                                           3052             
+
+BFR   Motor Standard                                          50Hz motor frequency                50Hz motor frequency                                          3015             
+
+IPL   Input Phase Loss assignment                             Freewheel stop                      Freewheel stop                                                7002             
+
+NPR   Nominal motor power                                     0.75 kW                             0.75 kW                             0.09 kW    1.5 kW         9613             
+
+UNS   Nominal motor voltage                                   400 V                               400 V                               200 V      480 V          9601             
+
+NCR   Nominal motor current                                   2 A                                 2 A                                 0.5 A      3.4 A          9603             
+
+FRS   Nominal motor frequency                                 50 Hz                               50 Hz                               10 Hz      800 Hz         9602             
+
+NSP   Nominal motor speed                                     1400 rpm                            1400 rpm                            0 rpm      65535 rpm      9604             
+
+TFR   Max frequency                                           60 Hz                               60 Hz                               10 Hz      500 Hz         3103             
+
+STUN  Tune selection                                          Default                             Default                                                       9617             
+
+ITH   Motor Thermal current                                   2 A                                 2 A                                 0.4 A      3.4 A          9622             
+
+ACC   Acceleration ramp time                                  3 s                                 3 s                                 0 s        999.9 s        9001             
+
+DEC   Deceleration ramp time                                  3 s                                 3 s                                 0 s        999.9 s        9002             
+
+LSP   Low speed                                               0 Hz                                0 Hz                                0 Hz       50 Hz          3105             
+
+HSP   High speed                                              50 Hz                               50 Hz                               0 Hz       60 Hz          3104             
+
+ > Settings
+
+INR   Ramp increment                                          Tenths of seconds                   Tenths of seconds                                             9020             
+
+PTR   Profidrive profile - RFG Tolerance parameter            10 %                                10 %                                0 %        100 %          9024             
+
+PTM   Profidrive profile - RFG Tmax parameter                 3 s                                 3 s                                 0 s        999.9 s        9025             
+
+ACC   Acceleration ramp time                                  3 s                                 3 s                                 0 s        999.9 s        9001             
+
+DEC   Deceleration ramp time                                  3 s                                 3 s                                 0 s        999.9 s        9002             
+
+AC2   Acceleration 2 ramp time                                5 s                                 5 s                                 0.1 s      999.9 s        9012             
+
+DE2   Deceleration 2                                          5 s                                 5 s                                 0.1 s      999.9 s        9013             
+
+TA1   Start ACC ramp rounding                                 10 %                                10 %                                0 %        100 %          9005             
+
+TA2   End ACC ramp rounding                                   10 %                                10 %                                0 %        90 %           9006             
+
+TA3   Start DEC ramp rounding                                 10 %                                10 %                                0 %        100 %          9007             
+
+TA4   End DEC ramp rounding                                   10 %                                10 %                                0 %        90 %           9008             
+
+LSP   Low speed                                               0 Hz                                0 Hz                                0 Hz       50 Hz          3105             
+
+HSP   High speed                                              50 Hz                               50 Hz                               0 Hz       60 Hz          3104             
+
+HSP2  High speed 2                                            50 Hz                               50 Hz                               0 Hz       60 Hz          15110            
+
+HSP3  High speed 3                                            50 Hz                               50 Hz                               0 Hz       60 Hz          15111            
+
+HSP4  High speed 4                                            50 Hz                               50 Hz                               0 Hz       60 Hz          15112            
+
+ITH   Motor Thermal current                                   2 A                                 2 A                                 0.4 A      3.4 A          9622             
+
+UFR   IR compensation                                         100 %                               100 %                               0 %        200 %          9623             
+
+SLP   Slip Compensation                                       100 %                               100 %                               0 %        300 %          9625             
+
+SFC   K speed loop filter                                     65                                  65                                  0          100            9105             
+
+SIT   Speed time integral                                     63 ms                               63 ms                               1 ms       65535 ms       9104             
+
+SPG   Speed proportional gain                                 40 %                                40 %                                0 %        1000 %         9103             
+
+SPGU  Inertia factor                                          40 %                                40 %                                0 %        1000 %         9629             
+
+DCF   Fast Stop ramp Divider                                  4                                   4                                   0          10             11230            
+
+IDC   DC injection level 1                                    1.4 A                               1.4 A                               0.2 A      3.2 A          11210            
+
+TDI   DC injection time 1                                     0.5 s                               0.5 s                               0.1 s      30 s           11213            
+
+IDC2  DC injection level 2                                    1.1 A                               1.1 A                               0.2 A      1.4 A          11212            
+
+TDC   DC injection time 2                                     0.5 s                               0.5 s                               0.1 s      30 s           11211            
+
+SDC1  Auto DC injection level 1                               1.6 A                               1.6 A                               0 A        2.7 A          10403            
+
+TDC1  Auto DC injection time 1                                0.5 s                               0.5 s                               0.1 s      30 s           10402            
+
+SDC2  Auto DC injection level 2                               1.1 A                               1.1 A                               0 A        2.7 A          10405            
+
+TDC2  Auto DC injection time 2                                0 s                                 0 s                                 0 s        30 s           10404            
+
+SFR   Switching frequency                                     4 kHz                               4 kHz                               2 kHz      16 kHz         3102             
+
+CLI   Current limitation                                      3.4 A                               3.4 A                               0 A        3.4 A          9201             
+
+CL2   Current limitation 2 value                              3.4 A                               3.4 A                               0 A        3.4 A          9203             
+
+FLU   Motor fluxing configure                                 No                                  No                                                            13902            
+
+TLS   Low speed timeout                                       0 s                                 0 s                                 0 s        999.9 s        11701            
+
+JGF   Jog frequency                                           10 Hz                               10 Hz                               0 Hz       10 Hz          11111            
+
+JGT   Jog delay                                               0.5 s                               0.5 s                               0 s        2 s            11112            
+
+SP2   Preset speed 2                                          10 Hz                               10 Hz                               0 Hz       599 Hz         11410            
+
+SP3   Preset speed 3                                          15 Hz                               15 Hz                               0 Hz       599 Hz         11411            
+
+SP4   Preset speed 4                                          20 Hz                               20 Hz                               0 Hz       599 Hz         11412            
+
+SP5   Preset speed 5                                          25 Hz                               25 Hz                               0 Hz       599 Hz         11413            
+
+SP6   Preset speed 6                                          30 Hz                               30 Hz                               0 Hz       599 Hz         11414            
+
+SP7   Preset speed 7                                          35 Hz                               35 Hz                               0 Hz       599 Hz         11415            
+
+SP8   Preset speed 8                                          40 Hz                               40 Hz                               0 Hz       599 Hz         11416            
+
+SP9   Preset speed 9                                          45 Hz                               45 Hz                               0 Hz       599 Hz         11417            
+
+SP10  Preset speed 10                                         50 Hz                               50 Hz                               0 Hz       599 Hz         11418            
+
+SP11  Preset speed 11                                         55 Hz                               55 Hz                               0 Hz       599 Hz         11419            
+
+SP12  Preset speed 12                                         60 Hz                               60 Hz                               0 Hz       599 Hz         11420            
+
+SP13  Preset speed 13                                         70 Hz                               70 Hz                               0 Hz       599 Hz         11421            
+
+SP14  Preset speed 14                                         80 Hz                               80 Hz                               0 Hz       599 Hz         11422            
+
+SP15  Preset speed 15                                         90 Hz                               90 Hz                               0 Hz       599 Hz         11423            
+
+SP16  Preset speed 16                                         100 Hz                              100 Hz                              0 Hz       599 Hz         11424            
+
+SRP   +/- speed limitation                                    10 %                                10 %                                0 %        50 %           11505            
+
+RPG   PID Proportional gain                                   1                                   1                                   0.01       100            11941            
+
+RIG   PID controller integral gain                            1                                   1                                   0.01       100            11942            
+
+RDG   PID derivative gain                                     0                                   0                                   0          100            11943            
+
+PRP   PID ramp                                                0 s                                 0 s                                 0 s        99.9 s         11984            
+
+POL   PID controller min. output                              0 Hz                                0 Hz                                -599 Hz    599 Hz         11952            
+
+POH   PID controller max. output                              60 Hz                               60 Hz                               0 Hz       599 Hz         11953            
+
+PAL   Minimum feedback level warning                          100                                 100                                 100        1000           11961            
+
+PAH   Maximum feedback level warning                          1000                                1000                                100        1000           11962            
+
+PER   PID error warning                                       100                                 100                                 0          65535          11963            
+
+PSR   PID speed input % ref                                   100 %                               100 %                               1 %        100 %          11951            
+
+RP2   2nd PID preset reference                                300                                 300                                 150        900            11921            
+
+RP3   3rd PID preset reference                                600                                 600                                 150        900            11922            
+
+RP4   4th PID preset reference                                900                                 900                                 150        900            11923            
+
+IBR   Brake Release current                                   0.2 A                               0 A                                 0 A        3.1 A          10006            
+
+IRD   Rev. brake release curr.                                0.2 A                               0 A                                 0 A        3.1 A          10011            
+
+BRT   Brake release time                                      0.5 s                               0 s                                 0 s        5 s            10004            
+
+BIR   Brake release frequency                                 AUTO                                AUTO                                AUTO       10 Hz          10012            
+
+BEN   Brake engage frequency                                  Auto                                Auto                                Auto       0 Hz           10003            
+
+TBE   Brake engage delay                                      0 s                                 0 s                                 0 s        5 s            10010            
+
+BET   Brake engage time                                       0.5 s                               0 s                                 0 s        5 s            10005            
+
+JDC   Jump at reversal                                        AUTO                                AUTO                                AUTO       10 Hz          10013            
+
+TTR   Time to restart                                         0 s                                 0 s                                 0 s        15 s           10022            
+
+TLIM  Motoring torque limit                                   100 %                               100 %                               0 %        300 %          9211             
+
+TLIG  Generator torque limit                                  100 %                               100 %                               0 %        300 %          9212             
+
+TRH   Traverse frequency high                                 4 Hz                                4 Hz                                0 Hz       10 Hz          12202            
+
+TRL   Traverse frequency low                                  4 Hz                                4 Hz                                0 Hz       10 Hz          12203            
+
+QSH   Quick step high                                         0 Hz                                0 Hz                                0 Hz       4 Hz           12204            
+
+QSL   Quick step low                                          0 Hz                                0 Hz                                0 Hz       4 Hz           12205            
+
+CTD   High current threshold                                  2.3 A                               2.3 A                               0 A        3.4 A          11001            
+
+TTH   High torque threshold                                   100 %                               100 %                               -300 %     300 %          11016            
+
+TTL   Low torque threshold                                    50 %                                50 %                                -300 %     300 %          11015            
+
+FQL   Pulse warning threshold                                 0 Hz                                0 Hz                                0 Hz       20000 Hz       14609            
+
+FTD   Motor frequency threshold                               50 Hz                               50 Hz                               0 Hz       599 Hz         11003            
+
+F2D   Frequency threshold 2                                   50 Hz                               50 Hz                               0 Hz       599 Hz         11004            
+
+FFT   Freewheel stop threshold                                0.2 Hz                              0.2 Hz                              0.2 Hz     0.2 Hz         11220            
+
+TTD   Motor thermal threshold                                 100 %                               100 %                               0 %        118 %          11002            
+
+JPF   Skip frequency                                          0 Hz                                0 Hz                                0 Hz       599 Hz         11301            
+
+JF2   Skip frequency 2                                        0 Hz                                0 Hz                                0 Hz       599 Hz         11302            
+
+JF3   3rd Skip frequency                                      0 Hz                                0 Hz                                0 Hz       599 Hz         11303            
+
+JFH   Skip Freq. hysteresis                                   1 Hz                                1 Hz                                0.1 Hz     10 Hz          11311            
+
+LUN   Unld.Thr. at Nom. speed                                 60 %                                60 %                                20 %       100 %          14416            
+
+LUL   Unld.Thr. at O speed                                    0 %                                 0 %                                 0 %        60 %           14415            
+
+RMUD  Unld. Freq.Thr. Detection                               0 Hz                                0 Hz                                0 Hz       599 Hz         14414            
+
+SRB   Hysteresis frequency                                    0.3 Hz                              0.3 Hz                              0.3 Hz     599 Hz         14401            
+
+FTU   Unld time Before Restart                                0 min                               0 min                               0 min      6 min          14413            
+
+LOC   Current overload threshold                              110 %                               110 %                               70 %       150 %          14425            
+
+FTO   Ovld time Before Restart                                0 min                               0 min                               0 min      6 min          14423            
+
+LBC   Load correction                                         0 Hz                                0 Hz                                0 Hz       599 Hz         14302            
+
+FFM   Fan mode                                                Standard                            Standard                                                      3130             
+
+SDS   Customer scale factor                                   30                                  30                                  0.1        200            12001            
+
+ > Motor control
+
+BFR   Motor Standard                                          50Hz motor frequency                50Hz motor frequency                                          3015             
+
+TFR   Max frequency                                           60 Hz                               60 Hz                               10 Hz      500 Hz         3103             
+
+CTT   Motor control type                                      Sensorless flux vector V            U/F VC Standard motor law                                     9607             
+
+SPG   Speed proportional gain                                 40 %                                40 %                                0 %        1000 %         9103             
+
+SPGU  Inertia factor                                          40 %                                40 %                                0 %        1000 %         9629             
+
+SIT   Speed time integral                                     63 ms                               63 ms                               1 ms       65535 ms       9104             
+
+SFC   K speed loop filter                                     65                                  65                                  0          100            9105             
+
+FFH   Filter time of the estimated speed                      6.4 ms                              6.4 ms                              0 ms       100 ms         9115             
+
+CRTF  Filter time of the current                              3.2 ms                              3.2 ms                              0 ms       100 ms         9116             
+
+UFR   IR compensation                                         100 %                               100 %                               0 %        200 %          9623             
+
+SLP   Slip Compensation                                       100 %                               100 %                               0 %        300 %          9625             
+
+U1    Volt point 1 on 5pt V/F                                 0 V                                 0 V                                 0 V        800 V          12403            
+
+F1    Freq point 1on 5pt V/F                                  0 Hz                                0 Hz                                0 Hz       599 Hz         12404            
+
+U2    Volt point 2 on 5pt V/F                                 0 V                                 0 V                                 0 V        800 V          12405            
+
+F2    Freq point 2 on 5pt V/F                                 0 Hz                                0 Hz                                0 Hz       599 Hz         12406            
+
+U3    Volt point 3 on 5pt V/F                                 0 V                                 0 V                                 0 V        800 V          12407            
+
+F3    Freq point 3 on 5pt V/F                                 0 Hz                                0 Hz                                0 Hz       599 Hz         12408            
+
+U4    Volt point 4 on 5pt V/F                                 0 V                                 0 V                                 0 V        800 V          12409            
+
+F4    Freq point 4 on 5pt V/F                                 0 Hz                                0 Hz                                0 Hz       599 Hz         12410            
+
+U5    Volt point 5 on 5pt V/F                                 0 V                                 0 V                                 0 V        800 V          12411            
+
+F5    Freq point 5 on 5pt V/F                                 0 Hz                                0 Hz                                0 Hz       599 Hz         12412            
+
+CLI   Current limitation                                      3.4 A                               3.4 A                               0 A        3.4 A          9201             
+
+SFT   Switching frequency type                                Switch.frequency type 1             Switch.frequency type 1                                       3101             
+
+SFR   Switching frequency                                     4 kHz                               4 kHz                               2 kHz      16 kHz         3102             
+
+NRD   Motor Noise Reduction                                   No                                  No                                                            3107             
+
+BOA   Boost activation                                        Dynamic                             Dynamic                                                       13910            
+
+BOO   Boost                                                   0 %                                 0 %                                 -100 %     100 %          13912            
+
+FAB   Frequency boost                                         0 Hz                                0 Hz                                0 Hz       599 Hz         13911            
+
+SVL   Motor surge limitation                                  No                                  No                                                            12601            
+
+SOP   Attenuation time                                        10 µs                               10 µs                                                         12602            
+
+VBR   Braking level                                           820 V                               820 V                               820 V      820 V          14101            
+
+LBA   Load sharing                                            No                                  No                                                            14301            
+
+LBC   Load correction                                         0 Hz                                0 Hz                                0 Hz       599 Hz         14302            
+
+LBC1  Correction min speed                                    0 Hz                                0 Hz                                0 Hz       598.9 Hz       14303            
+
+LBC2  Correction max speed                                    0.1 Hz                              0.1 Hz                              0.1 Hz     599 Hz         14304            
+
+LBC3  Torque offset                                           0 %                                 0 %                                 0 %        300 %          14305            
+
+LBF   Sharing filter                                          100 ms                              100 ms                              0 ms       20000 ms       14306            
+
+ > Asynchronous motor
+
+NPR   Nominal motor power                                     0.75 kW                             0.75 kW                             0.09 kW    1.5 kW         9613             
+
+COS   Motor 1 Cosinus Phi                                     0.77                                0.77                                0.5        1              9606             
+
+UNS   Nominal motor voltage                                   400 V                               400 V                               200 V      480 V          9601             
+
+NCR   Nominal motor current                                   2 A                                 2 A                                 0.5 A      3.4 A          9603             
+
+FRS   Nominal motor frequency                                 50 Hz                               50 Hz                               10 Hz      800 Hz         9602             
+
+NSP   Nominal motor speed                                     1400 rpm                            1400 rpm                            0 rpm      65535 rpm      9604             
+
+STUN  Tune selection                                          Default                             Default                                                       9617             
+
+TUNU  Autotuning usage                                        Use the motor thermal evolution     Use the motor thermal evolution                               9619             
+
+AUT   Automatic autotune                                      No                                  No                                                            9615             
+
+FLU   Motor fluxing configure                                 No                                  No                                                            13902            
+
+RSA   AsyncMotor Stator resistance                            4408 mOhm                           0 mOhm                              0 mOhm     65535 mOhm     9642             
+
+LFA   AsyncMotor Leakage inductance                           31.41 mH                            0 mH                                0 mH       655.35 mH      9662             
+
+IDA   Magnetizing current                                     1.5 A                               0 A                                 0 A        6553.5 A       9652             
+
+TRA   Rotor time constant                                     61 ms                               0 ms                                0 ms       65535 ms       9667             
+
+MPC   Motor parameter choice                                  Nominal motor power                 Nominal motor power                                           9614             
+
+ > Synchronous motor
+
+NCRS  Sync motor nominal current                              1.5 A                               1.5 A                               0.5 A      3.4 A          9670             
+
+PPNS  Pole pairs number (sync)                                3                                   3                                   1          50             9672             
+
+NSPS  Nominal synchronous motor speed                         2400 rpm                            2400 rpm                            200 rpm    15996 rpm      9671             
+
+TQS   Nominal motor torque                                    2.1 Nm                              2.1 Nm                              0.1 Nm     6553.5 Nm      9684             
+
+STUN  Tune selection                                          Default                             Default                                                       9617             
+
+TUNU  Autotuning usage                                        Use the motor thermal evolution     Use the motor thermal evolution                               9619             
+
+AUT   Automatic autotune                                      No                                  No                                                            9615             
+
+SMOT  Status of motor tune in term of saliency                No information                      No information                                                9645             
+
+AST   Auto angle setting type                                 Pulse Signal injection - Optimized  Pulse Signal injection - Optimized                            13925            
+
+HFI   Activation of HF injection                              No                                  No                                                            15600            
+
+RSAS  Calculated SyncMotor Stator R                           4408 mOhm                           0 mOhm                              0 mOhm     65535 mOhm     9682             
+
+LDS   Sync motor d inductance                                 31.41 mH                            0 mH                                0 mH       655.35 mH      9674             
+
+LQS   Sync motor q inductance                                 31.41 mH                            0 mH                                0 mH       655.35 mH      9675             
+
+PHS   Sync. EMF constant                                      190.8 mV/rpm                        0 mV/rpm                            0 mV/rpm   6553.5 mV/rpm  9673             
+
+FRSS  Synchronous motor nominal freq                          120 Hz                              120 Hz                              120 Hz     120 Hz         9679             
+
+SPB   Bandwidth of the HF PLL                                 25 Hz                               25 Hz                               0 Hz       100 Hz         15603            
+
+SPF   Dumping factor of the HF PLL                            100 %                               100 %                               0 %        200 %          15604            
+
+PEC   Angle position error compensation                       0 %                                 0 %                                 0 %        500 %          15608            
+
+FRI   Frequency of the HF injection signal                    500 Hz                              500 Hz                              250 Hz     1000 Hz        15601            
+
+HIR   Current level of the HF injection signal                25 %                                25 %                                0 %        200 %          15602            
+
+MCR   Maximum current of PSI alignment                        AUTO                                AUTO                                AUTO       226 %          15607            
+
+ILR   Current level of the HF alignment                       50 %                                50 %                                0 %        200 %          15605            
+
+SIR   Boost level for IPMA alignment                          100 %                               100 %                               0 %        200 %          15606            
+
+RDAE  Relative d-axis error in %                              0 %                                 0 %                                 -3276.7 %  3276.7 %       9676             
+
+ > Inputs / Outputs
+
+TCC   2/3-wire control                                        2-wire control                      2-wire control                                                11101            
+
+TCT   Type of 2-wire control                                  Transition                          Transition                                                    11102            
+
+RUN   Drive running                                           Not assigned                        Not assigned                                                  11103            
+
+FRD   Forward input                                           Digital input 1                     Digital input 1                                               11104            
+
+RRS   Reverse assignment                                      Digital input 2                     Digital input 2                                               11105            
+
+BSP   Reference frequency template selection                  Standard ref template               Standard ref template                                         3106             
+
+ > DI1 configuration
+
+L1A   DI1 assignment                                          Forward direction select            Forward direction select                                      4801             
+
+L1D   DI1 delay                                               0 ms                                0 ms                                0 ms       200 ms         4001             
+
+ > DI2 configuration
+
+L2A   DI2 assignment                                          Reverse direction                   Reverse direction                                             4802             
+
+L2D   DI2 delay                                               0 ms                                0 ms                                0 ms       200 ms         4002             
+
+ > DI3 configuration
+
+L3A   DI3 assignment                                          No                                  No                                                            4803             
+
+L3D   DI3 delay                                               0 ms                                0 ms                                0 ms       200 ms         4003             
+
+ > DI4 configuration
+
+L4A   DI4 assignment                                          Fast stop                           No                                                            4804             
+
+L4D   DI4 delay                                               0 ms                                0 ms                                0 ms       200 ms         4004             
+
+ > DI5 configuration
+
+L5A   DI5 assignment                                          No                                  No                                                            4805             
+
+L5D   DI5 delay                                               0 ms                                0 ms                                0 ms       200 ms         4005             
+
+PIA   Pulse input assignment                                  Not assigned                        Not assigned                                                  4871             
+
+PIL   Minimum pulse input                                     0 kHz                               0 kHz                               0 kHz      20 kHz         13302            
+
+PFR   RP maximum value                                        20 kHz                              20 kHz                              0 kHz      20 kHz         13303            
+
+PFI   RP filter                                               0 ms                                0 ms                                0 ms       1000 ms        13304            
+
+ > DI6 configuration
+
+L6A   DI6 assignment                                          No                                  No                                                            4806             
+
+L6D   DI6 delay                                               0 ms                                0 ms                                0 ms       200 ms         4006             
+
+ > DA1 Configuration
+
+LA1A  DA1 assignment                                          No                                  No                                                            4815             
+
+LA1D  DA1 On delay                                            0 ms                                0 ms                                0 ms       200 ms         4021             
+
+ > DA2 Configuration
+
+LA2A  DA2 assignment                                          No                                  No                                                            4816             
+
+LA2D  DA2 On delay                                            0 ms                                0 ms                                0 ms       200 ms         4022             
+
+ > AI1 configuration
+
+AI1A  AI1 assignment                                          Not assigned                        Reference frequency 1                                         4821             
+
+AI1T  Configuration of AI1                                    Voltage                             Voltage                                                       4402             
+
+UIL1  AI1 voltage scaling parameter of 0%                     0 V                                 0 V                                 0 V        10 V           4412             
+
+UIH1  AI1 voltage scaling parameter of 100%                   10 V                                10 V                                0 V        10 V           4422             
+
+AI1F  AI1 filter                                              0 s                                 0 s                                 0 s        10 s           4452             
+
+AI1L  Analog input 1 range                                    Positive only                       Positive only                                                 4482             
+
+AI1E  AI1 intermediate point X                                0 %                                 0 %                                 0 %        100 %          4462             
+
+AI1S  AI1 intermediate point Y                                0 %                                 0 %                                 0 %        100 %          4472             
+
+ > AI2 configuration
+
+AI2A  AI2 assignment                                          Not assigned                        Not assigned                                                  4822             
+
+AI2T  Configuration of AI2                                    AI bipolar volts selected           AI bipolar volts selected                                     4403             
+
+UIL2  AI2 voltage scaling parameter of 0%                     0 V                                 0 V                                 0 V        10 V           4413             
+
+UIH2  AI2 voltage scaling parameter of 100%                   10 V                                10 V                                0 V        10 V           4423             
+
+AI2F  AI2 filter                                              0 s                                 0 s                                 0 s        10 s           4453             
+
+AI2L  Analog input 2 range                                    Positive only                       Positive only                                                 4483             
+
+AI2E  AI2 intermediate point X                                0 %                                 0 %                                 0 %        100 %          4463             
+
+AI2S  AI2 intermediate point Y                                0 %                                 0 %                                 0 %        100 %          4473             
+
+ > AI3 configuration
+
+AI3A  AI3 assignment                                          Not assigned                        Not assigned                                                  4823             
+
+AI3T  Configuration of AI3                                    Current                             Current                                                       4404             
+
+CRL3  AI3 current scaling parameter of 0%                     0 mA                                0 mA                                0 mA       20 mA          4434             
+
+CRH3  AI3 current scaling parameter of 100%                   20 mA                               20 mA                               0 mA       20 mA          4444             
+
+AI3F  AI3 filter                                              0 s                                 0 s                                 0 s        10 s           4454             
+
+AI3L  Analog input 3 range                                    Positive only                       Positive only                                                 4484             
+
+AI3E  AI3 intermediate point X                                0 %                                 0 %                                 0 %        100 %          4464             
+
+AI3S  AI3 intermediate point Y                                0 %                                 0 %                                 0 %        100 %          4474             
+
+ > Virtual AI1
+
+AV1A  AIV1 assignment                                         Not assigned                        Not assigned                                                  4861             
+
+ > Virtual AI2
+
+AV2A  AIV2 assignment                                         Not assigned                        Not assigned                                                  4862             
+
+AIC2  Channel assignment for virtual Analog input AIV2        Not configured                      Not configured                                                5284             
+
+ > Encoder configuration
+
+ENU   Encoder usage                                           Inactive                            Inactive                                                      5606             
+
+ENS   Encoder type configure                                  For signals A/A-/B/B-               For signals A/A-/B/B-                                         5608             
+
+PGI   Number of pulses                                        1024                                1024                                100        3600           5604             
+
+FANF  ANF error detection frequency                           5 Hz                                5 Hz                                0.1 Hz     50 Hz          5642             
+
+LANF  ANF error detection level                               0 Hz                                0 Hz                                0 Hz       10 Hz          5640             
+
+DANF  Available ANF detection direction                       Trip in case of overspeed           Trip in case of overspeed                                     5643             
+
+TANF  Detection time of ANF detected fault                    0.1 s                               0.1 s                               0 s        10 s           5641             
+
+ > R1 configuration
+
+R1    R1 assignment                                           Device in operating state "Fault"   Device in operating state "Fault"                             5001             
+
+R1D   R1 delay time                                           0 ms                                0 ms                                0 ms       0 ms           4241             
+
+R1S   R1 active level                                         High level                          High level                                                    4201             
+
+R1H   R1 holding time                                         0 ms                                0 ms                                0 ms       0 ms           4221             
+
+R1F   Enable relay 1 fallback                                 No                                  No                                                            4290             
+
+ > R2 configuration
+
+R2    R2 assignment                                           Brake sequence                      Not assigned                                                  5002             
+
+R2D   R2 delay time                                           0 ms                                0 ms                                0 ms       0 ms           4242             
+
+R2S   R2 active level                                         High level                          High level                                                    4202             
+
+R2H   R2 holding time                                         0 ms                                0 ms                                0 ms       0 ms           4222             
+
+R2F   Enable relay 2 fallback                                 No                                  No                                                            4291             
+
+ > LO1 CONFIGURATION
+
+LO1   LO1 assignment                                          Not assigned                        Not assigned                                                  5009             
+
+LO1D  LO1 delay time                                          0 ms                                0 ms                                0 ms       60000 ms       4249             
+
+LO1S  LO1 active level                                        High level                          High level                                                    4209             
+
+LO1H  LO1 holding time                                        0 ms                                0 ms                                0 ms       9999 ms        4229             
+
+LO1F  Enable LO1 fallback                                     No                                  No                                                            4292             
+
+ > DQ1 configuration
+
+DO1   DQ1 assignment                                          Not assigned                        Not assigned                                                  5031             
+
+DO1D  DQ1 delay time                                          0 ms                                0 ms                                0 ms       60000 ms       4281             
+
+DO1S  DQ1 active level                                        High level                          High level                                                    4261             
+
+DO1H  DQ1 holding time                                        0 ms                                0 ms                                0 ms       9999 ms        4271             
+
+ > AQ1 configuration
+
+AO1   AQ1 assignment                                          Not configured                      Not configured                                                5021             
+
+AO1T  AQ1 Type                                                Current                             Current                                                       4601             
+
+AOL1  AQ1 min output value                                    0 mA                                0 mA                                0 mA       20 mA          4641             
+
+AOH1  AQ1 max output value                                    20 mA                               20 mA                               0 mA       20 mA          4651             
+
+UOL1  AQ1 minimum output                                      0 V                                 0 V                                 0 V        10 V           4621             
+
+UOH1  AQ1 maximum output                                      10 V                                10 V                                0 V        10 V           4631             
+
+ASL1  Scaling AQ1 min                                         0 %                                 0 %                                 0 %        100 %          4661             
+
+ASH1  Scaling AQ1 max                                         100 %                               100 %                               0 %        100 %          4671             
+
+AO1F  AQ1 filter                                              0 s                                 0 s                                 0 s        10 s           4611             
+
+AOF1  Enable AQ1 fallback                                     No                                  No                                                            4293             
+
+ > Command
+
+FR1   Configuration reference frequency 1                     Reference frequency via Com module  AI1 Analog input                                              8413             
+
+RIN   Reverse direction disable                               No                                  No                                                            3108             
+
+PST   Stop key enable                                         Yes                                 Yes                                                           64002            
+
+CHCF  Channel mode config.                                    Separated channel mode              Combined channel mode                                         8401             
+
+CCS   Command switching                                       Command channel 1                   Command channel 1                                             8421             
+
+CD1   Command channel 1 assign                                Ext. communication module           Terminal block                                                8423             
+
+CD2   Command channel 2 assign                                Modbus communication                Modbus communication                                          8424             
+
+RFC   Freq switching assignment                               Bit 14 Com module ctrl word         Reference frequency channel 1                                 8411             
+
+FR2   Configuration reference frequency 2                     Not configured                      Not configured                                                8414             
+
+COP   Copy Ch.1-Ch.2                                          No copy                             No copy                                                       8402             
+
+FN1   F1 key assignment                                       NO                                  NO                                                            13501            
+
+FN2   F2 key assignment                                       NO                                  NO                                                            13502            
+
+FN3   F3 key assignment                                       NO                                  NO                                                            13503            
+
+FN4   F4 key assignment                                       NO                                  NO                                                            13504            
+
+BMP   HMI local/remote command                                Stop on switching                   Stop on switching                                             13529            
+
+ > Function Blocks
+
+FBCD  FunctionBlock activation                                Stop                                Stop                                                          14962            
+
+FBRM  FunctionBlock start mode                                Not assigned                        Not assigned                                                  14963            
+
+FBSM  Motor stop type on FunctionBlock stop                   Freewheel stop                      Freewheel stop                                                14964            
+
+FBDF  FunctionBlock response to drive error                   Stop                                Stop                                                          14965            
+
+ > Monit. Fun. Blocks
+
+FBST  FunctionBlock status                                    Not active                          Not active                                                    14960            
+
+FBFT  FunctionBlock error                                     No                                  No                                                            14961            
+
+ > FB Identification
+
+BVER  Program version                                         0                                   0                                   0          255            14993            
+
+BNS   Program size                                            0                                   0                                   0          65535          14992            
+
+BNV   Program format version                                  1                                   0                                   0          65535          14990            
+
+CTV   Catalogue version                                       1                                   0                                   0          65535          14991            
+
+ > Input Assignments
+
+IL01                                                          Not assigned                        Not assigned                                                  14920            
+
+IL02                                                          Not assigned                        Not assigned                                                  14921            
+
+IL03                                                          Not assigned                        Not assigned                                                  14922            
+
+IL04                                                          Not assigned                        Not assigned                                                  14923            
+
+IL05                                                          Not assigned                        Not assigned                                                  14924            
+
+IL06                                                          Not assigned                        Not assigned                                                  14925            
+
+IL07                                                          Not assigned                        Not assigned                                                  14926            
+
+IL08                                                          Not assigned                        Not assigned                                                  14927            
+
+IL09                                                          Not assigned                        Not assigned                                                  14928            
+
+IL10                                                          Not assigned                        Not assigned                                                  14929            
+
+IA01                                                          Not configured                      Not configured                                                14900            
+
+IA02                                                          Not configured                      Not configured                                                14901            
+
+IA03                                                          Not configured                      Not configured                                                14902            
+
+IA04                                                          Not configured                      Not configured                                                14903            
+
+IA05                                                          Not configured                      Not configured                                                14904            
+
+IA06                                                          Not configured                      Not configured                                                14905            
+
+IA07                                                          Not configured                      Not configured                                                14906            
+
+IA08                                                          Not configured                      Not configured                                                14907            
+
+IA09                                                          Not configured                      Not configured                                                14908            
+
+IA10                                                          Not configured                      Not configured                                                14909            
+
+ > ADL Containers
+
+LA01                                                          0                                   0                                   0          65535          14940            
+
+LA02                                                          0                                   0                                   0          65535          14941            
+
+LA03                                                          0                                   0                                   0          65535          14942            
+
+LA04                                                          0                                   0                                   0          65535          14943            
+
+LA05                                                          0                                   0                                   0          65535          14944            
+
+LA06                                                          0                                   0                                   0          65535          14945            
+
+LA07                                                          0                                   0                                   0          65535          14946            
+
+LA08                                                          0                                   0                                   0          65535          14947            
+
+ > FB Parameters
+
+M001                                                          0                                   0                                   0          65535          14970            
+
+M002                                                          0                                   0                                   0          65535          14971            
+
+M003                                                          0                                   0                                   0          65535          14972            
+
+M004                                                          0                                   0                                   0          65535          14973            
+
+M005                                                          0                                   0                                   0          65535          14974            
+
+M006                                                          0                                   0                                   0          65535          14975            
+
+M007                                                          0                                   0                                   0          65535          14976            
+
+M008                                                          0                                   0                                   0          65535          14977            
+
+ > Ref Freq switch
+
+RCB   Select switching (1 to 1B)                              Reference frequency channel 1       Reference frequency channel 1                                 8412             
+
+FR1B  Configuration ref. 1B                                   Not configured                      Not configured                                                8415             
+
+ > Ref. operations
+
+SA2   Summing input 2                                         Not configured                      Not configured                                                11801            
+
+SA3   Summing input 3                                         Not configured                      Not configured                                                11802            
+
+DA2   Subtract reference frequency 2                          Not configured                      Not configured                                                11811            
+
+DA3   Subtract reference frequency 3                          Not configured                      Not configured                                                11812            
+
+MA2   Reference frequency 2 multiply                          Not configured                      Not configured                                                11821            
+
+MA3   Reference frequency 3 multiply                          Not configured                      Not configured                                                11822            
+
+ > Ramp switching
+
+RPT   Type of ramp                                            Linear ramp                         Linear ramp                                                   9004             
+
+INR   Ramp increment                                          Tenths of seconds                   Tenths of seconds                                             9020             
+
+ACC   Acceleration ramp time                                  3 s                                 3 s                                 0 s        999.9 s        9001             
+
+DEC   Deceleration ramp time                                  3 s                                 3 s                                 0 s        999.9 s        9002             
+
+TA1   Start ACC ramp rounding                                 10 %                                10 %                                0 %        100 %          9005             
+
+TA2   End ACC ramp rounding                                   10 %                                10 %                                0 %        90 %           9006             
+
+TA3   Start DEC ramp rounding                                 10 %                                10 %                                0 %        100 %          9007             
+
+TA4   End DEC ramp rounding                                   10 %                                10 %                                0 %        90 %           9008             
+
+FRT   Ramp 2 frequency threshold                              0 Hz                                0 Hz                                0 Hz       599 Hz         9011             
+
+RPS   Ramp switching assignment                               Not assigned                        Not assigned                                                  9010             
+
+AC2   Acceleration 2 ramp time                                5 s                                 5 s                                 0.1 s      999.9 s        9012             
+
+DE2   Deceleration 2                                          5 s                                 5 s                                 0.1 s      999.9 s        9013             
+
+BRA   Decel ramp adaptation                                   No                                  Yes                                                           9003             
+
+ > Stop configuration
+
+STT   Type of stop                                            On ramp                             On ramp                                                       11201            
+
+FFT   Freewheel stop threshold                                0.2 Hz                              0.2 Hz                              0.2 Hz     0.2 Hz         11220            
+
+NST   Freewheel stop                                          Not assigned                        Not assigned                                                  11202            
+
+FST   Fast stop assignment                                    Digital input 4                     Not assigned                                                  11204            
+
+DCF   Fast Stop ramp Divider                                  4                                   4                                   0          10             11230            
+
+DCI   DC injection assignment                                 Not assigned                        Not assigned                                                  11203            
+
+IDC   DC injection level 1                                    1.4 A                               1.4 A                               0.2 A      3.2 A          11210            
+
+TDI   DC injection time 1                                     0.5 s                               0.5 s                               0.1 s      30 s           11213            
+
+IDC2  DC injection level 2                                    1.1 A                               1.1 A                               0.2 A      1.4 A          11212            
+
+TDC   DC injection time 2                                     0.5 s                               0.5 s                               0.1 s      30 s           11211            
+
+DOTD  Type of switchOn Disable Stop                           Ramp stop                           Ramp stop                                                     8652             
+
+ > Auto DC injection
+
+ADC   Automatic DC injection                                  No DC injection                     DC injection                                                  10401            
+
+SDC1  Auto DC injection level 1                               1.6 A                               1.6 A                               0 A        2.7 A          10403            
+
+TDC1  Auto DC injection time 1                                0.5 s                               0.5 s                               0.1 s      30 s           10402            
+
+SDC2  Auto DC injection level 2                               1.1 A                               1.1 A                               0 A        2.7 A          10405            
+
+TDC2  Auto DC injection time 2                                0 s                                 0 s                                 0 s        30 s           10404            
+
+ > Jog
+
+JOG   Jog assignment                                          Not assigned                        Not assigned                                                  11110            
+
+JGF   Jog frequency                                           10 Hz                               10 Hz                               0 Hz       10 Hz          11111            
+
+JGT   Jog delay                                               0.5 s                               0.5 s                               0 s        2 s            11112            
+
+ > Preset speeds
+
+PS2   2 Preset Freq assignment                                Not assigned                        Not assigned                                                  11401            
+
+PS4   4 Preset Freq assignment                                Not assigned                        Not assigned                                                  11402            
+
+PS8   8 Preset Freq assignment                                Not assigned                        Not assigned                                                  11403            
+
+PS16  16 Preset Freq assignment                               Not assigned                        Not assigned                                                  11404            
+
+SP2   Preset speed 2                                          10 Hz                               10 Hz                               0 Hz       599 Hz         11410            
+
+SP3   Preset speed 3                                          15 Hz                               15 Hz                               0 Hz       599 Hz         11411            
+
+SP4   Preset speed 4                                          20 Hz                               20 Hz                               0 Hz       599 Hz         11412            
+
+SP5   Preset speed 5                                          25 Hz                               25 Hz                               0 Hz       599 Hz         11413            
+
+SP6   Preset speed 6                                          30 Hz                               30 Hz                               0 Hz       599 Hz         11414            
+
+SP7   Preset speed 7                                          35 Hz                               35 Hz                               0 Hz       599 Hz         11415            
+
+SP8   Preset speed 8                                          40 Hz                               40 Hz                               0 Hz       599 Hz         11416            
+
+SP9   Preset speed 9                                          45 Hz                               45 Hz                               0 Hz       599 Hz         11417            
+
+SP10  Preset speed 10                                         50 Hz                               50 Hz                               0 Hz       599 Hz         11418            
+
+SP11  Preset speed 11                                         55 Hz                               55 Hz                               0 Hz       599 Hz         11419            
+
+SP12  Preset speed 12                                         60 Hz                               60 Hz                               0 Hz       599 Hz         11420            
+
+SP13  Preset speed 13                                         70 Hz                               70 Hz                               0 Hz       599 Hz         11421            
+
+SP14  Preset speed 14                                         80 Hz                               80 Hz                               0 Hz       599 Hz         11422            
+
+SP15  Preset speed 15                                         90 Hz                               90 Hz                               0 Hz       599 Hz         11423            
+
+SP16  Preset speed 16                                         100 Hz                              100 Hz                              0 Hz       599 Hz         11424            
+
+JPF   Skip frequency                                          0 Hz                                0 Hz                                0 Hz       599 Hz         11301            
+
+JF2   Skip frequency 2                                        0 Hz                                0 Hz                                0 Hz       599 Hz         11302            
+
+JF3   3rd Skip frequency                                      0 Hz                                0 Hz                                0 Hz       599 Hz         11303            
+
+JFH   Skip Freq. hysteresis                                   1 Hz                                1 Hz                                0.1 Hz     10 Hz          11311            
+
+ > +/- speed
+
+USP   + speed assignment                                      Not assigned                        Not assigned                                                  11501            
+
+DSP   - speed assignment                                      Not assigned                        Not assigned                                                  11502            
+
+STR   Reference frequency save                                No save                             No save                                                       11503            
+
+ > +/- speed around ref
+
+USI   + speed assignment                                      Not assigned                        Not assigned                                                  11520            
+
+DSI   - speed assignment                                      Not assigned                        Not assigned                                                  11521            
+
+SRP   +/- speed limitation                                    10 %                                10 %                                0 %        50 %           11505            
+
+AC2   Acceleration 2 ramp time                                5 s                                 5 s                                 0.1 s      999.9 s        9012             
+
+DE2   Deceleration 2                                          5 s                                 5 s                                 0.1 s      999.9 s        9013             
+
+ > Memo reference frequency
+
+SPM   Reference frequency memory assignment                   Not assigned                        Not assigned                                                  8491             
+
+ > Fluxing by DI
+
+FLU   Motor fluxing configure                                 No                                  No                                                            13902            
+
+FLI   Fluxing input assignment                                Not assigned                        Not assigned                                                  13901            
+
+AST   Auto angle setting type                                 Pulse Signal injection - Optimized  Pulse Signal injection - Optimized                            13925            
+
+ > Brake logic control
+
+BLC   Brake assignment                                        Relay R2                            No                                                            10001            
+
+BST   Motion type selection                                   Hoisting motion                     Hoisting motion                                               10008            
+
+BCI   Brake contact input                                     Not assigned                        Not assigned                                                  10009            
+
+BIP   Brake release pulse                                     Brake impulse Fwd                   Brake impulse Fwd                                             10007            
+
+IBR   Brake Release current                                   0.2 A                               0 A                                 0 A        3.1 A          10006            
+
+IRD   Rev. brake release curr.                                0.2 A                               0 A                                 0 A        3.1 A          10011            
+
+BRT   Brake release time                                      0.5 s                               0 s                                 0 s        5 s            10004            
+
+BIR   Brake release frequency                                 AUTO                                AUTO                                AUTO       10 Hz          10012            
+
+BEN   Brake engage frequency                                  Auto                                Auto                                Auto       0 Hz           10003            
+
+TBE   Brake engage delay                                      0 s                                 0 s                                 0 s        5 s            10010            
+
+BET   Brake engage time                                       0.5 s                               0 s                                 0 s        5 s            10005            
+
+SDC1  Auto DC injection level 1                               1.6 A                               1.6 A                               0 A        2.7 A          10403            
+
+BED   Brake engage at reversal                                No                                  No                                                            10020            
+
+JDC   Jump at reversal                                        AUTO                                AUTO                                AUTO       10 Hz          10013            
+
+TTR   Time to restart                                         0 s                                 0 s                                 0 s        15 s           10022            
+
+BRH0  BRH b0                                                  0                                   0                                                             10050            
+
+BRH1  BRH b1                                                  0                                   0                                                             10050            
+
+BRH2  BRH b2                                                  0                                   0                                                             10050            
+
+BRR   Current ramp time                                       0 s                                 0 s                                 0 s        5 s            10015            
+
+ > External weight meas.
+
+PES   Weight sensor assignment                                Not configured                      Not configured                                                10070            
+
+LP1   Ext weight point 1 X                                    0 %                                 0 %                                 0 %        49.99 %        10071            
+
+CP1   Ext weight point 1Y                                     -2.3 A                              -2.3 A                              -3.1 A     3.1 A          10072            
+
+LP2   Ext weight point 2 X                                    50 %                                50 %                                0.01 %     100 %          10073            
+
+CP2   Ext weight point 2Y                                     0 A                                 0 A                                 -3.1 A     3.1 A          10074            
+
+IBRA  IBR when weight loss                                    0 A                                 0 A                                 0 A        3.1 A          10075            
+
+ > High speed hoisting
+
+HSO   High speed hoisting                                     Inactive                            Inactive                                                      12301            
+
+COF   Motor speed coefficient                                 100 %                               100 %                               0 %        200 %          12303            
+
+COR   Generator speed coefficient                             50 %                                50 %                                0 %        200 %          12304            
+
+TOS   Load measuring time                                     0.5 s                               0.5 s                               0.1 s      65 s           12307            
+
+OSP   Measurement speed                                       40 Hz                               40 Hz                               0 Hz       50 Hz          12305            
+
+CLO   High speed I limit                                      2.3 A                               2.3 A                               0 A        3.4 A          12302            
+
+SCL   Current limit. frequency                                40 Hz                               40 Hz                               0 Hz       599 Hz         12306            
+
+RSD   Rope slack configuration                                No                                  No                                                            12321            
+
+RSTL  Rope slack torque level                                 0 %                                 0 %                                 0 %        100 %          12322            
+
+ > PID controller
+
+PIF   PID controller feedback                                 Not configured                      Not configured                                                11901            
+
+AIC2  Channel assignment for virtual Analog input AIV2        Not configured                      Not configured                                                5284             
+
+PIF1  Minimum PID feedback                                    100                                 100                                 0          1000           11904            
+
+PIF2  Maximum PID feedback                                    1000                                1000                                100        32767          11905            
+
+PIP1  Minimum PID process                                     150                                 150                                 100        900            11906            
+
+PIP2  Maximum PID process                                     900                                 900                                 150        1000           11907            
+
+PII   Internal PID reference                                  No                                  No                                                            11908            
+
+RPI   Internal PID reference                                  150                                 150                                 150        900            11920            
+
+RPG   PID Proportional gain                                   1                                   1                                   0.01       100            11941            
+
+RIG   PID controller integral gain                            1                                   1                                   0.01       100            11942            
+
+RDG   PID derivative gain                                     0                                   0                                   0          100            11943            
+
+PRP   PID ramp                                                0 s                                 0 s                                 0 s        99.9 s         11984            
+
+PIC   PID inversion                                           No                                  No                                                            11940            
+
+POL   PID controller min. output                              0 Hz                                0 Hz                                -599 Hz    599 Hz         11952            
+
+POH   PID controller max. output                              60 Hz                               60 Hz                               0 Hz       599 Hz         11953            
+
+PAL   Minimum feedback level warning                          100                                 100                                 100        1000           11961            
+
+PAH   Maximum feedback level warning                          1000                                1000                                100        1000           11962            
+
+PER   PID error warning                                       100                                 100                                 0          65535          11963            
+
+PIS   PID integral disabled                                   Not assigned                        Not assigned                                                  11944            
+
+FPI   Speed ref. assignment                                   Not configured                      Not configured                                                11950            
+
+PSR   PID speed input % ref                                   100 %                               100 %                               1 %        100 %          11951            
+
+PAU   Auto/Manual select input                                Not assigned                        Not assigned                                                  11970            
+
+AC2   Acceleration 2 ramp time                                5 s                                 5 s                                 0.1 s      999.9 s        9012             
+
+PIM   Manual PID reference                                    Not configured                      Not configured                                                11954            
+
+TLS   Low speed timeout                                       0 s                                 0 s                                 0 s        999.9 s        11701            
+
+RSL   PID wake up threshold                                   0                                   0                                   0          100            11960            
+
+ > PID preset references
+
+PR2   2 PID Preset assignment                                 Not assigned                        Not assigned                                                  11909            
+
+PR4   4 PID Preset assignment                                 Not assigned                        Not assigned                                                  11910            
+
+RP2   2nd PID preset reference                                300                                 300                                 150        900            11921            
+
+RP3   3rd PID preset reference                                600                                 600                                 150        900            11922            
+
+RP4   4th PID preset reference                                900                                 900                                 150        900            11923            
+
+ > Torque limitation
+
+TLA   Torque limit. activation                                Not assigned                        Not assigned                                                  9210             
+
+INTP  Torque increment                                        1%                                  1%                                                            9215             
+
+TLIM  Motoring torque limit                                   100 %                               100 %                               0 %        300 %          9211             
+
+TLIG  Generator torque limit                                  100 %                               100 %                               0 %        300 %          9212             
+
+TAA   Reference torque assignment                             Not configured                      Not configured                                                9214             
+
+TLC   Torque analog limit. activ                              Yes                                 Yes                                                           9213             
+
+ > 2nd current limit.
+
+LC2   Current limitation 2                                    Not assigned                        Not assigned                                                  9202             
+
+CL2   Current limitation 2 value                              3.4 A                               3.4 A                               0 A        3.4 A          9203             
+
+CLI   Current limitation                                      3.4 A                               3.4 A                               0 A        3.4 A          9201             
+
+ > Current Limit Dyn
+
+I2TA  I²t model activation for current limitation             No                                  No                                                            9631             
+
+I2TI  Maximum current of I2t model                            3.5 A                               3.5 A                               2.1 A      6553.5 A       9632             
+
+I2TT  Maximum time of I2t model                               0 s                                 0 s                                 0 s        655.35 s       9633             
+
+ > Mains contactor command
+
+LLC   Mains contactor control                                 No                                  No                                                            13602            
+
+LES   Device lock assignment                                  Not assigned                        Not assigned                                                  13601            
+
+LCT   Mains V. time out                                       5 s                                 5 s                                 5 s        999 s          13603            
+
+ > Output contactor cmd
+
+OCC   Output contactor control assignment                     No                                  No                                                            13104            
+
+RCA   Output contactor fdbk                                   Not assigned                        Not assigned                                                  13103            
+
+DBS   Delay to close o/p cont.                                0.15 s                              0.15 s                              0.05 s     60 s           13101            
+
+DAS   Delay to open contactor                                 0.1 s                               0.1 s                               0 s        5 s            13102            
+
+ > Positioning by sensors
+
+SAF   Fwd stop limit input assig                              Not assigned                        Not assigned                                                  12501            
+
+SAR   RV stop limit input assign                              Not assigned                        Not assigned                                                  12502            
+
+SAL   Stop limit configuration                                Active low                          Active low                                                    12508            
+
+DAF   Forward slowdown limit                                  Not assigned                        Not assigned                                                  12503            
+
+DAR   Reverse slowdown limit                                  Not assigned                        Not assigned                                                  12504            
+
+DAL   Slowdown limit config.                                  Active low                          Active low                                                    12509            
+
+CLS   Disable limit switch                                    Not assigned                        Not assigned                                                  12507            
+
+PAS   Stop type                                               On ramp                             On ramp                                                       12506            
+
+DSF   Deceleration type                                       Standard                            Standard                                                      12505            
+
+STD   Stop distance                                           NO                                  NO                                  NO         10 m           12521            
+
+NLS   Rated linear speed                                      1 m/s                               1 m/s                               0.2 m/s    5 m/s          12511            
+
+SFD   Distance stop corrector                                 100 %                               100 %                               50 %       200 %          12522            
+
+MSTP  Memo stop                                               Yes                                 Yes                                                           12523            
+
+PRST  Priority restart                                        No                                  No                                                            12524            
+
+MSLO  Memo slowdown                                           Yes                                 Yes                                                           12525            
+
+ > Parameters switching
+
+CHA1  Parameter set sel 1                                     Not assigned                        Not assigned                                                  12902            
+
+CHA2  Parameter set sel 2                                     Not assigned                        Not assigned                                                  12903            
+
+ > Set 1
+
+S101  Parameter set 1 value 1                                 0                                   0                                   0          65535          12931            
+
+S102  Parameter set 1 value 2                                 0                                   0                                   0          65535          12932            
+
+S103  Parameter set 1 value 3                                 0                                   0                                   0          65535          12933            
+
+S104  Parameter set 1 value 4                                 0                                   0                                   0          65535          12934            
+
+S105  Parameter set 1 value 5                                 0                                   0                                   0          65535          12935            
+
+S106  Parameter set 1 value 6                                 0                                   0                                   0          65535          12936            
+
+S107  Parameter set 1 value 7                                 0                                   0                                   0          65535          12937            
+
+S108  Parameter set 1 value 8                                 0                                   0                                   0          65535          12938            
+
+S109  Parameter set 1 value 9                                 0                                   0                                   0          65535          12939            
+
+S110  Parameter set 1 value 10                                0                                   0                                   0          65535          12940            
+
+S111  Parameter set 1 value 11                                0                                   0                                   0          65535          12941            
+
+S112  Parameter set 1 value 12                                0                                   0                                   0          65535          12942            
+
+S113  Parameter set 1 value 13                                0                                   0                                   0          65535          12943            
+
+S114  Parameter set 1 value 14                                0                                   0                                   0          65535          12944            
+
+S115  Parameter set 1 value 15                                0                                   0                                   0          65535          12945            
+
+ > Set 2
+
+S201  Parameter set 2 value 1                                 0                                   0                                   0          65535          12951            
+
+S202  Parameter set 2 value 2                                 0                                   0                                   0          65535          12952            
+
+S203  Parameter set 2 value 3                                 0                                   0                                   0          65535          12953            
+
+S204  Parameter set 2 value 4                                 0                                   0                                   0          65535          12954            
+
+S205  Parameter set 2 value 5                                 0                                   0                                   0          65535          12955            
+
+S206  Parameter set 2 value 6                                 0                                   0                                   0          65535          12956            
+
+S207  Parameter set 2 value 7                                 0                                   0                                   0          65535          12957            
+
+S208  Parameter set 2 value 8                                 0                                   0                                   0          65535          12958            
+
+S209  Parameter set 2 value 9                                 0                                   0                                   0          65535          12959            
+
+S210  Parameter set 2 value 10                                0                                   0                                   0          65535          12960            
+
+S211  Parameter set 2 value 11                                0                                   0                                   0          65535          12961            
+
+S212  Parameter set 2 value 12                                0                                   0                                   0          65535          12962            
+
+S213  Parameter set 2 value 13                                0                                   0                                   0          65535          12963            
+
+S214  Parameter set 2 value 14                                0                                   0                                   0          65535          12964            
+
+S215  Parameter set 2 value 15                                0                                   0                                   0          65535          12965            
+
+ > Set 3
+
+S301  Parameter set 3 value 1                                 0                                   0                                   0          65535          12971            
+
+S302  Parameter set 3 value 2                                 0                                   0                                   0          65535          12972            
+
+S303  Parameter set 3 value 3                                 0                                   0                                   0          65535          12973            
+
+S304  Parameter set 3 value 4                                 0                                   0                                   0          65535          12974            
+
+S305  Parameter set 3 value 5                                 0                                   0                                   0          65535          12975            
+
+S306  Parameter set 3 value 6                                 0                                   0                                   0          65535          12976            
+
+S307  Parameter set 3 value 7                                 0                                   0                                   0          65535          12977            
+
+S308  Parameter set 3 value 8                                 0                                   0                                   0          65535          12978            
+
+S309  Parameter set 3 value 9                                 0                                   0                                   0          65535          12979            
+
+S310  Parameter set 3 value 10                                0                                   0                                   0          65535          12980            
+
+S311  Parameter set 3 value 11                                0                                   0                                   0          65535          12981            
+
+S312  Parameter set 3 value 12                                0                                   0                                   0          65535          12982            
+
+S313  Parameter set 3 value 13                                0                                   0                                   0          65535          12983            
+
+S314  Parameter set 3 value 14                                0                                   0                                   0          65535          12984            
+
+S315  Parameter set 3 value 15                                0                                   0                                   0          65535          12985            
+
+ > Autotuning by DI
+
+TUL   Autotuning input assignment                             Not assigned                        Not assigned                                                  9610             
+
+ > Traverse control
+
+TRC   Yarn control input                                      Not assigned                        Not assigned                                                  12201            
+
+TRH   Traverse frequency high                                 4 Hz                                4 Hz                                0 Hz       10 Hz          12202            
+
+TRL   Traverse frequency low                                  4 Hz                                4 Hz                                0 Hz       10 Hz          12203            
+
+QSH   Quick step high                                         0 Hz                                0 Hz                                0 Hz       4 Hz           12204            
+
+QSL   Quick step low                                          0 Hz                                0 Hz                                0 Hz       4 Hz           12205            
+
+TUP   Traverse control acceleration                           4 s                                 4 s                                 0.1 s      999.9 s        12206            
+
+TDN   Traverse ctrl decel time                                4 s                                 4 s                                 0.1 s      999.9 s        12207            
+
+TBO   Time to make a reel                                     0 min                               0 min                               0 min      9999 min       12208            
+
+EBO   End of reel                                             No                                  No                                                            12213            
+
+SNC   Counter wobble synchronization                          Not assigned                        Not assigned                                                  12212            
+
+TSY   Sync. wobble output                                     No                                  No                                                            12214            
+
+DTF   Decrease ref frequency                                  0 Hz                                0 Hz                                0 Hz       599 Hz         12211            
+
+RTR   Traverse control disabled                               Not assigned                        Not assigned                                                  12210            
+
+ > High Speed Switching
+
+SH2   2 high speed assign.                                    Not assigned                        Not assigned                                                  15101            
+
+SH4   4 high speed assign.                                    Not assigned                        Not assigned                                                  15102            
+
+HSP   High speed                                              50 Hz                               50 Hz                               0 Hz       60 Hz          3104             
+
+HSP2  High speed 2                                            50 Hz                               50 Hz                               0 Hz       60 Hz          15110            
+
+HSP3  High speed 3                                            50 Hz                               50 Hz                               0 Hz       60 Hz          15111            
+
+HSP4  High speed 4                                            50 Hz                               50 Hz                               0 Hz       60 Hz          15112            
+
+ > DC bus
+
+DCCM  DC Bus chaining mode                                    No                                  No                                                            13850            
+
+DCCC  DC Bus compatibility                                    Altivar compatibility               Altivar compatibility                                         13851            
+
+IPL   Input Phase Loss assignment                             Freewheel stop                      Freewheel stop                                                7002             
+
+SCL3  Ground short circuit detection                          Freewheel stop                      Freewheel stop                                                7018             
+
+URES  Evacuation mains voltage                                500Vac                              500Vac                                                        13801            
+
+USL   Undervoltage level                                      276 V                               276 V                               276 V      276 V          13802            
+
+VBR   Braking level                                           820 V                               820 V                               820 V      820 V          14101            
+
+ > Time delay control
+
+TDCA  Time delay control assignment                           Not assigned                        Not assigned                                                  29300            
+
+TDCL  Time delay control wire rope length                     0 m                                 0 m                                 0 m        20 m           29303            
+
+TCSH  Time delay control activation frequency                 0 Hz                                0 Hz                                0 Hz       599 Hz         29301            
+
+TCSL  Time delay control deactivation frequency               0 Hz                                0 Hz                                0 Hz       0 Hz           29302            
+
+ACCT  Time delay control acceleration ramp time               5 s                                 5 s                                 0.1 s      999.9 s        29305            
+
+DECT  Time delay control deceleration ramp time               5 s                                 5 s                                 0.1 s      999.9 s        29306            
+
+DEC   Deceleration ramp time                                  3 s                                 3 s                                 0 s        999.9 s        9002             
+
+TDCP  Time delay control pendulum time period                 0 ms                                0 ms                                0 ms       10000 ms       29309            
+
+TDCR  Time delay control speed damping coefficient            50 %                                50 %                                0 %        100 %          29310            
+
+ > PTC management
+
+PTCL  PTC probe feedback handling                             No management                       No management                                                 13203            
+
+ > Fault reset
+
+RSF   Fault reset input assignment                            Not assigned                        Not assigned                                                  7124             
+
+RPA   Product restart assignment                              Not assigned                        Not assigned                                                  7129             
+
+HRFC  Extended fault reset activation                         No                                  No                                                            7150             
+
+ > Auto Fault Reset
+
+ATR   Automatic fault reset                                   No                                  No                                                            7122             
+
+TAR   Fault Reset time                                        5 minutes                           5 minutes                                                     7123             
+
+ > Warning setting
+
+CTD   High current threshold                                  2.3 A                               2.3 A                               0 A        3.4 A          11001            
+
+FTD   Motor frequency threshold                               50 Hz                               50 Hz                               0 Hz       599 Hz         11003            
+
+F2D   Frequency threshold 2                                   50 Hz                               50 Hz                               0 Hz       599 Hz         11004            
+
+TTH   High torque threshold                                   100 %                               100 %                               -300 %     300 %          11016            
+
+TTL   Low torque threshold                                    50 %                                50 %                                -300 %     300 %          11015            
+
+FQL   Pulse warning threshold                                 0 Hz                                0 Hz                                0 Hz       20000 Hz       14609            
+
+ > Catch on the fly
+
+FLR   Catch on fly                                            No                                  No                                                            3110             
+
+ > Motor thermal monit
+
+THT   Motor thermal monitoring mode                           Self cooled motor                   Self cooled motor                                             9612             
+
+TTD   Motor thermal threshold                                 100 %                               100 %                               0 %        118 %          11002            
+
+TTD2  Motor 2 thermal threshold                               100 %                               100 %                               0 %        118 %          11006            
+
+TTD3  Motor 3 thermal threshold                               100 %                               100 %                               0 %        118 %          11007            
+
+OLL   Motor overtemp error response                           Freewheel stop                      Freewheel stop                                                7009             
+
+MTM   Motor thermal state memo                                No                                  No                                                            9616             
+
+ > Output phase loss
+
+OPL   Output Phase Loss assignment                            OPF error Triggered                 OPF error Triggered                                           9611             
+
+ODT   Output Phase Loss delay                                 0.5 s                               0.5 s                               0.5 s      10 s           7081             
+
+ > Input phase loss
+
+IPL   Input Phase Loss assignment                             Freewheel stop                      Freewheel stop                                                7002             
+
+ > Drive overheat
+
+OHL   Drive overtemp error response                           Freewheel stop                      Freewheel stop                                                7008             
+
+THA   Device thermal state warning                            100 %                               100 %                               0 %        118 %          11009            
+
+ > Thermal warning stop
+
+SAT   Thermal warning stop                                    No                                  No                                                            11021            
+
+THA   Device thermal state warning                            100 %                               100 %                               0 %        118 %          11009            
+
+TTD   Motor thermal threshold                                 100 %                               100 %                               0 %        118 %          11002            
+
+TTD2  Motor 2 thermal threshold                               100 %                               100 %                               0 %        118 %          11006            
+
+TTD3  Motor 3 thermal threshold                               100 %                               100 %                               0 %        118 %          11007            
+
+ > External error
+
+ETF   External error assignment                               Not assigned                        Not assigned                                                  7131             
+
+LET   External error condition                                Active high                         Active high                                                   7090             
+
+EPL   Device response to external error                       Freewheel stop                      Freewheel stop                                                7006             
+
+ > Undervoltage handling
+
+USB   Response to undervoltage                                Error triggered                     Error triggered                                               13803            
+
+URES  Evacuation mains voltage                                500Vac                              500Vac                                                        13801            
+
+USL   Undervoltage level                                      276 V                               276 V                               276 V      276 V          13802            
+
+UST   Undervoltage timeout                                    0.2 s                               0.2 s                               0.2 s      999.9 s        13804            
+
+STP   Ctrld stop on power loss                                Inactive                            Inactive                                                      7004             
+
+TSM   Undervolt. restart time                                 1 s                                 1 s                                 1 s        999.9 s        13813            
+
+UPL   Under V prevention level                                318 V                               318 V                               276 V      318 V          13811            
+
+STM   Maximum stop time                                       1 s                                 1 s                                 0.01 s     60 s           13814            
+
+TBS   DC bus maintain time                                    9999 s                              9999 s                              1 s        9999 s         13812            
+
+ > IGBT tests
+
+STRT  Output short circuit test                               No                                  No                                                            3112             
+
+ > 4-20 mA loss
+
+LFL3  Response to 4-20mA loss on AI3                          Ignore                              Ignore                                                        7013             
+
+ > Error detect disabling
+
+INH   Disable error detection                                 Not assigned                        Not assigned                                                  7125             
+
+ > Fieldbus monitoring
+
+CLL   Response to Fieldbus module communication interruption  Freewheel stop                      Freewheel stop                                                7015             
+
+COL   Response to CANopen error                               Freewheel stop                      Freewheel stop                                                7011             
+
+SLL   Response to Modbus interruption                         Freewheel stop                      Freewheel stop                                                7010             
+
+ > Encoder monitoring
+
+SDD   Load slip detection                                     Yes                                 Yes                                                           7005             
+
+FANF  ANF error detection frequency                           5 Hz                                5 Hz                                0.1 Hz     50 Hz          5642             
+
+LANF  ANF error detection level                               0 Hz                                0 Hz                                0 Hz       10 Hz          5640             
+
+DANF  Available ANF detection direction                       Trip in case of overspeed           Trip in case of overspeed                                     5643             
+
+TANF  Detection time of ANF detected fault                    0.1 s                               0.1 s                               0 s        10 s           5641             
+
+ > Torque or I limit detect
+
+SSB   Stop type - torque/I limit                              Ignore                              Ignore                                                        9240             
+
+STO   Torque/I limit. timeout                                 1000 ms                             1000 ms                             0 ms       9999 ms        9241             
+
+ > Frequency meter
+
+FQF   Frequency meter                                         No                                  No                                                            14601            
+
+FQC   Pulse scaling divisor                                   1                                   1                                   1          100            14602            
+
+FQA   Overspd. pulse threshold                                NO                                  NO                                  NO         20000 Hz       14604            
+
+TDS   Pulse Overspeed delay                                   0 s                                 0 s                                 0 s        10 s           14605            
+
+FDT   Level freq. pulse ctrl                                  NO                                  NO                                  NO         599 Hz         14606            
+
+FQT   Pulse threshold wo Run                                  NO                                  NO                                  NO         1000 Hz        14607            
+
+TQB   Pulse without Run delay                                 0 s                                 0 s                                 0 s        10 s           14608            
+
+ > Dynamic load detect.
+
+TLD   Dynamic load time                                       NO                                  NO                                  NO         10 s           12312            
+
+DLD   Dynamic load threshold                                  100 %                               100 %                               1 %        100 %          12311            
+
+DLB   Dynamic load Mgt.                                       Freewheel stop                      Freewheel stop                                                12313            
+
+ > Autotuning error
+
+TNL   Response to Autotuning error                            Freewheel stop                      Freewheel stop                                                7012             
+
+ > Boards pairing
+
+PPI   Pairing password                                        OFF                                 OFF                                 OFF        9999           14001            
+
+ > Process underload
+
+ULT   Underload detection delay                               0 s                                 0 s                                 0 s        100 s          14411            
+
+LUN   Unld.Thr. at Nom. speed                                 60 %                                60 %                                20 %       100 %          14416            
+
+LUL   Unld.Thr. at O speed                                    0 %                                 0 %                                 0 %        60 %           14415            
+
+RMUD  Unld. Freq.Thr. Detection                               0 Hz                                0 Hz                                0 Hz       599 Hz         14414            
+
+SRB   Hysteresis frequency                                    0.3 Hz                              0.3 Hz                              0.3 Hz     599 Hz         14401            
+
+UDL   Response to underload error                             Freewheel stop                      Freewheel stop                                                14412            
+
+FTU   Unld time Before Restart                                0 min                               0 min                               0 min      6 min          14413            
+
+ > Process overload
+
+TOL   Overload detection delay                                0 s                                 0 s                                 0 s        100 s          14421            
+
+LOC   Current overload threshold                              110 %                               110 %                               70 %       150 %          14425            
+
+SRB   Hysteresis frequency                                    0.3 Hz                              0.3 Hz                              0.3 Hz     599 Hz         14401            
+
+ODL   Response to overload error                              Freewheel stop                      Freewheel stop                                                14422            
+
+FTO   Ovld time Before Restart                                0 min                               0 min                               0 min      6 min          14423            
+
+ > Fallback speed
+
+LFF   Fall back speed                                         0 Hz                                0 Hz                                0 Hz       599 Hz         7080             
+
+ > Ramp divider
+
+DCF   Fast Stop ramp Divider                                  4                                   4                                   0          10             11230            
+
+ > DC injection
+
+IDC   DC injection level 1                                    1.4 A                               1.4 A                               0.2 A      3.2 A          11210            
+
+TDI   DC injection time 1                                     0.5 s                               0.5 s                               0.1 s      30 s           11213            
+
+IDC2  DC injection level 2                                    1.1 A                               1.1 A                               0.2 A      1.4 A          11212            
+
+TDC   DC injection time 2                                     0.5 s                               0.5 s                               0.1 s      30 s           11211            
+
+ > Com. scanner input
+
+NMA1  Scan input 1 address                                    3201                                3201                                0          65535          12701            
+
+NMA2  Scan input 2 address                                    8604                                8604                                0          65535          12702            
+
+NMA3  Scan input 3 address                                    0                                   0                                   0          65535          12703            
+
+NMA4  Scan input 4 address                                    0                                   0                                   0          65535          12704            
+
+NMA5  Scan input 5 address                                    0                                   0                                   0          65535          12705            
+
+NMA6  Scan input 6 address                                    0                                   0                                   0          65535          12706            
+
+NMA7  Scan input 7 address                                    0                                   0                                   0          65535          12707            
+
+NMA8  Scan input 8 address                                    0                                   0                                   0          65535          12708            
+
+ > Com. scanner output
+
+NCA1  Scan output 1 address                                   8501                                8501                                0          65535          12721            
+
+NCA2  Scan output 2 address                                   8602                                8602                                0          65535          12722            
+
+NCA3  Scan output 3 address                                   0                                   0                                   0          65535          12723            
+
+NCA4  Scan output 4 address                                   0                                   0                                   0          65535          12724            
+
+NCA5  Scan output 5 address                                   0                                   0                                   0          65535          12725            
+
+NCA6  Scan output 6 address                                   0                                   0                                   0          65535          12726            
+
+NCA7  Scan output 7 address                                   0                                   0                                   0          65535          12727            
+
+NCA8  Scan output 8 address                                   0                                   0                                   0          65535          12728            
+
+ > Modbus Fieldbus
+
+ADD   Device modbus address                                   OFF                                 OFF                                 OFF        247            6001             
+
+AMOC  Mdb add comm. module                                    OFF                                 OFF                                 OFF        247            6651             
+
+TBR   Modbus baud rate                                        19200 bps                           19200 bps                                                     6003             
+
+TFO   Modbus format                                           8 bits even parity 1 stop bit       8 bits even parity 1 stop bit                                 6004             
+
+TTO   Modbus timeout                                          10 s                                10 s                                0.1 s      30 s           6005             
+
+COM1  Modbus com. status                                      R0T0                                R0T0                                                          64047            
+
+ > CANopen
+
+ADCO  Device CANopen address                                  OFF                                 OFF                                 OFF        127            6051             
+
+BDCO  CANopen baudrate                                        Baud rate 250kbps                   Baud rate 250kbps                                             6053             
+
+ERCO  CANopen error                                           0                                   0                                   0          5              6056             
+
+ > Forced local
+
+FLO   Forced local assignment                                 Not assigned                        Not assigned                                                  8431             
+
+FLOC  Forced Local channel assignment                         Not configured                      Not configured                                                8432             
+
+FLOT  Time-out forc. local                                    10 s                                10 s                                0.1 s      30 s           8433             
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Project File:C:\Users\KamilPelczar\SkyLogic\SkyLogic x SE-ELDA - Dokumenty\P0001-Krauss\04_software\06_inverter\Programs\atv320_soft_2.psx
+Generated on:12/17/2026 9:38:18 AM
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
