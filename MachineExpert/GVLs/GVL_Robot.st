@@ -22,8 +22,7 @@ VAR_GLOBAL
     ImageFresh : BOOL;
     stationIoBound : BOOL;
     immOutputsVerified : BOOL; // Odbior mapowania KF201/KF202 i zezwolenia na wjazd robota.
-    stationCoilPolicyVerified : BOOL; // GAP-08, niezalezne od samego adresowania.
-    stationCoilLossPolicy : ARRAY[1..10] OF ST_StationCoil; // 1..5 M1-M5, 6 V201, 7 V203, 8 V202, 9/10 dolne stopery; mapa GAP-08.
+
     vfdCommHealthy : BOOL;
     elevatorFast_Hz : REAL; // Zatwierdzone nastawy; bez edycji starym hmiCmd.
     elevatorSlow_Hz : REAL;

@@ -23,6 +23,7 @@ class MainCell:
                 rows.extend(Parser(match[1]+' END_VAR').declarations())
             r.types['ST_Test_'+name]=rows;self.g[name]=r.value('ST_Test_'+name)
         self.g['Altivar_320']=False
+        self.g['PLC_GVL']={'PLC_R': {'i_lwSystemFault_1': 3}}
         self.eip_health = {}
         self.g['EIPSC'] = {'EipGetHealth': lambda connection_id: self.eip_health.get(connection_id, 0)}
         self.g['PRG_IO_Read']=r.instance('PRG_IO_Read');self.g['PRG_IO_Write']=r.instance('PRG_IO_Write')
@@ -61,5 +62,11 @@ class MainCell:
     def wait_festo_poll(self):
         for _ in range(28):
             self.scan()
+
+    def publish_manual_frame(self, panel, group, buttons, sequence):
+        hmi = self.g['GVL_HMI']
+        hmi['hmiV2']['link']['uiActivePanel'] = panel
+        hmi['hmiV2']['link']['uiHmiHeartbeat'] += 1
+        hmi['diManualFrame'] = (sequence << 23) | (group << 20) | buttons
 
     def scan(self):self.main.run()

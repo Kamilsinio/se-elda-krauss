@@ -7,7 +7,13 @@ Oznaczenia dotyczą roli pola w HMI. Kolumna Access Rights w edytorze
 PLC konfiguruje dostęp na poziomie wybranego symbolu. Złożone symbole
 vijeo i hmiV2 mają zarówno pola zapisu, jak i pola odczytu.
 W Symbol Configuration zaznacz całe GVL_HMI.
-Z GVL_Robot i GVL_Station dodaj 40 odczytów z checklisty poniżej.
+Z GVL_Robot i GVL_Station dodaj odczyty z checklisty poniżej. ManualFrameReady
+jest eksportowany atrybutem tylko do odczytu.
+
+RW GVL_HMI.diManualFrame
+R GVL_HMI.sManualReason
+R GVL_HMI.uiSetupResult
+R GVL_Station.ManualFrameReady
 
 Składnia PLC bez prefiksu urządzenia/aplikacji dodawanego przez import.
 Ekrany, tryby obiektów i przypisania opisuje hmi-instructions.md.
@@ -1341,15 +1347,6 @@ R   GVL_HMI.vijeo.gripperReleaseTimeoutMs
 R   GVL_HMI.vijeo.gripperStableMs
 R   GVL_HMI.vijeo.gripperVacuumTimeoutMs
 R   GVL_HMI.vijeo.hmiTimeoutMs
-RW  GVL_HMI.vijeo.immManual.holdCounter[0]
-RW  GVL_HMI.vijeo.immManual.holdCounter[1]
-RW  GVL_HMI.vijeo.immManual.holdCounter[2]
-RW  GVL_HMI.vijeo.immManual.holdCounter[3]
-RW  GVL_HMI.vijeo.immManual.positive[0]
-RW  GVL_HMI.vijeo.immManual.positive[1]
-RW  GVL_HMI.vijeo.immManual.positive[2]
-RW  GVL_HMI.vijeo.immManual.positive[3]
-RW  GVL_HMI.vijeo.immManual.sessionId
 R   GVL_HMI.vijeo.localRestartRequired[0]
 R   GVL_HMI.vijeo.localRestartRequired[1]
 R   GVL_HMI.vijeo.localRestartRequired[2]
@@ -1360,42 +1357,6 @@ R   GVL_HMI.vijeo.localRestartRequired[6]
 R   GVL_HMI.vijeo.localRestartRequired[7]
 R   GVL_HMI.vijeo.localRestartRequired[8]
 R   GVL_HMI.vijeo.localRestartRequired[9]
-RW  GVL_HMI.vijeo.manual.blowReq[0]
-RW  GVL_HMI.vijeo.manual.blowReq[1]
-RW  GVL_HMI.vijeo.manual.blowReq[2]
-RW  GVL_HMI.vijeo.manual.blowReq[3]
-RW  GVL_HMI.vijeo.manual.blowReq[4]
-RW  GVL_HMI.vijeo.manual.cylHome[0]
-RW  GVL_HMI.vijeo.manual.cylHome[1]
-RW  GVL_HMI.vijeo.manual.cylHome[2]
-RW  GVL_HMI.vijeo.manual.cylHome[3]
-RW  GVL_HMI.vijeo.manual.cylHome[4]
-RW  GVL_HMI.vijeo.manual.cylWork[0]
-RW  GVL_HMI.vijeo.manual.cylWork[1]
-RW  GVL_HMI.vijeo.manual.cylWork[2]
-RW  GVL_HMI.vijeo.manual.cylWork[3]
-RW  GVL_HMI.vijeo.manual.cylWork[4]
-RW  GVL_HMI.vijeo.manual.holdCounter[0]
-RW  GVL_HMI.vijeo.manual.holdCounter[1]
-RW  GVL_HMI.vijeo.manual.holdCounter[2]
-RW  GVL_HMI.vijeo.manual.holdCounter[3]
-RW  GVL_HMI.vijeo.manual.holdCounter[4]
-RW  GVL_HMI.vijeo.manual.holdCounter[5]
-RW  GVL_HMI.vijeo.manual.holdCounter[6]
-RW  GVL_HMI.vijeo.manual.holdCounter[7]
-RW  GVL_HMI.vijeo.manual.holdCounter[8]
-RW  GVL_HMI.vijeo.manual.holdCounter[9]
-RW  GVL_HMI.vijeo.manual.udiSessionId
-RW  GVL_HMI.vijeo.manual.vacHold[0]
-RW  GVL_HMI.vijeo.manual.vacHold[1]
-RW  GVL_HMI.vijeo.manual.vacHold[2]
-RW  GVL_HMI.vijeo.manual.vacHold[3]
-RW  GVL_HMI.vijeo.manual.vacHold[4]
-RW  GVL_HMI.vijeo.manual.vacValid[0]
-RW  GVL_HMI.vijeo.manual.vacValid[1]
-RW  GVL_HMI.vijeo.manual.vacValid[2]
-RW  GVL_HMI.vijeo.manual.vacValid[3]
-RW  GVL_HMI.vijeo.manual.vacValid[4]
 R   GVL_HMI.vijeo.modules[0]
 R   GVL_HMI.vijeo.modules[1]
 R   GVL_HMI.vijeo.modules[2]
@@ -1459,54 +1420,6 @@ RW  GVL_HMI.vijeo.stationEdit[2].moveTimeoutMs
 RW  GVL_HMI.vijeo.stationEdit[2].sensorStableMs
 RW  GVL_HMI.vijeo.stationEdit[2].stopDelayMs
 R   GVL_HMI.vijeo.stationEdit[2].verified
-RW  GVL_HMI.vijeo.stationManual.holdCounter[0]
-RW  GVL_HMI.vijeo.stationManual.holdCounter[1]
-RW  GVL_HMI.vijeo.stationManual.holdCounter[2]
-RW  GVL_HMI.vijeo.stationManual.holdCounter[3]
-RW  GVL_HMI.vijeo.stationManual.holdCounter[4]
-RW  GVL_HMI.vijeo.stationManual.holdCounter[5]
-RW  GVL_HMI.vijeo.stationManual.holdCounter[6]
-RW  GVL_HMI.vijeo.stationManual.holdCounter[7]
-RW  GVL_HMI.vijeo.stationManual.holdCounter[8]
-RW  GVL_HMI.vijeo.stationManual.holdCounter[9]
-RW  GVL_HMI.vijeo.stationManual.holdCounter[10]
-RW  GVL_HMI.vijeo.stationManual.holdCounter[11]
-RW  GVL_HMI.vijeo.stationManual.holdCounter[12]
-RW  GVL_HMI.vijeo.stationManual.holdCounter[13]
-RW  GVL_HMI.vijeo.stationManual.holdCounter[14]
-RW  GVL_HMI.vijeo.stationManual.holdCounter[15]
-RW  GVL_HMI.vijeo.stationManual.negativeFrom2[0]
-RW  GVL_HMI.vijeo.stationManual.negativeFrom2[1]
-RW  GVL_HMI.vijeo.stationManual.negativeFrom2[2]
-RW  GVL_HMI.vijeo.stationManual.negativeFrom2[3]
-RW  GVL_HMI.vijeo.stationManual.negativeFrom2[4]
-RW  GVL_HMI.vijeo.stationManual.negativeFrom2[5]
-RW  GVL_HMI.vijeo.stationManual.negativeFrom2[6]
-RW  GVL_HMI.vijeo.stationManual.negativeFrom2[7]
-RW  GVL_HMI.vijeo.stationManual.negativeFrom2[8]
-RW  GVL_HMI.vijeo.stationManual.negativeFrom2[9]
-RW  GVL_HMI.vijeo.stationManual.negativeFrom2[10]
-RW  GVL_HMI.vijeo.stationManual.negativeFrom2[11]
-RW  GVL_HMI.vijeo.stationManual.negativeFrom2[12]
-RW  GVL_HMI.vijeo.stationManual.negativeFrom2[13]
-RW  GVL_HMI.vijeo.stationManual.negativeFrom2[14]
-RW  GVL_HMI.vijeo.stationManual.positive[0]
-RW  GVL_HMI.vijeo.stationManual.positive[1]
-RW  GVL_HMI.vijeo.stationManual.positive[2]
-RW  GVL_HMI.vijeo.stationManual.positive[3]
-RW  GVL_HMI.vijeo.stationManual.positive[4]
-RW  GVL_HMI.vijeo.stationManual.positive[5]
-RW  GVL_HMI.vijeo.stationManual.positive[6]
-RW  GVL_HMI.vijeo.stationManual.positive[7]
-RW  GVL_HMI.vijeo.stationManual.positive[8]
-RW  GVL_HMI.vijeo.stationManual.positive[9]
-RW  GVL_HMI.vijeo.stationManual.positive[10]
-RW  GVL_HMI.vijeo.stationManual.positive[11]
-RW  GVL_HMI.vijeo.stationManual.positive[12]
-RW  GVL_HMI.vijeo.stationManual.positive[13]
-RW  GVL_HMI.vijeo.stationManual.positive[14]
-RW  GVL_HMI.vijeo.stationManual.positive[15]
-RW  GVL_HMI.vijeo.stationManual.sessionId
 R   GVL_HMI.vijeo.stationOccupied[0]
 R   GVL_HMI.vijeo.stationOccupied[1]
 R   GVL_HMI.vijeo.stationOccupied[2]

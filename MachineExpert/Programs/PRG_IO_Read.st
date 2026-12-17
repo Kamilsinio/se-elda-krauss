@@ -134,6 +134,8 @@ GVL_IO.di.ind_spacer_storage_empty := (GVL_Festo.RawDiByModule[2] AND 32) <> 0;
 GVL_IO.di.ind_button_open_close_spacer_storage := GVL_IO_RAW.di.ind_button_open_close_spacer_storage;
 GVL_IO.di.ind_button_open_close_robot_cell_doors := GVL_IO_RAW.di.ind_button_open_close_robot_cell_doors;
 GVL_IO.di.ind_button_samples := GVL_IO_RAW.di.ind_button_samples;
+(* PLCSystem. Bity 0 i 1 są zerowane przy usterce I/O wbudowanego lub TM3. *)
+GVL_Station.LocalIoHealthy := (PLC_GVL.PLC_R.i_lwSystemFault_1 AND 16#3) = 16#3;
 GVL_Station.PhysicalStopValid := GVL_Station.StopPolarityVerified AND GVL_Station.LocalIoHealthy AND
     GVL_Robot.stationIoBound;
 GVL_IO.di.ind_button_stop_process := GVL_Station.PhysicalStopValid AND
@@ -187,6 +189,7 @@ GVL_Robot.vfdCommHealthy := EIPSC.EipGetHealth(GVL_Station.AltivarConnectionId) 
 // Status główny pobiera FB_Elevator z Control_ATV; częstotliwość zostaje diagnostyczna.
 GVL_IO.di.ATV320_stsWord := GVL_IO_RAW.di.ATV320_stsWord_ETA3201;
 GVL_IO.di.ATV320_currentFreq := GVL_IO_RAW.di.ATV320_currentFrequency_RFR3202;
+GVL_Station.DriveFrequencyValid := GVL_Robot.vfdCommHealthy AND GVL_Station.ElevatorCfgVerified;
 GVL_IO.di.ATV320_axisExcess := GVL_IO_RAW.di.ATV320_axisExcessError_L4D4004;
 
 (* FANUC -> PLC: 40 WORD ze skanera -> 80 BYTE kodeka v2.

@@ -125,9 +125,11 @@ ELSIF ReloadedStation = 5 THEN
 END_IF;
 
 FOR i := 1 TO 16 DO
-    GVL_HMI.vijeo.allowManualPositive[i - 1] := GVL_Station.ManualInterlocks.allowPositive[i];
-    GVL_HMI.vijeo.allowManualNegative[i - 1] := GVL_Station.ManualInterlocks.allowNegative[i];
+    GVL_HMI.vijeo.allowManualPositive[i - 1] := Hmi.manualAllowedPositive[i];
+    GVL_HMI.vijeo.allowManualNegative[i - 1] := Hmi.manualAllowedNegative[i];
 END_FOR;
+GVL_HMI.sManualReason := Hmi.manualReason;
+GVL_HMI.uiSetupResult := Hmi.setupResult;
 GVL_HMI.vijeo.hmiTimeoutMs := TO_UDINT(GVL_Robot.Cfg.hmiTimeout);
 FOR i := 1 TO 3 DO
     GVL_HMI.vijeo.beltsStopped[i - 1] := GVL_Station.Inputs.beltsStopped[i];

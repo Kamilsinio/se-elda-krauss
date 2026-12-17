@@ -7,9 +7,9 @@ STRUCT
     occupied : ARRAY[0..6] OF BOOL;
     unloadCoils : ARRAY[0..1] OF ST_StationCoil;
     alarms : ST_VijeoAlarmStatus;
-    manual : ST_VijeoRobotManual;
-    stationManual : ST_VijeoStationManual;
-    immManual : ST_VijeoImmManual;
+
+
+
     stationEdit : ARRAY[0..2] OF ST_VijeoStationParams;
     storageEdit : ST_VijeoStorageParams;
     elevatorSpeedEdit : ST_VijeoElevatorSpeed;

@@ -9,22 +9,20 @@ END_VAR
 VAR_OUTPUT
  Ready : BOOL;
  Fault : BOOL;
- StationLossReady : BOOL;
- StationLoss : ARRAY[1..10] OF ST_StationCoil;
+ StationReady : ARRAY[1..10] OF BOOL;
  CylinderLoss : ARRAY[1..5] OF ST_StationCoil;
  StorageLoss : ARRAY[1..2] OF ST_StationCoil;
 END_VAR
 VAR
  i : INT;
- stationKnown : ARRAY[1..10] OF BOOL;
 END_VAR
-Ready := Cfg.robot_stationCoilPolicyVerified AND Cfg.station_LocalFaultPolicyVerified;
+Ready := TRUE;
 FOR i := 1 TO 10 DO
- IF Cfg.robot_stationCoilPolicyVerified AND NOT (Cfg.robot_stationCoilLossPolicy[i].home AND Cfg.robot_stationCoilLossPolicy[i].work) THEN
-  StationLoss[i] := Cfg.robot_stationCoilLossPolicy[i]; stationKnown[i] := TRUE;
- ELSE Ready := FALSE; END_IF;
- IF Cfg.station_LocalFaultPolicy[i].home AND Cfg.station_LocalFaultPolicy[i].work THEN Ready := FALSE; END_IF;
- IF Cfg.station_ManualReleaseVerified AND Cfg.station_ManualRelease[i].home AND Cfg.station_ManualRelease[i].work THEN Ready := FALSE; END_IF;
+ StationReady[i] := Cfg.station_ActuatorReaction[i].configured AND
+  NOT (Cfg.station_ActuatorReaction[i].onLoss.home AND Cfg.station_ActuatorReaction[i].onLoss.work) AND
+  NOT (Cfg.station_ActuatorReaction[i].onFault.home AND Cfg.station_ActuatorReaction[i].onFault.work) AND
+  NOT (Cfg.station_ActuatorReaction[i].onRelease.home AND Cfg.station_ActuatorReaction[i].onRelease.work);
+ Ready := Ready AND StationReady[i];
 END_FOR;
 FOR i := 1 TO 5 DO
  IF Plant.cylinders[i].lossPolicyVerified AND NOT (Plant.cylinders[i].lossHome AND Plant.cylinders[i].lossWork) THEN
@@ -38,6 +36,4 @@ ELSE Ready := FALSE; END_IF;
 IF Storage.Right.lossPolicyVerified AND NOT (Storage.Right.lossHome AND Storage.Right.lossWork) THEN
  StorageLoss[2].home := Storage.Right.lossHome; StorageLoss[2].work := Storage.Right.lossWork;
 ELSE Ready := FALSE; END_IF;
-StationLossReady := TRUE;
-FOR i := 1 TO 10 DO StationLossReady := StationLossReady AND stationKnown[i]; END_FOR;
 Fault := NOT Ready;

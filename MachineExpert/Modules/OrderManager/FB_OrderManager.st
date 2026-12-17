@@ -16,6 +16,7 @@ VAR_INPUT
  RecoveryRequired : BOOL;
  Critical : BOOL;
  OperationsSettled : BOOL;
+ LocalManualIdle : BOOL;
  TransferBusy : BOOL;
  AreasClear : BOOL;
  StationIdle : BOOL;
@@ -64,7 +65,8 @@ IF NewOrderReady THEN AwaitingNew := FALSE; END_IF;
 Permits.station5ParamApply.xAllowed := NOT Context.orderActive AND StationIdle AND Sts.settled AND Cmd.quantity > 0 AND NOT RecoveryRequired;
 Permits.orderOpen.xAllowed := NOT AwaitingNew AND NOT Context.orderActive AND NOT RecoveryRequired AND Context.valid AND
  Context.batchCount > 0 AND (Cmd.program_ = 1 OR (Cmd.program_ = 2 AND Context.batchCount = 8)) AND NOT manualMode AND Sts.settled;
-Permits.modeManual.xAllowed := NOT running AND NOT drainAuthorized AND Sts.settled;
+Permits.modeManual.xAllowed := NOT running AND NOT starting AND NOT drainAuthorized AND
+ (Sts.settled OR LocalManualIdle);
 Permits.modeAuto.xAllowed := NOT running AND Sts.settled;
 Permits.robotEnable.xAllowed := NOT running AND NOT drainAuthorized AND HomeValid AND Sts.settled;
 Permits.robotDisable.xAllowed := Permits.robotEnable.xAllowed;

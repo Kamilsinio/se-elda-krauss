@@ -15,8 +15,9 @@ class StationCell:
         self.c['batchCount']=self.quantity
         self.proposal=copy.deepcopy(self.c);self.hmi=r.value('ST_RobotHmiV2')
         self.cfg['robot_Cfg']=config(r);self.cfg['robot_Cfg']['link'].update(peerTimeout=20000,syncTimeout=50000)
-        self.cfg.update(robot_stationIoBound=True,robot_stationCoilPolicyVerified=True,
-            station_ElevatorCfgVerified=True,station_ManualReleaseVerified=True,station_LocalFaultPolicyVerified=True)
+        self.cfg.update(robot_stationIoBound=True, station_ElevatorCfgVerified=True)
+        for reaction in self.cfg['station_ActuatorReaction'].values():
+            reaction['configured'] = True
         self.cfg['station_IoCfg'].update(configured=True,stable=10)
         self.cfg['station_IoCfg']['required']={i:True for i in range(1,13)}
         self.cfg['station_AlarmCfg']['policyVerified']=True
@@ -47,6 +48,7 @@ class StationCell:
         self.rows=json.loads((r.root/'fanuc-robot/COMM/mapping.json').read_text())['signals']
         self.native.set(self.native.b,'contextChecked',True);self.native.set(self.native.b,'recoveryApproved',True)
         self.physicalStart=False;self.physicalStop=False
+        self.hmi['manualFrameValid'] = True
         if bootstrap:
             for _ in range(25):self.scan()
             self.hmi['link']['xArmReq']=True
@@ -76,6 +78,15 @@ class StationCell:
             self.scan()
         raise AssertionError(self.debug())
     def command(self,key):
+        if key in ('modeManual', 'resetFaults'):
+            pulse = 'manualSelect' if key == 'modeManual' else 'manualReset'
+            self.hmi['link']['uiActivePanel'] = 1
+            self.hmi[pulse] = True
+            self.scan()
+            self.hmi[pulse] = False
+            if key == 'modeManual':
+                assert self.controller.v['Outp']['robot_Sts']['order']['manual'], self.debug()
+            return
         self.reqid+=1;req=self.hmi['cmd'][key]
         req.update(xReq=True,udiSessionId=self.hmi['link']['udiSessionId'],udiRequestId=self.reqid)
         self.until(lambda:self.hmi['rsp'][key]['xAck'],limit=40)

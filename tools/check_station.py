@@ -4,7 +4,7 @@ import copy
 import itertools
 import re
 import unittest
-from check_plc_robot import runtime, context
+from check_plc_robot import coil_reactions, runtime, context
 
 
 def station_runtime():
@@ -224,21 +224,22 @@ class StationTests(unittest.TestCase):
         self.assertEqual(revision[1],0);self.assertNotEqual(f.v['Sts']['reason'],0)
     def manual_fixture(self):
         f=self.r.instance('FB_StationManual');cmd=self.r.value('ST_StationManualCmd');a=self.r.value('ST_StationManualIn')
-        a.update(armed=True,sessionId=4,panel=112,manual=True,idle=True,safe=True,timeout=30)
-        cmd['sessionId']=4;a['allowPositive']={i:True for i in range(1,17)};a['allowNegative']=copy.deepcopy(a['allowPositive'])
+        a.update(frameValid=True,panel=112,manual=True,idle=True,safe=True)
+        a['allowPositive']={i:True for i in range(1,17)};a['allowNegative']=copy.deepcopy(a['allowPositive'])
         f.run(Cmd=cmd,Inp=a);return f,cmd,a
-    def test_manual_watchdogs_separate_and_expired_command_needs_release(self):
-        f,c,a=self.manual_fixture();c['positive'][10]=True;c['holdCounter'][10]=1
+    def test_manual_expired_frame_needs_release(self):
+        f,c,a=self.manual_fixture();c['positive'][10]=True
         f.run(Cmd=c,Inp=a);self.assertTrue(f.v['Sts']['positive'][10])
-        for _ in range(5):c['holdCounter'][11]+=1;f.run(Cmd=c,Inp=a)
+        a['frameValid']=False;f.run(Cmd=c,Inp=a)
         self.assertFalse(f.v['Sts']['positive'][10])
-        c['holdCounter'][10]+=1;f.run(Cmd=c,Inp=a);self.assertFalse(f.v['Sts']['positive'][10])
-        c['positive'][10]=False;f.run(Cmd=c,Inp=a);c['positive'][10]=True;c['holdCounter'][10]+=1
+        a['frameValid']=True;f.run(Cmd=c,Inp=a);self.assertFalse(f.v['Sts']['positive'][10])
+        c['positive'][10]=False;f.run(Cmd=c,Inp=a);c['positive'][10]=True
         f.run(Cmd=c,Inp=a);self.assertTrue(f.v['Sts']['positive'][10])
-    def test_manual_page_session_and_conflicts_require_new_press(self):
+
+    def test_manual_page_and_conflicts_require_new_press(self):
         f,c,a=self.manual_fixture();c['positive'][10]=True;c['negative'][10]=True;f.run(Cmd=c,Inp=a)
         self.assertFalse(f.v['Sts']['active']);c['negative'][10]=False;f.run(Cmd=c,Inp=a);self.assertFalse(f.v['Sts']['active'])
-        c['positive'][10]=False;f.run(Cmd=c,Inp=a);c['positive'][10]=True;c['holdCounter'][10]+=1;f.run(Cmd=c,Inp=a)
+        c['positive'][10]=False;f.run(Cmd=c,Inp=a);c['positive'][10]=True;f.run(Cmd=c,Inp=a)
         a['panel']=111;f.run(Cmd=c,Inp=a);self.assertFalse(f.v['Sts']['active'])
         a['panel']=112;f.run(Cmd=c,Inp=a);self.assertFalse(f.v['Sts']['active'])
     def bottom_fixture(self,occupied):
@@ -322,37 +323,18 @@ class StationTests(unittest.TestCase):
 
 
 class IntegrationTests(unittest.TestCase):
-    def test_vijeo_manual_indices_keep_requests_and_counters_together(self):
+    def test_vijeo_manual_frame_maps_each_group_and_clears_previous_requests(self):
         from plc_station_main import MainCell
         cell = MainCell()
-        shared = cell.g['GVL_HMI']
+        cell.g['GVL_Robot']['Cfg'].update(hmiTimeout=300, manualHoldTimeout=100)
         hmi = cell.main.v['hmiRuntime']
-        vijeo = shared['vijeo']
-        for key, session in (('stationManual', 11), ('immManual', 12), ('manual', 13)):
-            channels = vijeo[key]
-            for field, values in channels.items():
-                if field.lower().endswith('sessionid'):
-                    channels[field] = session
-                else:
-                    for index in values:
-                        values[index] = index + 1 if field == 'holdCounter' else index % 2 == 0
-        cell.scan()
-        for key in ('stationManual', 'immManual', 'manual'):
-            for field, exported in vijeo[key].items():
-                source_field = 'negative' if field == 'negativeFrom2' else field
-                value = hmi[key][source_field]
-                if isinstance(value, dict):
-                    first = 2 if field == 'negativeFrom2' else 1
-                    self.assertEqual([value[i + first] for i in exported], list(exported.values()), (key, field))
-                else:
-                    self.assertEqual(value, exported, (key, field))
-        self.assertFalse(hmi['stationManual']['negative'][1])
-        self.assertFalse(any(hmi['immManual']['negative'].values()))
-        self.assertTrue(all(not hmi['immManual']['positive'][i] for i in range(5, 17)))
-        self.assertTrue(all(hmi['immManual']['holdCounter'][i] == 0 for i in range(5, 17)))
-        vijeo['stationManual']['positive'][0] = False
-        cell.scan()
-        self.assertFalse(hmi['stationManual']['positive'][1])
+        for seq, (panel, code, buttons) in enumerate(((112, 2, 1 << 8), (201, 6, 1), (115, 5, 2)), 1):
+            cell.publish_manual_frame(panel, code, buttons, seq)
+            cell.scan()
+            self.assertTrue(hmi['manualFrameValid'])
+            self.assertEqual(hmi['stationManual']['positive'][12], panel == 112)
+            self.assertEqual(hmi['immManual']['positive'][1], panel == 201)
+            self.assertEqual(hmi['manual']['cylHome'][1], panel == 115)
 
     def test_vijeo_reload_refreshes_one_buffer_and_preserves_later_edits(self):
         from plc_station_main import MainCell
@@ -373,8 +355,10 @@ class IntegrationTests(unittest.TestCase):
         hmi['link']['xArmReq'] = False
         self.assertTrue(hmi['link']['xArmed'])
         vijeo['stationEdit'][0]['sensorStableMs'] = 99
-        hmi['cmd']['station4ParamReload'].update(
-            udiSessionId=hmi['link']['udiSessionId'], udiRequestId=1, xReq=True)
+        plc['Cfg']['manualHoldTimeout'] = 500
+        cell.publish_manual_frame(124, 7, 4 << 2, 1)
+        cell.scan()
+        cell.publish_manual_frame(124, 7, (4 << 2) | 2, 2)
         cell.scan()
         self.assertEqual(vijeo['storageEdit']['sensorStableMs'], 12)
         self.assertEqual(vijeo['stationEditRevision'][3], 9)
@@ -390,7 +374,7 @@ class IntegrationTests(unittest.TestCase):
         self.assertTrue(vijeo['storageEdit']['verified'])
         self.assertEqual(vijeo['storageEdit']['sensorStableMs'], 23)
         self.assertEqual(vijeo['storageActual']['sensorStableMs'], 12)
-        self.assertTrue(hmi['rsp']['station4ParamReload']['xAck'])
+        self.assertEqual(cell.g['GVL_HMI']['uiSetupResult'], 1)
 
     def test_vijeo_io_publishes_every_alias(self):
         from plc_station_main import MainCell
@@ -506,14 +490,16 @@ class IntegrationTests(unittest.TestCase):
         self.assertTrue(hmi['link']['xArmed'])
         hmi['edit'].update(uiProgram=1, uiBatchCount=99)
         vijeo['storageEdit']['sensorStableMs'] = 55
-        first = hmi['cmd']['station2ParamReload']
-        first.update(udiSessionId=session, udiRequestId=1, xReq=True)
+        plc['Cfg']['manualHoldTimeout'] = 500
+        cell.publish_manual_frame(122, 7, 2 << 2, 1)
+        cell.scan()
+        cell.publish_manual_frame(122, 7, (2 << 2) | 2, 2)
         cell.scan()
         self.assertEqual(vijeo['elevatorSpeedEdit'], {'slowHz': 12.0, 'fastHz': 24.0})
         self.assertEqual(hmi['edit']['uiBatchCount'], 99)
         self.assertEqual(vijeo['storageEdit']['sensorStableMs'], 55)
         cell.scan()
-        first['xReq'] = False
+        cell.publish_manual_frame(122, 7, 2 << 2, 3)
         cell.scan()
         vijeo['elevatorSpeedEdit']['slowHz'] = 14.0
         batch = hmi['cmd']['station5ParamReload']
@@ -607,8 +593,7 @@ class IntegrationTests(unittest.TestCase):
         r=runtime();f=r.instance('FB_StationCoils');cmd={i:r.value('ST_StationCoil') for i in range(1,11)}
         loss=copy.deepcopy(cmd);release=copy.deepcopy(cmd);release[2]['home']=True
         mask={i:False for i in range(1,11)};mask[1]=True
-        args=dict(Cmd=cmd,LossPolicy=loss,PolicyVerified=True,NewPermit=True,Manual=True,
-                  ManualActive=mask,ReleaseVerified=True,ReleasePolicy=release)
+        args=coil_reactions(r, Cmd=cmd, loss=loss, release=release, NewPermit=True, Manual=True, ManualActive=mask)
         cmd[1]['work']=True;f.run(**args)
         self.assertTrue(f.v['Applied'][1]['work']);self.assertFalse(f.v['Applied'][2]['home'])
         args.update(Manual=False,NewPermit=False);mask[1]=False;f.run(**args)
@@ -632,7 +617,7 @@ class IntegrationTests(unittest.TestCase):
     def test_coil_goal_cannot_change_while_its_belt_moves(self):
         r=runtime();f=r.instance('FB_StationCoils');cmd={i:r.value('ST_StationCoil') for i in range(1,11)}
         loss=copy.deepcopy(cmd);allowed={i:True for i in range(1,11)}
-        a=dict(Cmd=cmd,LossPolicy=loss,PolicyVerified=True,NewPermit=True,GateChanges=True,ChangeAllowed=allowed)
+        a=coil_reactions(r, Cmd=cmd, loss=loss, NewPermit=True, ChangeAllowed=allowed)
         cmd[9]['work']=True;f.run(**a);allowed[9]=False;cmd[9].update(work=False,home=True);f.run(**a)
         self.assertTrue(f.v['Applied'][9]['work']);self.assertFalse(f.v['Applied'][9]['home'])
         allowed[9]=True;f.run(**a);self.assertTrue(f.v['Applied'][9]['home'])

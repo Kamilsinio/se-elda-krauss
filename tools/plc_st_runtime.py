@@ -317,7 +317,7 @@ class Runtime:
         if k=="call":
             if e[1][0]=="name":
                 name=e[1][1].upper()
-                if name in ("TO_UINT","TO_UDINT","TO_INT","TO_BYTE","TO_TIME","SHL","SHR","WORD_TO_UINT","UINT_TO_WORD","REAL_TO_UINT","UINT_TO_REAL","INT_TO_REAL","WORD_TO_INT","BOOL_TO_INT","ABS"):
+                if name in ("TO_UINT","TO_UDINT","TO_DWORD","TO_INT","TO_BYTE","TO_TIME","SHL","SHR","WORD_TO_UINT","UINT_TO_WORD","REAL_TO_UINT","UINT_TO_REAL","INT_TO_REAL","WORD_TO_INT","BOOL_TO_INT","ABS"):
                     args=[self.eval(x,env) for _,x in e[2]]
                     if name=="ABS": return abs(args[0])
                     if name=="SHL": return (args[0]<<args[1]) & 0xFFFFFFFF
@@ -328,7 +328,7 @@ class Runtime:
                         if not 0 <= args[0] <= 65535: raise ValueError("REAL_TO_UINT outside UINT range")
                         return round(args[0])
                     if name=="TO_UINT": return int(args[0]) & 65535
-                    if name=="TO_UDINT": return int(args[0]) & 0xFFFFFFFF
+                    if name in ("TO_UDINT", "TO_DWORD"): return int(args[0]) & 0xFFFFFFFF
                     if name=="TO_BYTE": return int(args[0]) & 255
                     if name=="TO_INT": return (int(args[0])+32768)%65536-32768
                     return int(args[0])

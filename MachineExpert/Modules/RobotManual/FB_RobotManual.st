@@ -1,12 +1,12 @@
-(* Trzymane sterowanie chwytaka ST05: osobny licznik dla kazdego urzadzenia. *)
+(* Sterowanie chwytaka z aktualnego obrazu przyciskow HMI. *)
 FUNCTION_BLOCK FB_RobotManual
 VAR_INPUT
     Cmd : ST_RobotManual;
-    SessionId : UDINT;
-    Armed : BOOL;
+
     ActivePanel : UINT;
     Permit : BOOL;
-    Timeout : TIME;
+
+    FrameValid : BOOL;
     BlowAck : ARRAY[1..5] OF BOOL;
     CylIn : ARRAY[1..5] OF ST_RobotCylinderIn;
     VacIn : ARRAY[1..5] OF ST_RobotVacuumIn;
@@ -19,24 +19,20 @@ VAR_OUTPUT
     BlowReq : ARRAY[1..5] OF BOOL;
 END_VAR
 VAR
-    watchdog : ARRAY[1..10] OF TON;
-    lastCounter : ARRAY[1..10] OF UINT;
+
     neutralSeen : ARRAY[1..10] OF BOOL;
     authorized : ARRAY[1..10] OF BOOL;
     request : ARRAY[1..10] OF BOOL;
     channelAllowed : ARRAY[1..10] OF BOOL;
-    changed : BOOL;
-    previousSession : UDINT;
-    sessionChanged : BOOL;
+
     valid : BOOL;
     i : INT;
     blowLatched : ARRAY[1..5] OF BOOL;
     blowHold : ARRAY[1..5] OF BOOL;
     blowValid : ARRAY[1..5] OF BOOL;
 END_VAR
-sessionChanged := SessionId <> previousSession;
-previousSession := SessionId;
-valid := Armed AND Permit AND ActivePanel = 115 AND Cmd.udiSessionId = SessionId AND Timeout > T#0ms;
+
+valid := FrameValid AND Permit AND ActivePanel = 115;
 FOR i := 1 TO 5 DO
     request[i] := Cmd.cylHome[i] OR Cmd.cylWork[i];
     request[i + 5] := Cmd.vacValid[i] OR Cmd.blowReq[i];
@@ -47,21 +43,19 @@ FOR i := 1 TO 5 DO
         (NOT Cmd.blowReq[i] OR (VacIn[i].blowConfigured AND VacIn[i].blowAllowed));
 END_FOR;
 FOR i := 1 TO 10 DO
-    changed := Cmd.holdCounter[i] <> lastCounter[i];
-    lastCounter[i] := Cmd.holdCounter[i];
-    watchdog[i](IN := request[i] AND NOT changed, PT := Timeout);
-    IF NOT valid OR NOT channelAllowed[i] OR watchdog[i].Q OR (sessionChanged AND request[i]) THEN
+
+    IF NOT valid OR NOT channelAllowed[i] THEN
         authorized[i] := FALSE;
         neutralSeen[i] := FALSE;
     ELSIF NOT request[i] THEN
         neutralSeen[i] := TRUE;
         authorized[i] := FALSE;
-    ELSIF neutralSeen[i] AND changed THEN
+    ELSIF neutralSeen[i] THEN
         authorized[i] := TRUE;
     END_IF;
 END_FOR;
 FOR i := 1 TO 5 DO
-    IF NOT valid OR sessionChanged OR NOT channelAllowed[i + 5] OR
+    IF NOT valid OR NOT channelAllowed[i + 5] OR
        NOT VacIn[i].offAllowed OR NOT VacIn[i].blowAllowed THEN blowLatched[i] := FALSE;
     ELSIF NOT blowLatched[i] AND Cmd.blowReq[i] AND authorized[i + 5] THEN
         blowLatched[i] := TRUE;

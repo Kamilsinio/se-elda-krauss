@@ -1,5 +1,6 @@
 TYPE ST_RobotStatus :
 STRUCT
+    manualStandstill : BOOL;
     allMotionIdle : BOOL; // Potwierdzony postoj stacji, chwytaka i brak zadan recznych.
     session : BOOL;
     diagnosticValid : BOOL;

@@ -1,26 +1,124 @@
 """Review regressions: actual ST/LS; no device access or hardware approval."""
 import copy
 import unittest
-from check_plc_robot import runtime, plant, config
+from check_plc_robot import coil_reactions, runtime, plant, config
 
 
 class DeviceReviewTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls): cls.r=runtime()
 
+    def test_manual_frame_timeout_with_live_panel_heartbeat(self):
+        from plc_station_main import MainCell
+
+        cell = MainCell()
+        plc = cell.g['GVL_Robot']
+        plc['Cfg'].update(hmiTimeout=300, manualHoldTimeout=50)
+        exchange = cell.g['GVL_HMI']
+        panel = exchange['hmiV2']['link']
+        panel['uiActivePanel'] = 112
+        reader = cell.main.v['vijeoRead']
+        hmi = cell.r.value('ST_RobotHmiV2')
+        control = cell.r.instance('FB_StationManual')
+        interlocks = cell.r.value('ST_StationManualIn')
+        interlocks.update(manual=True, safe=True, idle=True, panel=112)
+        interlocks['allowPositive'][12] = True
+
+        def scan(sequence, buttons):
+            panel['uiHmiHeartbeat'] += 1
+            exchange['diManualFrame'] = (sequence << 23) | (2 << 20) | buttons
+            reader.run(Hmi=hmi)
+            interlocks['frameValid'] = hmi['manualFrameValid']
+            control.run(Cmd=hmi['stationManual'], Inp=interlocks)
+            return control.v['Sts']['positive'][12]
+
+        self.assertFalse(scan(1, 0))
+        self.assertTrue(scan(2, 1 << 8))
+        for _ in range(10):
+            active = scan(2, 1 << 8)
+        self.assertFalse(active)
+        self.assertFalse(hmi['manualFrameValid'])
+        self.assertFalse(scan(3, 1 << 8))
+        self.assertFalse(scan(4, 0))
+        self.assertTrue(scan(5, 1 << 8))
+        self.assertFalse(scan(5, 0))  # Zmiana danych bez nowego znacznika.
+        self.assertFalse(hmi['manualFrameValid'])
+
+    def test_actuator_reaction_is_local_and_preserves_accepted_loss(self):
+        r = self.r
+        coils = r.instance('FB_StationCoils')
+        commands = coils.v['Cmd']
+        reactions = coils.v['Reaction']
+        reactions[7]['configured'] = True
+        reactions[7]['onLoss']['home'] = True
+        reactions[7]['onRelease']['home'] = True
+        commands[7]['work'] = True
+        commands[8]['work'] = True
+        for index in (7, 8):
+            coils.v['ReactionReady'][index] = index == 7
+            coils.v['CommandValid'][index] = True
+            coils.v['ChangeAllowed'][index] = True
+            coils.v['ManualActive'][index] = True
+        coils.run(Manual=True, NewPermit=True)
+        self.assertTrue(coils.v['Applied'][7]['work'])
+        self.assertFalse(coils.v['Applied'][8]['work'])
+        reactions[7]['configured'] = False
+        coils.v['ReactionReady'][7] = False
+        coils.run(Critical=True)
+        self.assertTrue(coils.v['Applied'][7]['home'])
+        self.assertFalse(coils.v['Applied'][7]['work'])
+
+    def test_local_actuators_use_the_same_gate_without_production_session(self):
+        from plc_station_cosim import StationCell
+
+        cell = StationCell(bootstrap=False)
+        cell.cfg['station_ActuatorReaction'][10]['configured'] = False
+        cell.c['stationParameters'][3]['verified'] = False
+        cell.inp['robot_Plant']['retentionVerified'] = False
+        for index in (1, 7):
+            cell.cfg['station_ActuatorReaction'][index]['configured'] = True
+        cell.hmi.update(manualFrameValid=True)
+        cell.inp['robot_Rx'].update(link_version=2, production_home=True, production_loadKnown=True)
+        for channel in (5, 12):
+            cell.inp['station_ManualInterlocks']['allowPositive'][channel] = True
+
+        def scan():
+            cell.inputs()
+            cell.inp['robot_Rx']['link_heartbeat'] += 1
+            cell.controller.run(Cfg=cell.cfg, Inp=cell.inp, Context=cell.c, Proposal=cell.proposal, Hmi=cell.hmi)
+
+        for _ in range(12):
+            scan()
+        cell.hmi['manualSelect'] = True
+        scan()
+        cell.hmi['manualSelect'] = False
+        out = cell.controller.v['Outp']
+        self.assertTrue(out['robot_Sts']['order']['manual'])
+        self.assertFalse(out['robot_Sts']['session'])
+        self.assertFalse(cell.hmi['link']['xArmed'])
+        for panel, channel, coil in ((111, 5, 1), (112, 12, 7)):
+            cell.hmi['link']['uiActivePanel'] = panel
+            scan()
+            cell.hmi['stationManual']['positive'][channel] = True
+            scan()
+            self.assertTrue(out['station_Coils'][coil]['work'])
+            cell.hmi['stationManual']['positive'][channel] = False
+            scan()
+            self.assertFalse(out['station_Coils'][coil]['work'])
+
     def test_manual_belt_interlock_return_requires_release(self):
         r=self.r; f=r.instance('FB_StationManual')
         cmd=r.value('ST_StationManualCmd'); inp=r.value('ST_StationManualIn')
-        inp.update(armed=True,manual=True,safe=True,idle=True,timeout=100,sessionId=1,panel=111)
-        cmd['sessionId']=1; inp['allowPositive'][1]=True
+        inp.update(frameValid=True,manual=True,safe=True,idle=True,panel=111)
+        inp['allowPositive'][1]=True
         f.run(Cmd=cmd,Inp=inp)
-        cmd['positive'][1]=True; cmd['holdCounter'][1]+=1; f.run(Cmd=cmd,Inp=inp)
+        cmd['positive'][1]=True; f.run(Cmd=cmd,Inp=inp)
         self.assertTrue(f.v['Sts']['positive'][1])
-        inp['allowPositive'][1]=False; cmd['holdCounter'][1]+=1; f.run(Cmd=cmd,Inp=inp)
-        inp['allowPositive'][1]=True; cmd['holdCounter'][1]+=1; f.run(Cmd=cmd,Inp=inp)
+        inp['allowPositive'][1]=False; f.run(Cmd=cmd,Inp=inp)
+        inp['allowPositive'][1]=True; f.run(Cmd=cmd,Inp=inp)
         self.assertFalse(f.v['Sts']['positive'][1])
         cmd['positive'][1]=False; f.run(Cmd=cmd,Inp=inp)
-        cmd['positive'][1]=True; cmd['holdCounter'][1]+=1; f.run(Cmd=cmd,Inp=inp)
+        cmd['positive'][1]=True; f.run(Cmd=cmd,Inp=inp)
         self.assertTrue(f.v['Sts']['positive'][1])
 
     def test_latched_cylinder_checks_direction_after_request_release(self):
@@ -60,27 +158,21 @@ class DeviceReviewTests(unittest.TestCase):
     def test_manual_first_press_after_idle_and_release_after_stale_hold(self):
         f = self.r.instance('FB_RobotManual')
         cmd = self.r.value('ST_RobotManual')
-        cmd['udiSessionId'] = 5
         feedback = plant(self.r)
-        def scan(held, fresh=False, session=5):
+
+        def scan(held, valid=True):
             cmd['cylWork'][1] = held
-            if fresh:
-                cmd['holdCounter'][1] += 1
-            f.run(Cmd=cmd, Armed=True, Permit=True, ActivePanel=115, SessionId=session, Timeout=30,
+            f.run(Cmd=cmd, Permit=True, ActivePanel=115, FrameValid=valid,
                   CylIn=feedback['cylinders'], VacIn=feedback['vacuum'])
             return f.v['CylWork'][1]
+
         for _ in range(10):
             self.assertFalse(scan(False))
-        self.assertTrue(scan(True, fresh=True))
-        for _ in range(6):
-            scan(True)
-        self.assertFalse(scan(True, fresh=True))
+        self.assertTrue(scan(True))
+        self.assertFalse(scan(True, valid=False))
+        self.assertFalse(scan(True))
         self.assertFalse(scan(False))
-        self.assertTrue(scan(True, fresh=True))
-        cmd['udiSessionId'] = 6
-        self.assertFalse(scan(True, fresh=True, session=6))
-        self.assertFalse(scan(False, session=6))
-        self.assertTrue(scan(True, fresh=True, session=6))
+        self.assertTrue(scan(True))
 
     def test_local_timeout_reaches_final_coil_without_global_critical(self):
         r=self.r; stopper=r.instance('FB_StopperPair'); coils=r.instance('FB_StationCoils')
@@ -92,8 +184,7 @@ class DeviceReviewTests(unittest.TestCase):
             stopper.run(Cfg=cfg,Enable=True,HoldUp=True,Inp=inp)
             cmd[1].update(home=stopper.v['Outp']['Q_Bwd'],work=stopper.v['Outp']['Q_Fwd'])
             valid[1]=not stopper.v['Diag']['Fault']; fault[1]=not valid[1]
-            coils.run(NewPermit=True,UseCommandValid=True,CommandValid=valid,PolicyVerified=True,
-                      Cmd=cmd,LossPolicy=loss,LocalFault=fault,LocalFaultPolicyVerified=True,LocalFaultPolicy=local)
+            coils.run(**coil_reactions(r, loss=loss, fault=local, NewPermit=True, CommandValid=valid, Cmd=cmd, LocalFault=fault))
         self.assertTrue(stopper.v['Diag']['Fault']); self.assertFalse(coils.v['Applied'][1]['work'])
         self.assertFalse(coils.v['Fault'])
 
@@ -182,32 +273,35 @@ class ControllerReviewTests(unittest.TestCase):
         self.assertTrue(coil['home']); self.assertFalse(coil['work'])
         self.assertTrue(c.controller.v['Outp']['robot_Tx']['production_criticalBlock'])
 
-    def test_new_coil_configuration_fault_stops_belt_in_current_scan(self):
+    def test_unrelated_manual_coil_profile_does_not_stop_belt(self):
         c=self.cell(); c.command('modeManual')
         c.hmi['link']['uiActivePanel']=111; cmd=c.hmi['stationManual']
-        cmd['sessionId']=c.hmi['link']['udiSessionId']
+
         c.inp['station_ManualInterlocks']['allowPositive'][1]=True; c.scan()
         cmd['positive'][1]=True
-        for _ in range(4): cmd['holdCounter'][1]+=1; c.scan()
+        for _ in range(4): c.scan()
         self.assertTrue(c.controller.v['Outp']['io_dout']['ctrl_turn_on_top_conveyor'])
-        c.cfg['robot_stationCoilLossPolicy'][10].update(home=True,work=True)
-        cmd['holdCounter'][1]+=1; c.scan(); out=c.controller.v['Outp']
-        self.assertFalse(out['io_dout']['ctrl_turn_on_top_conveyor'])
+        c.cfg['station_ActuatorReaction'][10]['onLoss'].update(home=True,work=True)
+
+        c.scan(); out=c.controller.v['Outp']
+        self.assertTrue(out['io_dout']['ctrl_turn_on_top_conveyor'])
         self.assertTrue(out['robot_Tx']['production_criticalBlock'])
 
     def test_manual_elevator_axis_and_belt_cannot_start_across_scan_boundary(self):
         for simultaneous in (False,True):
             with self.subTest(simultaneous=simultaneous):
                 c=self.cell(); c.command('modeManual'); c.hmi['link']['uiActivePanel']=112
-                cmd=c.hmi['stationManual']; cmd['sessionId']=c.hmi['link']['udiSessionId']
+                cmd=c.hmi['stationManual']
                 c.inp['station_ManualInterlocks']['allowPositive'][2]=True
                 c.inp['station_ManualInterlocks']['allowNegative'][4]=True; c.scan()
                 cmd['positive'][2]=True
                 if simultaneous: cmd['negative'][4]=True
-                cmd['holdCounter'][2]+=1; c.scan()
+
+                c.scan()
                 cmd['negative'][4]=True
                 for _ in range(4):
-                    cmd['holdCounter'][2]+=1; cmd['holdCounter'][4]+=1; c.scan()
+
+                    c.scan()
                     out=c.controller.v['Outp']
                     belt=out['io_dout']['ctrl_turn_on_elevator_conveyor_in']
                     axis=out['drive']['forward'] or out['drive']['reverse']
@@ -232,11 +326,11 @@ class ControllerReviewTests(unittest.TestCase):
     def test_quantity_apply_rejected_during_manual_gripper_motion(self):
         c=self.cell(); c.command('modeManual'); c.command('robotDisable'); c.c['orderActive']=False
         c.inp['robot_Plant']['manualGripperHandover']=True
-        c.hmi['link']['uiActivePanel']=115; c.hmi['manual']['udiSessionId']=c.hmi['link']['udiSessionId']
+        c.hmi['link']['uiActivePanel']=115
         original=c.inputs
         def inputs():
             original(); c.inp['robot_Plant']['cylinders'][1].update(atHome=False,atWork=False)
-            c.hmi['manual']['holdCounter'][1]+=1
+
         c.inputs=inputs; c.scan(); c.hmi['manual']['cylWork'][1]=True; c.scan(); c.scan()
         self.assertTrue(c.controller.v['Outp']['robot_Sts']['cylinders'][1]['busy'])
         old=c.c['batchCount']; c.hmi['edit']['uiBatchCount']=9; c.reqid+=1
@@ -257,19 +351,19 @@ class ControllerReviewTests(unittest.TestCase):
         c.inp['robot_Plant']['manualGripperHandover'] = True
         c.hmi['link']['uiActivePanel'] = 115
         manual = c.hmi['manual']
-        manual['udiSessionId'] = c.hmi['link']['udiSessionId']
+
         c.scan()
         for i in (1, 2):
             manual['vacValid'][i] = True
             manual['vacHold'][i] = i == 1
-            manual['holdCounter'][5+i] += 1
+
         c.scan()
         out = c.controller.v['Outp']
         self.assertTrue(out['robot_Tx']['vac_1_holdApplied'])
         self.assertFalse(out['robot_Tx']['vac_2_holdApplied'])
         for i in (1, 2):
             manual['vacHold'][i] = i == 2
-            manual['holdCounter'][5+i] += 1
+
         manual['blowReq'][1] = True
         c.cfg['station_AlarmCfg']['critical'][53] = True
         c.inp['station_AlarmInputs']['active'][53] = True
@@ -305,9 +399,7 @@ class RetryAndArithmeticReviewTests(unittest.TestCase):
         loss=copy.deepcopy(cmd); local=copy.deepcopy(cmd)
         fault={i:False for i in cmd}; valid={i:True for i in cmd}
         cmd[1]['work']=True
-        args=dict(NewPermit=True,PolicyVerified=True,Cmd=cmd,LossPolicy=loss,
-                  UseCommandValid=True,CommandValid=valid,LocalFault=fault,
-                  LocalFaultPolicyVerified=True,LocalFaultPolicy=local)
+        args=coil_reactions(r, loss=loss, fault=local, NewPermit=True, Cmd=cmd, CommandValid=valid, LocalFault=fault)
         f.run(**args); self.assertTrue(f.v['Applied'][1]['work'])
         fault[1]=True; f.run(**args)
         self.assertTrue(f.v['RestartRequired'][1]); self.assertFalse(f.v['Applied'][1]['work'])
@@ -322,9 +414,7 @@ class RetryAndArithmeticReviewTests(unittest.TestCase):
         cmd={i:r.value('ST_StationCoil') for i in range(1,11)}
         loss=copy.deepcopy(cmd); local=copy.deepcopy(cmd); active={i:False for i in cmd}
         fault=copy.deepcopy(active); active[1]=True; cmd[1]['work']=True
-        a=dict(NewPermit=True,Manual=True,ManualActive=active,ReleaseVerified=True,ReleasePolicy=local,
-               PolicyVerified=True,Cmd=cmd,LossPolicy=loss,LocalFault=fault,
-               LocalFaultPolicyVerified=True,LocalFaultPolicy=local)
+        a=coil_reactions(r, loss=loss, fault=local, release=local, NewPermit=True, Manual=True, ManualActive=active, Cmd=cmd, LocalFault=fault)
         f.run(**a); fault[1]=True; f.run(**a); fault[1]=False; f.run(**a)
         self.assertFalse(f.v['Applied'][1]['work'])
         active[1]=False; f.run(**a); active[1]=True; f.run(**a)
@@ -353,32 +443,61 @@ class RetryAndArithmeticReviewTests(unittest.TestCase):
         recovery.run(Context=c,Proposal=proposal,Plant=plant(r),Rx=rx,Cmd=cmd,AtRecovery=True,Neutral=True)
         self.assertFalse(recovery.v['Approved'])
 
-    def test_unverified_local_policy_blocks_station_without_fabricated_approval(self):
+    def test_unverified_policy_blocks_auto_but_local_readiness_remains_per_channel(self):
         r=self.r; f=r.instance('FB_StationOutputPolicy'); cfg=r.value('ST_StationCfg')
         p=plant(r); storage=r.value('ST_StorageIn')
         storage['Left']=p['cylinders'][1]; storage['Right']=p['cylinders'][2]
-        cfg['robot_stationCoilPolicyVerified']=True
         f.run(Cfg=cfg,Plant=p,Storage=storage); self.assertFalse(f.v['Ready'])
-        cfg['station_LocalFaultPolicyVerified']=True
+        for reaction in cfg['station_ActuatorReaction'].values():
+            reaction['configured']=True
         f.run(Cfg=cfg,Plant=p,Storage=storage); self.assertTrue(f.v['Ready'])
-        cfg['robot_stationCoilLossPolicy'][1]['home']=True; f.run(Cfg=cfg,Plant=p,Storage=storage)
-        cfg['robot_stationCoilLossPolicy'][1]['work']=True; f.run(Cfg=cfg,Plant=p,Storage=storage)
-        self.assertFalse(f.v['Ready']); self.assertTrue(f.v['StationLoss'][1]['home'])
-        self.assertFalse(f.v['StationLoss'][1]['work'])
-
+        cfg['station_ActuatorReaction'][1]['onLoss'].update(home=True,work=True)
+        f.run(Cfg=cfg,Plant=p,Storage=storage)
+        self.assertFalse(f.v['Ready']); self.assertFalse(f.v['StationReady'][1])
+        self.assertTrue(f.v['StationReady'][7])
 
 class AdditionalControllerReviewTests(unittest.TestCase):
+    def test_setup_and_plc_reset_are_available_before_production_recovery(self):
+        from plc_station_cosim import StationCell
+
+        cell = StationCell(2, bootstrap=False)
+        cell.inp['robot_Plant']['retentionVerified'] = False
+        rx = cell.inp['robot_Rx']
+        rx.update(link_version=2, production_home=True, production_loadKnown=True)
+
+        def scan():
+            cell.inputs()
+            rx['link_heartbeat'] += 1
+            cell.controller.run(Cfg=cell.cfg, Inp=cell.inp, Context=cell.c, Proposal=cell.proposal, Hmi=cell.hmi)
+
+        for _ in range(12):
+            scan()
+        self.assertFalse(cell.hmi['link']['xArmed'])
+        self.assertFalse(cell.controller.v['Outp']['robot_Sts']['session'])
+        cell.hmi['link']['uiActivePanel'] = 1
+        cell.hmi['manualReset'] = True
+        scan()
+        self.assertTrue(cell.controller.v['xResetAll'])
+        cell.hmi['manualReset'] = False
+        cell.hmi['link']['uiActivePanel'] = 121
+        cell.hmi['stationEdit'][1] = copy.deepcopy(cell.c['stationParameters'][1])
+        cell.hmi['stationEdit'][1]['sensorStableMs'] = 15
+        cell.hmi['setupApply'] = 1
+        scan()
+        self.assertEqual(cell.hmi['setupResult'], 1)
+        self.assertEqual(cell.c['stationParameters'][1]['sensorStableMs'], 15)
+
     def test_manual_local_timeout_reaches_output_and_reset_needs_new_press(self):
         from plc_station_cosim import StationCell
         c=StationCell(2); c.command('modeManual')
         c.hmi['link']['uiActivePanel']=112; cmd=c.hmi['stationManual']
-        cmd['sessionId']=c.hmi['link']['udiSessionId']
+
         c.inp['station_ManualInterlocks']['allowPositive'][10]=True
         c.c['stationParameters'][2]['actuatorTimeoutMs']=20
         original=c.inputs
         def inputs():
             original(); c.inp['station_Inputs']['v201'].update(IsExt=False,IsRet=False)
-            cmd['holdCounter'][10]+=1
+
         c.inputs=inputs; c.scan(); cmd['positive'][10]=True
         for _ in range(6): c.scan()
         v=c.controller.v
@@ -386,6 +505,8 @@ class AdditionalControllerReviewTests(unittest.TestCase):
         self.assertFalse(v['Outp']['station_V201Out']['work'])
         self.assertFalse(v['currentCritical'])
         c.command('resetFaults')
+        self.assertFalse(v['Outp']['station_V201Out']['work'])
+        c.hmi['link']['uiActivePanel']=112; c.scan()
         self.assertFalse(v['Outp']['station_V201Out']['work'])
         cmd['positive'][10]=False; c.scan(); cmd['positive'][10]=True; c.scan()
         self.assertTrue(v['Outp']['station_V201Out']['work'])
@@ -396,19 +517,17 @@ class AdditionalControllerReviewTests(unittest.TestCase):
         c=StationCell(2); c.command('modeManual'); c.command('robotDisable')
         c.inp['robot_Plant']['manualGripperHandover']=True
         c.hmi['link']['uiActivePanel']=115
-        c.hmi['manual']['udiSessionId']=c.hmi['link']['udiSessionId']
+
         original=c.inputs
         def inputs():
             original(); c.inp['robot_Plant']['cylinders'][1].update(atHome=False,atWork=False)
-            c.hmi['manual']['holdCounter'][1]+=1
+
         c.inputs=inputs; c.scan(); c.hmi['manual']['cylWork'][1]=True; c.scan(); c.scan()
         old=copy.deepcopy(c.c['stationParameters'][1])
         c.hmi['stationEdit'][1]=copy.deepcopy(old); c.hmi['stationEdit'][1]['sensorStableMs']=15
-        c.hmi['stationEditRevision'][1]=c.c['stationParamRevision'][1]; c.reqid+=1
-        req=c.hmi['cmd']['station1ParamApply']
-        req.update(xReq=True,udiSessionId=c.hmi['link']['udiSessionId'],udiRequestId=c.reqid)
-        c.until(lambda:c.hmi['rsp']['station1ParamApply']['xAck'],limit=40)
-        self.assertEqual(c.hmi['rsp']['station1ParamApply']['uiResult'],2)
+        c.hmi['stationEditRevision'][1]=c.c['stationParamRevision'][1]
+        c.hmi['setupApply']=1; c.scan(); c.hmi['setupApply']=0
+        self.assertEqual(c.hmi['setupResult'],30)
         self.assertEqual(c.c['stationParameters'][1],old)
 
 

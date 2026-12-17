@@ -3,7 +3,7 @@ import copy
 import unittest
 import check_station
 from check_station import station_runtime
-from check_plc_robot import context,plant
+from check_plc_robot import coil_reactions, context,plant
 
 class AuditedFailures(unittest.TestCase):
     def setUp(self):self.r=station_runtime()
@@ -39,14 +39,14 @@ class AuditedFailures(unittest.TestCase):
         f=self.r.instance('FB_Cyl2Pos');cfg=self.r.value('ST_Cyl2PosCfg');cfg.update(tStable=10,tTimeout=100)
         a=self.r.value('ST_Cyl2PosIn');a['IsRet']=True;f.run(Cfg=cfg,Enable=False,Inp=a)
         self.assertTrue(f.v['Sts']['AtRet'])
-    def test_release_waits_for_gate_and_is_not_forgotten(self):
+    def test_release_does_not_resume_a_coil_after_losing_local_gate(self):
         f=self.r.instance('FB_StationCoils');cmd={i:self.r.value('ST_StationCoil') for i in range(1,11)}
         loss=copy.deepcopy(cmd);release=copy.deepcopy(cmd);cmd[1]['work']=True;release[1]['home']=True
         allow={i:True for i in range(1,11)};active={i:False for i in range(1,11)};active[1]=True
-        a=dict(Cmd=cmd,LossPolicy=loss,PolicyVerified=True,NewPermit=True,Manual=True,
-               GateChanges=True,ChangeAllowed=allow,ManualActive=active,ReleaseVerified=True,ReleasePolicy=release)
+        a=coil_reactions(self.r, Cmd=cmd, loss=loss, release=release, NewPermit=True,
+                         Manual=True, ChangeAllowed=allow, ManualActive=active)
         f.run(**a);active[1]=False;allow[1]=False;f.run(**a);allow[1]=True;f.run(**a)
-        self.assertFalse(f.v['Applied'][1]['work']);self.assertTrue(f.v['Applied'][1]['home'])
+        self.assertFalse(f.v['Applied'][1]['work']);self.assertFalse(f.v['Applied'][1]['home'])
     def test_device_request_is_held_until_accepted(self):
         t=check_station.StationTests();t.r=self.r;f,cfg,c,a=t.bottom_fixture({6})
         a['BeltsStopped']=False;c['SingleUnloadReq']=True;f.run(Cfg=cfg,Cmd=c,Inp=a)
@@ -189,9 +189,9 @@ class FullStationTests(unittest.TestCase):
         c=StationCell(2);c.command('modeManual')
         c.inp['station_ManualInterlocks']['allowPositive'][10]=True
         c.inp['station_ManualInterlocks']['allowNegative'][10]=True
-        c.hmi['link']['uiActivePanel']=112;c.hmi['stationManual']['sessionId']=c.hmi['link']['udiSessionId']
+        c.hmi['link']['uiActivePanel']=112
         c.scan();c.hmi['stationManual']['positive'][10]=True
-        for _ in range(5):c.hmi['stationManual']['holdCounter'][10]+=1;c.scan()
+        for _ in range(5):c.scan()
         self.assertTrue(c.controller.v['Outp']['station_V201Out']['work'])
         self.assertTrue(c.controller.v['stationRecovery'].v['Required'])
         self.assertFalse(c.controller.v['transport'].v['Sts']['fault'])
@@ -223,11 +223,11 @@ class FullStationTests(unittest.TestCase):
         cell.inp['station_ManualInterlocks']['allowPositive'][12] = True
         cell.hmi['link']['uiActivePanel'] = 112
         cmd = cell.hmi['stationManual']
-        cmd['sessionId'] = cell.hmi['link']['udiSessionId']
+
         cell.scan()
         cmd['positive'][12] = True
         for _ in range(5):
-            cmd['holdCounter'][12] += 1
+
             cell.scan()
         self.assertTrue(cell.controller.v['Outp']['station_Coils'][7]['work'])
 
@@ -240,7 +240,7 @@ class FullStationTests(unittest.TestCase):
 
         cell.inp['robot_Plant']['safetyOK'] = True
         for _ in range(5):
-            cmd['holdCounter'][12] += 1
+
             cell.scan()
             self.assertFalse(out['station_Coils'][7]['work'] or out['station_Coils'][7]['home'])
         self.assertTrue(out['robot_Sts']['recoveryRequired'])
@@ -254,14 +254,14 @@ class FullStationTests(unittest.TestCase):
         cell.native.set(cell.native.b, 'recoveryApproved', True)
         cell.until(lambda: out['robot_Sts']['session'])
         for _ in range(5):
-            cmd['holdCounter'][12] += 1
+
             cell.scan()
             self.assertFalse(out['station_Coils'][7]['work'] or out['station_Coils'][7]['home'])
         cmd['positive'][12] = False
         cell.scan()
         cmd['positive'][12] = True
         for _ in range(5):
-            cmd['holdCounter'][12] += 1
+
             cell.scan()
         self.assertTrue(out['station_Coils'][7]['work'])
 
@@ -274,18 +274,19 @@ class FullStationTests(unittest.TestCase):
         for _ in range(10):c.scan()
         self.assertFalse(c.controller.v['Outp']['robot_Sts']['order']['running'])
         self.assertTrue(c.controller.v['stationRecovery'].v['Required'])
-    def test_manual_imm_requires_current_panel_and_individual_heartbeat(self):
+    def test_manual_imm_requires_current_panel_and_fresh_frame(self):
         from plc_station_cosim import StationCell
         c=StationCell(2);c.command('robotDisable');c.command('modeManual')
         c.start()
         c.cfg['robot_Cfg']['manualHoldTimeout']=30
-        c.hmi['link']['uiActivePanel']=201;c.hmi['immManual']['sessionId']=c.hmi['link']['udiSessionId'];c.scan()
-        c.hmi['immManual']['positive'][1]=True;c.hmi['immManual']['holdCounter'][1]+=1;c.scan()
+        c.hmi['link']['uiActivePanel']=201;c.scan()
+        c.hmi['immManual']['positive'][1]=True;c.scan()
         self.assertTrue(c.controller.v['Outp']['robot_Sts']['imm']['mouldClose'])
-        for _ in range(5):c.hmi['immManual']['holdCounter'][2]+=1;c.scan()
+        c.hmi['manualFrameValid']=False;c.scan()
         self.assertFalse(c.controller.v['Outp']['robot_Sts']['imm']['mouldClose'])
+        c.hmi['manualFrameValid']=True
         c.hmi['immManual']['positive'][1]=False;c.scan()
-        c.hmi['immManual']['positive'][1]=True;c.hmi['immManual']['holdCounter'][1]+=1;c.scan()
+        c.hmi['immManual']['positive'][1]=True;c.scan()
         self.assertTrue(c.controller.v['Outp']['robot_Sts']['imm']['mouldClose'])
         c.hmi['link']['uiActivePanel']=112;c.scan()
         self.assertFalse(c.controller.v['Outp']['robot_Sts']['imm']['mouldClose'])
@@ -367,11 +368,11 @@ class FullStationTests(unittest.TestCase):
         c.inp['station_ManualInterlocks']['allowPositive'][4] = True
         c.hmi['link']['uiActivePanel'] = 112
         jog = c.hmi['stationManual']
-        jog['sessionId'] = c.hmi['link']['udiSessionId']
+
         c.scan()
         jog['positive'][4] = True
         for _ in range(12):
-            jog['holdCounter'][4] += 1
+
             c.scan()
         jog['positive'][4] = False
         c.until(lambda: c.controller.v['physicalIdle'] and not c.controller.v['manual'].v['Sts']['active'])
@@ -571,7 +572,7 @@ class EtherNetIpImageTests(unittest.TestCase):
             self.assertEqual(vijeo['value']['ind_B205'], present)
             self.assertTrue(vijeo['valid']['ind_B205'])
 
-        station['LocalIoHealthy'] = False
+        self.cell.g['PLC_GVL']['PLC_R']['i_lwSystemFault_1'] = 1
         self.cell.scan()
         self.assertFalse(vijeo['valid']['ind_B205'])
         self.assertFalse(self.cell.main.v['inp']['station_Inputs']['positionValid'][4])
@@ -586,7 +587,8 @@ class EtherNetIpImageTests(unittest.TestCase):
         hmi = shared['hmiV2']
         link = hmi['link']
         command = hmi['cmd']['elevatorMaintenanceToggle']
-        manual = shared['vijeo']['stationManual']
+        up = down = False
+        sequence = 0
         relay = 'ctrl_set_elevator_maintenance_mode'
 
         self.robot['stationIoBound'] = True
@@ -610,7 +612,9 @@ class EtherNetIpImageTests(unittest.TestCase):
         def scan(heartbeat=True):
             if heartbeat:
                 link['uiHmiHeartbeat'] += 1
-            manual['holdCounter'][3] += 1
+            nonlocal sequence
+            sequence = sequence % 255 + 1
+            shared['diManualFrame'] = (sequence << 23) | (2 << 20) | ((int(up) + 2 * int(down)) << 2)
             self.cell.scan()
 
         def toggle(request_id, accepted, active):
@@ -635,7 +639,7 @@ class EtherNetIpImageTests(unittest.TestCase):
         link['xArmReq'] = True
         scan()
         link['xArmReq'] = False
-        manual['sessionId'] = link['udiSessionId']
+
         self.assertFalse(link['xArmed'])
         self.assertTrue(link['xElevatorServiceArmed'])
         self.assertFalse(station['Io']['valid'])
@@ -655,7 +659,7 @@ class EtherNetIpImageTests(unittest.TestCase):
         self.assertEqual(hmi['rsp']['modeAuto']['uiResult'], 2)
         hmi['cmd']['modeAuto']['xReq'] = False
 
-        manual['positive'][3] = True
+        up = True
         scan()
         assert_direction(up=True)
         raw['di']['ind_elevator_in_top_pos'] = True
@@ -666,9 +670,9 @@ class EtherNetIpImageTests(unittest.TestCase):
             scan()
         assert_direction()
 
-        manual['positive'][3] = False
+        up = False
         scan()
-        manual['negativeFrom2'][2] = True
+        down = True
         scan()
         assert_direction(down=True)
         station['ElevatorServiceMotionPermitValid'] = False
@@ -680,28 +684,28 @@ class EtherNetIpImageTests(unittest.TestCase):
             scan()
         assert_direction()
 
-        manual['negativeFrom2'][2] = False
+        down = False
         scan()
-        manual['positive'][3] = True
+        up = True
         scan()
         assert_direction(up=True)
         toggle(3, accepted=True, active=False)
         assert_direction()
 
-        manual['positive'][3] = False
+        up = False
         for _ in range(3):
             scan()
         toggle(4, accepted=True, active=True)
-        manual['positive'][3] = True
-        manual['negativeFrom2'][2] = True
+        up = True
+        down = True
         scan()
         assert_direction()
-        manual['negativeFrom2'][2] = False
+        down = False
         scan()
         assert_direction()
-        manual['positive'][3] = False
+        up = False
         scan()
-        manual['positive'][3] = True
+        up = True
         scan()
         assert_direction(up=True)
         for _ in range(8):
@@ -710,12 +714,12 @@ class EtherNetIpImageTests(unittest.TestCase):
         self.assertFalse(raw['dout'][relay])
         assert_direction()
 
-        manual['positive'][3] = False
+        up = False
         scan()
         link['xArmReq'] = True
         scan()
         link['xArmReq'] = False
-        manual['sessionId'] = link['udiSessionId']
+
         toggle(1, accepted=True, active=True)
         controller.v['robot'].v['Order'].v['manualMode'] = False
         scan()
@@ -841,7 +845,7 @@ class EtherNetIpImageTests(unittest.TestCase):
         exchange = self.cell.g['PRG_IO_Read'].v['festoDiag'].v['exchange'].v
         exchange['q_abyResponseData'][12 + (9 - 1) * 12 + 4] = 0
         exchange['q_abyResponseData'][12 + (16 - 1) * 12 + 4] = 0
-        station['LocalIoHealthy'] = False
+        self.cell.g['PLC_GVL']['PLC_R']['i_lwSystemFault_1'] = 1
         station['StopPolarityVerified'] = False
         self.cell.wait_festo_poll()
         inp = self.cell.main.v['inp']
@@ -887,7 +891,7 @@ class EtherNetIpImageTests(unittest.TestCase):
         self.cell.scan()
         self.assertTrue(self.cell.main.v['inp']['robot_Plant']['physicalStop'])
         self.assertTrue(self.cell.g['GVL_HMI']['vijeo']['value']['ind_S4'])
-        station['LocalIoHealthy'] = False
+        self.cell.g['PLC_GVL']['PLC_R']['i_lwSystemFault_1'] = 1
         self.cell.scan()
         self.assertTrue(self.cell.main.v['inp']['robot_Plant']['physicalStop'])
         self.assertFalse(self.cell.g['GVL_HMI']['vijeo']['valid']['ind_S4'])

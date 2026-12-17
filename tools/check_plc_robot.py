@@ -33,6 +33,18 @@ def context(r):
     c.update(schema=4,valid=True,program_=2,batchCount=8,stackId=10,withRobot=True,occupancyKnown=True)
     return c
 
+
+def coil_reactions(r, loss=None, fault=None, release=None, **inputs):
+    reaction = {i: r.value('ST_StationActuatorReaction') for i in range(1, 11)}
+    for i, row in reaction.items():
+        row['configured'] = True
+        for field, responses in (('onLoss', loss), ('onFault', fault), ('onRelease', release)):
+            if responses is not None:
+                row[field] = responses[i]
+    available = {i: True for i in reaction}
+    return dict(Reaction=reaction, ReactionReady=available, ChangeAllowed=available.copy(),
+                CommandValid=available.copy()) | inputs
+
 def plant(r):
     p=r.value('ST_RobotPlant')
     for k in ['safetyValid','safetyOK','processOK','mappingVerified','retentionVerified','contextRestored',
@@ -499,27 +511,29 @@ class AdditionalChecks(unittest.TestCase):
         h['cmd']['orderOpen']['xReq']=True;f.run(**a)
         self.assertFalse(f.v['Cmd']['openOrder']);self.assertEqual(h['rsp']['orderOpen']['uiReason'],120)
 
-    def test_manual_per_device_watchdogs_and_no_replay_after_page_change(self):
-        f=self.r.instance('FB_RobotManual');c=self.r.value('ST_RobotManual')
-        feedback=plant(self.r)
-        a=dict(Cmd=c,SessionId=3,Armed=True,ActivePanel=115,Permit=True,Timeout=30,
-               CylIn=feedback['cylinders'],VacIn=feedback['vacuum'])
-        c['udiSessionId']=3;f.run(**a)
-        c['cylWork'][1]=True;c['holdCounter'][1]=1;f.run(**a)
+    def test_manual_requires_neutral_after_frame_loss_panel_or_feedback(self):
+        f = self.r.instance('FB_RobotManual')
+        c = self.r.value('ST_RobotManual')
+        p = plant(self.r)
+        a = dict(Cmd=c, FrameValid=True, ActivePanel=115, Permit=True,
+                 CylIn=p['cylinders'], VacIn=p['vacuum'])
+        f.run(**a)
+        for restriction in ({'FrameValid': False}, {'ActivePanel': 105}):
+            c['cylWork'][1] = True
+            f.run(**a)
+            self.assertTrue(f.v['CylWork'][1])
+            f.run(**(a | restriction))
+            f.run(**a)
+            self.assertFalse(f.v['CylWork'][1])
+            c['cylWork'][1] = False
+            f.run(**a)
+        c['cylWork'][1] = True
+        f.run(**a)
         self.assertTrue(f.v['CylWork'][1])
-        for _ in range(4):
-            c['holdCounter'][2]+=1;f.run(**a)
-        self.assertFalse(f.v['CylWork'][1])
-        c['holdCounter'][1]+=1;f.run(**a);self.assertFalse(f.v['CylWork'][1])
-        c['cylWork'][1]=False;f.run(**a)
-        c['cylWork'][1]=True;c['holdCounter'][1]+=1;f.run(**a);self.assertTrue(f.v['CylWork'][1])
-        f.run(**{**a,'ActivePanel':105})
-        c['holdCounter'][1]+=1;f.run(**a);self.assertFalse(f.v['CylWork'][1])
-        c['cylWork'][1]=False;f.run(**a)
-        c['cylWork'][1]=True;c['holdCounter'][1]+=1;f.run(**a)
-        self.assertTrue(f.v['CylWork'][1])
-        feedback['cylinders'][1]['valid']=False;f.run(**a)
-        feedback['cylinders'][1]['valid']=True;c['holdCounter'][1]+=1;f.run(**a)
+        p['cylinders'][1]['valid'] = False
+        f.run(**a)
+        p['cylinders'][1]['valid'] = True
+        f.run(**a)
         self.assertFalse(f.v['CylWork'][1])
 
     def test_recovery_cannot_roll_back_hmi_generation(self):
@@ -579,12 +593,12 @@ class AdditionalChecks(unittest.TestCase):
 
 
     def test_manual_blow_is_finite_transaction_after_button_release(self):
-        f=self.r.instance('FB_RobotManual');cmd=self.r.value('ST_RobotManual');cmd['udiSessionId']=2
+        f=self.r.instance('FB_RobotManual');cmd=self.r.value('ST_RobotManual')
         ack={i:False for i in range(1,6)}
         feedback=plant(self.r)
-        a=dict(Cmd=cmd,SessionId=2,Armed=True,ActivePanel=115,Permit=True,Timeout=30,BlowAck=ack,
+        a=dict(Cmd=cmd,FrameValid=True,ActivePanel=115,Permit=True,BlowAck=ack,
                CylIn=feedback['cylinders'],VacIn=feedback['vacuum'])
-        f.run(**a);cmd['vacValid'][1]=True;cmd['blowReq'][1]=True;cmd['holdCounter'][6]=1
+        f.run(**a);cmd['vacValid'][1]=True;cmd['blowReq'][1]=True
         f.run(**a);self.assertTrue(f.v['BlowReq'][1])
         cmd['vacValid'][1]=False;cmd['blowReq'][1]=False
         for _ in range(4):f.run(**a)
@@ -603,7 +617,7 @@ class AdditionalChecks(unittest.TestCase):
         f=self.r.instance('FB_StationCoils')
         cmd={i:self.r.value('ST_StationCoil') for i in range(1,11)}
         loss=copy.deepcopy(cmd);cmd[1]['work']=True;loss[1]['home']=True
-        a=dict(Cmd=cmd,LossPolicy=loss,PolicyVerified=True)
+        a=coil_reactions(self.r, Cmd=cmd, loss=loss)
         f.run(**a,NewPermit=False);self.assertFalse(f.v['Applied'][1]['work'])
         f.run(**a,NewPermit=True);self.assertTrue(f.v['Applied'][1]['work'])
         cmd[1].update(work=False,home=True)
@@ -611,15 +625,19 @@ class AdditionalChecks(unittest.TestCase):
         self.assertTrue(f.v['Applied'][1]['work']);self.assertFalse(f.v['Applied'][1]['home'])
         f.run(**a,Critical=True);self.assertTrue(f.v['Applied'][1]['home'])
 
-    def test_station_coils_unverified_or_conflicting_policy_cannot_start(self):
-        f=self.r.instance('FB_StationCoils')
-        cmd={i:self.r.value('ST_StationCoil') for i in range(1,11)}
-        loss=copy.deepcopy(cmd);cmd[7]['work']=True
-        f.run(Cmd=cmd,LossPolicy=loss,NewPermit=True,PolicyVerified=False)
-        self.assertTrue(f.v['Fault']);self.assertFalse(f.v['Applied'][7]['work'])
-        loss[1].update(home=True,work=True)
-        f.run(Cmd=cmd,LossPolicy=loss,NewPermit=True,PolicyVerified=True)
-        self.assertTrue(f.v['Fault']);self.assertFalse(f.v['Applied'][7]['work'])
+    def test_station_coils_unverified_channel_or_conflicting_request_cannot_start(self):
+        f = self.r.instance('FB_StationCoils')
+        cmd = {i: self.r.value('ST_StationCoil') for i in range(1, 11)}
+        a = coil_reactions(self.r, Cmd=cmd, NewPermit=True)
+        cmd[7]['work'] = True
+        a['ReactionReady'][7] = False
+        f.run(**a)
+        self.assertFalse(f.v['Applied'][7]['work'])
+        a['ReactionReady'][7] = True
+        cmd[7]['home'] = True
+        f.run(**a)
+        self.assertTrue(f.v['Fault'])
+        self.assertFalse(f.v['Applied'][7]['work'])
 
     def test_audit_rejects_external_transport_output_writes(self):
         from unittest.mock import patch

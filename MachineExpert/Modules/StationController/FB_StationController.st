@@ -120,10 +120,23 @@ VAR
     drainIn : ST_StationDrainIn;
     manualIn : ST_StationManualIn;
     parameterIn : ST_StationParametersIn;
+    setupSnapshot : ST_StationParameterSet;
     panelIn : ST_StationHmiIn;
     alarmIn : ST_StationAlarmIn;
     changeAllowed : ARRAY[1..10] OF BOOL;
     manualCoilActive : ARRAY[1..10] OF BOOL;
+
+    manualSafe : BOOL;
+    actuatorReady : ARRAY[1..10] OF BOOL;
+    groupIndex : INT;
+    manualChannel : INT;
+    manualBeltReady : ARRAY[1..3] OF BOOL;
+    manualElevatorReady : BOOL;
+    manualStorageReady : BOOL;
+    elevatorStopped : BOOL;
+    manualStop : BOOL;
+    resetAtStandstill : BOOL;
+
     productionPermit : BOOL;
     actionPermit : BOOL;
     stationIdle : BOOL;
@@ -173,8 +186,6 @@ VAR
   localRestart : R_TRIG;
 END_VAR
 
-
-
 io(Cfg := Cfg.station_IoCfg, Inp := Inp.station_Inputs);
 Outp.station_Io := io.Sts;
 localRestart(CLK := Inp.io_di.ind_button_start_process AND Cfg.robot_stationIoBound AND io.Sts.valid);
@@ -187,9 +198,8 @@ stationIdle := Inp.drive.valid AND Inp.drive.commHealthy AND
  ABS(Inp.drive.actualHz) < Cfg.station_ElevatorCfg.rStopSpeedThreshold_Hz AND Inp.station_Inputs.beltsStopped[1] AND Inp.station_Inputs.beltsStopped[2] AND Inp.station_Inputs.beltsStopped[3] AND NOT fbConvTop.Sts.Running AND NOT fbConvElev.Sts.Running AND NOT fbConvBottom.Sts.Running AND
  NOT elevStat.xBusy AND NOT elevStat.xVfdRunning AND NOT fbTopFlow.Sts.Busy AND NOT fbBottom567.Sts.Busy;
 
-xResetAll := robot.Panel.Cmd.reset AND Hmi.link.xArmed;
 fbSafetyDoor.Enable := Cfg.robot_stationIoBound AND Inp.io_di.doorDeviceStatusValid AND Inp.io_di.doorLockStatusValid;
-fbSafetyDoor.ResetFault := xResetAll;
+fbSafetyDoor.ResetFault := robot.Panel.Cmd.reset AND Hmi.link.xArmed;
 fbSafetyDoor.Inp.BtnOpenClose := Inp.io_di.ind_button_open_close_robot_cell_doors;
 fbSafetyDoor.Inp.DoorClosed := Inp.io_di.ind_robot_cell_doors_closed;
 fbSafetyDoor.Inp.DoorLocked := Inp.io_di.ind_robot_cell_doors_locked;
@@ -204,7 +214,7 @@ IF Cfg.station_McmStatusCoversGuardLock THEN
 ELSE
  xSafetyOK := xSafetyOK AND fbSafetyDoor.Sts.ReadyToRun;
 END_IF;
-xGlobalEnable := outputPolicy.Ready AND io.Sts.valid AND Inp.drive.valid AND Inp.drive.commHealthy AND Cfg.station_ElevatorCfgVerified AND Cfg.robot_stationIoBound AND Cfg.robot_stationCoilPolicyVerified AND xSafetyOK;
+xGlobalEnable := outputPolicy.Ready AND io.Sts.valid AND Inp.drive.valid AND Inp.drive.commHealthy AND Cfg.station_ElevatorCfgVerified AND Cfg.robot_stationIoBound AND xSafetyOK;
 Outp.io_dout.ctrl_open_robot_cell_doors_lock := fbSafetyDoor.Outp.Q_Unlock;
 Outp.io_dout.ctrl_robot_cell_doors_LED_open_close := fbSafetyDoor.Outp.Q_LEDOpenClose;
 Outp.io_dout.ctrl_reset_robot_cell_doors := fbSafetyDoor.Outp.Q_DeviceReset;
@@ -285,12 +295,11 @@ plantNow.areas[3].ready := fbStorage.Sts.RobotSideOpen AND fbStorage.Sts.RobotAc
 plantNow.areas[1].blocked := plantNow.areas[1].blocked OR fbStopM4.Diag.Fault OR fbPosM5.Diag.Fault OR stationCoils.RestartRequired[4] OR stationCoils.RestartRequired[5];
 plantNow.areas[2].blocked := plantNow.areas[2].blocked OR (fbV201.Diag.Fault OR fbV202.Diag.Fault) OR fbPosM7.Diag.Fault OR stationCoils.RestartRequired[6] OR stationCoils.RestartRequired[8] OR stationCoils.RestartRequired[7];
 plantNow.areas[3].blocked := plantNow.areas[3].blocked OR fbStorage.Diag.Fault;
-immManualIn.armed := Hmi.link.xArmed;
-immManualIn.sessionId := Hmi.link.udiSessionId; immManualIn.panel := Hmi.link.uiActivePanel;
+immManualIn.panel := Hmi.link.uiActivePanel;
 immManualIn.panelOverride := 201; immManualIn.manual := robot.Sts.order.manual;
 immManualIn.idle := physicalIdle; immManualIn.safe := io.Sts.valid AND xSafetyOK AND
  robot.Sts.session AND Inp.robot_Rx.production_home AND NOT Context.withRobot AND NOT Inp.robot_Plant.physicalStop;
-immManualIn.timeout := Cfg.robot_Cfg.manualHoldTimeout;
+immManualIn.frameValid := Hmi.manualFrameValid;
 FOR i := 1 TO 4 DO
  immManualIn.allowPositive[i] := plantNow.imm.configured AND plantNow.imm.valid AND plantNow.imm.processInterlocks;
 END_FOR;
@@ -326,7 +335,12 @@ IF reconciledNow THEN
     xBottomTransferOwnerBox := FALSE;
 END_IF;
 FOR i := 1 TO 10 DO taskDoneNext[i] := FALSE; END_FOR;
-xResetAll := robot.Panel.Cmd.reset AND Hmi.link.xArmed;
+resetAtStandstill := physicalIdle AND NOT plantNow.transferBusy AND NOT robot.Sts.order.running AND
+ NOT robot.Sts.order.starting AND NOT Drain.runPermit AND transport.Sts.owner = E_StationOwner.NONE;
+xResetAll := Hmi.manualReset AND resetAtStandstill;
+Hmi.permit.resetFaults.xAllowed := Hmi.manualFrameValid AND resetAtStandstill;
+Hmi.permit.resetFaults.sReason := '';
+IF NOT Hmi.permit.resetFaults.xAllowed THEN Hmi.permit.resetFaults.sReason := 'Wymagany aktualny ekran HOME i potwierdzony postoj.'; END_IF;
 xModeTray := Context.program_ = 2;
 xModeBox := Context.program_ = 1;
 xHmiManualMode := robot.Sts.order.manual;
@@ -335,59 +349,96 @@ xGlobalEnable := xGlobalEnable AND NOT plantNow.critical AND
  (NOT robot.Sts.recoveryRequired OR (robot.Sts.order.manual AND NOT robot.Recovery.Required AND NOT reconcileRequired));
 IF xResetAll AND (fbTopFlow.Diag.Fault OR fbBottom567.Diag.Fault) THEN reconcileRequired := TRUE; END_IF;
 productionPermit := robot.Sts.order.newPermit OR robot.Sts.order.finishPermit;
-outputPermit := robot.Sts.session AND xGlobalEnable AND (productionPermit OR Drain.runPermit OR
- transport.Sts.owner = E_StationOwner.DRAIN OR transport.Sts.owner = E_StationOwner.LOCAL OR xHmiManualMode);
+outputPermit := NOT xHmiManualMode AND robot.Sts.session AND xGlobalEnable AND
+ (productionPermit OR Drain.runPermit OR transport.Sts.owner = E_StationOwner.DRAIN OR transport.Sts.owner = E_StationOwner.LOCAL);
+
+manualSafe := xSafetyOK AND NOT Inp.robot_Plant.physicalStop AND NOT Inp.robot_Plant.critical AND
+ NOT alarms.Sts.critical AND NOT xResetAll AND robot.Sts.manualStandstill AND NOT plantNow.transferBusy;
+actuatorReady[1] := io.Sts.moduleValid[3] AND io.Sts.moduleValid[5];
+actuatorReady[2] := io.Sts.moduleValid[3] AND io.Sts.moduleValid[4];
+actuatorReady[3] := actuatorReady[2];
+actuatorReady[4] := actuatorReady[1];
+actuatorReady[5] := io.Sts.moduleValid[3] AND io.Sts.moduleValid[6];
+elevatorStopped := Inp.drive.valid AND Inp.drive.commHealthy AND elevStat.xStandstill AND NOT elevStat.xVfdRunning AND
+ Cfg.station_ElevatorCfg.rStopSpeedThreshold_Hz > 0.0 AND ABS(Inp.drive.actualHz) < Cfg.station_ElevatorCfg.rStopSpeedThreshold_Hz;
+actuatorReady[6] := io.Sts.moduleValid[9] AND io.Sts.moduleValid[10] AND elevatorStopped;
+actuatorReady[7] := actuatorReady[6];
+actuatorReady[8] := actuatorReady[6];
+actuatorReady[9] := io.Sts.moduleValid[3] AND io.Sts.moduleValid[7];
+actuatorReady[10] := actuatorReady[9];
+FOR i := 1 TO 10 DO
+ groupIndex := 1;
+ IF i >= 6 AND i <= 8 THEN groupIndex := 2; ELSIF i >= 9 THEN groupIndex := 3; END_IF;
+ actuatorReady[i] := actuatorReady[i] AND Inp.station_Inputs.mappingVerified AND
+  Context.stationParameters[groupIndex].verified AND Context.stationParameters[groupIndex].sensorStableMs > 0 AND
+  Context.stationParameters[groupIndex].actuatorTimeoutMs > Context.stationParameters[groupIndex].sensorStableMs;
+END_FOR;
+FOR i := 1 TO 10 DO
+ changeAllowed[i] := Inp.station_Inputs.beltsStopped[1] AND NOT robot.Sts.areas[1].reserved;
+ IF i >= 6 AND i <= 8 THEN
+  changeAllowed[i] := Inp.station_Inputs.beltsStopped[2] AND NOT elevStat.xBusy AND NOT robot.Sts.areas[2].reserved;
+ ELSIF i >= 9 THEN changeAllowed[i] := Inp.station_Inputs.beltsStopped[3]; END_IF;
+END_FOR;
+manualBeltReady[1] := Cfg.robot_stationIoBound AND Context.stationParameters[1].verified AND NOT robot.Sts.areas[1].reserved;
+manualBeltReady[2] := Cfg.robot_stationIoBound AND Context.stationParameters[2].verified AND
+ elevatorStopped AND NOT elevStat.xBusy AND NOT robot.Sts.areas[2].reserved;
+manualBeltReady[3] := Cfg.robot_stationIoBound AND Context.stationParameters[3].verified;
+manualElevatorReady := Cfg.station_ElevatorCfgVerified AND Context.stationParameters[2].verified AND
+ Inp.drive.valid AND Inp.drive.commHealthy AND Inp.station_Inputs.beltsStopped[2] AND NOT robot.Sts.areas[2].reserved;
+manualStorageReady := Context.stationParameters[4].verified AND Inp.robot_storageIn.Left.valid AND
+ Inp.robot_storageIn.Right.valid AND Inp.robot_storageIn.Left.lossPolicyVerified AND
+ Inp.robot_storageIn.Right.lossPolicyVerified AND NOT robot.Sts.areas[3].reserved;
 rtContainerReady(CLK := Inp.io_di.ind_button_container_ready);
 IF NOT Context.orderActive OR Context.ending THEN xLoadAcceptedPending := FALSE; END_IF;
 IF rtContainerReady.Q AND robot.Sts.order.newPermit AND NOT Context.ending THEN xLoadAcceptedPending := TRUE; END_IF;
 fbTopFlow.Cmd.Pos1AcceptedPulse := FALSE;
 fbPosM1.Cfg.requireValid := TRUE; fbPosM1.Cfg.requireApplied := TRUE;
-fbPosM1.Inp.valid := io.Sts.valid;
+fbPosM1.Inp.valid := (NOT xHmiManualMode AND io.Sts.valid) OR (xHmiManualMode AND actuatorReady[1]);
 fbPosM1.Inp.commandApplied := stationCoils.Applied[1].home OR stationCoils.Applied[1].work;
 fbPosM1.Cfg.tStable := TO_TIME(Context.stationParameters[1].sensorStableMs);
 fbPosM1.Cfg.tTimeout := TO_TIME(Context.stationParameters[1].actuatorTimeoutMs);
 fbStopM2.Cfg.requireValid := TRUE; fbStopM2.Cfg.requireApplied := TRUE;
-fbStopM2.Inp.valid := io.Sts.valid;
+fbStopM2.Inp.valid := (NOT xHmiManualMode AND io.Sts.valid) OR (xHmiManualMode AND actuatorReady[2]);
 fbStopM2.Inp.commandApplied := stationCoils.Applied[2].home OR stationCoils.Applied[2].work;
 fbStopM2.Cfg.tStable := TO_TIME(Context.stationParameters[1].sensorStableMs);
 fbStopM2.Cfg.tTimeout := TO_TIME(Context.stationParameters[1].actuatorTimeoutMs);
 fbStopM3.Cfg.requireValid := TRUE; fbStopM3.Cfg.requireApplied := TRUE;
-fbStopM3.Inp.valid := io.Sts.valid;
+fbStopM3.Inp.valid := (NOT xHmiManualMode AND io.Sts.valid) OR (xHmiManualMode AND actuatorReady[3]);
 fbStopM3.Inp.commandApplied := stationCoils.Applied[3].home OR stationCoils.Applied[3].work;
 fbStopM3.Cfg.tStable := TO_TIME(Context.stationParameters[1].sensorStableMs);
 fbStopM3.Cfg.tTimeout := TO_TIME(Context.stationParameters[1].actuatorTimeoutMs);
 fbStopM4.Cfg.requireValid := TRUE; fbStopM4.Cfg.requireApplied := TRUE;
-fbStopM4.Inp.valid := io.Sts.valid;
+fbStopM4.Inp.valid := (NOT xHmiManualMode AND io.Sts.valid) OR (xHmiManualMode AND actuatorReady[4]);
 fbStopM4.Inp.commandApplied := stationCoils.Applied[4].home OR stationCoils.Applied[4].work;
 fbStopM4.Cfg.tStable := TO_TIME(Context.stationParameters[1].sensorStableMs);
 fbStopM4.Cfg.tTimeout := TO_TIME(Context.stationParameters[1].actuatorTimeoutMs);
 fbPosM5.Cfg.requireValid := TRUE; fbPosM5.Cfg.requireApplied := TRUE;
-fbPosM5.Inp.valid := io.Sts.valid;
+fbPosM5.Inp.valid := (NOT xHmiManualMode AND io.Sts.valid) OR (xHmiManualMode AND actuatorReady[5]);
 fbPosM5.Inp.commandApplied := stationCoils.Applied[5].home OR stationCoils.Applied[5].work;
 fbPosM5.Cfg.tStable := TO_TIME(Context.stationParameters[1].sensorStableMs);
 fbPosM5.Cfg.tTimeout := TO_TIME(Context.stationParameters[1].actuatorTimeoutMs);
 fbPosM7.Cfg.requireValid := TRUE; fbPosM7.Cfg.requireApplied := TRUE;
-fbPosM7.Inp.valid := io.Sts.valid;
+fbPosM7.Inp.valid := (NOT xHmiManualMode AND io.Sts.valid) OR (xHmiManualMode AND actuatorReady[7]);
 fbPosM7.Inp.commandApplied := stationCoils.Applied[7].home OR stationCoils.Applied[7].work;
 fbPosM7.Cfg.tStable := TO_TIME(Context.stationParameters[2].sensorStableMs);
 fbPosM7.Cfg.tTimeout := TO_TIME(Context.stationParameters[2].actuatorTimeoutMs);
 fbLowerStop5.Cfg.requireValid := TRUE; fbLowerStop5.Cfg.requireApplied := TRUE;
-fbLowerStop5.Inp.valid := io.Sts.valid;
+fbLowerStop5.Inp.valid := (NOT xHmiManualMode AND io.Sts.valid) OR (xHmiManualMode AND actuatorReady[9]);
 fbLowerStop5.Inp.commandApplied := stationCoils.Applied[9].home OR stationCoils.Applied[9].work;
 fbLowerStop5.Cfg.tStable := TO_TIME(Context.stationParameters[3].sensorStableMs);
 fbLowerStop5.Cfg.tTimeout := TO_TIME(Context.stationParameters[3].actuatorTimeoutMs);
 fbLowerStop6.Cfg.requireValid := TRUE; fbLowerStop6.Cfg.requireApplied := TRUE;
-fbLowerStop6.Inp.valid := io.Sts.valid;
+fbLowerStop6.Inp.valid := (NOT xHmiManualMode AND io.Sts.valid) OR (xHmiManualMode AND actuatorReady[10]);
 fbLowerStop6.Inp.commandApplied := stationCoils.Applied[10].home OR stationCoils.Applied[10].work;
 fbLowerStop6.Cfg.tStable := TO_TIME(Context.stationParameters[3].sensorStableMs);
 fbLowerStop6.Cfg.tTimeout := TO_TIME(Context.stationParameters[3].actuatorTimeoutMs);
 fbV201.Cfg.requireValid := TRUE; fbV201.Cfg.requireApplied := TRUE;
-fbV201.Inp.valid := io.Sts.valid;
+fbV201.Inp.valid := (NOT xHmiManualMode AND io.Sts.valid) OR (xHmiManualMode AND actuatorReady[6]);
 fbV201.Inp.commandApplied := stationCoils.Applied[6].home OR stationCoils.Applied[6].work;
 fbV201.Cfg.tStable := TO_TIME(Context.stationParameters[2].sensorStableMs);
 fbV201.Cfg.tTimeout := TO_TIME(Context.stationParameters[2].actuatorTimeoutMs);
 fbV202.Cfg.requireValid := TRUE; fbV202.Cfg.requireApplied := TRUE;
-fbV202.Inp.valid := io.Sts.valid;
+fbV202.Inp.valid := (NOT xHmiManualMode AND io.Sts.valid) OR (xHmiManualMode AND actuatorReady[8]);
 fbV202.Inp.commandApplied := stationCoils.Applied[8].home OR stationCoils.Applied[8].work;
 fbV202.Cfg.tStable := TO_TIME(Context.stationParameters[2].sensorStableMs);
 fbV202.Cfg.tTimeout := TO_TIME(Context.stationParameters[2].actuatorTimeoutMs);
@@ -396,7 +447,7 @@ fbV202.Cfg.tTimeout := TO_TIME(Context.stationParameters[2].actuatorTimeoutMs);
 // ================================================================
 
 // --- M2: stoper pozycja 1 ---
-fbStopM2.Enable := outputPermit;
+fbStopM2.Enable := outputPermit OR (xHmiManualMode AND manualSafe AND actuatorReady[2]);
 fbStopM2.ResetFault := xResetAll;
 fbStopM2.Inp.ind_1_fwd := Inp.io_di.ind_M2_1_fwd;
 fbStopM2.Inp.ind_2_fwd := Inp.io_di.ind_M2_2_fwd;
@@ -405,7 +456,7 @@ fbStopM2.Inp.ind_2_bwd := Inp.io_di.ind_M2_2_bwd;
 // HoldUp ustawiany przez TopFlowManager (poniżej)
 
 // --- M3: stoper pozycja 2 ---
-fbStopM3.Enable := outputPermit;
+fbStopM3.Enable := outputPermit OR (xHmiManualMode AND manualSafe AND actuatorReady[3]);
 fbStopM3.ResetFault := xResetAll;
 fbStopM3.Inp.ind_1_fwd := Inp.io_di.ind_M3_1_fwd;
 fbStopM3.Inp.ind_2_fwd := Inp.io_di.ind_M3_2_fwd;
@@ -413,20 +464,19 @@ fbStopM3.Inp.ind_1_bwd := Inp.io_di.ind_M3_1_bwd;
 fbStopM3.Inp.ind_2_bwd := Inp.io_di.ind_M3_2_bwd;
 
 // --- M4: stoper pozycja 3 ---
-fbStopM4.Enable := outputPermit;
+fbStopM4.Enable := outputPermit OR (xHmiManualMode AND manualSafe AND actuatorReady[4]);
 fbStopM4.ResetFault := xResetAll;
 fbStopM4.Inp.ind_1_fwd := Inp.io_di.ind_M4_1_fwd;
 fbStopM4.Inp.ind_2_fwd := Inp.io_di.ind_M4_2_fwd;
 fbStopM4.Inp.ind_1_bwd := Inp.io_di.ind_M4_1_bwd;
 fbStopM4.Inp.ind_2_bwd := Inp.io_di.ind_M4_2_bwd;
 
-
 // ================================================================
 // 4) POZYCJONERY — konfiguracja i mapowanie I/O
 // ================================================================
 
 // --- M1: pozycjoner załadunku ---
-fbPosM1.Enable := outputPermit;
+fbPosM1.Enable := outputPermit OR (xHmiManualMode AND manualSafe AND actuatorReady[1]);
 fbPosM1.ResetFault := xResetAll;
 fbPosM1.Inp.ind_1_fwd := Inp.io_di.ind_M1_1_fwd;
 fbPosM1.Inp.ind_2_fwd := Inp.io_di.ind_M1_2_fwd;
@@ -447,7 +497,7 @@ END_IF;
 xLoadAcceptPulseSent := fbTopFlow.Cmd.Pos1AcceptedPulse;
 
 // --- M5: pozycjoner tacek P3 (para) ---
-fbPosM5.Enable := outputPermit;
+fbPosM5.Enable := outputPermit OR (xHmiManualMode AND manualSafe AND actuatorReady[5]);
 fbPosM5.ResetFault := xResetAll;
 fbPosM5.Inp.ind_1_fwd := Inp.io_di.ind_M5_1_fwd;
 fbPosM5.Inp.ind_2_fwd := Inp.io_di.ind_M5_2_fwd;
@@ -456,7 +506,8 @@ fbPosM5.Inp.ind_2_bwd := Inp.io_di.ind_M5_2_bwd;
 // HoldUp zarządzane przez TopFlowManager (bramka tacek P3 w trybie tray)
 
 (* Dwa niezalezne zawory i potwierdzenia; Auto zadaje ten sam cel. *)
-fbV201.Enable := outputPermit; fbV202.Enable := outputPermit;
+fbV201.Enable := outputPermit OR (xHmiManualMode AND manualSafe AND actuatorReady[6]);
+fbV202.Enable := outputPermit OR (xHmiManualMode AND manualSafe AND actuatorReady[8]);
 fbV201.ResetFault := xResetAll; fbV202.ResetFault := xResetAll;
 fbV201.Inp := Inp.station_Inputs.v201;
 fbV201.Inp.valid := io.Sts.valid;
@@ -465,7 +516,7 @@ fbV202.Inp.valid := io.Sts.valid;
 fbV202.Inp.commandApplied := stationCoils.Applied[8].home OR stationCoils.Applied[8].work;
 
 // --- M7: pozycjoner kuwet winda ---
-fbPosM7.Enable := outputPermit;
+fbPosM7.Enable := outputPermit OR (xHmiManualMode AND manualSafe AND actuatorReady[7]);
 fbPosM7.ResetFault := xResetAll;
 fbPosM7.Inp.ind_1_fwd := Inp.io_di.ind_M7_fwd;
 fbPosM7.Inp.ind_2_fwd := Inp.io_di.ind_M7_fwd;
@@ -475,7 +526,6 @@ fbPosM7.Inp.ind_2_bwd := Inp.io_di.ind_M7_bwd;
 // --- Magazyn przekladek / M8 ---
 // FB_Storage jest mapowany po wywolaniu sekwencerow i odczycie zadania robota.
 
-
 // ================================================================
 // 5) TRANSPORTERY — konfiguracja i blokady programowe
 // ================================================================
@@ -483,9 +533,9 @@ fbPosM7.Inp.ind_2_bwd := Inp.io_di.ind_M7_bwd;
 // --- Górny transporter (jednokierunkowy w normalnej pracy, FWD = do robota) ---
 fbConvTop.Cfg.tReversalDelay := TO_TIME(Context.stationParameters[1].stopDelayMs);
 fbConvTop.Cfg.requireStoppedFeedback := TRUE;
-fbConvTop.Inp.feedbackValid := io.Sts.valid;
+fbConvTop.Inp.feedbackValid := (xHmiManualMode AND manualBeltReady[1]) OR (NOT xHmiManualMode AND io.Sts.valid);
 fbConvTop.Inp.stopped := Inp.station_Inputs.beltsStopped[1];
-fbConvTop.Inp.Enable := xGlobalEnable;
+fbConvTop.Inp.Enable := (NOT xHmiManualMode AND xGlobalEnable) OR (xHmiManualMode AND manualSafe AND manualBeltReady[1]);
 fbConvTop.Inp.SafetyOK := xSafetyOK;
 fbConvTop.Cmd.ResetFault := xResetAll;
 // RunFwd zarządzany wyłącznie przez TopFlowManager.
@@ -494,21 +544,20 @@ fbConvTop.Cmd.ResetFault := xResetAll;
 // --- Transporter windy (dwukierunkowy: IN = do robota, OUT = do rozładunku) ---
 fbConvElev.Cfg.tReversalDelay := TO_TIME(Context.stationParameters[2].stopDelayMs);
 fbConvElev.Cfg.requireStoppedFeedback := TRUE;
-fbConvElev.Inp.feedbackValid := io.Sts.valid;
+fbConvElev.Inp.feedbackValid := (xHmiManualMode AND manualBeltReady[2]) OR (NOT xHmiManualMode AND io.Sts.valid);
 fbConvElev.Inp.stopped := Inp.station_Inputs.beltsStopped[2];
-fbConvElev.Inp.Enable := xGlobalEnable;
+fbConvElev.Inp.Enable := (NOT xHmiManualMode AND xGlobalEnable) OR (xHmiManualMode AND manualSafe AND manualBeltReady[2]);
 fbConvElev.Inp.SafetyOK := xSafetyOK;
 fbConvElev.Cmd.ResetFault := xResetAll;
 
 // --- Dolny transporter (dwukierunkowy: FWD = do wyjścia, BWD = do windy) ---
 fbConvBottom.Cfg.tReversalDelay := TO_TIME(Context.stationParameters[3].stopDelayMs);
 fbConvBottom.Cfg.requireStoppedFeedback := TRUE;
-fbConvBottom.Inp.feedbackValid := io.Sts.valid;
+fbConvBottom.Inp.feedbackValid := (xHmiManualMode AND manualBeltReady[3]) OR (NOT xHmiManualMode AND io.Sts.valid);
 fbConvBottom.Inp.stopped := Inp.station_Inputs.beltsStopped[3];
-fbConvBottom.Inp.Enable := xGlobalEnable;
+fbConvBottom.Inp.Enable := (NOT xHmiManualMode AND xGlobalEnable) OR (xHmiManualMode AND manualSafe AND manualBeltReady[3]);
 fbConvBottom.Inp.SafetyOK := xSafetyOK;
 fbConvBottom.Cmd.ResetFault := xResetAll;
-
 
 // ================================================================
 // 6) WINDA — konfiguracja i mapowanie wejść
@@ -548,8 +597,6 @@ END_IF;
 elevCmd.rSpeedFast_Hz := Context.stationParameters[2].fastHz;
 elevCmd.rSpeedSlow_Hz := Context.stationParameters[2].slowHz;
 elevCmd.xReset := xResetAll;
-
-
 
 // ================================================================
 // 7) TOP FLOW MANAGER — zarządza buforem P1-P3
@@ -602,7 +649,6 @@ fbTopFlow.Inp.Elev_TransferDone := xElevTransferDone;
 // Komendy do TopFlow sa wybierane po wywolaniu sekwencerow.
 // Sam fbTopFlow() jest wywolany pod koniec skanu, przed FB wykonawczymi.
 
-
 // ================================================================
 // 8) BOTTOM ACCUMULATOR — rozładunek P5-P7
 // ================================================================
@@ -625,12 +671,10 @@ fbBottom567.Inp.Stop5Released := fbLowerStop5.Sts.IsDown;
 fbBottom567.Inp.Stop6Holding := fbLowerStop6.Sts.IsUp;
 fbBottom567.Inp.Stop6Released := fbLowerStop6.Sts.IsDown;
 fbBottom567.Inp.StopWarning := fbLowerStop5.Diag.Fault OR fbLowerStop6.Diag.Fault OR stationCoils.RestartRequired[9] OR stationCoils.RestartRequired[10];
-fbBottom567.Cfg.stopsConfigured := Inp.station_Inputs.lowerFeedbackValid AND Cfg.robot_stationCoilPolicyVerified;
+fbBottom567.Cfg.stopsConfigured := Inp.station_Inputs.lowerFeedbackValid AND outputPolicy.StationReady[9] AND outputPolicy.StationReady[10];
 fbBottom567.Cfg.tSensorStable := TO_TIME(Context.stationParameters[3].sensorStableMs);
 fbBottom567.Cfg.tMotorStopDelay := TO_TIME(Context.stationParameters[3].stopDelayMs);
 fbBottom567.Cfg.tStepTimeout := TO_TIME(Context.stationParameters[3].moveTimeoutMs);
-
-
 
 // ================================================================
 
@@ -791,32 +835,31 @@ fbBottom567.Cmd.EnableAuto := outputPermit AND (fbBottom567.Cmd.EnableAuto OR
     ((fbBottom567.Sts.State <> E_Bottom567State.IDLE) AND (fbBottom567.Sts.State <> E_Bottom567State.INIT)));
 (* Manual i koordynacja zadan korzystaja z tego samego wlasciciela wyjsc. *)
 manualIn := Inp.station_ManualInterlocks;
-manualIn.armed := Hmi.link.xArmed;
-manualIn.sessionId := Hmi.link.udiSessionId;
+manualIn.frameValid := Hmi.manualFrameValid;
 manualIn.panel := Hmi.link.uiActivePanel;
-manualIn.timeout := Cfg.robot_Cfg.manualHoldTimeout;
 manualIn.manual := xHmiManualMode;
 manualIn.idle := NOT productionPermit AND NOT Drain.runPermit AND
  (transport.Sts.owner = E_StationOwner.NONE OR transport.Sts.owner = E_StationOwner.MANUAL);
-manualIn.safe := xGlobalEnable AND stationParametersReady AND robot.Sts.session AND Inp.robot_Rx.production_home AND
- Inp.robot_Rx.production_loadKnown AND Cfg.station_ManualReleaseVerified AND NOT Inp.robot_Plant.physicalStop;
-FOR i := 1 TO 16 DO
- IF i >= 5 AND i <= 9 THEN
-  manualIn.allowPositive[i] := manualIn.allowPositive[i] AND Inp.station_Inputs.beltsStopped[1] AND NOT robot.Sts.areas[1].reserved;
-  manualIn.allowNegative[i] := manualIn.allowNegative[i] AND Inp.station_Inputs.beltsStopped[1] AND NOT robot.Sts.areas[1].reserved;
- ELSIF i >= 10 AND i <= 12 THEN
-  manualIn.allowPositive[i] := manualIn.allowPositive[i] AND Inp.station_Inputs.beltsStopped[2] AND NOT elevStat.xBusy AND NOT robot.Sts.areas[2].reserved;
-  manualIn.allowNegative[i] := manualIn.allowNegative[i] AND Inp.station_Inputs.beltsStopped[2] AND NOT elevStat.xBusy AND NOT robot.Sts.areas[2].reserved;
- ELSIF i = 13 OR i = 14 THEN
-  manualIn.allowPositive[i] := manualIn.allowPositive[i] AND Inp.station_Inputs.beltsStopped[3];
-  manualIn.allowNegative[i] := manualIn.allowNegative[i] AND Inp.station_Inputs.beltsStopped[3];
- END_IF;
+
+manualIn.safe := manualSafe;
+FOR i := 1 TO 10 DO
+ manualChannel := i + 4;
+ IF i = 7 THEN manualChannel := 12; ELSIF i = 8 THEN manualChannel := 11; END_IF;
+ manualIn.allowPositive[manualChannel] := manualIn.allowPositive[manualChannel] AND actuatorReady[i] AND
+  outputPolicy.StationReady[i] AND NOT localValveFault[i] AND changeAllowed[i];
+ manualIn.allowNegative[manualChannel] := manualIn.allowNegative[manualChannel] AND actuatorReady[i] AND
+  outputPolicy.StationReady[i] AND NOT localValveFault[i] AND changeAllowed[i];
 END_FOR;
-manualIn.allowPositive[2] := manualIn.allowPositive[2] AND NOT robot.Sts.areas[2].reserved AND NOT elevStat.xBusy;
-manualIn.allowNegative[2] := manualIn.allowNegative[2] AND NOT robot.Sts.areas[2].reserved AND NOT elevStat.xBusy;
-manualIn.allowNegative[3] := FALSE; // Kierunek powrotny rozładunku nie ma potwierdzonego wyjścia.
-manualIn.allowPositive[4] := manualIn.allowPositive[4] AND NOT robot.Sts.areas[2].reserved AND Inp.station_Inputs.beltsStopped[2];
-manualIn.allowNegative[4] := manualIn.allowNegative[4] AND NOT robot.Sts.areas[2].reserved AND Inp.station_Inputs.beltsStopped[2];
+FOR i := 1 TO 3 DO
+ manualIn.allowPositive[i] := manualIn.allowPositive[i] AND manualBeltReady[i];
+ manualIn.allowNegative[i] := manualIn.allowNegative[i] AND manualBeltReady[i] AND i = 2;
+END_FOR;
+manualIn.allowPositive[4] := manualIn.allowPositive[4] AND manualElevatorReady;
+manualIn.allowNegative[4] := manualIn.allowNegative[4] AND manualElevatorReady;
+FOR i := 15 TO 16 DO
+ manualIn.allowPositive[i] := manualIn.allowPositive[i] AND manualStorageReady;
+ manualIn.allowNegative[i] := manualIn.allowNegative[i] AND manualStorageReady;
+END_FOR;
 elevatorMaintenanceHold := xHmiManualMode AND Hmi.link.xElevatorServiceArmed AND Cfg.robot_stationIoBound;
 elevatorServiceReady := elevatorMaintenanceHold AND Inp.elevatorServiceMotionPermitted AND
  xSafetyOK AND NOT Inp.robot_Plant.physicalStop AND Cfg.station_ElevatorCfgVerified AND
@@ -832,6 +875,23 @@ IF manualIn.elevatorService THEN
  manualIn.allowNegative[4] := elevatorServiceReady AND NOT elevIn.xInPos4 AND NOT elevIn.xLS_Bottom;
 END_IF;
 manual(Cmd := Hmi.stationManual, Inp := manualIn);
+Hmi.manualReason := '';
+IF NOT Hmi.manualFrameValid THEN Hmi.manualReason := 'Brak aktualnego obrazu przyciskow.';
+ELSIF NOT xHmiManualMode THEN Hmi.manualReason := 'Wybierz Manual na postoju.';
+ELSIF NOT xSafetyOK THEN Hmi.manualReason := plantNow.stationInterlockReason;
+ELSIF NOT Inp.physicalStopValid OR Inp.robot_Plant.physicalStop THEN Hmi.manualReason := 'Sprawdz Stop S4 i lokalne IO.';
+ELSIF NOT manualIn.idle THEN Hmi.manualReason := 'Zakoncz transfer lub oproznianie.';
+ELSIF NOT manualSafe THEN Hmi.manualReason := 'Sprawdz postoj robota i aktywne alarmy.';
+ELSIF manual.Sts.reason = 40 THEN Hmi.manualReason := 'Sprzeczne zadania ruchu. Zwolnij przyciski.';
+END_IF;
+FOR i := 1 TO 16 DO
+ Hmi.manualAllowedPositive[i] := manualIn.allowPositive[i] AND manualIn.manual AND manualIn.frameValid AND manualIn.idle AND manualIn.safe;
+ Hmi.manualAllowedNegative[i] := manualIn.allowNegative[i] AND manualIn.manual AND manualIn.frameValid AND manualIn.idle AND manualIn.safe;
+ IF Hmi.manualReason = '' AND ((Hmi.stationManual.positive[i] AND NOT Hmi.manualAllowedPositive[i]) OR
+    (Hmi.stationManual.negative[i] AND NOT Hmi.manualAllowedNegative[i])) THEN
+  Hmi.manualReason := 'Brak zgody kierunku: sprawdz IO, postoj, strefe i profil urzadzenia.';
+ END_IF;
+END_FOR;
 localUnload(CLK := Inp.io_di.ind_button_start_emptying_process);
 Outp.robot_singleUnloadReady := fbBottom567.Sts.SingleUnloadReady AND xGlobalEnable AND
  Context.orderActive AND Context.withRobot AND NOT xHmiManualMode AND
@@ -997,8 +1057,10 @@ IF transport.Sts.action_ = E_StationAction.UNLOAD THEN fbBottom567.Cmd.UnloadId 
 eBottomStateBeforeCall := fbBottom567.Sts.State;
 lowerWasBusy := fbBottom567.Sts.Busy;
 fbBottom567();
-fbLowerStop5.Enable := outputPermit AND Inp.station_Inputs.lowerFeedbackValid;
-fbLowerStop6.Enable := fbLowerStop5.Enable;
+fbLowerStop5.Enable := (outputPermit AND Inp.station_Inputs.lowerFeedbackValid) OR
+ (xHmiManualMode AND manualSafe AND actuatorReady[9]);
+fbLowerStop6.Enable := (outputPermit AND Inp.station_Inputs.lowerFeedbackValid) OR
+ (xHmiManualMode AND manualSafe AND actuatorReady[10]);
 fbLowerStop5.ResetFault := xResetAll; fbLowerStop6.ResetFault := xResetAll;
 fbLowerStop5.Inp := Inp.station_Inputs.lowerStop[1]; fbLowerStop6.Inp := Inp.station_Inputs.lowerStop[2];
 fbLowerStop5.Inp.valid := io.Sts.valid AND Inp.station_Inputs.lowerFeedbackValid;
@@ -1063,6 +1125,7 @@ IF xHmiManualMode THEN
  fbConvElev.Cmd.RunFwd := manual.Sts.positive[2]; fbConvElev.Cmd.RunBwd := manual.Sts.negative[2];
  fbConvBottom.Cmd.RunFwd := manual.Sts.positive[3];
  elevCmd.eMode := E_ElevatorMode.MANUAL;
+ elevCmd.xAutoGo := FALSE;
  elevCmd.xManUp := manual.Sts.positive[4]; elevCmd.xManDown := manual.Sts.negative[4];
  elevCmd.xManFast := FALSE; elevCmd.xStop := NOT (elevCmd.xManUp OR elevCmd.xManDown);
  fbPosM1.HoldUp := manual.Sts.positive[5]; fbStopM2.HoldUp := manual.Sts.positive[6];
@@ -1072,7 +1135,7 @@ IF xHmiManualMode THEN
  fbLowerStop5.HoldUp := manual.Sts.positive[13]; fbLowerStop6.HoldUp := manual.Sts.positive[14];
 END_IF;
 (* Ostateczna blokada windy/taśmy obszaru robota przed wykonaniem. *)
-IF robot.Sts.areas[2].reserved OR NOT outputPermit THEN
+IF robot.Sts.areas[2].reserved OR (NOT xHmiManualMode AND NOT outputPermit) THEN
     elevCmd.xAutoGo := FALSE;
     IF NOT elevOut.xMaintenanceMode THEN elevCmd.xStop := TRUE; END_IF;
     fbConvElev.Cmd.RunFwd := FALSE;
@@ -1086,7 +1149,6 @@ IF fbConvElev.Sts.Running OR robot.Sts.areas[2].reserved THEN
     fbV201.Enable := FALSE; fbV202.Enable := FALSE;
     fbPosM7.Enable := FALSE;
 END_IF;
-
 
 fbStopM2.Inp.commandApplied := (fbStopM2.HoldUp AND stationCoils.Applied[2].work) OR (NOT fbStopM2.HoldUp AND stationCoils.Applied[2].home);
 fbStopM2();
@@ -1129,7 +1191,6 @@ fbPosM7();
 stationCmd[7].work := fbPosM7.Outp.Q_Fwd;
 stationCmd[7].home := fbPosM7.Outp.Q_Bwd;
 
-
 fbConvTop();
 Outp.io_dout.ctrl_turn_on_top_conveyor := fbConvTop.Outp.Q_Fwd;
 
@@ -1140,7 +1201,6 @@ Outp.io_dout.ctrl_turn_on_elevator_conveyor_out := fbConvElev.Outp.Q_Bwd;
 fbConvBottom();
 Outp.io_dout.ctrl_turn_on_bottom_conveyor := fbConvBottom.Outp.Q_Fwd;
 Outp.io_dout.ctrl_turn_on_bottom_conveyor_in := fbConvBottom.Outp.Q_Bwd;
-
 
 xAutoActive := robot.Sts.order.running OR robot.Sts.order.stopping;
 Outp.io_dout.ctrl_turn_on_light_red := plantNow.critical OR robot.Sts.diag.fault;
@@ -1317,27 +1377,36 @@ Outp.hmi_hmiStatus.uiStacksDone := fbTraySeq.Sts.StackCount;
 Outp.hmi_hmiStatus.uiBoxesDone  := fbBoxSeq.Sts.BoxCount;
 
 (* Rozszerzenie HMI: 12..15 Apply ST1..4, 16..20 Reload ST1..5, 21..25 ResetState ST1..5. *)
-parameterIn.apply := 0; parameterIn.reload := 0;
-parameterIn.idle := robot.Sts.allMotionIdle AND NOT manual.Sts.active AND NOT fbStorage.Sts.Busy AND
- (fbV201.Sts.AtExt OR fbV201.Sts.AtRet) AND (fbV202.Sts.AtExt OR fbV202.Sts.AtRet) AND NOT robot.Sts.order.running AND NOT Drain.runPermit;
-parameterIn.recovery := robot.Sts.recoveryRequired;
-parameterIn.expectedRevision := robot.Panel.StationRevision;
+parameterIn.apply := Hmi.setupApply; parameterIn.reload := Hmi.setupReload;
+parameterIn.idle := resetAtStandstill AND robot.Sts.manualStandstill AND NOT manual.Sts.active AND NOT fbStorage.Sts.Busy;
+FOR i := 1 TO 5 DO
+ parameterIn.idle := parameterIn.idle AND NOT robot.Sts.cylinders[i].busy AND
+  NOT robot.Sts.vacuum[i].busy AND NOT robot.Sts.vacuum[i].blow;
+END_FOR;
+parameterIn.recovery := FALSE;
 stationReset := 0; stationCommandReason := 0;
-IF robot.Panel.StationKey >= 12 AND robot.Panel.StationKey <= 15 THEN parameterIn.apply := TO_UINT(robot.Panel.StationKey - 11); END_IF;
-IF robot.Panel.StationKey >= 16 AND robot.Panel.StationKey <= 19 THEN parameterIn.reload := TO_UINT(robot.Panel.StationKey - 15); END_IF;
+IF parameterIn.apply >= 1 AND parameterIn.apply <= 4 THEN
+ setupSnapshot := Hmi.stationEdit[parameterIn.apply];
+ setupSnapshot.verified := TRUE;
+ parameterIn.expectedRevision := Hmi.stationEditRevision[parameterIn.apply];
+END_IF;
 IF robot.Panel.StationKey = 20 THEN
  Hmi.edit.uiBatchCount := Context.batchCount;
  Hmi.edit.uiProgram := Context.program_;
 END_IF;
 IF robot.Panel.StationKey >= 21 AND robot.Panel.StationKey <= 25 THEN stationReset := TO_UINT(robot.Panel.StationKey - 20); END_IF;
-parameters(Cfg := Cfg.station_ParameterCfg, Inp := parameterIn, Snapshot := robot.Panel.StationSnapshot,
+parameters(Cfg := Cfg.station_ParameterCfg, Inp := parameterIn, Snapshot := setupSnapshot,
  Edit := Hmi.stationEdit, EditRevision := Hmi.stationEditRevision, Active := Context.stationParameters,
  Revision := Context.stationParamRevision);
 stationCommandReason := parameters.Sts.reason;
+IF parameterIn.apply > 0 OR parameterIn.reload > 0 THEN
+ Hmi.setupResult := stationCommandReason;
+ IF Hmi.setupResult = 0 THEN Hmi.setupResult := 1; END_IF;
+END_IF;
 stationCommandText := '';
 FOR i := 1 TO 4 DO
  parameterBlockText[i] := '';
- IF parameters.Sts.applyReason[i] = 30 THEN parameterBlockText[i] := 'Wymagany potwierdzony postoj i uzgodnienie.';
+ IF parameters.Sts.applyReason[i] = 30 THEN parameterBlockText[i] := 'Wymagany potwierdzony postoj i skonfigurowane limity.';
  ELSIF parameters.Sts.applyReason[i] = 50 THEN parameterBlockText[i] := 'Sprawdz rewizje i zakres nastaw.'; END_IF;
 END_FOR;
 IF parameterIn.apply > 0 THEN stationCommandText := parameterBlockText[parameterIn.apply]; END_IF;
@@ -1358,11 +1427,13 @@ IF stationReset > 0 THEN
  END_IF;
 END_IF;
 IF reconciledNow THEN reconcileRequired := FALSE; END_IF;
+IF robot.Panel.StationKey >= 12 AND robot.Panel.StationKey <= 19 THEN stationCommandReason := 30; END_IF;
 stationCommandComplete := robot.Panel.StationKey > 0;
 stationCommandResult := stationCommandReason;
 
-fbStorage.Cmd.Enable := xGlobalEnable AND NOT alarms.Sts.critical AND
- (outputPermit OR Inp.robot_storageIn.BtnOpenClose OR fbStorage.Sts.OperatorRequest);
+fbStorage.Cmd.Enable := (NOT xHmiManualMode AND xGlobalEnable AND NOT alarms.Sts.critical AND
+ (outputPermit OR Inp.robot_storageIn.BtnOpenClose OR fbStorage.Sts.OperatorRequest)) OR
+ (xHmiManualMode AND manualSafe AND manualStorageReady AND Hmi.manualFrameValid AND manualIn.idle);
 fbStorage.Cmd.ResetFault := xResetAll;
 fbStorage.Cmd.RobotAccessReq := Inp.robot_Rx.area_storage_accessReq AND robot.Sts.session;
 fbStorage.Cmd.RobotAccessPermit := outputPermit;
@@ -1384,12 +1455,6 @@ Outp.io_dout.ctrl_open_spacer_storage_robot_side_lock := fbStorage.Outp.Q_Unlock
 Outp.io_dout.ctrl_open_spacer_storage_operator_side_lock := fbStorage.Outp.Q_UnlockOperatorSide;
 Outp.io_dout.ctrl_LED_button_open_close_spacer_storage := fbStorage.Outp.Q_LEDOpenClose;
 
-FOR i := 1 TO 10 DO
- changeAllowed[i] := Inp.station_Inputs.beltsStopped[1] AND NOT robot.Sts.areas[1].reserved;
- IF i = 6 OR i = 7 OR i = 8 THEN changeAllowed[i] := Inp.station_Inputs.beltsStopped[2] AND NOT elevStat.xBusy AND NOT robot.Sts.areas[2].reserved; END_IF;
- IF i >= 9 THEN changeAllowed[i] := Inp.station_Inputs.beltsStopped[3]; END_IF;
- manualCoilActive[i] := FALSE;
-END_FOR;
 FOR i := 1 TO 6 DO manualCoilActive[i] := manual.Sts.positive[i + 4] OR manual.Sts.negative[i + 4]; END_FOR;
 manualCoilActive[7] := manual.Sts.positive[12] OR manual.Sts.negative[12];
 manualCoilActive[8] := manual.Sts.positive[11] OR manual.Sts.negative[11];
@@ -1406,7 +1471,7 @@ valveCommandValid[8] := fbV202.Sts.Valid AND NOT fbV202.Diag.Fault;
 valveCommandValid[9] := fbLowerStop5.Sts.Valid AND NOT fbLowerStop5.Diag.Fault;
 valveCommandValid[10] := fbLowerStop6.Sts.Valid AND NOT fbLowerStop6.Diag.Fault;
 
-stationCommandFault := xHmiManualMode AND NOT Cfg.station_ManualReleaseVerified;
+stationCommandFault := FALSE;
 FOR i := 1 TO 10 DO
  IF stationCmd[i].home AND stationCmd[i].work THEN stationCommandFault := TRUE; END_IF;
 END_FOR;
@@ -1438,8 +1503,9 @@ elevCmd.xMaintenanceToggle := robot.Panel.StationKey = 29 AND Hmi.link.uiActiveP
 // Taśma i oś zachowują wzajemne wykluczenie również przy komendach z bieżącego skanu.
 elevatorServiceReady := elevatorServiceReady AND NOT fbConvElev.Outp.Q_Fwd AND NOT fbConvElev.Outp.Q_Bwd;
 fbElevator(
-    xEnable := (NOT elevOut.xMaintenanceMode AND xGlobalEnable AND NOT plantNow.critical AND
+    xEnable := (NOT elevOut.xMaintenanceMode AND ((NOT xHmiManualMode AND xGlobalEnable AND NOT plantNow.critical AND
                 NOT alarms.Sts.critical AND NOT stationCommandFault) OR
+                (xHmiManualMode AND manualSafe AND manualElevatorReady AND Hmi.manualFrameValid AND manualIn.idle))) OR
                (elevOut.xMaintenanceMode AND elevatorServiceReady),
     stCmd := elevCmd,
     stIn := elevIn,
@@ -1488,7 +1554,7 @@ alarmIn.active[20] := fbBottom567.Diag.Fault; alarmIn.active[21] := fbTraySeq.Di
 alarmIn.active[22] := fbBoxSeq.Diag.Fault; alarmIn.active[23] := robot.Sts.diagnosticValid AND Inp.robot_Rx.production_fault;
 alarmIn.active[24] := robot.Sts.diag.fault; alarmIn.active[25] := NOT io.Sts.valid;
 alarmIn.active[26] := NOT material.Sts.known; alarmIn.active[27] := transport.Sts.fault;
-alarmIn.active[28] := outputPolicy.Fault OR stationCommandFault;
+alarmIn.active[28] := (outputPolicy.Fault AND NOT xHmiManualMode) OR stationCommandFault;
 alarmIn.active[29] := NOT Hmi.link.xArmed;
 alarmIn.active[30] := NOT Inp.robot_Plant.imm.valid;
 FOR i := 1 TO 5 DO
@@ -1503,14 +1569,13 @@ Outp.station_Alarms := alarms.Sts;
 
 currentCritical := plantNow.critical OR alarms.Sts.critical OR robot.Tx.production_criticalBlock OR
  NOT xSafetyOK OR NOT io.Sts.valid;
-stationCoils(NewPermit := outputPermit,
-    RestartPulse := robot.Sts.order.physicalStartAccepted OR (xHmiManualMode AND localRestart.Q AND NOT Inp.robot_Plant.physicalStop),
-    LocalFault := localValveFault, LocalFaultPolicyVerified := Cfg.station_LocalFaultPolicyVerified,
-    LocalFaultPolicy := Cfg.station_LocalFaultPolicy, UseCommandValid := TRUE, CommandValid := valveCommandValid, GateChanges := TRUE, ChangeAllowed := changeAllowed,
+manualStop := NOT manualSafe OR NOT Hmi.manualFrameValid OR NOT manualIn.idle OR alarms.Sts.critical;
+stationCoils(NewPermit := (NOT xHmiManualMode AND outputPermit) OR (xHmiManualMode AND NOT manualStop),
+    RestartPulse := robot.Sts.order.physicalStartAccepted,
+    LocalFault := localValveFault, CommandValid := valveCommandValid, ChangeAllowed := changeAllowed,
     Manual := xHmiManualMode, ManualActive := manualCoilActive,
-    ReleaseVerified := Cfg.station_ManualReleaseVerified, ReleasePolicy := Cfg.station_ManualRelease, Critical := currentCritical OR robot.Recovery.Required,
-    PolicyVerified := outputPolicy.StationLossReady,
-    Cmd := stationCmd, LossPolicy := outputPolicy.StationLoss);
+    Critical := (NOT xHmiManualMode AND (currentCritical OR robot.Recovery.Required)) OR (xHmiManualMode AND manualStop),
+    Cmd := stationCmd, ReactionReady := outputPolicy.StationReady, Reaction := Cfg.station_ActuatorReaction);
 Outp.io_dout.ctrl_move_M1_actuator_forward := stationCoils.Applied[1].work;
 Outp.io_dout.ctrl_move_M1_actuator_backward := stationCoils.Applied[1].home;
 Outp.io_dout.ctrl_move_M2_actuator_forward := stationCoils.Applied[2].work;
@@ -1529,7 +1594,6 @@ Outp.station_V201Out := stationCoils.Applied[6]; Outp.station_V202Out := station
 Outp.station_LowerStopOut[1] := stationCoils.Applied[9]; Outp.station_LowerStopOut[2] := stationCoils.Applied[10];
 Outp.io_dout.ctrl_move_M7_actuator_forward := stationCoils.Applied[7].work;
 Outp.io_dout.ctrl_move_M7_actuator_backward := stationCoils.Applied[7].home;
-
 
 Outp.io_dout.ctrl_turn_on_light_red := alarms.Sts.critical OR plantNow.critical;
 Outp.io_dout.ctrl_turn_on_light_yellow := alarms.Sts.warning OR robot.Sts.order.stopping;
@@ -1550,24 +1614,24 @@ Outp.hmi_hmiIo.barrierValid := io.Sts.barrierValid;
 Outp.hmi_hmiIo.barrierBlocked := io.Sts.barrierBlocked;
 Outp.hmi_hmiIo.appliedCoils := stationCoils.Applied;
 Outp.hmi_hmiIo.alarms := alarms.Sts;
-Hmi.permit.station1ParamApply.xAllowed := Hmi.link.xArmed AND parameters.Sts.canApply[1];
+Hmi.permit.station1ParamApply.xAllowed := parameterIn.idle AND Cfg.station_ParameterCfg.limitsVerified;
 Hmi.permit.station1ParamApply.sReason := parameterBlockText[1];
-Hmi.permit.station2ParamApply.xAllowed := Hmi.link.xArmed AND parameters.Sts.canApply[2];
+Hmi.permit.station2ParamApply.xAllowed := Hmi.permit.station1ParamApply.xAllowed;
 Hmi.permit.station2ParamApply.sReason := parameterBlockText[2];
-Hmi.permit.station3ParamApply.xAllowed := Hmi.link.xArmed AND parameters.Sts.canApply[3];
+Hmi.permit.station3ParamApply.xAllowed := Hmi.permit.station1ParamApply.xAllowed;
 Hmi.permit.station3ParamApply.sReason := parameterBlockText[3];
-Hmi.permit.station4ParamApply.xAllowed := Hmi.link.xArmed AND parameters.Sts.canApply[4];
+Hmi.permit.station4ParamApply.xAllowed := Hmi.permit.station1ParamApply.xAllowed;
 Hmi.permit.station4ParamApply.sReason := parameterBlockText[4];
-Hmi.permit.station1ParamReload.xAllowed := Hmi.link.xArmed;
+Hmi.permit.station1ParamReload.xAllowed := Hmi.manualFrameValid;
 Hmi.permit.station1ResetState.xAllowed := Hmi.link.xArmed AND stationResetAllowed;
 Hmi.permit.station1ResetState.sReason := 'Manual i postoj; po resecie wymagane uzgodnienie ladunkow.';
-Hmi.permit.station2ParamReload.xAllowed := Hmi.link.xArmed;
+Hmi.permit.station2ParamReload.xAllowed := Hmi.manualFrameValid;
 Hmi.permit.station2ResetState.xAllowed := Hmi.link.xArmed AND stationResetAllowed;
 Hmi.permit.station2ResetState.sReason := 'Manual i postoj; po resecie wymagane uzgodnienie ladunkow.';
-Hmi.permit.station3ParamReload.xAllowed := Hmi.link.xArmed;
+Hmi.permit.station3ParamReload.xAllowed := Hmi.manualFrameValid;
 Hmi.permit.station3ResetState.xAllowed := Hmi.link.xArmed AND stationResetAllowed;
 Hmi.permit.station3ResetState.sReason := 'Manual i postoj; po resecie wymagane uzgodnienie ladunkow.';
-Hmi.permit.station4ParamReload.xAllowed := Hmi.link.xArmed;
+Hmi.permit.station4ParamReload.xAllowed := Hmi.manualFrameValid;
 Hmi.permit.station4ResetState.xAllowed := Hmi.link.xArmed AND stationResetAllowed;
 Hmi.permit.station4ResetState.sReason := 'Manual i postoj; po resecie wymagane uzgodnienie ladunkow.';
 Hmi.permit.station5ParamReload.xAllowed := Hmi.link.xArmed;
@@ -1575,7 +1639,7 @@ Hmi.permit.station5ResetState.xAllowed := Hmi.link.xArmed AND stationResetAllowe
 Hmi.permit.station5ResetState.sReason := 'Manual i postoj; po resecie wymagane uzgodnienie ladunkow.';
 
 (* Koncowa blokada transportu przed zapisem wyjsc, z biezacej diagnozy. *)
-IF currentCritical THEN
+IF (NOT xHmiManualMode AND currentCritical) OR (xHmiManualMode AND manualStop) THEN
  Outp.io_dout.ctrl_turn_on_top_conveyor := FALSE;
  Outp.io_dout.ctrl_turn_on_elevator_conveyor_in := FALSE; Outp.io_dout.ctrl_turn_on_elevator_conveyor_out := FALSE;
  Outp.io_dout.ctrl_turn_on_bottom_conveyor := FALSE; Outp.io_dout.ctrl_turn_on_bottom_conveyor_in := FALSE;
@@ -1598,6 +1662,7 @@ IF currentCritical THEN
  Outp.robot_Tx.imm_applied_mouldClose := FALSE; Outp.robot_Tx.imm_applied_mouldFullOpen := FALSE;
  Outp.robot_Tx.imm_applied_ejectorBack := FALSE; Outp.robot_Tx.imm_applied_ejectorForward := FALSE;
  Outp.drive.forward := FALSE; Outp.drive.reverse := FALSE; Outp.drive.reference_ := 0;
+  IF NOT xHmiManualMode OR manualStop OR NOT manualStorageReady THEN
   Outp.robot_storageOut.Q_UnlockRobotSide := FALSE; Outp.robot_storageOut.Q_UnlockOperatorSide := FALSE;
   Outp.robot_storageOut.Q_V401Home := outputPolicy.StorageLoss[1].home;
   Outp.robot_storageOut.Q_V401Work := outputPolicy.StorageLoss[1].work;
@@ -1605,6 +1670,7 @@ IF currentCritical THEN
   Outp.robot_storageOut.Q_V402Work := outputPolicy.StorageLoss[2].work;
   Outp.io_dout.ctrl_open_spacer_storage_robot_side_lock := FALSE;
   Outp.io_dout.ctrl_open_spacer_storage_operator_side_lock := FALSE;
+  END_IF;
   FOR i := 1 TO 5 DO
    Outp.robot_Sts.cylinders[i].home := outputPolicy.CylinderLoss[i].home;
    Outp.robot_Sts.cylinders[i].work := outputPolicy.CylinderLoss[i].work;
@@ -2025,12 +2091,11 @@ Outp.hmi_hmiIo.valid.ctrl_turn_on_buzzer := io.Sts.valid AND Cfg.robot_stationIo
 
 Hmi.permit.alarmAckAll.xAllowed := Hmi.link.xArmed;
 
-
 Outp.hmi_hmiStatus.xConvTopRunning := Outp.io_dout.ctrl_turn_on_top_conveyor;
 Outp.hmi_hmiStatus.xConvElevRunning := Outp.io_dout.ctrl_turn_on_elevator_conveyor_in OR Outp.io_dout.ctrl_turn_on_elevator_conveyor_out;
 Outp.hmi_hmiStatus.xConvBottomRunning := Outp.io_dout.ctrl_turn_on_bottom_conveyor OR Outp.io_dout.ctrl_turn_on_bottom_conveyor_in;
 Outp.drive := elevOut.Drive;
-IF currentCritical AND NOT elevOut.xMaintenanceMode THEN
+IF NOT elevOut.xMaintenanceMode AND ((NOT xHmiManualMode AND currentCritical) OR (xHmiManualMode AND manualStop)) THEN
  Outp.drive.forward := FALSE; Outp.drive.reverse := FALSE; Outp.drive.reference_ := 0;
 END_IF;
 Outp.hmi_hmiIo.value.ctrl_run_elevator := Outp.drive.enable AND (Outp.drive.forward OR Outp.drive.reverse);

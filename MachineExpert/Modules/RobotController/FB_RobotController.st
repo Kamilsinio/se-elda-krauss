@@ -56,6 +56,8 @@ VAR
     macroAxis : BOOL;
     macroVacuum : BOOL;
     criticalNow : BOOL;
+    orderCommand : ST_RobotCommands;
+    localManualIdle : BOOL;
     processOK : BOOL;
     replyReason : UINT;
     replyText : STRING[80];
@@ -219,7 +221,14 @@ FOR i := 1 TO 5 DO
   NOT Gripper.Vac[i].busy AND NOT Gripper.Vac[i].blow AND NOT
   (Hmi.manual.cylHome[i] OR Hmi.manual.cylWork[i] OR Hmi.manual.vacValid[i] OR Hmi.manual.blowReq[i]);
 END_FOR;
-Order(Cmd := Panel.Cmd, PhysicalStart := Plant.physicalStart, PhysicalStop := Plant.physicalStop,
+Sts.manualStandstill := Link.HeaderValid AND Rx.production_home AND Rx.production_loadKnown AND
+    (NOT Rx.production_running OR Rx.production_operationsSettled) AND NOT Rx.production_estopActive AND
+    NOT Rx.production_fault AND NOT Rx.production_inputSimulated AND NOT Rx.production_outputSimulated AND
+    NOT accessReq[1] AND NOT accessReq[2] AND NOT accessReq[3];
+localManualIdle := Sts.manualStandstill AND Plant.physicalIdle AND NOT Plant.transferBusy AND areasClearNow;
+orderCommand := Panel.Cmd;
+orderCommand.manual := Hmi.manualSelect AND localManualIdle;
+Order(Cmd := orderCommand, PhysicalStart := Plant.physicalStart, PhysicalStop := Plant.physicalStop,
     PhysicalStopSignal := Plant.physicalStopSignal, CommunicationValid := Link.HeaderValid,
     RobotAuto := Rx.production_autoMode AND NOT Rx.production_tpEnabled,
     SafetyBlocked := NOT Plant.safetyValid OR NOT Plant.safetyOK OR (Link.HeaderValid AND Rx.production_estopActive),
@@ -234,6 +243,7 @@ Order(Cmd := Panel.Cmd, PhysicalStart := Plant.physicalStart, PhysicalStop := Pl
     Critical := criticalNow, OperationsSettled := Link.Session AND (Rx.production_operationsSettled OR reconciledIdle) AND
     Plant.imm.settled AND Plant.imm.cycleKnown AND Ledger.Unsettled = 0 AND Events.Idle AND allTasksIdle,
     TransferBusy := Plant.transferBusy, AreasClear := areasClearNow, StationIdle := quantityIdle,
+    LocalManualIdle := localManualIdle,
     NewOrderReady := Link.Session AND NOT Recovery.Required AND NOT Context.orderActive AND Rx.production_step = 710 AND
         Rx.production_operationsSettled AND NOT Rx.production_waitingResume,
     RecoveryResumeAllowed := resumeReady AND Rx.production_loadKnown AND Plant.robotContextConfirmed AND Plant.loadsConfirmed,
@@ -263,9 +273,10 @@ FOR i := 1 TO 5 DO manualBlowAck[i] := Gripper.Vac[i].blowAck AND NOT PreviousOu
 manualGripperPermit := Order.Sts.manual AND NOT Context.withRobot AND
     Plant.manualGripperHandover AND homeValid AND areasClearNow AND NOT Plant.transferBusy AND
     NOT Plant.physicalStop AND NOT criticalNow AND NOT PreviousOutputBlocked;
-Manual(Cmd := Hmi.manual, SessionId := Hmi.link.udiSessionId, Armed := Hmi.link.xArmed,
+Manual(Cmd := Hmi.manual,
     ActivePanel := Hmi.link.uiActivePanel, Permit := manualGripperPermit,
-    Timeout := Cfg.manualHoldTimeout, BlowAck := manualBlowAck, CylIn := Plant.cylinders, VacIn := Plant.vacuum);
+    FrameValid := Hmi.manualFrameValid,
+    BlowAck := manualBlowAck, CylIn := Plant.cylinders, VacIn := Plant.vacuum);
 IF Order.Sts.manual THEN
     cylHome := Manual.CylHome; cylWork := Manual.CylWork;
     vacValid := Manual.VacValid; vacHold := Manual.VacHold; blowReq := Manual.BlowReq;
@@ -550,7 +561,7 @@ Hmi.permit.pause.sReason := '';
 IF NOT Hmi.permit.pause.xAllowed THEN Hmi.permit.pause.sReason := 'Pauza wymaga pracy w Auto lub oprozniania.'; END_IF;
 Hmi.permit.resume.xAllowed := Hmi.link.xArmed AND Order.Sts.canResume;
 Hmi.permit.resume.sReason := Order.Permits.resume.sReason;
-Hmi.permit.modeManual.xAllowed := Hmi.link.xArmed AND Order.Permits.modeManual.xAllowed;
+Hmi.permit.modeManual.xAllowed := Hmi.manualFrameValid AND Hmi.link.uiActivePanel = 1 AND localManualIdle AND Order.Permits.modeManual.xAllowed;
 Hmi.permit.modeAuto.xAllowed := Hmi.link.xArmed AND Order.Permits.modeAuto.xAllowed;
 Hmi.permit.robotEnable.xAllowed := Hmi.link.xArmed AND Order.Permits.robotEnable.xAllowed;
 Hmi.permit.robotDisable.xAllowed := Hmi.link.xArmed AND Order.Permits.robotDisable.xAllowed;

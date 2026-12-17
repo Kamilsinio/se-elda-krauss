@@ -16,7 +16,7 @@
     },
     {
       "path": "MachineExpert/GVLs/GVL_HMI.st",
-      "sha256": "ed38938f82a3aab7ba72033b89b2e3b2966945375f16217703eb051a8272d5cc"
+      "sha256": "587dcbfd8861b34a5a31eeeee46a4a9a985000e5cadfd4f797b0fb8273e63923"
     },
     {
       "path": "MachineExpert/GVLs/GVL_IO.st",
@@ -28,7 +28,7 @@
     },
     {
       "path": "MachineExpert/GVLs/GVL_Robot.st",
-      "sha256": "70f8ca17a385bbe040ce0adbf5f4c8e27a14c21a8627c9e68e4f46eb541f952a"
+      "sha256": "bc59be3ca30c5fc4264249f4416d749863275e3318d740257404eb95786e5a76"
     },
     {
       "path": "MachineExpert/GVLs/GVL_RobotRetain.st",
@@ -36,7 +36,7 @@
     },
     {
       "path": "MachineExpert/GVLs/GVL_Station.st",
-      "sha256": "d55ae1c319899ec9e27a05aff071aae7c5d8f1557361f1ef3efc1dcdd3cc2307"
+      "sha256": "73cd4ca3ef607375b6d7b5e129d921d54d996980126dee831e70b107ddae3acd"
     },
     {
       "path": "MachineExpert/GVLs/ST_GVL_IO_DI_RAW.st",
@@ -268,7 +268,7 @@
     },
     {
       "path": "MachineExpert/Modules/OrderManager/FB_OrderManager.st",
-      "sha256": "48eebfdc5c4d8a1428362cacdde49eb056a46b7142d1ded78ce4187d91e278aa"
+      "sha256": "24bc65a171d48eaf5c08369f73f0883d0cbe7b72aeb943c8a334e8b131d96e1a"
     },
     {
       "path": "MachineExpert/Modules/RobotAreas/FB_RobotAreas.st",
@@ -280,7 +280,7 @@
     },
     {
       "path": "MachineExpert/Modules/RobotController/FB_RobotController.st",
-      "sha256": "5994c3b4c03a4297d6faf3166b5ea324a4d3fe6f8b3e7b6bb205d5b95be611bb"
+      "sha256": "d0fd2ca8d600f107ad49bbedde902e7e7249eddcc1635b0099245a35a9bb00c4"
     },
     {
       "path": "MachineExpert/Modules/RobotCycleLedger/FB_RobotCycleLedger.st",
@@ -392,7 +392,7 @@
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/ST_RobotHmiV2.st",
-      "sha256": "65cebe767b6c1d795b4c998269658e784264aa6cead9138a95ecb4f0d5c028d2"
+      "sha256": "cddff6695832242077ddc6da04d4ab325e3b6e8eb8f3e89d1f4d24fc2053e3e9"
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/ST_RobotImmIn.st",
@@ -408,7 +408,7 @@
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/ST_RobotManual.st",
-      "sha256": "dd16d35d1c9c4c735337d920304f9734ceef71898e0bc046a89c6fd58d2288b8"
+      "sha256": "a4196fc91ad1d3cf9aafcd86457e5b4650371f0d9d8b1dc20cbafa1e1a13e892"
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/ST_RobotOrderStatus.st",
@@ -424,7 +424,7 @@
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/ST_RobotStatus.st",
-      "sha256": "6a42ee4e00b864218e10b7c37878dcbe17bf77248f18130dab39fe4008f3d4f9"
+      "sha256": "50c49309ff6de6c0444a96ba14246f1cf2cbad734b4fb9d0c247e61abb4c39e8"
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/ST_RobotTask.st",
@@ -452,7 +452,7 @@
     },
     {
       "path": "MachineExpert/Modules/RobotManual/FB_RobotManual.st",
-      "sha256": "5c10d470fb9905609b1023c40cb15217669cae2b25310da7e6b37002ea6ece58"
+      "sha256": "eeea0a5df31410b8b5e887c10d634a365dc81509fea809530b0650924a6cad7a"
     },
     {
       "path": "MachineExpert/Modules/RobotRecovery/FB_RobotRecovery.st",
@@ -491,8 +491,12 @@
       "sha256": "31ab2b081573b5a2e13efa07b7d401ea503b852631b00f411504712dc04ea65e"
     },
     {
+      "path": "MachineExpert/Modules/StationCoils/DUTs/ST_StationActuatorReaction.st",
+      "sha256": "2a6eea2695fea4af1942322d1318dcc6179f44c327232d0811e7cee35ac081be"
+    },
+    {
       "path": "MachineExpert/Modules/StationCoils/FB_StationCoils.st",
-      "sha256": "6c6c1c772cd4d591bfe70c9cbee36d9aff1eaec86fe5c683527a849bcadda44d"
+      "sha256": "aaaa9de5e2ac41446e0529dab5ecfc748e93b244b1cabb883622067b7fe1e014"
     },
     {
       "path": "MachineExpert/Modules/StationController/DUTs/ST_HmiStationStatus.st",
@@ -508,7 +512,7 @@
     },
     {
       "path": "MachineExpert/Modules/StationController/DUTs/ST_StationCfg.st",
-      "sha256": "8fa21a6e1bc4ac874ba4caa786e88f08d7322edea8999c4d28e738de62ffcd8c"
+      "sha256": "08d66e71abd0fc841dd4b58671767db336154a58c2df82e16878787e355a87fe"
     },
     {
       "path": "MachineExpert/Modules/StationController/DUTs/ST_StationContext.st",
@@ -524,7 +528,7 @@
     },
     {
       "path": "MachineExpert/Modules/StationController/FB_StationController.st",
-      "sha256": "1cad2a044ef1f9ee98490a7beaf672eccf0e8a21eceb8cd361a6429f032bc92b"
+      "sha256": "10928a2c04af0f76d2d6572d41b78541fa3d58b62d62fb5b9847577ddcf44fa9"
     },
     {
       "path": "MachineExpert/Modules/StationDrain/DUTs/E_StationDrainState.st",
@@ -584,11 +588,11 @@
     },
     {
       "path": "MachineExpert/Modules/StationManual/DUTs/ST_StationManualCmd.st",
-      "sha256": "c51b0503bd5e3690214dca8c797c9cf11a04df070b0eb48ec6a18236c5847b46"
+      "sha256": "d376e8556ddc4eab30830300911ad3469fb73acb4fec6ad2c568b8b92e4121dd"
     },
     {
       "path": "MachineExpert/Modules/StationManual/DUTs/ST_StationManualIn.st",
-      "sha256": "8a05eebd3f085b559ef50d95583cb6cb2185e8264acf0a7a3649127a2172beba"
+      "sha256": "e459085cfcf80cb0a04d7624330fe0f4745e85b401f186fca3e43a68a7e18d1e"
     },
     {
       "path": "MachineExpert/Modules/StationManual/DUTs/ST_StationManualStatus.st",
@@ -596,7 +600,7 @@
     },
     {
       "path": "MachineExpert/Modules/StationManual/FB_StationManual.st",
-      "sha256": "41dc0aac3ea833bd668d2e3dc44bf989e6f4a77779646559a0d2ca215e640722"
+      "sha256": "62ad8b78bc32dbd1df5dab85fcc18317ff61f04988958257f3057353350ae1a5"
     },
     {
       "path": "MachineExpert/Modules/StationMaterial/DUTs/ST_StationMaterialEvent.st",
@@ -616,7 +620,7 @@
     },
     {
       "path": "MachineExpert/Modules/StationOutputPolicy/FB_StationOutputPolicy.st",
-      "sha256": "a9b25de974be91c563f59059cf4816f6f5a52a70941f04041ad508ef50b435ec"
+      "sha256": "aabd4021a16365e8b6647bed1d62e206b00bc3bb9d91036df316b9ea6b9d428d"
     },
     {
       "path": "MachineExpert/Modules/StationParameters/DUTs/ST_StationParameterCfg.st",
@@ -832,15 +836,11 @@
     },
     {
       "path": "MachineExpert/Modules/Vijeo/DUTs/ST_VijeoExchange.st",
-      "sha256": "e1c7d07616d872cc4a44df2125997742feef54a30c577482e55120598b655e21"
+      "sha256": "1c0074f12642e870927975f79ca35c380935dacfb52106ecee36ff76e6cf23eb"
     },
     {
       "path": "MachineExpert/Modules/Vijeo/DUTs/ST_VijeoHmiV2.st",
       "sha256": "a0690acbb6a2153b2d1a04838e3ffe5dc4da9febbfe9316a7250ddca9db276c0"
-    },
-    {
-      "path": "MachineExpert/Modules/Vijeo/DUTs/ST_VijeoImmManual.st",
-      "sha256": "f5c21d445567c03edd2668470bc6a01fa5cf0f032abd5e36bfacf4c2758c628e"
     },
     {
       "path": "MachineExpert/Modules/Vijeo/DUTs/ST_VijeoIoBits.st",
@@ -849,14 +849,6 @@
     {
       "path": "MachineExpert/Modules/Vijeo/DUTs/ST_VijeoIoStatus.st",
       "sha256": "b52b0f91b1b91fb3554c8c49746661782229eced0898fa76b17c76ab5e689df1"
-    },
-    {
-      "path": "MachineExpert/Modules/Vijeo/DUTs/ST_VijeoRobotManual.st",
-      "sha256": "51b3020dc1f60d7bc10fcdbc794681fc4de7633d2f97a52963d4149f4c8f0692"
-    },
-    {
-      "path": "MachineExpert/Modules/Vijeo/DUTs/ST_VijeoStationManual.st",
-      "sha256": "795dbc328bcf89c54e05bb4d394872ff05112de110df91839c4efd5e37d26941"
     },
     {
       "path": "MachineExpert/Modules/Vijeo/DUTs/ST_VijeoStationParams.st",
@@ -880,15 +872,15 @@
     },
     {
       "path": "MachineExpert/Modules/Vijeo/FB_VijeoPublish.st",
-      "sha256": "4ab974070fc5d638d47781f3a6844d38ecfa15141982f714b2e39474bbd85602"
+      "sha256": "dc809d705b1424663c21be6632d7bc31d1061107b8bf9aa7197c44f8aa9c8052"
     },
     {
       "path": "MachineExpert/Modules/Vijeo/FB_VijeoRead.st",
-      "sha256": "0da9692aebf039d2deee157119dba241505873df835ce1142be317384f58be1a"
+      "sha256": "0818021f65527c2bc2c6a45afbc5345325f6d5e79b1b57a9ec9138e9beaac96c"
     },
     {
       "path": "MachineExpert/Programs/PRG_IO_Read.st",
-      "sha256": "10022dda860a2fb064eeefb185e34926c3abf67dde3f6085cb39b0f68c7a805f"
+      "sha256": "481c57e7311b3a6e404c8cb1b87ebd9463ffbce948ea735e9df83ef6c272198e"
     },
     {
       "path": "MachineExpert/Programs/PRG_IO_Write.st",
@@ -896,7 +888,7 @@
     },
     {
       "path": "MachineExpert/Programs/PRG_Main.st",
-      "sha256": "6c2b652e51a74822738f5cabdd150d46436d331827c538b23fac4c7b367dd2b5"
+      "sha256": "fe9e3e4c01e1fbfb2b95100f728378fbaa47b8814c906737db74ea53e0c1ed28"
     },
     {
       "path": "fanuc-robot/BG/BG_GUARD.LS",
@@ -1208,15 +1200,15 @@
     },
     {
       "path": "tools/check_plc_review.py",
-      "sha256": "ec3cc20e167118ce3d150f07a2ebe9ee02f709f6e70b82dbe8154a4027e269eb"
+      "sha256": "d4e96346a803f7ddf163e28d0f88d6bc1e8cdbd724d764a0ae2a4cf932e54008"
     },
     {
       "path": "tools/check_plc_robot.py",
-      "sha256": "06124c1727dd8a65d18448e0c8aa83fc6dfdca489bd65ba0993ce99276dd6546"
+      "sha256": "9e40a0471939da86e72fbbd6741c682e947118a04beabcaaf65b075ed52e5031"
     },
     {
       "path": "tools/check_plc_structure.py",
-      "sha256": "65044bc339997dc39832f4c899a733f07cf51244d7bd81ed008cb8a1b85c5405"
+      "sha256": "a6bf2557b2b377a1831c30b67d7a74e8fecad7afcf34d34e2adbafe8e26156b8"
     },
     {
       "path": "tools/check_robot_contract.py",
@@ -1224,11 +1216,11 @@
     },
     {
       "path": "tools/check_station.py",
-      "sha256": "40daee524f4312f5d9f434bd371e513209ffccdacecd5db2553e302b1a3d530d"
+      "sha256": "8e0d0b40f0d76790e90f04cd5ae009cbb5a16ae0fe5caffa229e92b15a5ed802"
     },
     {
       "path": "tools/check_station_integration.py",
-      "sha256": "88130e7e4329f361d1052cc41afb46f03970bd185389f6ad23689f330fe8141c"
+      "sha256": "5fc1ae41c4f0bb9e2de6dba04c950f4f4264654dfd510320e49d626d7c18347e"
     },
     {
       "path": "tools/fanuc_bg.py",
@@ -1268,15 +1260,15 @@
     },
     {
       "path": "tools/plc_st_runtime.py",
-      "sha256": "01b3852b2a65331510b3bd16a753dc51c3b5032d0321e832d1071f2e7dd3e4a6"
+      "sha256": "4cbd1655783107826ee779bd0b705283eae13543097d84c7d1d836f644e66d97"
     },
     {
       "path": "tools/plc_station_cosim.py",
-      "sha256": "50e18ea1f54bd31e8fecae73b26dd21307e41797d8e8fa8253f820b0efab643b"
+      "sha256": "6f213575218d53831e92224523903e0ca5f784a1cafa5324a13e5b5ca3f27dc9"
     },
     {
       "path": "tools/plc_station_main.py",
-      "sha256": "59ea761a9d6b276c9108bffd4f8f61df03937ee36ee1cca1d63611f217dca17f"
+      "sha256": "f2df8ae219cfdd883ea176a9af2926ec0b1f9c935441c424da64c490844d82c1"
     }
   ],
   "checksPassed": 13,

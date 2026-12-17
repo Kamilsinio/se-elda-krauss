@@ -16,5 +16,15 @@ link : ST_RobotHmiLink;
     stationEditRevision : ARRAY[1..4] OF UINT;
     station : ST_StationHmiStatus;
     immManual : ST_StationManualCmd;
+
+    manualFrameValid : BOOL;
+    manualSelect : BOOL;
+    manualReset : BOOL;
+    setupApply : UINT;
+    setupReload : UINT;
+    setupResult : UINT;
+    manualReason : STRING[80];
+    manualAllowedPositive : ARRAY[1..16] OF BOOL;
+    manualAllowedNegative : ARRAY[1..16] OF BOOL;
 END_STRUCT
 END_TYPE
