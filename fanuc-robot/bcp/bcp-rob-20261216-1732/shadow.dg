@@ -1,0 +1,13 @@
+Catalog records in use 2007 of 18000
+Shadow in use 1451576 of 3429550
+Programs in use 3 of 1024
+10 scans with 1066 updates max=345 (*SYSTEM* = 67) mean=106
+Last poweroff = 6014 uS Poweroff copy time (2007 records) = 714 uS
+
+$VARS_CONFIG.$SHADDGDET = 0
+For more detail set $VARS_CONFIG.$SHADDGDET to:
+1 = Variable Change Summary
+2 = Variable Change Summary and Scan List
+3 = Variable Change Summary and Detailed Change Listing
+4 = All Available Information
+

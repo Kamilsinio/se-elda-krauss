@@ -20,7 +20,7 @@ class CoupledCell:
         self.hmi=self.r.value('ST_RobotHmiV2');self.drain=self.r.value('ST_RobotDrain')
         self.plc=self.r.instance('FB_RobotController');self.codec=self.r.instance('FB_RobotCodec')
         self.seq=self.r.instance('FB_TraySequencer' if mode==2 else 'FB_BoxSequencer')
-        self.rows=json.loads((self.r.root/'ROBOT/COMM/mapping.json').read_text())['signals']
+        self.rows=json.loads((self.r.root/'fanuc-robot/COMM/mapping.json').read_text())['signals']
         self.frame={i:0 for i in range(80)};self.tx=self.r.value('ST_RobotTxV2')
         self.step=0;self.reqid=0;self.events=[];self.previous_req={}
         self.top=True;self.bottom=False;self.p4=False;self.positioner=False;self.delivered=False
@@ -176,6 +176,7 @@ class CoupledCell:
             rob.v.memory[WIRE[row['id']]]=value
         rob.set(rob.native,'immEntryPermit',self.plc.v['Sts']['imm']['mouldEntryPermit'])
         rob.t+=1;rob.v.memory['$FAST_CLOCK']=rob.t
+        rob.publish_monitor()
         rob.v.steps=0
         rob.v.run('PLC_RX');rob.v.run('BG_STATUS');rob.v.run('BG_GUARD');rob.v.run('BG_PLC');rob.v.run('PLC_SCAN')
         rob.v.resume_task(rob.main)

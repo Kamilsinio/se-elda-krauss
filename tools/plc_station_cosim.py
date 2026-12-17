@@ -44,7 +44,7 @@ class StationCell:
         self.axis=1.;self.coast=0;self.p4edge=1.15
         self.coils={i:False for i in range(1,11)};self.topTransit=None;self.lowerTransit=None
         self.previousEvents={};self.events=[];self.receiptAge=0;self.autoPickup=True;self.driveValid=True
-        self.rows=json.loads((r.root/'ROBOT/COMM/mapping.json').read_text())['signals']
+        self.rows=json.loads((r.root/'fanuc-robot/COMM/mapping.json').read_text())['signals']
         self.native.set(self.native.b,'contextChecked',True);self.native.set(self.native.b,'recoveryApproved',True)
         self.physicalStart=False;self.physicalStop=False
         if bootstrap:
@@ -173,6 +173,7 @@ class StationCell:
             rob.v.memory[WIRE[row['id']]]=bool(word&(1<<row['bit'])) if row['type']=='BOOL' else word
         rob.set(rob.native,'immEntryPermit',self.controller.v['Outp']['robot_Sts']['imm']['mouldEntryPermit'])
         rob.t+=1;rob.v.memory['$FAST_CLOCK']=rob.t
+        rob.publish_monitor()
         rob.v.steps=0 # bounded per scan, WAIT task program counter remains persistent
         for program in ['PLC_RX','BG_STATUS','BG_GUARD','BG_PLC','PLC_SCAN']:rob.v.run(program)
         rob.v.resume_task(rob.main)

@@ -196,8 +196,6 @@ class BoxChecks(unittest.TestCase):
         saved={k:c.get(c.p,k) for k in ['cycleId','remaining','sectionIndex','slot']}
         c.v.memory[RES['runtime']['remaining']]=999
         c.start_other(2)
-        # BG_BIND is deliberately UNBOUND in the repo; synthetic fixture rebinds here only.
-        c.set(c.global_flags,'sourceBound',True);c.v.memory[COMMON['tasks']['tray']['running']]=True
         before=len(c.v.motions);c.scan()
         self.assertEqual(c.v.read(COMMON['owner']),1);self.assertTrue(c.get(c.global_flags,'conflict'))
         self.assertEqual({k:c.get(c.p,k) for k in saved},saved)
@@ -212,7 +210,7 @@ class BoxChecks(unittest.TestCase):
         c.inputs['p2r.production.orderActive']=False;c.scan()
         c.set(c.b,'stationIdleConfirmed',True);c.control('EXIT');c.scan(False)
         self.assertEqual(c.v.read(COMMON['owner']),0)
-        c.start_other(2);c.set(c.global_flags,'sourceBound',True)
+        c.start_other(2)
         c.set(COMMON['tasks']['tray'],'running',True);c.scan(False)
         self.assertEqual(c.v.read(COMMON['owner']),0)
         self.assertTrue(c.get(c.global_flags,'conflict'))
@@ -226,15 +224,15 @@ class BoxChecks(unittest.TestCase):
 
     def test_production_entry_points_and_commands_remain_gated(self):
         for folder,name in [('TRAY','MAIN_TRAY'),('BOX','MAIN_BOX')]:
-            paths=list((ROOT/'ROBOT'/folder).glob('*.LS'))
+            paths=list((ROOT/'fanuc-robot'/folder).glob('*.LS'))
             self.assertEqual([p.stem for p in paths if p.stem.startswith('MAIN_')],[name])
             self.assertGreater(len(paths),1)
-            text=(ROOT/'ROBOT'/folder/(name+'.LS')).read_text(encoding='ascii')
+            text=(ROOT/'fanuc-robot'/folder/(name+'.LS')).read_text(encoding='ascii')
             self.assertRegex(text,r'\bJ P\[1')
         all_alloc=COM['allocations']+RES['allocations']+BOX['allocations']+COMMON['allocations']
         declared={(v['bank'],v['number']) for v in all_alloc}
         self.assertEqual(len(declared),len(all_alloc))
-        self.assertLessEqual(max(n for b,n in declared if b=='R'),360)
+        self.assertLessEqual(max(n for b,n in declared if b=='R'),367)
         self.assertEqual(COMMON['required_numeric_capacity'],400)
         self.assertFalse(set(RES['taught']) & set(BOX['taught']))
         self.assertNotEqual(RES['local_points']['1']['approval'],BOX['local_points']['1']['approval'])

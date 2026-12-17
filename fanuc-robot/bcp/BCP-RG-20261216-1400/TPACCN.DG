@@ -1,0 +1,43 @@
+                       TP Accounting
+
+F Number: E223212  
+VERSION : LR HandlingTool      
+$VERSION: V9.40583      8/19/2026
+DATE:     16-DEC-26 14:20 
+
+Menu                         Elapsed Time         #Sel       #Keys
+                     (YY-MM-DD HH:MM:SS)
+Id:  962, 1                          08            1           0
+Id:  936, 1                          10            1           0
+Hints                             03:44           14          14
+DCS                               01:06            3           8
+Id:  381, 5                       30:50           87          17
+SELECT                            11:04           15          79
+USER2                                02            1           0
+Ref Position                      51:28           10         137
+EDIT                              33:54           10         113
+Registers                            10            3           9
+Position Reg                   01:36:36           13         438
+BG Logic                          02:48            9          50
+Macro                             02:46            1         217
+Alarm Log                            14            7          15
+Id:  1163, 2                      02:12            4          37
+UOP                               07:22            3        1678
+Digital                              10            2          16
+Config                               36            1          48
+File                              17:28            4          81
+Axis                                 48            3          27
+USER                              01:12            2          10
+Motion                               58            1           1
+Condition                            38            1           2
+
+Full Menus:                    04:26:24 
+Quick Menus:                         00 
+
+MENU Popup:                                       21
+[ TYPE ] Pullup:                                   7
+
+Functions at COLD start
+
+Functions at CTRL start
+START (COLD)                                       1

@@ -12,12 +12,12 @@ from pathlib import Path
 from fanuc_common import emit
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / 'ROBOT/COMM'
+OUT = ROOT / 'fanuc-robot/COMM'
 EVENTS = ['blisterPicked','blisterPlaced','blisterFinished','spacerPlaced','productsPlaced','samplesPlaced','layerFinished','stackFinished','immPickupCompleted','rejectsPlaced']
 
 
 def build(test=False):
-    out = ROOT / ('ROBOT/TEST/COMM' if test else 'ROBOT/COMM')
+    out = ROOT / ('fanuc-robot/TEST/COMM' if test else 'fanuc-robot/COMM')
     contract = json.loads((ROOT/'docs/robot-plc-signals.json').read_text(encoding='utf-8'))
     signals = contract['signals']
     additions={s['id'] for s in signals if s['id'] in {'p2r.imm.batchCount','p2r.production.startToken'} or '.rejectsPlaced.' in s['id']}
@@ -72,6 +72,16 @@ def build(test=False):
     for ch in channels:
         ch['state']=alloc('channel.'+ch['name']+'.state','R','RC_EVENTS')
         ch['status']=alloc('channel.'+ch['name']+'.status','R','RC_EVENTS')
+    if not test:
+        # Wspolny bank R331-R360. R177 i dalej pozostaja w uzyciu TRAY.
+        macro_address, macro_start_address = 359, 360
+        macro = f'R[{macro_address}]'
+        macro_started = f'R[{macro_start_address}]'
+        allocations += [
+            dict(name='control.manualMacro',bank='R',number=macro_address,owner='PLC_TX'),
+            dict(name='control.manualMacroStart',bank='R',number=macro_start_address,owner='PLC_TX'),
+        ]
+        macro_expired = f"($FAST_CLOCK<{macro_started}) OR ($FAST_CLOCK-{macro_started}>={ctl['syncTimeout']})"
     # Frozen payloads are re-used as output storage; no second scalar transmit copy.
     assert reg<=201, f'Register allocation exceeds 200: {reg-1}'
     assert flag<=1025, f'Flag allocation exceeds 1024: {flag-1}'
@@ -87,11 +97,9 @@ def build(test=False):
             allocations.append(dict(name='mock.'+item['id'],bank=bank,number=n,owner='TEST_ONLY'))
             mock[item['id']]=f'{bank}[{n}]'
     artifacts={}
-    def program(name,lines,bg=False):
-        body=['/PROG '+name,'/ATTR','OWNER = MNEDITOR;','COMMENT = "EIP bez ruchu";','PROTECT = READ_WRITE;','DEFAULT_GROUP = *,*,*,*,*;','CONTROL_CODE = 00000000 00000000;','/MN']
-        body += [f'{i:4}:  {line} ;' for i,line in enumerate(lines,1)]
-        body += ['/POS','/END']
-        artifacts[out/(name+'.LS')]='\n'.join(body)+'\n'
+    def program(name,lines,bg=False,*,subtype='',motion=False,positions=None):
+        header = f'{name} {subtype}' if subtype else name
+        artifacts[out/(name+'.LS')] = emit(header,lines,motion=motion,positions=positions)
     def setv(ref,value): return f'{ref}=({value})'
     def iff(cond,statement): return f'IF ({cond}),{statement}'
     def on(ref): return setv(ref,'ON')
@@ -133,6 +141,8 @@ def build(test=False):
         if k.startswith(('r2p.cyl.','r2p.vac.','r2p.imm.req.','r2p.area.')) or k.startswith('r2p.event.') and s['type']=='BOOL': lines.append(off(app[k]))
     lines += [off(app['r2p.samples.ack']),setv(app['r2p.samples.result'],0),iff(f"{ctl['sampleState']}<>0",setv(ctl['sampleStatus'],900)),setv(ctl['sampleState'],0)]
     for ch in channels:lines += [iff(f"{ch['state']}<>0",setv(ch['status'],900)),setv(ch['state'],0)]
+    if not test:
+        lines.append(setv(macro,0))
     program('RC_DROP',lines)
     # Non-blocking link state machine. Remember peer request during the full exchange.
     lines=[iff(f"!{ctl['run']} OR !{ctl['monitorOk']} OR (({ctl['protocolFault']} OR {ctl['guardRequest']}) AND ({ctl['state']}=40))",'CALL RC_DROP'),iff(f"!{ctl['run']} OR !{ctl['monitorOk']}",'JMP LBL[90]'),iff(f"({ctl['state']}=40) AND ({rx['p2r.link.syncRequest']} OR ({ctl['wasSession']} AND !{rx['p2r.link.ready']}))",'CALL RC_DROP'),setv(ctl['syncAck'],rx['p2r.link.syncRequest']),iff(rx['p2r.link.syncRequest'],on(ctl['peerSyncSeen'])),iff(f"({ctl['state']}=0) AND !{rx['p2r.link.syncAck']}",setv(ctl['stateSince'],ctl['now'])),iff(f"({ctl['state']}=0) AND !{rx['p2r.link.syncAck']}",setv(ctl['state'],10)),setv(ctl['syncReq'],f"{ctl['state']}=10"),iff(f"({ctl['state']}=10) AND {rx['p2r.link.syncAck']}",setv(ctl['state'],20)),setv(ctl['syncReq'],f"{ctl['state']}=10"),iff(f"({ctl['state']}=20) AND {ctl['peerSyncSeen']} AND !{rx['p2r.link.syncRequest']} AND !{rx['p2r.link.syncAck']}",setv(ctl['state'],30))]
@@ -207,7 +217,14 @@ def build(test=False):
             lines.append(setv(wref(k),'OFF' if s['type']=='BOOL' else '0'))
         elif s['type']=='UINT':
             valid=f"({val}>=0) AND ({val}<=65535) AND (({val} MOD 1)=0)"
-            lines += [iff(f"!{ctl['test']} AND ({valid})",setv(wref(k),val)),iff(f"{ctl['test']} OR !({valid})",setv(wref(k),'0'))]
+            if k=='r2p.production.waitCode':
+                lines += [iff(f"({macro}<>0) AND (!{ctl['session']} OR ({macro_expired}))",setv(macro,0)),
+                          iff(f"!{ctl['test']} AND (({macro}=601) OR ({macro}=602))",'JMP LBL[60]'),
+                          iff(f"!{ctl['test']} AND ({valid})",setv(wref(k),val)),
+                          iff(f"{ctl['test']} OR !({valid})",setv(wref(k),0)),
+                          'JMP LBL[61]', 'LBL[60]', setv(wref(k),macro), 'LBL[61]']
+            else:
+                lines += [iff(f"!{ctl['test']} AND ({valid})",setv(wref(k),val)),iff(f"{ctl['test']} OR !({valid})",setv(wref(k),'0'))]
         else:
             lines += [iff('!'+ctl['test'],setv(wref(k),val)),iff(ctl['test'],setv(wref(k),'OFF'))]
     program('RC_TX',lines)
@@ -216,6 +233,28 @@ def build(test=False):
     program('RC_LIVE',(['JMP LBL[90]'] if test else [])+['! Start po konfiguracji',iff('!'+ctl['configured'],'JMP LBL[90]'),off(ctl['test']),on(ctl['run']),'RUN RC_SVC','LBL[90]'])
     # Recovery is an explicit manual/application decision, not a RESET side effect.
     program('RC_RECOV',[iff(f"{ctl['state']}<>30",'JMP LBL[90]'),off(ctl['protocolFault']),on(ctl['recover']),'LBL[90]'])
+    if not test:
+        reply = rx['p2r.production.blockCode']
+        for name, request, accepted in [('MC_AXIS7',601,611),('MC_VAC4',602,612)]:
+            program(name,[
+                iff(f"!{ctl['session']} OR ({reply}<>610) OR ({macro}<>0)",'JMP LBL[90]'),
+                setv(macro_started,'$FAST_CLOCK'),
+                setv(macro,request),
+                'LBL[10]',
+                iff(f"{macro}<>{request}",'JMP LBL[90]'),
+                iff(f"({reply}={accepted}) AND {ctl['session']}",'JMP LBL[20]'),
+                iff(f"({reply}=619) OR !{ctl['session']} OR ({macro_expired})",'JMP LBL[80]'),
+                'WAIT   .02(sec)',
+                'JMP LBL[10]',
+                'LBL[20]',
+                iff(f"{macro}={request}",setv(macro,0)),
+                'JMP LBL[99]',
+                'LBL[80]',
+                iff(f"{macro}={request}",setv(macro,0)),
+                'LBL[90]',
+                'MESSAGE[Chwytak: brak potwierdzenia]',
+                'LBL[99]',
+            ], subtype='Macro')
     if not test:
         # Lokalny punkt osiowy przepisany z ekranu P[1] (UF 0, UT 1).
         home_position = """P[1:"HOME"]{
@@ -233,6 +272,8 @@ def build(test=False):
         program('RC_TEST',lines)
     profile=dict(contract_version=2,profile='TEST_ISOLATED' if test else 'LIVE',layout_sha256=layout_hash,status='PREPARED_NOT_COMMISSIONED',words_per_direction=40,bytes_per_direction=80,rack=89,slot=1,config_assembly=100,plc_to_robot_assembly=151,robot_to_plc_assembly=101,word_byte_order='little',bit_order='LSB0',signals=mapping)
     resources=dict(status='RESERVED_OFFLINE_VERIFY_BEFORE_IMPORT',profile='TEST_ISOLATED' if test else 'LIVE',register_range=[51,primary_end],mock_register_range=[1,mock_reg-1] if test else None,flag_range=[501,flag-1],clock_source='$FAST_CLOCK',clock_units='raw_ticks; verify rate on V9.40 before commissioning',controls=ctl,rx=rx,mock=mock,application=app,output_bool=buf,frozen_payload=frozen,channels=channels,allocations=allocations)
+    if not test:
+        resources['manual_macro_register_range'] = [macro_address,macro_start_address]
     artifacts[out/'mapping.json']=json.dumps(profile,ensure_ascii=False,indent=2)+'\n'
     artifacts[out/'resources.json']=json.dumps(resources,ensure_ascii=False,indent=2)+'\n'
     stream=io.StringIO(newline='');writer=csv.DictWriter(stream,fieldnames=list(mapping[0]),lineterminator='\n');writer.writeheader();writer.writerows(mapping);artifacts[out/'mapping.csv']=stream.getvalue()
@@ -247,7 +288,7 @@ def main():
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()
     artifacts={**build(),**build(test=True)};different=[]
     from fanuc_main import NAMES
-    for folder in [ROOT/'ROBOT/COMM',ROOT/'ROBOT/TEST/COMM']:
+    for folder in [ROOT/'fanuc-robot/COMM',ROOT/'fanuc-robot/TEST/COMM']:
         for old in NAMES:
             path=folder/(old+'.LS')
             if old.startswith('RC_') and path.exists():

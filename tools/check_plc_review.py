@@ -101,6 +101,76 @@ class ControllerReviewTests(unittest.TestCase):
         from plc_station_cosim import StationCell
         return StationCell(2)
 
+    def test_pendant_macros_toggle_axis_and_apply_parts_vacuum_as_group(self):
+        from check_fanuc_tray import COMMON
+
+        c = self.cell()
+        c.command('modeManual')
+        c.command('robotDisable')
+        c.c['orderActive'] = False
+        c.inp['robot_Plant']['manualGripperHandover'] = True
+        robot = c.native
+        robot.v.tasks[robot.main] = None
+        robot.v.memory[COMMON['owner']] = 0
+        robot.set(robot.b, 'selected', False)
+        robot.set(robot.c, 'productionRequired', False)
+        robot.set(robot.app, 'r2p.production.loadKnown', True)
+        robot.set(robot.native, 'taskRunning', False)
+        robot.set(robot.native, 'autoMode', False)
+        robot.set(robot.native, 't1Mode', True)
+        robot.set(robot.native, 'tpEnabled', True)
+
+        def press(name):
+            c.until(lambda: c.controller.v['Outp']['robot_Tx']['production_blockCode'] == 610, limit=30)
+            robot.v.start_task(name)
+            holds = []
+            for _ in range(10):
+                waiting = robot.v.resume_task(name)
+                c.scan()
+                holds.append(vacuum_holds())
+                if not waiting:
+                    return holds
+            self.fail(f'{name} did not complete')
+
+        def vacuum_holds():
+            return [c.controller.v['Outp']['robot_Tx'][f'vac_{i}_holdApplied'] for i in range(1, 6)]
+
+        axis = c.inp['robot_Plant']['cylinders'][1]
+        press('MC_AXIS7')
+        self.assertTrue(axis['atWork'])
+        press('MC_AXIS7')
+        self.assertTrue(axis['atHome'])
+
+        vacuum = c.inp['robot_Plant']['vacuum']
+        vacuum[3]['onAllowed'] = False
+        self.assertTrue(all(hold == [False] * 5 for hold in press('MC_VAC4')))
+        vacuum[3]['onAllowed'] = True
+        off = [False] * 5
+        on = [True] * 4 + [False]
+        holds = press('MC_VAC4')
+        self.assertTrue(all(hold in (off, on) for hold in holds))
+        self.assertEqual(holds[-1], on)
+        vacuum[2]['offAllowed'] = False
+        self.assertTrue(all(hold == on for hold in press('MC_VAC4')))
+        vacuum[2]['offAllowed'] = True
+        holds = press('MC_VAC4')
+        self.assertTrue(all(hold in (off, on) for hold in holds))
+        self.assertEqual(holds[-1], off)
+
+        # Cofniecie przekazania pomiedzy wcisnieciem i dotarciem zadania do PLC.
+        c.until(lambda: c.controller.v['Outp']['robot_Tx']['production_blockCode'] == 610, limit=30)
+        robot.v.start_task('MC_VAC4')
+        self.assertTrue(robot.v.resume_task('MC_VAC4'))
+        c.inp['robot_Plant']['manualGripperHandover'] = False
+        c.scan()
+        c.scan()
+        c.inp['robot_Plant']['manualGripperHandover'] = True
+        c.scan()
+        self.assertEqual(c.controller.v['Outp']['robot_Tx']['production_blockCode'], 619)
+        self.assertFalse(robot.v.resume_task('MC_VAC4'))
+        c.scan()
+        self.assertEqual(vacuum_holds(), off)
+
     def test_invalid_loss_policy_never_applies_two_coils_and_retains_last_valid_policy(self):
         c=self.cell(); c.inp['robot_Plant']['cylinders'][1].update(lossHome=True,lossWork=False)
         c.scan()

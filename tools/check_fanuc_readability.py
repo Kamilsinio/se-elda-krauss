@@ -11,8 +11,8 @@ NUMERIC=re.compile(r'\b((?:PR|P|AR|R|F|DI|DO|GI|GO|UO|SI|SO)\[\d+(?:,\d+)?)(?::(
 class ReadabilityChecks(unittest.TestCase):
     def packages(self):
         for folder,registry in [('COMM','COMM'),('TEST/COMM','TEST/COMM'),('TRAY','COMMON'),('BOX','COMMON'),('BG','COMMON')]:
-            records=json.loads((ROOT/'ROBOT'/registry/'descriptions.json').read_text(encoding='utf-8'))['resources']
-            yield ROOT/'ROBOT'/folder,records
+            records=json.loads((ROOT/'fanuc-robot'/registry/'descriptions.json').read_text(encoding='utf-8'))['resources']
+            yield ROOT/'fanuc-robot'/folder,records
     def test_compact_ls_and_complete_external_descriptions(self):
         for folder, records in self.packages():
             for path in folder.glob('*.LS'):
@@ -62,6 +62,7 @@ class ReadabilityChecks(unittest.TestCase):
                     self.assertEqual((depth, rhs[-1]), (1, ')'), (path.name, rhs))
     def test_all_jumps_and_calls_resolve(self):
         live={path.stem for folder,_ in self.packages() if folder.name!='COMM' or folder.parent.name!='TEST' for path in folder.glob('*.LS')}
+        live.update(path.stem for path in (ROOT/'fanuc-robot/BG').glob('*.KL'))
         for folder,_ in self.packages():
             available={path.stem for path in folder.glob('*.LS')} if folder.parent.name=='TEST' else live
             for path in folder.glob('*.LS'):
@@ -78,14 +79,14 @@ class ReadabilityChecks(unittest.TestCase):
                     self.assertEqual(len(re.findall(r'^J P\[1:HOME\]',code,re.M)),2,path.name)
                 if folder.name in ('TRAY','BOX'):
                     self.assertNotRegex(code,r'\bR\[33[2-9](?=:|\])|\bR\[34\d(?=:|\])|\bPR\[1(?=:|\])')
-        self.assertFalse(list((ROOT/'ROBOT/COMMON').glob('*.LS')))
+        self.assertFalse(list((ROOT/'fanuc-robot/COMMON').glob('*.LS')))
     def test_collections_and_direct_selection_of_stages(self):
-        manifest=json.loads((ROOT/'ROBOT/COMMON/collections.json').read_text(encoding='utf-8'))
+        manifest=json.loads((ROOT/'fanuc-robot/COMMON/collections.json').read_text(encoding='utf-8'))
         self.assertEqual(manifest['collections']['PRODUKCJA'],['MAIN_TRAY','MAIN_BOX'])
-        common=json.loads((ROOT/'ROBOT/COMMON/resources.json').read_text(encoding='utf-8'))
-        vm=VM(load_programs([ROOT/'ROBOT'/name for name in ('TRAY','BOX','BG','COMM')]))
+        common=json.loads((ROOT/'fanuc-robot/COMMON/resources.json').read_text(encoding='utf-8'))
+        vm=VM(load_programs([ROOT/'fanuc-robot'/name for name in ('TRAY','BOX','BG','COMM')]))
         for folder,collection,owner in [('TRAY','TACKI',2),('BOX','POJEMNIKI',1)]:
-            stages={path.stem for path in (ROOT/'ROBOT'/folder).glob('*.LS')} - {'MAIN_'+folder}
+            stages={path.stem for path in (ROOT/'fanuc-robot'/folder).glob('*.LS')} - {'MAIN_'+folder}
             self.assertEqual(set(manifest['collections'][collection]),stages | {'MAIN_'+folder})
             vm.memory[common['owner']]=owner
             vm.memory[common['tasks'][folder.lower()]['running']]=True
@@ -97,7 +98,7 @@ class ReadabilityChecks(unittest.TestCase):
         from check_fanuc_tray import Cell
         for mode,folder in [(2,'TRAY'),(1,'BOX')]:
             cell=Cell(mode)
-            recipe_file=ROOT/'ROBOT'/folder/'recipe.json'
+            recipe_file=ROOT/'fanuc-robot'/folder/'recipe.json'
             recipe_speed=json.loads(recipe_file.read_text(encoding='utf-8'))['speed'] if recipe_file.is_file() else 0
             staging_before=recipe_speed+1
             active_before=cell.get(cell.a,'speed')
@@ -121,7 +122,7 @@ class ReadabilityChecks(unittest.TestCase):
             with self.assertRaises(KeyError):build_fanuc_tray.build()
 
     def test_pendant_home_macro_matches_screenshot(self):
-        folder = ROOT/'ROBOT/COMM'
+        folder = ROOT/'fanuc-robot/COMM'
         text = (folder/'MC_HOME.LS').read_text(encoding='ascii')
         self.assertIn('/PROG MC_HOME Macro\n', text)
         self.assertIn('DEFAULT_GROUP = 1,*,*,*,*;', text)
@@ -142,5 +143,5 @@ class ReadabilityChecks(unittest.TestCase):
         self.assertEqual(vm.motions, [('MC_HOME','J','P[1]',target)])
         self.assertEqual(motion_settings, [(25, 1)])
         self.assertEqual(vm.read('OVERRIDE'), 25)
-        self.assertNotIn('MC_HOME', load_programs([ROOT/'ROBOT/TEST/COMM']))
+        self.assertNotIn('MC_HOME', load_programs([ROOT/'fanuc-robot/TEST/COMM']))
 if __name__=='__main__':unittest.main(verbosity=2)

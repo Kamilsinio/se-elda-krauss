@@ -1,0 +1,86 @@
+History for type 1 par 0
+History for type 1 par 1
+History for type 1 par 2
+History for type 1 par 3
+History for type 0 par 0
+History for type 0 par 1
+History for type 0 par 2
+History for type 0 par 3
+History for type 2 par 0
+History for type 2 par 1
+History for type 2 par 2
+History for type 2 par 3
+History for type 3 par 0
+** HD **
+** Register dump **
+ERR:0 SUB:0 TSK:0 TIM:26-DEC-16 23:04.48
+** POFF **
+ PC:104de884  TB:000000033ce6fea8
+** ETCECC **
+ALM:00000000 EC1:00000000 EC2:00000000 EC3:0f01006d EC4:01000031
+** ETC **
+ALM:00000000 ALA:51688440 ALM:00000000 AID:13011072
+** END **
+ TB:000000033ce9f902
+ All:5854.918549us PWFMEM:324.813248us SHADOW:5530.105301us
+** END **
+History for type 3 par 1
+** HD **
+** Register dump **
+ERR:0 SUB:0 TSK:0 TIM:26-DEC-16 23:55.18
+** POFF **
+ PC:103c2ac4  TB:0000001761c4951f
+** ETCECC **
+ALM:00000000 EC1:00000000 EC2:00000000 EC3:0f01006d EC4:01000031
+** ETC **
+ALM:00000000 ALA:52688440 ALM:00000000 AID:13011072
+** END **
+ TB:0000001761c7c1d1
+ All:6241.562416us PWFMEM:324.963250us SHADOW:5916.599166us
+** END **
+History for type 3 par 2
+** HD **
+** Register dump **
+ERR:0 SUB:0 TSK:0 TIM:26-DEC-16 23:58.48
+** POFF **
+ PC:103c2ac4  TB:000000018c4326ff
+** ETCECC **
+ALM:00000000 EC1:00000000 EC2:00000000 EC3:0f01006d EC4:01000031
+** ETC **
+ALM:00000000 ALA:53688440 ALM:00000000 AID:13011072
+** END **
+ TB:000000018c468285
+ All:6601.206012us PWFMEM:324.663247us SHADOW:6276.542765us
+** END **
+History for type 3 par 3
+** HD **
+** Register dump **
+ERR:0 SUB:0 TSK:0 TIM:26-DEC-17 00:30.12
+** POFF **
+ PC:103c2ac8  TB:0000000e89641c68
+** ETCECC **
+ALM:00000000 EC1:00000000 EC2:00000000 EC3:0f01006d EC4:01000031
+** ETC **
+ALM:00000000 ALA:54688440 ALM:00000000 AID:13011072
+** END **
+ TB:0000000e8967a3c7
+ All:6937.959380us PWFMEM:324.873249us SHADOW:6613.086131us
+** END **
+History for type 3 par 4
+** HD **
+** Register dump **
+ERR:0 SUB:0 TSK:0 TIM:26-DEC-16 22:57.40
+** POFF **
+ PC:103c2ac8  TB:000000042b48b16d
+** ETCECC **
+ALM:00000000 EC1:00000000 EC2:00000000 EC3:0f01006d EC4:01000031
+** ETC **
+ALM:00000000 ALA:55688440 ALM:00000000 AID:13011072
+** END **
+ TB:000000042b4b7899
+ All:5461.854619us PWFMEM:331.293313us SHADOW:5130.561306us
+** END **
+History for type 6 par 0
+History for type 6 par 1
+History for type 6 par 2
+History for type 6 par 3

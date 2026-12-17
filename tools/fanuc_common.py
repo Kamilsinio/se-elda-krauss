@@ -20,13 +20,14 @@ def iff(cond,stmt):return f'IF ({cond}),{stmt}'
 def replace_refs(text,refs):
     return re.sub(r'\b(?:R|F)\[\d+\]',lambda m:refs.get(m[0],m[0]),text)
 
-def combine(tray,box):
+def combine(tray,box,binding=None):
     root=Path(__file__).resolve().parents[1];art={}
     import build_fanuc_comm
-    com=json.loads(build_fanuc_comm.build()[root/'ROBOT/COMM/resources.json'])
+    from fanuc_bg import FRESH, native_status
+    com=json.loads(build_fanuc_comm.build()[root/'fanuc-robot/COMM/resources.json'])
     c=com['controls'];app=com['application'];rx=com['rx'];channels=com['channels']
     modes={2:(tray,'TRAY','RT'),1:(box,'BOX','RX')}
-    manifests={i:json.loads(src[root/f'ROBOT/{folder}/resources.json']) for i,(src,folder,_) in modes.items()}
+    manifests={i:json.loads(src[root/f'fanuc-robot/{folder}/resources.json']) for i,(src,folder,_) in modes.items()}
     allocations=[];nr=331;nf=401
     def reg(name):
         nonlocal nr
@@ -58,9 +59,9 @@ def combine(tray,box):
             if path.suffix=='.LS':art[path]=replace_refs(text,refs)
             elif path.name!='resources.json':art[path]=text
     def path(mode,name):
-        return root/'ROBOT'/modes[mode][1]/(name+'.LS')
+        return root/'fanuc-robot'/modes[mode][1]/(name+'.LS')
     def save(mode,name,lines,motion=False):art[path(mode,name)]=emit(name,lines,motion)
-    def common(name,lines):art[root/'ROBOT/COMMON'/(name+'.LS')]=emit(name,lines)
+    def common(name,lines):art[root/'fanuc-robot/COMMON'/(name+'.LS')]=emit(name,lines)
     # Shared routines read an immutable snapshot of the current owner's arguments.
     reads=[no(gb['apiValid']),put(snapshot,owner)]
     writes=[iff(f'{snapshot}<>{owner}','JMP LBL[999]')]
@@ -134,27 +135,14 @@ def combine(tray,box):
             iff(b['batchAssigned'],'JMP LBL[999]'),iff(f'{p["remaining"]}<>0','JMP LBL[999]'),yes(release),'LBL[999]'])
         # Every exported private routine also refuses calls without its lease.
         for item in list(art):
-            if item.parent==root/'ROBOT'/folder and item.suffix=='.LS' and item.stem not in [prefix+'_INIT',prefix+'_BOOT',prefix+'_MAIN',prefix+'_TICK']:
+            if item.parent==root/'fanuc-robot'/folder and item.suffix=='.LS' and item.stem not in [prefix+'_INIT',prefix+'_BOOT',prefix+'_MAIN',prefix+'_TICK']:
                 if item.stem.startswith(('RM_','XM_',prefix+'_')):
                     lines=body(art[item]);lines.insert(0,iff(f'{owner}<>{mode}','JMP LBL[999]'))
                     art[item]=emit(item.stem,lines,'DEFAULT_GROUP = 1,' in art[item])
-    binding=json.loads((root/'ROBOT/BG/bindings.json').read_text(encoding='utf-8'))
-    sources=binding['sources']
-    expressions=[(raw[n],sources.get(n)) for n in list(raw)[:10]]
-    expressions += [(tasks[n][key],binding.get('programs',{}).get(n,{}).get(key)) for n in tasks for key in tasks[n]]
-    entry_di=binding.get('space_entry_di')
-    assert entry_di is None or (type(entry_di) is int and 0<entry_di<=4096 and not 121<=entry_di<=248),entry_di
-    if 'immEntryPermit' in raw:
-        expressions.append((raw['immEntryPermit'],f'DI[{entry_di}]' if entry_di is not None else None))
-    complete=all(expr for _,expr in expressions)
-    art[root/'ROBOT/BG/RB_BIND.LS']=emit('RB_BIND',[put(gb['sourceBound'],'ON' if complete else 'OFF')])
-    native_lines=[]
-    for ref,expr in expressions:
-        if expr:
-            refs=r'(?:\$[A-Za-z_][A-Za-z0-9_.$\[\]]*|(?:UO|SI|SO|F|DI)\[\d+\])'
-            assert re.search(refs,expr),expr
-            assert re.fullmatch(r'[\s0-9().!<>=+*/-]*(?:(?:AND|OR|MOD|DIV)[\s0-9().!<>=+*/-]*)*',re.sub(refs,' ',expr)),expr
-            native_lines.append(put(ref,expr))
+    if binding is None:
+        binding=json.loads((root/'fanuc-robot/BG/bindings.json').read_text(encoding='utf-8'))
+    native_lines, complete = native_status(binding, raw, tasks, manifests[2]['bg']['statusAt'], c['serviceTimeout'])
+    art[root/'fanuc-robot/BG/RB_BIND.LS']=emit('RB_BIND',[put(gb['sourceBound'],'ON' if complete else 'OFF')])
     busy={n:f'({tasks[n]["running"]} OR {tasks[n]["paused"]})' for n in tasks}
     idle=[]
     for ch in channels:idle += [f'({ch["state"]}=0)',f'!{ch["submit"]}',f'!{ch["ack"]}']
@@ -164,7 +152,7 @@ def combine(tray,box):
     for cond in [rx['p2r.imm.cycleKnown'],rx['p2r.imm.settled'],f'({rx["p2r.imm.unsettledCount"]}=0)',
                  '!'+rx['p2r.imm.pickupPending']]+idle:
         closed.append(put(safe,safe+' AND '+cond))
-    status=native_lines+[put(gb['statusValid'],f'{gb["sourceBound"]} AND {gb["bindingsVerified"]} AND {gb["capacityVerified"]}')]+closed
+    status=native_lines+[put(gb['statusValid'],f'{gb["sourceBound"]} AND {gb["bindingsVerified"]} AND {gb["capacityVerified"]} AND {FRESH}')]+closed
     # Explicit cold initialization; this is the only initialization path for owner.
     status += [iff(f'!{gb["initApproved"]}','JMP LBL[901]'),
                iff(f'!{safe} OR !{gb["emptyConfirmed"]}','JMP LBL[901]'),
@@ -195,8 +183,8 @@ def combine(tray,box):
                    iff(f'{owner}={mode}',put(raw['taskPaused'],tasks[name]['paused']))]
     # The rest of each monitor is generated from the same verified template.
     for mode in (1,2):
-        text=box[root/'ROBOT/BG/RB_STATUS.LS'] if mode==1 else tray[root/'ROBOT/BG/RB_STATUS.LS']
-        m0=json.loads((box if mode==1 else tray)[root/f'ROBOT/{modes[mode][1]}/resources.json'])
+        text=box[root/'fanuc-robot/BG/RB_STATUS.LS'] if mode==1 else tray[root/'fanuc-robot/BG/RB_STATUS.LS']
+        m0=json.loads((box if mode==1 else tray)[root/f'fanuc-robot/{modes[mode][1]}/resources.json'])
         refs={m0['native'][k]:v for k,v in raw.items()};refs.update({m0['flags'][k]:gb[k] for k in ('statusValid','sourceBound','bindingsVerified')})
         lines=[replace_refs(v,refs) for v in body(text)]
         lines=lines[next(i for i,v in enumerate(lines) if '$FAST_CLOCK' in v):]
@@ -208,12 +196,12 @@ def combine(tray,box):
     for area in ('source','elevator','storage'):status.append(put(app[f'r2p.area.{area}.clear'],f'{gb["statusValid"]} AND {raw["home"]} AND !{app[f"r2p.area.{area}.accessReq"]}'))
     status += ['LBL[939]',iff(gb['conflict'],yes(c['guardRequest'])),iff(gb['conflict'],no(c['appArm'])),
                iff(gb['conflict'],no(c['productionPermit']))]
-    art[root/'ROBOT/BG/RB_STATUS.LS']=emit('RB_STATUS',status)
+    art[root/'fanuc-robot/BG/RB_STATUS.LS']=emit('RB_STATUS',status)
     guard=[]
     for mode in (1,2):
-        m0=json.loads((box if mode==1 else tray)[root/f'ROBOT/{modes[mode][1]}/resources.json'])
+        m0=json.loads((box if mode==1 else tray)[root/f'fanuc-robot/{modes[mode][1]}/resources.json'])
         refs={m0['native'][k]:v for k,v in raw.items()};refs.update({m0['flags'][k]:gb[k] for k in ('statusValid','sourceBound','bindingsVerified')})
-        text=(box if mode==1 else tray)[root/'ROBOT/BG/RB_GUARD.LS']
+        text=(box if mode==1 else tray)[root/'fanuc-robot/BG/RB_GUARD.LS']
         lines=[replace_refs(v,refs) for v in body(text)]
         if mode==1:lines=[v.replace(rx['p2r.production.expectedProgram']+'=2',rx['p2r.production.expectedProgram']+'=1').replace(rx['p2r.production.expectedProgram']+'<>2',rx['p2r.production.expectedProgram']+'<>1') for v in lines]
         b=manifests[mode]['flags']
@@ -229,14 +217,14 @@ def combine(tray,box):
     guard += [put(manifests[2]['bg']['guardAt'],'$FAST_CLOCK'),no(c['productionPermit']),no(c['appArm']),no(c['productionRequired']),'LBL[949]']
     for cond in [gb['conflict'],'!'+gb['statusValid'],'!'+gb['initialized']]:
         guard += [iff(cond,no(c['productionPermit'])),iff(cond,no(c['appArm']))]
-    art[root/'ROBOT/BG/RB_GUARD.LS']=emit('RB_GUARD',guard)
+    art[root/'fanuc-robot/BG/RB_GUARD.LS']=emit('RB_GUARD',guard)
     # Actual mode constants in BOX generated TICK (status/guard handled above).
     for item in list(art):
-        if item.parent==root/'ROBOT/BOX' and item.suffix=='.LS':
+        if item.parent==root/'fanuc-robot/BOX' and item.suffix=='.LS':
             art[item]=art[item].replace(rx['p2r.production.expectedProgram']+'=2',rx['p2r.production.expectedProgram']+'=1').replace(rx['p2r.production.expectedProgram']+'<>2',rx['p2r.production.expectedProgram']+'<>1')
-    for mode,m in manifests.items():art[root/f'ROBOT/{modes[mode][1]}/resources.json']=json.dumps(m,ensure_ascii=False,indent=2)+'\n'
+    for mode,m in manifests.items():art[root/f'fanuc-robot/{modes[mode][1]}/resources.json']=json.dumps(m,ensure_ascii=False,indent=2)+'\n'
     common_manifest=dict(status='PREPARED_NOT_COMMISSIONED',owner=owner,flags=gb,native=raw,tasks=tasks,
-        api_registers=ar,api_flags=af,allocations=allocations,required_numeric_capacity=400,space_entry_di=entry_di,
-        owner_values={'NONE':0,'BOX':1,'TRAY':2},reserved={'BOX_R':[201,330],'COMMON_R':[331,360],'SPARE_R':[361,400],'BOX_F':[101,300],'COMMON_F':[401,480],'BOX_PR':[41,95]})
-    art[root/'ROBOT/COMMON/resources.json']=json.dumps(common_manifest,ensure_ascii=False,indent=2)+'\n'
+        api_registers=ar,api_flags=af,allocations=allocations,required_numeric_capacity=400,space_entry_di=binding['space_entry_di'],
+        owner_values={'NONE':0,'BOX':1,'TRAY':2},reserved={'BOX_R':[201,330],'COMMON_R':[331,367],'SPARE_R':[368,400],'BOX_F':[101,300],'COMMON_F':[401,480],'BOX_PR':[41,95]})
+    art[root/'fanuc-robot/COMMON/resources.json']=json.dumps(common_manifest,ensure_ascii=False,indent=2)+'\n'
     return art

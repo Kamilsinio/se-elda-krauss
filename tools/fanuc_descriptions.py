@@ -8,6 +8,7 @@ BUILTINS={
     'LPOS': ('AktPozycja', 'Aktualna pozycja kartezjańska. LPOS-LPOS daje zerowy offset.'),
     'UTOOL_NUM': ('AktywneUT', 'Aktywny numer zatwierdzonego narzędzia.'),
     'UFRAME_NUM': ('AktywneUF', 'Aktywny numer zatwierdzonego układu współrzędnych.'),
+    'OVERRIDE': ('KorektaPredk', 'Globalna korekta prędkości programu FANUC w procentach.'),
     'UALM': ('AlarmProcesu', 'Alarm procesu UALM[1]. Reakcja zatrzymania wymaga odbioru.'),
 }
 def plain(s):return unicodedata.normalize('NFKD',s.replace('ł','l').replace('Ł','L')).encode('ascii','ignore').decode()
@@ -61,6 +62,7 @@ PROGRAMS={
 'PLC_VAC':'Zadania podcisnienia','PLC_IMM':'Zadania EUROMAP do PLC','PLC_AREA':'Rezerwacje obszarow',
 'PLC_SMPL':'Zadanie i ACK probek','PLC_TEST':'Izolowany test lacza','BG_PLC':'Watchdog i heartbeat PLC',
 'BG_STATUS':'Native i wybor main','BG_GUARD':'Blokady i alarm procesu','BG_BIND':'Komplet zrodel native',
+'MC_AXIS7':'Przelaczenie pneumatycznej osi 7','MC_VAC4':'Wspolne przelaczenie prozni detali',
 'MC_HOME':'Reczny przejazd osiowy do HOME'}
 ATTRIBUTES={
 'MAIN_TRAY':'Produkcja TRAY','MAIN_BOX':'Produkcja BOX','PLC_INIT':'Init lacza','PLC_RX':'Odbior PLC',
@@ -69,7 +71,7 @@ ATTRIBUTES={
 'PLC_CMD':'Walidacja komend','PLC_CYL':'Cele silownikow','PLC_VAC':'Podcisnienie','PLC_IMM':'Zadania IMM',
 'PLC_AREA':'Dostep obszarow','PLC_SMPL':'Obsluga probek','PLC_TEST':'Test izolowany',
 'BG_PLC':'Watchdog PLC','BG_STATUS':'Status i wybor','BG_GUARD':'Blokady procesu','BG_BIND':'Zrodla native',
-'MC_HOME':'Przejazd HOME'}
+'MC_AXIS7':'Os 7 chwytaka','MC_VAC4':'Proznia detali','MC_HOME':'Przejazd HOME'}
 
 def point_meaning(name):
     if name in POINTS:return POINTS[name]
@@ -159,10 +161,29 @@ def dictionary(manifests,com,mapping):
                     add(ref,task+('Praca' if field=='running' else 'Pauza'),f'Natywny MAIN_{task}: '+('wykonywany' if field=='running' else 'PAUSE')+'. ON tak, OFF nie; nie status PLC_SVC.')
                 else:
                     alias,desc=data['native',parts[1]];add(ref,alias,desc+' ON tak; OFF nie. Wymaga odbioru V9.40.')
+            elif parts[0]=='monitorFlag':
+                if parts[1]=='fresh':
+                    add(ref,'KRSTATSwiezy','BG_STATUS widzi poprawna, aktualna probke z KRSTAT.')
+                else:
+                    alias,desc=data['native',parts[1]]
+                    add(ref,'Sys'+alias,'Wewnetrzne wyjscie diagnostyczne skonfigurowane w SYSTEM Config. '+desc)
+            elif parts[0]=='monitorRegister':
+                alias,desc={
+                    'publication':('KRSTATDane','Jedyny pisarz KRSTAT. Licznik razy 64 plus bity zadan i UOP. 0 oznacza odczyt niewazny.'),
+                    'sample':('KRSTATProbka','Jednorazowy odczyt publikacji w biezacym skanie BG_STATUS.'),
+                    'sequence':('KRSTATLicznik','Numer biezacej probki w zakresie 1..65535.'),
+                    'previousSequence':('KRSTATPoprz','Ostatni numer probki zaobserwowany przez BG_STATUS.'),
+                    'changedAt':('KRSTATZmiana','Ostatnia zmiana numeru probki [ticki FAST_CLOCK].'),
+                    'clock':('KRSTATZegar','Zegar skanu nadzoru KRSTAT [ticki FAST_CLOCK].'),
+                    'safetyStatus':('StopDiagBity','Probka MOR.SAFETY_STAT: diagnostyka E-STOP z panelu, TP i toru zewnetrznego.'),
+                }[parts[1]]
+                add(ref,alias,desc)
             elif name=='owner':add(ref,'WybranyMain','Jedyny pisarz BG_STATUS: 0 brak; 1 MAIN_BOX; 2 MAIN_TRAY. Nie wpisywac recznie.')
             elif ('flag',name) in data:
                 alias,desc=data['flag',name]
                 if name=='initApproved':desc='Jawna zgoda na wspolna inicjalizacje wyboru przy obu zakonczonych main, HOME i pustej rozliczonej stacji.'
+                if name=='sourceBound':desc='BG_BIND ma komplet zrodel statusow i potwierdzony numer DI SPACE_ENTRY.'
+                if name=='statusValid':desc='Komplet odebranych zrodel, zweryfikowane zasoby i swieza probka KRSTAT.'
                 add(ref,alias,desc+' ON tak/zadanie; OFF nie.')
             else:raise AssertionError('Missing resource meaning: '+name)
         for key,point in m.get('points',{}).items():
@@ -175,6 +196,14 @@ def dictionary(manifests,com,mapping):
         if m.get('space_entry_di') is not None:
             add(f'DI[{m["space_entry_di"]}]','WejscieFormy','Dedykowane standardowe wejscie z PLC dla zgody na wjazd po potwierdzeniu otwarcia i zdjeciu zezwolenia zamkniecia.')
     if manifests:
+        add('UO[2]','SYSRDY','Gotowosc kontrolera FANUC do pracy, do odbioru w konfiguracji UOP.')
+        add('UO[6]','FAULT','Natywny alarm FANUC, do odbioru w konfiguracji UOP.')
+        add('UO[8]','TPENBL','Natywny stan wlaczenia Teach Pendanta.')
+        add('DO[102]','UOPGotowy','Odczyt SYSRDY UO[2] przez przypisanie rack 48, slot 1, port 2.')
+        add('DO[106]','UOPAlarm','Odczyt FAULT UO[6] przez przypisanie rack 48, slot 1, port 6.')
+        add('DO[108]','UOPPendant','Odczyt TPENBL UO[8] przez przypisanie rack 48, slot 1, port 8.')
+        add('SO[7]','TPEnable','Alternatywny odczyt stanu wlaczenia Teach Pendanta z SOP.')
+        add('$MOR.$SAFETY_STAT','StopDiagSys','Natywne bity diagnostyczne zatrzyman i blokad FANUC.')
         add('AR[1]','TrybWywolania','Id trybu przekazany przez MAIN przy CALL etapu; 1 BOX, 2 TRAY. Wybranie samego etapu nie uruchamia procesu.')
         add('$REFPOS1[1].$ENABLED','RefHomeOn','Wlaczenie Reference Position 1 w grupie G1. Odczyt do odbioru na docelowej rewizji FANUC.')
         add('$REFPOS1[1].$ATPERCH','RefHomePos','Aktualna pozycja osi w tolerancji Reference Position 1 grupy G1. Odczyt do odbioru na docelowej rewizji FANUC.')
@@ -189,6 +218,8 @@ def describe_artifacts(art,manifests,com,mapping,export_folder):
     from fanuc_main import names, STAGE_PREFIX, STAGES
     programs=dict(PROGRAMS);attributes=dict(ATTRIBUTES)
     if manifests:
+        programs['KRSTAT_ON']='Start monitora zadan'
+        attributes['KRSTAT_ON']='Start monitora'
         for prefix in STAGE_PREFIX.values():
             for stage,(description,attribute) in STAGES.items():
                 name=f'{prefix}_{stage}';programs[name]=description;attributes[name]=attribute

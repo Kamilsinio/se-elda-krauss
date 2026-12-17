@@ -341,7 +341,7 @@ Wczytaj pobiera pełny zestaw ST.4 do bufora PLC. Przy Zastosuj sterownik zachow
 | Zażądaj próbek | Switch / transakcja | Zgłoś pobranie próbek. ACK dotyczy żądania w PLC, zakończenie rozlicza zdarzenie robota. | `GVL_HMI.hmiV2.cmd.samples.xReq` |
 | Wtryskarka / EUROMAP | Switch / Change Panel | Otwórz panel 201. | Lokalnie w Vijeo |
 
-Programy, zasoby i kody opisuje [katalog FANUC](../ROBOT/README.md).
+Programy, zasoby i kody opisuje [katalog FANUC](../fanuc-robot/README.md).
 
 Na [105](#panel-105) i [115](#panel-115) `GVL_HMI.vijeo.cylinders[0].atHome` i `atWork` pokazują krańcówki AP16. Kod przypisuje B11.0 prostej osi do HOME i B11.1 złamanej osi do WORK. Potwierdź funkcje na maszynie. Równe bity gaszą obie lampki. Ostatnia próbka może pozostać w polu, więc ważność lampki oprzyj na `GVL_HMI.vijeo.valid.ind_V501_HP` lub `ind_V501_WP`. `cylinders[0].valid` dotyczy statusu procesowego.
 

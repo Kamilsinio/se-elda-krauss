@@ -111,10 +111,10 @@ def simplify_jumps(seq):
         seq=out
 
 def consolidate(art,root):
-    manifest={d:json.loads(art[root/f'ROBOT/{d}/resources.json']) for d in ('TRAY','BOX','COMMON')}
+    manifest={d:json.loads(art[root/f'fanuc-robot/{d}/resources.json']) for d in ('TRAY','BOX','COMMON')}
     shared=manifest['COMMON'];gb=shared['flags'];owner=shared['owner']
     comm=__import__('build_fanuc_comm').build()
-    com=json.loads(comm[root/'ROBOT/COMM/resources.json']);c=com['controls'];app=com['application'];rx=com['rx']
+    com=json.loads(comm[root/'fanuc-robot/COMM/resources.json']);c=com['controls'];app=com['application'];rx=com['rx']
     programs={p.stem:body(text) for p,text in art.items() if p.suffix=='.LS'}
     output={p:text for p,text in art.items() if p.suffix!='.LS'}
     migration_targets={}
@@ -136,7 +136,7 @@ def consolidate(art,root):
             heading=[STAGE_REMARKS[stage]] if stage in STAGE_REMARKS else []
             code=simplify_jumps(heading+guard+seq+['LBL[990]'])
             has_motion=any(re.match(r'[JL] ',stmt) for stmt in code)
-            output[root/f'ROBOT/{folder}/{name}.LS']=emit(name,names('\n'.join(code)).splitlines(),motion=has_motion)
+            output[root/f'fanuc-robot/{folder}/{name}.LS']=emit(name,names('\n'.join(code)).splitlines(),motion=has_motion)
         local_refs={shared['api_registers'][key]:m[group][field] for key in shared['api_registers'] for group,field in [key.split('.')]}
         local_refs.update({ref:b[key] for key,ref in shared['api_flags'].items()})
         serial=1000
@@ -200,7 +200,7 @@ def consolidate(art,root):
                   iff(f'{b["batchAssigned"]} OR ({p["remaining"]}<>0)',f'JMP LBL[{skip}]')]
         save_stage('INIT',expand(prefix+'_INIT'))
         lines += [call_stage('INIT'), f'LBL[{skip}]']
-        recipe_file=root/f'ROBOT/{folder}/recipe.json'
+        recipe_file=root/f'fanuc-robot/{folder}/recipe.json'
         recipe={name:0 for name in m['staging']}
         if recipe_file.is_file():
             recipe=json.loads(recipe_file.read_text(encoding='utf-8'),parse_float=Decimal)
@@ -275,13 +275,13 @@ def consolidate(art,root):
         lines += [f'JMP LBL[{report_label}]',f'LBL[{bad_home}]',put(app['r2p.production.faultCode'],1101),
                   yes(b['needsRecovery']),f'LBL[{report_label}]',call_stage('REPORT')]
         lines += ['LBL[2]','WAIT   .02(sec)',iff(b['selected'],'JMP LBL[1]')]
-        teaching_file=root/f'ROBOT/{folder}/home.pos'
+        teaching_file=root/f'fanuc-robot/{folder}/home.pos'
         teaching=None
         if teaching_file.is_file():
             teaching=teaching_file.read_text(encoding='ascii').strip()
             if not re.fullmatch(r'P\[1\]\s*\{[^{}]+\};',teaching) or not all(re.search(rf'\bJ{n}\s*=',teaching) for n in range(1,7)):
                 raise ValueError(f'{teaching_file}: expected the native joint P[1] record with J1–J6')
-        output[root/f'ROBOT/{folder}/{main_name}.LS']=emit(main_name,names('\n'.join(simplify_jumps(lines))).splitlines(),motion=True,positions=teaching)
+        output[root/f'fanuc-robot/{folder}/{main_name}.LS']=emit(main_name,names('\n'.join(simplify_jumps(lines))).splitlines(),motion=True,positions=teaching)
         m['entry_program']=main_name;m['operator_commands']={key:b[key] for key in ['initApproved','loadRecipeRequest','applyRequest','newApproved','recoveryApproved','contextChecked','exitRequest']}
         m['subprograms']=list(child_names.values())
         point_status='TAUGHT_REQUIRES_APPROVAL' if teaching else 'UNTAUGHT'
@@ -289,11 +289,11 @@ def consolidate(art,root):
         m['points'].pop('1')
         for allocation in m['allocations']:
             if allocation['name']=='taught.PR1':allocation['name']='taught.HOME'
-        points_file=root/f'ROBOT/{folder}/points.csv'
+        points_file=root/f'fanuc-robot/{folder}/points.csv'
         rows=list(csv.reader(io.StringIO(output[points_file])))
         if rows[0]==['PR','name','status']:
             output[points_file]=f'point,name,status\nP[1],HOME,{point_status}\n'+''.join(f'PR[{n}],{name},{status}\n' for n,name,status in rows[1:] if n!='1')
-        output[root/f'ROBOT/{folder}/resources.json']=json.dumps(m,ensure_ascii=False,indent=2)+'\n'
+        output[root/f'fanuc-robot/{folder}/resources.json']=json.dumps(m,ensure_ascii=False,indent=2)+'\n'
     # BG keeps its single owner. Runtime mailbox references and allocations disappear.
     unused={shared['flags'][n] for n in ('apiBusy','apiValid')}
     unused.update(shared['api_flags'].values());unused.update(shared['api_registers'].values());unused.add('R[332]')
@@ -301,24 +301,31 @@ def consolidate(art,root):
         seq=programs[old]
         seq=[v for v in seq if not any(v.startswith(ref+'=') for ref in unused)]
         seq=[v.replace(' AND !'+shared['flags']['apiBusy'],'') for v in seq]
-        output[root/f'ROBOT/BG/{new}.LS']=emit(new,names('\n'.join(seq)).splitlines())
+        output[root/f'fanuc-robot/BG/{new}.LS']=emit(new,names('\n'.join(seq)).splitlines())
     shared['flags']={k:v for k,v in shared['flags'].items() if v not in unused}
     shared.pop('api_flags');shared.pop('api_registers')
     shared['allocations']=[v for v in shared['allocations'] if f'{v["bank"]}[{v["number"]}]' not in unused]
-    shared['unused_reserved']={'R_ranges':[[332,349]],'F_ranges':[[410,411],[432,443]]}
+    from fanuc_bg import FRESH, REGISTERS, SYSTEM_FLAGS
+    monitor_flags={**SYSTEM_FLAGS,'fresh':FRESH}
+    for group, refs in [('monitorRegister',REGISTERS),('monitorFlag',monitor_flags)]:
+        for key,ref in refs.items():
+            shared['allocations'].append(dict(name=f'{group}.{key}',bank=ref[0],number=int(ref[2:-1])))
+    shared['task_monitor']={'program':'KRSTAT','launcher':'KRSTAT_ON','registers':REGISTERS,'flags':monitor_flags}
+    shared['unused_reserved']={'R_ranges':[[332,349]],'F_ranges':[[410,411],[438,443]]}
+    output[root/'fanuc-robot/BG/KRSTAT_ON.LS']=emit('KRSTAT_ON',['RUN KRSTAT'])
     shared['program_names']={'tray':'MAIN_TRAY','box':'MAIN_BOX'}
     shared['required_flag_capacity']=max(a['number'] for m in (*manifest.values(),com) for a in m['allocations'] if a['bank']=='F')
     shared['required_position_capacity']=max(int(point) for m in manifest.values() for point in m.get('points',{}))
-    output[root/'ROBOT/COMMON/resources.json']=json.dumps(shared,ensure_ascii=False,indent=2)+'\n'
+    output[root/'fanuc-robot/COMMON/resources.json']=json.dumps(shared,ensure_ascii=False,indent=2)+'\n'
     production=['MAIN_TRAY','MAIN_BOX']
     collections={
         'PRODUKCJA': production,
         'TACKI': ['MAIN_TRAY']+manifest['TRAY']['subprograms'],
         'POJEMNIKI': ['MAIN_BOX']+manifest['BOX']['subprograms'],
         'WSPOLNE': ['PLC_INIT','PLC_LIVE','PLC_REC','PLC_SVC']+[name for name in NAMES.values() if name.startswith('PLC_') and name not in ('PLC_INIT','PLC_LIVE','PLC_REC','PLC_SVC','PLC_TEST')],
-        'DIAGNOSTYKA': ['BG_BIND','BG_STATUS','BG_GUARD','BG_PLC'],
+        'DIAGNOSTYKA': ['BG_BIND','BG_STATUS','BG_GUARD','BG_PLC','KRSTAT_ON'],
     }
-    output[root/'ROBOT/COMMON/collections.json']=json.dumps(dict(
+    output[root/'fanuc-robot/COMMON/collections.json']=json.dumps(dict(
         select='SELECT > TYPE > Collections', subtype='CO', collections=collections,
         operator_programs=production),ensure_ascii=False,indent=2)+'\n'
     migration=[]
@@ -343,10 +350,10 @@ def consolidate(art,root):
         migration.append([old_path.relative_to(root).as_posix(),target,kind,note])
     for old,new in NAMES.items():
         if not old.startswith('RC_'):continue
-        for folder in ['ROBOT/COMM','ROBOT/TEST/COMM']:
-            if old=='RC_TEST' and folder=='ROBOT/COMM':continue
+        for folder in ['fanuc-robot/COMM','fanuc-robot/TEST/COMM']:
+            if old=='RC_TEST' and folder=='fanuc-robot/COMM':continue
             migration.append([folder+'/'+old+'.LS',new,'RENAME','Komunikacja bez zmiany wire v2'])
     stream=io.StringIO(newline='');writer=csv.writer(stream,lineterminator='\n')
     writer.writerow(['old_path','new_program','change','meaning']);writer.writerows(sorted(migration))
-    output[root/'ROBOT/program-migration.csv']=stream.getvalue()
+    output[root/'fanuc-robot/program-migration.csv']=stream.getvalue()
     return output

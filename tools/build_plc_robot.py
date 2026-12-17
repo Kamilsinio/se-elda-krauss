@@ -13,7 +13,7 @@ def field(identifier):
 
 def artifacts():
     contract = json.loads((ROOT/'docs/robot-plc-signals.json').read_text(encoding='utf-8'))
-    mapping = json.loads((ROOT/'ROBOT/COMM/mapping.json').read_text(encoding='utf-8'))
+    mapping = json.loads((ROOT/'fanuc-robot/COMM/mapping.json').read_text(encoding='utf-8'))
     rows = mapping['signals']
     digest = hashlib.sha256(json.dumps(rows, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
     assert digest == mapping['layout_sha256'] == LAYOUT
@@ -29,7 +29,7 @@ def artifacts():
             meaning = by_id[s['id']]['meaning'].replace('*)', '')
             lines += [f"    (* {s['id']}: {meaning} *)", f"    {field(s['id'])} : {s['type']};"]
         lines += ['END_STRUCT', 'END_TYPE', '']
-        out[f'Modules/RobotInterface/DUTs/{name}.st'] = '\n'.join(lines)
+        out[f'MachineExpert/Modules/RobotInterface/DUTs/{name}.st'] = '\n'.join(lines)
     lines = ['(* GENEROWANE: jawny little endian, LSB0; bez aliasowania BOOL. *)',
              'FUNCTION_BLOCK FB_RobotCodec', 'VAR_INPUT',
              '    RawIn : ARRAY[0..79] OF BYTE;', '    Tx : ST_RobotTxV2;', 'END_VAR',
@@ -48,7 +48,7 @@ def artifacts():
             lines.append(f'IF Tx.{f} THEN txWords[{w}] := txWords[{w}] OR {mask}; END_IF;')
     for i in range(40):
         lines += [f'RawOut[{2*i}] := TO_BYTE(txWords[{i}] AND 16#00FF);', f'RawOut[{2*i+1}] := TO_BYTE(SHR(txWords[{i}], 8));']
-    out['Modules/RobotCodec/FB_RobotCodec.st'] = '\n'.join(lines)+'\n'
+    out['MachineExpert/Modules/RobotCodec/FB_RobotCodec.st'] = '\n'.join(lines)+'\n'
     out['docs/plc-robot-wire.json'] = json.dumps({'contract_version':2, 'layout_sha256':LAYOUT,
         'bytes_per_direction':80, 'fields':{s['id']:field(s['id']) for s in rows}}, indent=2)+'\n'
     return out

@@ -8,17 +8,17 @@ from plc_st_runtime import Parser
 
 def validate():
     r=runtime()
-    for path in ['Modules/Cyl2Pos/FB_Cyl2Pos.st','Modules/StopperPair/FB_StopperPair.st','Modules/Conveyor/FB_Conveyor.st',
-                 'Modules/TopFlowManager/FB_TopFlowManager.st',
-                 'Modules/BottomAccumulator/FB_BottomAccumulator_567.st',
-                 'Modules/Elevator/FB_Elevator.st','Modules/ElevatorDriveAdapter/FB_ElevatorDriveAdapter.st','Modules/StationController/FB_StationController.st','Modules/SafetyDoor/FB_SafetyDoor.st',
-                 'Modules/PRG_IO_Read.st','Modules/PRG_IO_Write.st','Modules/Vijeo/FB_VijeoRead.st',
-                 'Modules/Vijeo/FB_VijeoPublish.st','Modules/PRG_Main.st']:
+    for path in ['MachineExpert/Modules/Cyl2Pos/FB_Cyl2Pos.st','MachineExpert/Modules/StopperPair/FB_StopperPair.st','MachineExpert/Modules/Conveyor/FB_Conveyor.st',
+                 'MachineExpert/Modules/TopFlowManager/FB_TopFlowManager.st',
+                 'MachineExpert/Modules/BottomAccumulator/FB_BottomAccumulator_567.st',
+                 'MachineExpert/Modules/Elevator/FB_Elevator.st','MachineExpert/Modules/ElevatorDriveAdapter/FB_ElevatorDriveAdapter.st','MachineExpert/Modules/StationController/FB_StationController.st','MachineExpert/Modules/SafetyDoor/FB_SafetyDoor.st',
+                 'MachineExpert/Programs/PRG_IO_Read.st','MachineExpert/Programs/PRG_IO_Write.st','MachineExpert/Modules/Vijeo/FB_VijeoRead.st',
+                 'MachineExpert/Modules/Vijeo/FB_VijeoPublish.st','MachineExpert/Programs/PRG_Main.st']:
         r.load(path)
     globals={}
     global_declarations=[]
     for file in ['GVL_IO','GVL_IO_RAW','GVL_HMI','GVL_Robot','GVL_RobotRetain','GVL_Station','GVL_Festo']:
-        text=(ROOT/'GVLs'/f'{file}.st').read_text(encoding='utf-8')
+        text=(ROOT/'MachineExpert/GVLs'/f'{file}.st').read_text(encoding='utf-8')
         for match in re.finditer(r'\bTYPE\s+\w+\s*:.*?\bEND_TYPE',text,re.S):r.load_type(match[0])
         rows=[]
         for match in re.finditer(r'\bVAR_GLOBAL(?:\s+PERSISTENT\s+RETAIN|\s+CONSTANT)?\s+(.*?)END_VAR',text,re.S):
@@ -106,7 +106,7 @@ def validate():
         try:body(statements,{**globals,**{n:t for n,t,_ in rows}})
         except (ValueError,TypeError) as error:errors.append(name+': '+str(error))
     # A local scalar used by the main must have a producer, not remain its default forever.
-    main=(ROOT/'Modules/PRG_Main.st').read_text(encoding='utf-8').split('END_VAR',1)[1]
+    main=(ROOT/'MachineExpert/Programs/PRG_Main.st').read_text(encoding='utf-8').split('END_VAR',1)[1]
     main=re.sub(r'\(\*.*?\*\)|//[^\n]*','',main,flags=re.S)
     for name,typ,initial in r.definitions['PRG_Main'][0]:
         if typ not in ('BOOL','UINT','INT','TIME') or initial is not None:continue

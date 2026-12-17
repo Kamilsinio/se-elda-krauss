@@ -10,7 +10,7 @@ import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-COMM = ROOT/'ROBOT/TEST/COMM'
+COMM = ROOT/'fanuc-robot/TEST/COMM'
 RES = json.loads((COMM/'resources.json').read_text(encoding='utf-8'))
 MAP = json.loads((COMM/'mapping.json').read_text(encoding='utf-8'))
 REF = r'(?:(?:AR|R|F|DI|DO|GI|GO|UO|SI|SO)\[\d+\]|PR\[\d+(?:,\d+)?\])'
@@ -68,16 +68,19 @@ def instruction(line):
     if m:return ('setting',m[1],int(m[2]) if m[2].isdigit() else m[2])
     m=re.fullmatch(r'([JL]) (PR?\[\d+\]) (R\[\d+\]|\d+)(%|mm/sec) FINE(?: Offset,(PR\[\d+\]))?',line)
     if m:return ('move',m[1],m[2],int(m[3]) if m[3].isdigit() else m[3],m[5])
+    m=re.fullmatch(r'OVERRIDE=(\d+)%',line)
+    if m and 1<=int(m[1])<=100:return ('override',int(m[1]))
     m=re.fullmatch(r'UALM\[(\d+)\]',line)
     if m:return ('alarm',int(m[1]))
     if re.fullmatch(r'WAIT\s+\.02\(sec\)',line):return ('wait',)
     raise AssertionError('Unsupported LS instruction: '+line)
 
 
-def load_programs(directories=None):
+def load_programs(directories=None, *, source_overrides=None):
     programs={}
+    source_overrides=source_overrides or {}
     for path in [p for d in (directories or [COMM]) for p in d.glob('*.LS')]:
-        text=path.read_text(encoding='ascii')
+        text=source_overrides[path] if path in source_overrides else path.read_text(encoding='ascii')
         assert text.splitlines()[0] in ('/PROG '+path.stem, '/PROG '+path.stem+' Macro')
         assert re.search(r'DEFAULT_GROUP = [1*],\*,\*,\*,\*;',text)
         body=text.split('/MN\n')[1].split('/POS')[0]
@@ -179,6 +182,7 @@ class VM:
         elif op=='jmp':return s[1]
         elif op=='select':self.run(s[2].get(self.read(s[1]),s[3]))
         elif op=='setting':self.memory[s[1]]=s[2] if isinstance(s[2],int) else self.read(s[2])
+        elif op=='override':self.memory['OVERRIDE']=s[1]
         elif op=='move':
             speed=s[3] if isinstance(s[3],int) else self.read(s[3])
             assert speed>0,'Nonpositive motion speed'
@@ -459,7 +463,7 @@ class Checks(unittest.TestCase):
         self.assertFalse(self.get(self.c,'localReady'))
 
     def test_unconfigured_live_start_is_blocked(self):
-        self.v=VM(load_programs([ROOT/'ROBOT/COMM']));self.v.run('PLC_INIT');self.v.run('PLC_LIVE')
+        self.v=VM(load_programs([ROOT/'fanuc-robot/COMM']));self.v.run('PLC_INIT');self.v.run('PLC_LIVE')
         self.assertFalse(self.get(self.c,'run'))
         self.assertFalse(self.get(self.c,'test'))
 
@@ -473,7 +477,7 @@ class Checks(unittest.TestCase):
 
     def test_live_io_translation_without_devices(self):
         # In-memory digital/group banks only; PLC_LIVE is deliberately never launched.
-        self.v=VM(load_programs([ROOT/'ROBOT/COMM']));self.v.run('PLC_INIT')
+        self.v=VM(load_programs([ROOT/'fanuc-robot/COMM']));self.v.run('PLC_INIT')
         self.put(self.c,'test',False)
         incoming={s['id']:s for s in MAP['signals'] if s['direction']=='PLC_TO_ROBOT'}
         for key,value in [('p2r.link.version',2),('p2r.link.heartbeat',65535),('p2r.cyl.V501.valid',True)]:

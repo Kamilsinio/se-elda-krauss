@@ -1,6 +1,6 @@
 # Lista I/O PLC ↔ FANUC — Krauss
 
-Mapa dotyczy PLC Schneider M241 i robota FANUC M‑20iD/25 z R‑30iB Mate Plus. Obejmuje wszystkie sygnały aplikacyjne EtherNet/IP v2 obu kierunków, źródła statusów robota oraz kanały strefy formy. Raport VRC potwierdza mapę DI/DO/GI/GO v2. Backup fizycznego kontrolera z 20.10.2026 pokazuje starszy blok EtherNet/IP `DI[121–184]` i `DO[121–184]`. Odbiór pełnej mapy, natywnych statusów i przewodów na docelowym robocie pozostaje otwarty. [Konfiguracja FANUC–PLC](fanuc-konfiguracja-komunikacji.md) · [Raport VRC](../ROBOT/bcp/BACKUP-2026-11-30/SUMMARY.DG)
+FANUC M‑20iD/25 wymienia dane procesowe wyłącznie z PLC Schneider M241 przez EtherNet/IP. DI/DO/GI/GO w tej mapie to logiczne sygnały adaptera `89/1`. Fizyczne I/O procesowe robota, w tym CRMA15 z racku 48, jest niepodłączone. PLC pośredniczy w wymianie z wtryskarką Krauss przez EUROMAP 67. Raport VRC potwierdza bazową mapę v2. Backup fizycznego R‑30iB Mate Plus z 20.10.2026 pokazuje starszy blok EtherNet/IP `DI[121–184]` i `DO[121–184]`. Pełna mapa i dodatkowe kanały Space Function wymagają odbioru na docelowym robocie. [Konfiguracja FANUC–PLC](fanuc-konfiguracja-komunikacji.md) · [Raport VRC](../fanuc-robot/bcp/BACKUP-2026-11-30/SUMMARY.DG)
 
 ## Forma i Space Function
 
@@ -10,36 +10,18 @@ Mapa dotyczy PLC Schneider M241 i robota FANUC M‑20iD/25 z R‑30iB Mate Plus.
 | **Forma zamknięta** | Wejście Krauss `KF102`, `KEC1/I2`, `%IX4.2`, `GVL_IO_RAW.di.ind_e67_imm_mould_closed`. PLC wysyła `Tx.imm_mouldClosed` przez `EipOutWords[3]` bit **7**. | **`DI[176]`** `IMMFormaZam`, `89/1/56`, kopia w `F[556]`. | Krauss potwierdza zamknięcie formy. |
 | Forma w pozycji pośredniej | Wejście Krauss `KF104`, `KEC1/I4`, `%IX4.4`, `GVL_IO_RAW.di.ind_e67_imm_mould_in_intermediate_position`. PLC wysyła `Tx.imm_mouldIntermediate` przez `EipOutWords[3]` bit **8**. | `DI[177]` `IMMFormaPozSr`, `89/1/57`, kopia w `F[557]`. | Krauss potwierdza pozycję pośrednią. |
 | Ważność danych formy | `Tx.imm_valid`, `EipOutWords[3]` bit **14**. | `DI[183]` `IMMWaz`, `89/1/63`, kopia w `F[563]`. | Dane procesowe interfejsu wtryskarki są ważne. |
-| **`SPACE_ENTRY` — zgoda PLC na wjazd** | Dedykowane wyjście `GVL_IO_RAW.dout.ctrl_robot_mould_entry_permit`. Kandydat ze schematu to `KEC11/Q11` → `KF304`. | `Input Signal` w `SETUP → Space fnct → G1 → DETAIL` i ten sam numer w `space_entry_di`. Kandydat to **`DI[104]`**, `48/1/4`. | PLC udzieliło zgody na wejście do strefy formy. |
-| **`SPACE_CLEAR` — robot poza strefą formy** | Dedykowane wejście `GVL_IO_RAW.di.ind_robot_mould_space_clear`. Kandydat ze schematu to `KF401` → `KEC2/I0`. | `Output Signal` w tej samej strefie. Kandydat to **`DO[101]`**, `48/1/1`. | TCP jest poza obszarem `IMM` przy ustawieniu `Inside`. `OFF` oznacza zajęcie obszaru podczas prawidłowej pracy funkcji. |
+| **`SPACE_ENTRY` — zgoda PLC na wjazd** | Assembly `151`, `GVL_Robot.EipOutWords[36]` bit **0**. Źródło zgody po końcowym arbitrażu to `GVL_IO_RAW.dout.ctrl_robot_mould_entry_permit`. | **`DI[249]`**, `89/1/577`. Pole `Input Signal = 249`, ten sam numer w `space_entry_di`. | PLC udzieliło zgody na wejście do strefy formy. |
+| **`SPACE_CLEAR` — wolna strefa formy** | Assembly `101`, `GVL_Robot.EipInWords[32]` bit **0**. Odbiornik w PLC to `GVL_IO_RAW.di.ind_robot_mould_space_clear`. | **`DO[185]`**, `89/1/513`. Pole `Output Signal = 185`. Wyjście należy do Space Function. | TCP jest poza obszarem `IMM` przy ustawieniu `Inside`, a dane są użyteczne przy ważnej komunikacji i odebranej funkcji. |
 
-Strefa `IMM` w Space Function ma jedno pole `Input Signal` i jedno `Output Signal`. Przypisz do nich odpowiednio **`SPACE_ENTRY` i `SPACE_CLEAR`** po potwierdzeniu kanałów. Do odczytu stanu formy w programie robota służą `DI[178]` i `DI[176]`. Dla `IMM` projekt wskazuje `Inside/Outside = Inside` i `Priority = High`. Kanały strefy są poza ramką v2, a `space_entry_di` wymaga numeru spoza `DI[121–248]`. [Instrukcja FANUC B-83284EN/10, §3.14](https://www.robochallenge.pl/wp-content/uploads/2023/09/R-30iB_Plus_basic_operator_manual_B-83284EN_10-5.pdf#page=159) · [Mapa I/O Krauss](io-mapping-krauss.csv) · [Wiązania FANUC](../ROBOT/BG/bindings.json)
+W `SETUP → Space fnct → G1 → DETAIL` wybierz `IMM`. Projekt przewiduje `Inside/Outside = Inside` oraz `Priority = High`. `DI[178]` i `DI[176]` pozostają statusami otwarcia i zamknięcia formy. Proponowane kanały strefy korzystają z dwóch wolnych bitów tego samego obrazu EtherNet/IP po 80 B. [Instrukcja FANUC B-83284EN/09, §3.14](https://robochallenge.pl/wp-content/uploads/2021/10/R-30iB_Plus_basic_operator_manual_B-83284EN_09_Robo_Challenge.pdf#page=154) · [Mapa I/O Krauss](io-mapping-krauss.csv)
 
-PLC może wystawić `SPACE_ENTRY`, gdy strefa jest uzbrojona, została zarezerwowana, `KF202` jest zdjęte co najmniej przez poprzedni skan PLC, forma jest w pełni otwarta (`KF103 = 1`, `KF102 = 0`, `KF104 = 0`) i Krauss potwierdza blokadę zamykania na `GVL_IO_RAW.di.ind_imm_mould_closing_blocked`. Adres tego potwierdzenia pozostaje otwarty. `DI[171]` informuje o wystawieniu komendy zamykania przez PLC. `KF201` (`%QX4.0`) przekazuje do Krauss informację o wolnej strefie, a `KF202` (`%QX4.1`) zgodę na zamknięcie. Funkcje bezpieczeństwa realizują oddzielne obwody. [Logika formy](../Modules/ImmInterface/FB_ImmInterface.st) · [Wejścia PLC](../Modules/PRG_Main.st) · [Wyjścia PLC](../Modules/PRG_IO_Write.st)
+**Status wdrożenia.** Kod PLC używa obu bitów. `PRG_IO_Write` wysyła `SPACE_ENTRY` po końcowym arbitrażu przy zdrowym skanerze, świeżym obrazie i aktywnej sesji. `PRG_IO_Read` zeruje odczyt `SPACE_CLEAR` przy utracie kondycji skanera lub świeżości obrazu. BG odczytuje `DI[249]`, a `KRIO_CHK` z KRAUSSIO R5 obejmuje oba kanały. Przed włączeniem strefy do procesu odbierz rzeczywiste źródło potwierdzenia blokady Krauss, zanik i powrót komunikacji oraz sekwencję wolna → zajęta → wolna. [Zapis PLC](../MachineExpert/Programs/PRG_IO_Write.st) · [Odczyt PLC](../MachineExpert/Programs/PRG_IO_Read.st) · [Wiązania BG](../fanuc-robot/BG/bindings.json) · [Audyt FANUC](../fanuc-robot/SETUP/KRAUSSIO.KL)
 
-## Przewodowe I/O robota według schematu
-
-Krauss wystawia trzy sygnały równolegle do PLC i do CRMA15 robota, przez osobne przekaźniki. Wiersze ze słowem „kandydat” wskazują trasę ze schematu. Adresy PLC przy tych trasach i rezerwach wynikają z pozycji kanału w module i wymagają potwierdzenia w Device I/O Mapping. Projekt PLC pozostawia oba wiązania Space Function otwarte. [Schemat P0001, arkusze 040, 061, 151, 171 i 173](<sources/Schemat elektryczny.PDF>) · [Mapa I/O Krauss](io-mapping-krauss.csv)
-
-| Kierunek | PLC — kanał i znaczenie | FANUC — kanał i znaczenie |
-| --- | --- | --- |
-| Krauss → PLC i FANUC | **`%IX4.2`**, `KEC1/I2`, `KF102` — forma zamknięta. | **`DI[101]`**, `48/1/1`, `KF301` przez `XCRMA15:9` (A5) — przewodowy stan zamknięcia. |
-| Krauss → PLC i FANUC | **`%IX4.3`**, `KEC1/I3`, `KF103` — forma w pełni otwarta. | **`DI[102]`**, `48/1/2`, `KF302` przez `XCRMA15:10` (B5) — przewodowy stan otwarcia. |
-| Krauss → PLC i FANUC | `%IX4.5`, `KEC1/I5`, `KF105` — wtryskarka zezwala na pracę z robotem. | `DI[103]`, `48/1/3`, `KF303` przez `XCRMA15:11` (A6) — przewodowy sygnał pracy z robotem. |
-| PLC → FANUC | `KEC11/Q11`, przewidywany `%QX5.3`, `KF304` — rezerwa ze schematu, kandydat na `SPACE_ENTRY`. | `DI[104]`, `48/1/4`, `XCRMA15:12` (B6) — kandydat do `Input Signal` dla zgody PLC na wjazd. |
-| PLC → FANUC | `KEC11/Q12–Q15`, przewidywane `%QX5.4–%QX5.7`, `KF305–KF308` — rezerwy. | `DI[105–108]`, `48/1/5–8`, `XCRMA15:13–16` — wejścia rezerwowe według schematu. |
-| FANUC → PLC | `KEC2/I0`, przewidywany `%IX6.0`, `KF401` — „ROB Mould area free”, kandydat na `SPACE_CLEAR`. | `DO[101]`, `48/1/1`, `XCRMA15:29` (A15) — kandydat do `Output Signal` strefy `IMM`. Sprawdź, czy żaden pozostawiony program nie zapisuje DO. |
-| FANUC → PLC | `KEC2/I1`, przewidywany `%IX6.1`, `KF402` — „ROB Enable mould closure” według schematu. | `DO[102]`, `48/1/2`, `XCRMA15:30` (B15) — sygnał zgody zamknięcia według schematu. W bieżącej aplikacji zgodę `KF202` wystawia PLC. |
-| FANUC → PLC | `KEC2/I2`, przewidywany `%IX6.2`, `KF403` — funkcja do wyjaśnienia. HMI ma pole `ind_robot_kf403_tbd`. | `DO[103]`, `48/1/3`, `XCRMA15:31` (A16) — schemat opisuje ten punkt również jako „ROB Mould area free”. |
-| FANUC → PLC | `KEC2/I3–I7`, przewidywane `%IX6.3–%IX6.7`, `KF404–KF408` — rezerwy. | `DO[104–108]`, `48/1/4–8`, `XCRMA15:32–36` — wyjścia rezerwowe według schematu. |
-
-Arkusz 172 pokazuje `DI[109–120]` na zaciskach `XCRMA15:17–28` bez przypisanych funkcji. Arkusz 173 pokazuje przewody wyjść `DO[101–108]`. [Schemat P0001](<sources/Schemat elektryczny.PDF>)
-
-Przed wpisaniem `104` w `Input Signal` i `101` w `Output Signal` potwierdź oba tory od przekaźnika do zmiennej PLC, polaryzację, dostępność oraz właściciela `DO[101]`. Przeprowadź próbę zajęcia i zwolnienia strefy oraz zaniku zgody `SPACE_ENTRY`, także w T1/JOG. Numery starszych programów mogą różnić się od schematu P0001 — rozstrzygaj według rzeczywistego stanu sterownika i przewodów. [Konfiguracja strefy formy](fanuc-konfiguracja-komunikacji.md#home-i-strefa-formy) · [FANUC B-83284EN/10, §3.14](https://www.robochallenge.pl/wp-content/uploads/2023/09/R-30iB_Plus_basic_operator_manual_B-83284EN_10-5.pdf#page=156)
+PLC może wystawić `SPACE_ENTRY`, gdy strefa jest uzbrojona, została zarezerwowana, `KF202` jest zdjęte co najmniej przez poprzedni skan PLC, forma jest w pełni otwarta (`KF103 = 1`, `KF102 = 0`, `KF104 = 0`) i Krauss potwierdza blokadę zamykania na `GVL_IO_RAW.di.ind_imm_mould_closing_blocked`. Adres tego potwierdzenia pozostaje otwarty. `DI[171]` informuje o wystawieniu komendy zamykania przez PLC. `KF201` (`%QX4.0`) przekazuje do Krauss informację o wolnej strefie, a `KF202` (`%QX4.1`) zgodę na zamknięcie. Funkcje bezpieczeństwa realizują oddzielne obwody. [Logika formy](../MachineExpert/Modules/ImmInterface/FB_ImmInterface.st) · [Wejścia PLC](../MachineExpert/Programs/PRG_Main.st) · [Wyjścia PLC](../MachineExpert/Programs/PRG_IO_Write.st)
 
 ## Statusy robota do konfiguracji
 
-Adresy wyjściowe FANUC poniżej należą do mapy v2 i są zapisywane przez aplikację. Kolumna „Źródło FANUC” wskazuje sygnał, który ma zasilać odpowiednie pole `sources` w `ROBOT/BG/bindings.json`. HOME ma wpisane źródło. Pozostałe źródła wymienione jako otwarte wymagają powiązania i sprawdzenia na V9.40. [Wiązania](../ROBOT/BG/bindings.json) · [BG_STATUS](../ROBOT/BG/BG_STATUS.LS) · [PLC_TX](../ROBOT/COMM/PLC_TX.LS)
+Adresy wyjściowe FANUC poniżej należą do mapy v2 i są zapisywane przez aplikację. Kolumna „Źródło FANUC” wskazuje sygnał, który ma zasilać odpowiednie pole `sources` w `fanuc-robot/BG/bindings.json`. HOME ma wpisane źródło. Pozostałe źródła wymienione jako otwarte wymagają powiązania i sprawdzenia na V9.40. [Wiązania](../fanuc-robot/BG/bindings.json) · [BG_STATUS](../fanuc-robot/BG/BG_STATUS.LS) · [PLC_TX](../fanuc-robot/COMM/PLC_TX.LS)
 
 | Status | Wejście w PLC i znaczenie | Wyjście FANUC | Źródło FANUC i konfiguracja |
 | --- | --- | --- | --- |
@@ -60,11 +42,11 @@ Adresy wyjściowe FANUC poniżej należą do mapy v2 i są zapisywane przez apli
 
 W `I/O → TYPE → SOP` porównaj `SI[8]` i `SI[9]` w każdej pozycji selektora. Dla AUTO instrukcja FANUC podaje oba sygnały w stanie ON. Na docelowym kontrolerze sprawdź kombinacje T1/T2 i wzajemną wyłączność wyprowadzonych statusów. Generator przyjmuje zweryfikowane odczyty `SI`, `SO`, `UO`, `DI`, flagi i zmienne systemowe. [Instrukcja FANUC, warunki AUTO](https://www.robochallenge.pl/wp-content/uploads/2023/09/R-30iB_Plus_basic_operator_manual_B-83284EN_10-5.pdf#page=95) · [Generator powiązań](../tools/fanuc_common.py#L145)
 
-W `SYSTEM → Config` pola `Signal to set in AUTO mode`, `Signal to set in T1 mode`, `Signal to set in T2 mode`, `Signal to set if E-STOP` oraz pola symulacji wejść i wyjść mogą wystawić natywne statusy na osobnych wolnych DO. DO z tabeli zapisuje `PLC_TX`. Powiązanie BG oparte na odczycie dodatkowego DO wymaga rozszerzenia listy operandów generatora. [Instrukcja FANUC, `SYSTEM → Config`](https://www.robochallenge.pl/wp-content/uploads/2023/09/R-30iB_Plus_basic_operator_manual_B-83284EN_10-5.pdf#page=168) · [Odbiór powiązań BG](../ROBOT/BG/README.md)
+W `SYSTEM → Config` pola `Signal to set in AUTO mode`, `Signal to set in T1 mode`, `Signal to set in T2 mode`, `Signal to set if E-STOP` oraz pola symulacji wejść i wyjść mogą wystawić natywne statusy na osobnych wolnych DO. DO z tabeli zapisuje `PLC_TX`. Powiązanie BG oparte na odczycie dodatkowego DO wymaga rozszerzenia listy operandów generatora. [Instrukcja FANUC, `SYSTEM → Config`](https://www.robochallenge.pl/wp-content/uploads/2023/09/R-30iB_Plus_basic_operator_manual_B-83284EN_10-5.pdf#page=168) · [Odbiór powiązań BG](../fanuc-robot/BG/README.md)
 
-Obecna wersja `BG_BIND` ustawia `F[401]` na OFF, ponieważ część powiązań jest otwarta. Publikacja m.in. HOME i trybów zależy od `F[403]`, czyli kompletności i odbioru powiązań oraz odbioru zasobów (`F[401]`, `F[402]`, `F[404]`). Podczas próby HOME sprawdź przejścia przez tolerancję, `F[425]`, `F[403]`, `DO[156]` i bit PLC. [BG_BIND](../ROBOT/BG/BG_BIND.LS) · [BG_STATUS](../ROBOT/BG/BG_STATUS.LS)
+`BG_BIND` ustawia `F[401]` na ON, gdy źródła są wpisane w konfiguracji. Publikacja m.in. HOME i trybów zależy od `F[403]`, czyli kompletności i odbioru powiązań, odbioru zasobów i świeżości monitora (`F[401]`, `F[402]`, `F[404]`, `F[445]`). Podczas próby HOME sprawdź przejścia przez tolerancję, `F[425]`, `F[403]`, `DO[156]` i bit PLC. [BG_BIND](../fanuc-robot/BG/BG_BIND.LS) · [BG_STATUS](../fanuc-robot/BG/BG_STATUS.LS)
 
-Istniejące UOP na racku 48 stanowią osobną mapę. Przykładowo backup fizyczny wskazuje `UO[6] FAULT` na `48/1/22`, a alarm aplikacji dla PLC wychodzi przez `DO[155]` na `89/1/35`. [Raport VRC z mapą UOP](../ROBOT/bcp/BACKUP-2026-11-30/SUMMARY.DG#L1381) · [Konfiguracja FANUC–PLC](fanuc-konfiguracja-komunikacji.md)
+`UO[6] FAULT` jest kandydatem na wewnętrzne źródło statusu w BG. Przypisanie `48/1/22` widoczne w mapie UOP backupu dotyczy niepodłączonego I/O. PLC odbiera alarm aplikacji przez EtherNet/IP, na `DO[155]` przypisanym do `89/1/35`. [Raport VRC z mapą UOP](../fanuc-robot/bcp/BACKUP-2026-11-30/SUMMARY.DG#L1381) · [Konfiguracja FANUC–PLC](fanuc-konfiguracja-komunikacji.md)
 
 ## Sterowanie procesem z PLC
 
@@ -74,22 +56,22 @@ Istniejące UOP na racku 48 stanowią osobną mapę. Przykładowo backup fizyczn
 | Stop procesu | `EipOutWords[4]` bit **9**, `Tx.production_stopRequest` — normalne żądanie zatrzymania z logiki PLC. Adres osobnego fizycznego przycisku Stop pozostaje otwarty. | `DI[194]` `ProdStop`, `89/1/74`. Aplikacja kończy rozpoczęte operacje według zezwoleń. |
 | Krytyczna blokada procesu | `EipOutWords[4]` bit **3**, `Tx.production_criticalBlock` — blokada procesu. | `DI[188]` `ProdKrytBlok`, `89/1/68`. Pole wykorzystywane przez logikę procesu i BG. |
 
-Start procesu i Stop w powyższej tabeli są częścią wymiany v2. Projekt uruchamia main lokalnie na robocie i zachowuje istniejące przypisania UOP. [Instrukcja FANUC–PLC](fanuc-konfiguracja-komunikacji.md) · [Obsługa main](../ROBOT/README.md)
+Start procesu i Stop w powyższej tabeli są częścią wymiany EtherNet/IP v2. Operator uruchamia main lokalnie na robocie. [Instrukcja FANUC–PLC](fanuc-konfiguracja-komunikacji.md) · [Obsługa main](../fanuc-robot/README.md)
 
 ## Przypisanie EtherNet/IP w Machine Expert
 
 | Kierunek | Assembly | Symbol w mapowaniu PLC | FANUC, rack `89`, slot `1` |
 | --- | --- | --- | --- |
-| PLC → FANUC | `151`, `80 B` | `GVL_Robot.EipOutWords[0..39]` | `DI[121–248]` od portu 1, `GI[1–28]` od portu 129, po 16 bitów. |
-| FANUC → PLC | `101`, `80 B` | `GVL_Robot.EipInWords[0..39]` | `DO[121–184]` od portu 1, `GO[1–28]` od portu 65, po 16 bitów. |
+| PLC → FANUC | `151`, `80 B` | `GVL_Robot.EipOutWords[0..39]` | `DI[121–248]` od portu 1, `GI[1–28]` od portu 129, po 16 bitów. Dla strefy przewidziano `DI[249]` na porcie 577. |
+| FANUC → PLC | `101`, `80 B` | `GVL_Robot.EipInWords[0..39]` | `DO[121–184]` od portu 1, `GO[1–28]` od portu 65, po 16 bitów. Dla strefy przewidziano `DO[185]` na porcie 513. |
 
-W projekcie PLC adresy obrazu są symboliczne. Słowa i bity PLC liczą się od `0`, porty FANUC od `1`. `EipOutWords[3].9` w tabeli znaczy słowo 3, bit 9 (maska `16#0200`). `Tx` i `Rx` oznaczają odpowiednio `GVL_Robot.Tx` i `GVL_Robot.Rx`. `DI[228–248]` są przypisane w bloku cyfrowym, bez sygnałów v2. Porty `577–640` w kierunku FANUC i `513–640` w kierunku PLC pozostają rezerwą. [Zmienne PLC](../GVLs/GVL_Robot.st) · [Mapa FANUC](../ROBOT/COMM/mapping.csv) · [Kodek PLC](../Modules/RobotCodec/FB_RobotCodec.st)
+W projekcie PLC adresy obrazu są symboliczne. Słowa i bity PLC liczą się od `0`, porty FANUC od `1`. `EipOutWords[3].9` w tabeli znaczy słowo 3, bit 9 (maska `16#0200`). `Tx` i `Rx` oznaczają odpowiednio `GVL_Robot.Tx` i `GVL_Robot.Rx`. `DI[228–248]` są przypisane w bloku cyfrowym, bez sygnałów v2. Po wdrożeniu kanałów strefy rezerwą pozostaną porty `578–640` do FANUC i `514–640` do PLC. [Zmienne PLC](../MachineExpert/GVLs/GVL_Robot.st) · [Mapa FANUC](../fanuc-robot/COMM/mapping.csv) · [Kodek PLC](../MachineExpert/Modules/RobotCodec/FB_RobotCodec.st)
 
 Po przypisaniu tablic sprawdź `GI[1]` i `GO[1]` (wersja `2`) oraz zmienny heartbeat na `GI[2]` i `GO[2]`. Przy odczycie statusów w PLC uwzględnij zdrowie skanera, świeżość obrazu i ważność sesji. [EtherNet/IP i próby odbiorcze](fanuc-konfiguracja-komunikacji.md)
 
 ## Pełna mapa sygnałów v2
 
-Każdy wiersz wskazuje pole PLC, znaczenie sygnału oraz etykietę i port FANUC `89/1`. `F` i `R` to wewnętrzne flagi i rejestry robota używane przez wymianę. GI i GO zajmują całe słowo. [Mapa FANUC](../ROBOT/COMM/mapping.csv) · [Pola PLC](plc-robot-wire.json) · [Znaczenia sygnałów](robot-plc-signals.json)
+Każdy wiersz wskazuje pole PLC, znaczenie sygnału oraz etykietę i port FANUC `89/1`. `F` i `R` to wewnętrzne flagi i rejestry robota używane przez wymianę. GI i GO zajmują całe słowo. [Mapa FANUC](../fanuc-robot/COMM/mapping.csv) · [Pola PLC](plc-robot-wire.json) · [Znaczenia sygnałów](robot-plc-signals.json)
 
 ### PLC → FANUC (DI)
 
@@ -220,7 +202,7 @@ Każdy wiersz wskazuje pole PLC, znaczenie sygnału oraz etykietę i port FANUC 
 | `EipOutWords[18]` | `Tx.imm_cycleId` | Identyfikator rzeczywiście rozpoczętego cyklu przydzielonego do pobrania. Utrzymać do końca handshake immPickupCompleted. Następne starty PLC zapisuje osobno. Modulo 65536. | `GI[11]` `IMMCykl` → `R[61]` | 289 |
 | `EipOutWords[19]` | `Tx.imm_reason` | Kod blokady w ImmInterface. Jak dla urządzeń. | `GI[12]` `IMMPrzyczyna` → `R[62]` | 305 |
 | `EipOutWords[20]` | `Tx.imm_unsettledCount` | Liczba rozpoczętych wtrysków, których robot jeszcze nie rozliczył. Prowadzi PLC. | `GI[13]` `IMMNieRozlicz` → `R[63]` | 321 |
-| `EipOutWords[21]` | `Tx.production_blockCode` | 0: brak. Kody diagnostyczne według kontraktu. | `GI[14]` `ProdKodBlok` → `R[64]` | 337 |
+| `EipOutWords[21]` | `Tx.production_blockCode` | 0: brak. Kody diagnostyczne według kontraktu. W trybie makr 610 gotowość, 611 przyjęto 601, 612 przyjęto 602, 619 odmowa. | `GI[14]` `ProdKodBlok` → `R[64]` | 337 |
 | `EipOutWords[22]` | `Tx.production_expectedProgram` | 0: brak wyboru. 1: Pojemniki. 2: Blistry. Nie wybiera programu na FANUC. | `GI[15]` `ProdProgram` → `R[65]` | 353 |
 | `EipOutWords[23]` | `Tx.production_stackId` | Identyfikator aktualnego stosu/pojemnika nadany przez PLC. Nie zmieniać przed zakończeniem wymian tego stosu. | `GI[16]` `ProdLad` → `R[66]` | 369 |
 | `EipOutWords[24]` | `Tx.vac_1_blowResult` | 0 brak. 1 impuls zakończony i potwierdzenie zwolnienia aktualne. 2 odrzucono. 3 usterka/timeout. Stabilne przy blowAck=1. | `GI[17]` `Vac1DmWyn` → `R[67]` | 385 |
@@ -332,7 +314,7 @@ Każdy wiersz wskazuje pole PLC, znaczenie sygnału oraz etykietę i port FANUC 
 | `EipInWords[24]` | `Rx.production_phase` | 0 nieznana. 10 oczekiwanie. 20 pobranie IMM. 30 odkładanie. 40 obsługa nośnika lub przekładek. 50 próbki lub odrzuty. 60 zatrzymywanie i powrót HOME. 70 postój. 900 błąd lub uzgodnienie. | `GO[21]` `ProdFaza` z `R[99]` | 385 |
 | `EipInWords[25]` | `Rx.production_program` | 0: żaden/nieznany. 1: Pojemniki. 2: Blistry. Identyfikacja programu faktycznie uruchomionego. | `GO[22]` `ProdProgram` z `R[100]` | 401 |
 | `EipInWords[26]` | `Rx.production_step` | Numer kroku bieżącego programu robota. | `GO[23]` `ProdKrok` z `R[101]` | 417 |
-| `EipInWords[27]` | `Rx.production_waitCode` | Kod powodu oczekiwania. 0 brak. 10 synchronizacja. 20 pozwolenie lub partia. 30 forma. 40 siłownik chwytaka. 50 próżnia lub przedmuch. 60 dostęp do obszaru lub nośnika. 70 ACK. 80 operator lub Start. | `GO[24]` `ProdCzekaKod` z `R[102]` | 433 |
+| `EipInWords[27]` | `Rx.production_waitCode` | Kod powodu oczekiwania. 0 brak. 10 synchronizacja. 20 pozwolenie lub partia. 30 forma. 40 siłownik chwytaka. 50 próżnia lub przedmuch. 60 dostęp do obszaru lub nośnika. 70 ACK. 80 operator lub Start. Makra 601 przełącz V501, 602 przełącz V509–V512. | `GO[24]` `ProdCzekaKod` z `R[102]` lub z rejestru makr | 433 |
 | `EipInWords[28]` | `Rx.samples_result` | 0 brak. 1 przyjęto. 2 odrzucono. Stabilne przy samples.ack=1. | `GO[25]` `ProbkiWynik` z `R[145]` | 449 |
 | `EipInWords[29]` | `Rx.event_rejectsPlaced_count` | Potwierdzona ilość odłożonej grupy odrzutów 1..65535. Nie więcej niż pozostała ilość partii. Stabilne od REQ=1 do ACK=0. | `GO[26]` `OdrzutSzt` z `R[123]` | 465 |
 | `EipInWords[30]` | `Rx.event_rejectsPlaced_cycleId` | Identyfikator partii odrzutów przypisany przed pobraniem. Stabilne od REQ=1 do ACK=0. | `GO[27]` `OdrzutCykl` z `R[124]` | 481 |

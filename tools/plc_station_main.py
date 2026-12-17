@@ -9,13 +9,13 @@ class MainCell:
         self.r=station_runtime();r=self.r
         r.load('tools/fixtures/NativeAtv.st')
         r.definitions['GIATV.Control_ATV']=r.definitions['NativeAtv']
-        r.load('Modules/StationController/FB_StationController.st','Modules/ElevatorDriveAdapter/FB_ElevatorDriveAdapter.st','Modules/Conveyor/FB_Conveyor.st','Modules/Elevator/FB_Elevator.st',
-               'Modules/SafetyDoor/FB_SafetyDoor.st','Modules/PRG_IO_Read.st',
-               'Modules/PRG_IO_Write.st','Modules/Vijeo/FB_VijeoRead.st',
-               'Modules/Vijeo/FB_VijeoPublish.st','Modules/PRG_Main.st')
+        r.load('MachineExpert/Modules/StationController/FB_StationController.st','MachineExpert/Modules/ElevatorDriveAdapter/FB_ElevatorDriveAdapter.st','MachineExpert/Modules/Conveyor/FB_Conveyor.st','MachineExpert/Modules/Elevator/FB_Elevator.st',
+               'MachineExpert/Modules/SafetyDoor/FB_SafetyDoor.st','MachineExpert/Programs/PRG_IO_Read.st',
+               'MachineExpert/Programs/PRG_IO_Write.st','MachineExpert/Modules/Vijeo/FB_VijeoRead.st',
+               'MachineExpert/Modules/Vijeo/FB_VijeoPublish.st','MachineExpert/Programs/PRG_Main.st')
         self.g={}
         for name in ['GVL_IO_RAW','GVL_IO','GVL_HMI','GVL_Robot','GVL_RobotRetain','GVL_Station','GVL_Festo']:
-            text=(r.root/'GVLs'/f'{name}.st').read_text(encoding='utf-8')
+            text=(r.root/'MachineExpert/GVLs'/f'{name}.st').read_text(encoding='utf-8')
             text=re.sub(r'\bAT\s+%[A-Za-z0-9.]+','',text)
             for match in re.finditer(r'\bTYPE\s+\w+\s*:.*?\bEND_TYPE',text,re.S):r.load_type(match[0])
             rows=[]

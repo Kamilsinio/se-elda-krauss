@@ -64,10 +64,10 @@ STAGE_REMARKS = {
 def template(mode="TRAY"):
     from fanuc_box import configure, extend
     CFG, RUNTIME, FLAGS, POINTS = configure(mode)
-    cr=json.loads(build_fanuc_comm.build()[ROOT/'ROBOT/COMM/resources.json'])
+    cr=json.loads(build_fanuc_comm.build()[ROOT/'fanuc-robot/COMM/resources.json'])
     c=cr['controls'];rx=cr['rx'];app=cr['application']
     channels={ch['name']:ch for ch in cr['channels']}
-    binding=json.loads((ROOT/'ROBOT/BG/bindings.json').read_text(encoding='utf-8'))
+    binding=json.loads((ROOT/'fanuc-robot/BG/bindings.json').read_text(encoding='utf-8'))
     available=(list(range(1,51))+list(range(177,201))) if mode=="TRAY" else list(range(201,331));alloc=[]
     if mode=="TRAY":
         # Keep the unaffected staging, active and runtime addresses stable.
@@ -105,7 +105,7 @@ def template(mode="TRAY"):
               'CONTROL_CODE = 00000000 00000000;','/MN']
         body += [f'{i:4}:  {line} ;' for i,line in enumerate(lines,1)]
         body += ['/POS','/END']
-        artifacts[ROOT/'ROBOT'/folder/(name+'.LS')]='\n'.join(body)+'\n'
+        artifacts[ROOT/'fanuc-robot'/folder/(name+'.LS')]='\n'.join(body)+'\n'
     def put(ref,val):return f'{ref}=({val})'
     def yes(ref):return put(ref,'ON')
     def no(ref):return put(ref,'OFF')
@@ -200,7 +200,7 @@ def template(mode="TRAY"):
     for name in RAW:
         source=binding['sources'].get(name)
         if source:
-            refs=r'(?:\$[A-Za-z_][A-Za-z0-9_.$\[\]]*|(?:UO|SI|SO|F)\[\d+\])'
+            refs=r'(?:\$[A-Za-z_][A-Za-z0-9_.$\[\]]*|(?:UO|SI|SO|F|DO)\[\d+\])'
             assert re.search(refs,source),source
             remainder=re.sub(refs,' ',source)
             assert re.fullmatch(r'[\s0-9().!<>=+*/-]*(?:(?:AND|OR|MOD|DIV)[\s0-9().!<>=+*/-]*)*',remainder),source
@@ -725,10 +725,10 @@ def template(mode="TRAY"):
              'column':i//4+1 if i<16 else 4-i%4,'row':5-i%4 if i<16 else 1}
             for i in range(20)]
         manifest['require_position_registers']=115
-    artifacts[ROOT/'ROBOT/TRAY/resources.json']=json.dumps(manifest,ensure_ascii=False,indent=2)+'\n'
+    artifacts[ROOT/'fanuc-robot/TRAY/resources.json']=json.dumps(manifest,ensure_ascii=False,indent=2)+'\n'
     out=io.StringIO(newline='');w=csv.writer(out,lineterminator='\n');w.writerow(['PR','name','status'])
     for n,name in POINTS.items():w.writerow([n,name,'COMPUTED' if n in [29,30,31] else 'UNTAUGHT'])
-    artifacts[ROOT/'ROBOT/TRAY/points.csv']=out.getvalue()
+    artifacts[ROOT/'fanuc-robot/TRAY/points.csv']=out.getvalue()
     if mode=='BOX':
         # TRAY coordinates are a template only. BOX owns a separate PR bank.
         remap={1:1,**{i:i+39 for i in range(2,41)}}
@@ -758,21 +758,21 @@ def template(mode="TRAY"):
     return artifacts
 
 
-def build():
+def build(binding=None):
     from fanuc_common import combine
     from fanuc_main import consolidate
     from fanuc_descriptions import describe_artifacts
-    artifacts=consolidate(combine(template('TRAY'),template('BOX')),ROOT)
-    manifests={d:json.loads(artifacts[ROOT/f'ROBOT/{d}/resources.json']) for d in ['TRAY','BOX','COMMON']}
+    artifacts=consolidate(combine(template('TRAY'),template('BOX'),binding),ROOT)
+    manifests={d:json.loads(artifacts[ROOT/f'fanuc-robot/{d}/resources.json']) for d in ['TRAY','BOX','COMMON']}
     comm=build_fanuc_comm.build()
-    return describe_artifacts(artifacts,manifests,json.loads(comm[ROOT/'ROBOT/COMM/resources.json']),json.loads(comm[ROOT/'ROBOT/COMM/mapping.json']),ROOT/'ROBOT/COMMON')
+    return describe_artifacts(artifacts,manifests,json.loads(comm[ROOT/'fanuc-robot/COMM/resources.json']),json.loads(comm[ROOT/'fanuc-robot/COMM/mapping.json']),ROOT/'fanuc-robot/COMMON')
 
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--check',action='store_true');args=parser.parse_args()
     artifacts=build();different=[]
     for folder in ['TRAY','BOX','COMMON','BG']:
-        for old in (ROOT/'ROBOT'/folder).glob('*.LS'):
+        for old in (ROOT/'fanuc-robot'/folder).glob('*.LS'):
             if old not in artifacts and old.stem.startswith(('RT_','RX_','RM_','XM_','RG_','RE_','RF_','RB_')):
                 if args.check:different.append(str(old.relative_to(ROOT)))
                 else:old.unlink()

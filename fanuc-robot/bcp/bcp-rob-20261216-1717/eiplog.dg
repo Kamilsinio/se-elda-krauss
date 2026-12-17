@@ -1,0 +1,170 @@
+:02:16 : [CPINIT] Conn Serial_No[15]: 0x5e94
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[16]: 0x81ba
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[17]: 0xa4e0
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[18]: 0xc806
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[19]: 0xeb2c
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[20]: 0xe52
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[21]: 0x3178
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[22]: 0x549e
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[23]: 0x77c4
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[24]: 0x9aea
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[25]: 0xbe10
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[26]: 0xe136
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[27]: 0x45c
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[28]: 0x2782
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[29]: 0x4aa8
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[30]: 0x6dce
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[31]: 0x4638
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[32]: 0x695e
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[33]: 0x8c84
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[34]: 0xafaa
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[35]: 0xd2d0
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[36]: 0xf5f6
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[37]: 0x191c
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[38]: 0x3c42
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[39]: 0x5f68
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[40]: 0x828e
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[41]: 0xa5b4
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[42]: 0xc8da
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[43]: 0xec00
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[44]: 0xf26
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[45]: 0x324c
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[46]: 0x5572
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[47]: 0x7898
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[48]: 0x9bbe
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[49]: 0xbee4
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[50]: 0xe20a
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[51]: 0x530
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[52]: 0x2856
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[53]: 0x4b7c
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[54]: 0x6ea2
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[55]: 0x91c8
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[56]: 0xb4ee
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[57]: 0xd814
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[58]: 0xfb3a
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[59]: 0x1e60
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[60]: 0x4185
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[61]: 0x64ab
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[62]: 0x87d1
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[63]: 0xaaf7
+
+DEC 17 2026 01:02:16 : [CPINIT] Conn Serial_No[64]: 0xce1d
+
+DEC 17 2026 01:02:26 : index 0, ADP, I/O o:80 i:80, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 1, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 2, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 3, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 4, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 5, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 6, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 7, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 8, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 9, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 10, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 11, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 12, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 13, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 14, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 15, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 16, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 17, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 18, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 19, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 20, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 21, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 22, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 23, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 24, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 25, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 26, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 27, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 28, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 29, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 30, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 31, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 32, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 33, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 34, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 35, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 36, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 37, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 38, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 39, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 40, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 41, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 42, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 43, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 44, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 45, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 46, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 47, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 48, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 49, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 50, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 51, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 52, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 53, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 54, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 55, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 56, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 57, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 58, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 59, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 60, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 61, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 62, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : index 63, ADP, I/O o:0 i:0, rpi ot:0 to:0, cco_id 0
+DEC 17 2026 01:02:26 : CPMSG_P->options = 0x0
+DEC 17 2026 01:02:26 : CPMSG_P->state = CIP_OK
+DEC 17 2026 01:02:28 : Register Session Received
+DEC 17 2026 01:02:28 : Adp 0 creq valid
+DEC 17 2026 01:02:28 : Adp0 EO ConnID  to: 0x726ab301 ot: 0x5321890b
+DEC 17 2026 01:02:28 : Adp0 API  to: 32 ot: 32

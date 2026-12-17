@@ -165,6 +165,8 @@ control|productionRequired|MainWymag|Wybrany main wymaga aktualnych BG; OFF sam 
 control|productionPermit|ProcesDozw|BG potwierdza blokady procesu, native, profil i zlecenie; OFF ruch i komendy zabronione.
 control|bgHealthy|BGswieze|BG_STATUS i BG_GUARD maja aktualne znaczniki czasu.
 control|guardRequest|BlokadaBG|Zadano krytyczna blokade i recovery; OFF brak tego zadania.
+control|manualMacro|MakroChwyt|Zadanie z klawisza: 0 brak, 601 przelacz os 7, 602 przelacz proznie detali. PLC_TX wysyla w GO24.
+control|manualMacroStart|MakroCzas|Czas wyslania polecenia z klawisza [ticki zegara]. PLC_TX wygasza przeterminowane zadanie.
 event|blisterPicked|PobrTack|pobranie pustej tacki
 event|blisterPlaced|OdlTack|odlozenie pustej tacki
 event|blisterFinished|PelTack|napelnienie pojedynczej tacki

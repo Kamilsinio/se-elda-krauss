@@ -10,22 +10,33 @@ from pathlib import Path
 import re
 import unittest
 import check_fanuc_comm as core
+import build_fanuc_tray
+from fanuc_bg import MAX_SEQUENCE, REGISTERS, SAMPLE_RADIX, SYSTEM_FLAGS, TASK_BITS
 
 ROOT=Path(__file__).resolve().parents[1]
-RES=json.loads((ROOT/'ROBOT/TRAY/resources.json').read_text(encoding='utf-8'))
-COM=json.loads((ROOT/'ROBOT/COMM/resources.json').read_text(encoding='utf-8'))
-MAP=json.loads((ROOT/'ROBOT/COMM/mapping.json').read_text(encoding='utf-8'))
-PROGRAMS=core.load_programs([ROOT/'ROBOT/COMM',ROOT/'ROBOT/TRAY',ROOT/'ROBOT/BG',ROOT/'ROBOT/COMMON',ROOT/'ROBOT/BOX'])
-BOX=json.loads((ROOT/'ROBOT/BOX/resources.json').read_text(encoding='utf-8'))
-COMMON=json.loads((ROOT/'ROBOT/COMMON/resources.json').read_text(encoding='utf-8'))
+RES=json.loads((ROOT/'fanuc-robot/TRAY/resources.json').read_text(encoding='utf-8'))
+COM=json.loads((ROOT/'fanuc-robot/COMM/resources.json').read_text(encoding='utf-8'))
+MAP=json.loads((ROOT/'fanuc-robot/COMM/mapping.json').read_text(encoding='utf-8'))
+PROGRAMS=core.load_programs([ROOT/'fanuc-robot/COMM',ROOT/'fanuc-robot/TRAY',ROOT/'fanuc-robot/BG',ROOT/'fanuc-robot/COMMON',ROOT/'fanuc-robot/BOX'])
+BOX=json.loads((ROOT/'fanuc-robot/BOX/resources.json').read_text(encoding='utf-8'))
+COMMON=json.loads((ROOT/'fanuc-robot/COMMON/resources.json').read_text(encoding='utf-8'))
 WIRE={s['id']:f"{s['io']}[{s['number']}]" for s in MAP['signals']}
+bindings=json.loads((ROOT/'fanuc-robot/BG/bindings.json').read_text(encoding='utf-8'))
+TEST_ENTRY_DI=bindings['space_entry_di']
+unbound_artifacts=build_fanuc_tray.build({**bindings, 'space_entry_di':None})
+UNBOUND_PROGRAMS={**PROGRAMS, **core.load_programs([ROOT/'fanuc-robot/BG'], source_overrides=unbound_artifacts)}
+NATIVE_INPUTS={**SYSTEM_FLAGS,'systemReady':'DO[102]','tpEnabled':'DO[108]','fault':'DO[106]',
+               'estopActive':'$MOR.$SAFETY_STAT','immEntryPermit':f'DI[{TEST_ENTRY_DI}]'}
 
 
 class Cell:
     def __init__(self,mode=2,settings=None):
         self.mode=mode;self.main='MAIN_TRAY' if mode==2 else 'MAIN_BOX'
-        self.res=RES if mode==2 else json.loads((ROOT/"ROBOT/BOX/resources.json").read_text(encoding="utf-8"))
+        self.res=RES if mode==2 else json.loads((ROOT/"fanuc-robot/BOX/resources.json").read_text(encoding="utf-8"))
         self.v=core.VM(PROGRAMS);self.t=0;self.inputs={};self.events=[];self.blow_counts=Counter()
+        self.task_status={mode:dict.fromkeys(fields,False) for mode,fields in TASK_BITS.items()}
+        self.monitor_sequence=0
+        self.monitor_active=True
         self.jobs=[];self.acked=set();self.active_events={};self.blow_active=set()
         self.area_block=set();self.vac_fail=set();self.suppress_events=set();self.pause_heartbeat=False
         self.fail_blow={};self.stack=10
@@ -37,7 +48,8 @@ class Cell:
         self.c=COM['controls'];self.app=COM['application'];self.native=self.res['native'];self.global_flags=COMMON['flags'];self.task=COMMON['tasks']['tray' if mode==2 else 'box']
         self.v.run('PLC_INIT')
         # Wyłącznie model dostarcza tutaj syntetyczne, zweryfikowane źródła statusów.
-        for name in ['sourceBound','bindingsVerified','profileApproved','motionApproved','alarmApproved']:
+        self.v.run('BG_BIND')
+        for name in ['bindingsVerified','profileApproved','motionApproved','alarmApproved']:
             self.set(self.b,name,True)
         for name in ['autoMode','systemReady','home']:self.set(self.native,name,True)
         for n in map(int,self.res['taught']):
@@ -93,7 +105,6 @@ class Cell:
         # Start the actual annotated MAIN. Only native status is a synthetic fixture.
         self.set(self.task,'running',True)
         self.v.start_task(self.main);self.v.resume_task(self.main)
-        self.set(self.global_flags,'sourceBound',True)
         self.scan(False)
         assert self.v.read(COMMON['owner'])==mode
         self.scan()
@@ -110,13 +121,26 @@ class Cell:
         self.scan(False)
 
     def set(self,group,key,value):
-        self.v.memory[group[key]]=value
         if group is self.native:
             if key=='home':
                 self.v.memory['$REFPOS1[1].$ENABLED']=True
                 self.v.memory['$REFPOS1[1].$ATPERCH']=value
             elif key in ('taskRunning','taskPaused'):
-                self.v.memory[self.task['running' if key=='taskRunning' else 'paused']]=value
+                self.set(self.task,'running' if key=='taskRunning' else 'paused',value)
+            else:
+                self.v.memory[NATIVE_INPUTS[key]]=value
+        elif group in COMMON['tasks'].values():
+            mode='box' if group == COMMON['tasks']['box'] else 'tray'
+            self.task_status[mode][key]=bool(value)
+            self.publish_monitor()
+        else:
+            self.v.memory[group[key]]=value
+    def publish_monitor(self):
+        if self.monitor_active:
+            self.monitor_sequence=self.monitor_sequence % MAX_SEQUENCE + 1
+            flags=sum(weight for mode,fields in TASK_BITS.items() for key,weight in fields.items()
+                      if self.task_status[mode][key])
+            self.v.memory[REGISTERS['publication']]=self.monitor_sequence*SAMPLE_RADIX+flags
     def get(self,group,key):return self.v.read(group[key])
     def output(self,key):return self.v.read(WIRE[key])
     def snapshot(self):
@@ -194,7 +218,7 @@ class Cell:
         self.t+=advance;self.v.memory['$FAST_CLOCK']=self.t
         self.v.steps=0
         if not self.pause_heartbeat:self.inputs['p2r.link.heartbeat']=(self.inputs['p2r.link.heartbeat']+1)%65536
-        self.snapshot();self.v.run('PLC_RX')
+        self.snapshot();self.publish_monitor();self.v.run('PLC_RX')
         if monitors:self.v.run('BG_STATUS');self.v.run('BG_GUARD')
         self.v.run('BG_PLC')
         if service:self.v.run('PLC_SCAN')
@@ -208,8 +232,6 @@ class Cell:
         name='MAIN_TRAY' if mode==2 else 'MAIN_BOX'
         self.set(COMMON['tasks']['tray' if mode==2 else 'box'],'running',True)
         self.v.start_task(name);self.v.resume_task(name)
-        # The source values here are test-only synthetic native inputs.
-        self.set(self.global_flags,'sourceBound',True)
     def start(self):
         self.inputs['p2r.production.startToken']=(self.inputs['p2r.production.startToken']+1)%65536
         self.scan()
@@ -392,7 +414,11 @@ class TrayChecks(unittest.TestCase):
         self.assertEqual(cell.get(cell.p,'slot'),0)
         self.assertEqual(cell.get(cell.p,'remaining'),8)
         cell.pause_heartbeat=True
-        cell.scan(advance=cell.get(cell.c,'peerTimeout')+1)
+        # Tylko PLC przestaje odpowiadac. Robot i monitor nadal skanuja.
+        cell.set(cell.c,'heartbeatPeriod',4)
+        cell.set(cell.c,'peerTimeout',12)
+        for _ in range(cell.get(cell.c,'peerTimeout')+1):
+            cell.scan()
         self.assertEqual(cell.get(cell.p,'state'),900)
         self.assertEqual(cell.get(cell.p,'remaining'),8)
         self.assertTrue(cell.get(cell.b,'needsRecovery'))
@@ -423,7 +449,7 @@ class TrayChecks(unittest.TestCase):
         cell.area_block.clear();cell.until(lambda:cell.get(cell.b,'trayReady'))
 
     def test_home_tracks_enabled_reference_position_with_unbound_status(self):
-        vm=core.VM(PROGRAMS)
+        vm=core.VM(UNBOUND_PROGRAMS)
         vm.run('PLC_INIT')
         vm.run('BG_BIND')
         for enabled,at_perch,expected in [(True,False,False),(True,True,True),
@@ -437,7 +463,7 @@ class TrayChecks(unittest.TestCase):
         self.assertFalse(vm.read(COMMON['flags']['sourceBound']))
 
     def test_unbound_untaught_and_native_abort_block_motion(self):
-        cell=Cell();cell.v.run('BG_BIND');cell.scan()
+        cell=Cell();cell.v.programs=UNBOUND_PROGRAMS;cell.v.run('BG_BIND');cell.scan()
         cell.start();self.assertFalse(cell.v.motions)
         self.assertFalse(cell.get(cell.b,'sourceBound'))
         cell=Cell();cell.set(RES['taught'],'2',False);cell.start()
@@ -459,6 +485,60 @@ class TrayChecks(unittest.TestCase):
         cell.start();cell.scan(advance=cell.get(cell.c,'serviceTimeout')+1,monitors=False)
         self.assertFalse(cell.get(cell.c,'session'))
         self.assertEqual(cell.get(cell.p,'state'),900)
+
+    def test_native_uop_status_reads_digital_outputs(self):
+        vm = core.VM(PROGRAMS)
+        mirrors = {'systemReady': (102, 2), 'fault': (106, 6), 'tpEnabled': (108, 8)}
+        for state in (True, False):
+            for output, uop in mirrors.values():
+                vm.memory[f'DO[{output}]'] = state
+                vm.memory[f'UO[{uop}]'] = not state
+            vm.run('BG_STATUS')
+            for name in mirrors:
+                self.assertEqual(vm.read(COMMON['native'][name]), state, name)
+
+    def test_native_snapshot_requires_new_sequence_and_rejects_invalid_states(self):
+        cell=Cell()
+        cell.monitor_active=False
+        cell.start()
+        for _ in range(4):
+            cell.scan(advance=cell.get(cell.c,'serviceTimeout')//4)
+        self.assertFalse(cell.get(cell.global_flags,'statusValid'))
+        self.assertFalse(cell.get(cell.c,'appArm'))
+        self.assertTrue(cell.get(cell.b,'needsRecovery'))
+        self.assertEqual(cell.output('r2p.production.program'),0)
+        cell.v.memory[REGISTERS['publication']]=0
+        cell.scan()
+        cell.monitor_sequence=MAX_SEQUENCE-1
+        cell.monitor_active=True
+        cell.scan()
+        self.assertFalse(cell.get(cell.global_flags,'statusValid'))
+        cell.scan()
+        self.assertTrue(cell.get(cell.global_flags,'statusValid'))
+        self.assertFalse(cell.get(cell.c,'appArm'))
+        self.assertEqual(cell.get(cell.p,'state'),900)
+
+        cell.monitor_active=False
+        cell.v.memory[REGISTERS['publication']]=2*SAMPLE_RADIX+12  # TRAY running i paused
+        cell.scan()
+        self.assertFalse(cell.get(cell.global_flags,'statusValid'))
+        self.assertFalse(cell.get(cell.task,'running'))
+        self.assertFalse(cell.get(cell.task,'paused'))
+
+    def test_bg_reads_selector_and_diagnostic_mask(self):
+        cell=Cell()
+        cell.v.memory[SYSTEM_FLAGS['t1Mode']]=True  # AUTO i T1 jednoczesnie
+        cell.scan(False)
+        self.assertFalse(cell.get(cell.native,'autoMode'))
+        self.assertFalse(cell.get(cell.native,'t1Mode'))
+        cell.v.memory[SYSTEM_FLAGS['autoMode']]=False
+        cell.scan(False)
+        self.assertTrue(cell.get(cell.native,'t1Mode'))
+        for mask, expected in [(0,False),(1,True),(2,True),(4,False),(8,False),(64,True),(72,True)]:
+            with self.subTest(mask=mask):
+                cell.v.memory['$MOR.$SAFETY_STAT']=mask
+                cell.scan(False)
+                self.assertEqual(cell.get(cell.native,'estopActive'),expected)
 
     def test_area_clear_survives_normal_stop_without_execution_permit(self):
         cell=Cell();cell.inputs['p2r.production.newOperationPermit']=False
@@ -593,9 +673,9 @@ class TrayChecks(unittest.TestCase):
     def test_static_resources_calls_and_real_motion_guard(self):
         declarations={(a['bank'],a['number']) for a in COM['allocations']+RES['allocations']+BOX['allocations']+COMMON['allocations']}
         self.assertEqual(len(declarations),len(COM['allocations'])+len(RES['allocations'])+len(BOX['allocations'])+len(COMMON['allocations']))
-        self.assertLessEqual(max(n for b,n in declarations if b=='R'),360)
+        self.assertLessEqual(max(n for b,n in declarations if b=='R'),367)
         self.assertLessEqual(max(n for b,n in declarations if b=='F'),1024)
-        for path in [p for d in ['COMM','TRAY','BOX','BG','COMMON'] for p in (ROOT/'ROBOT'/d).glob('*.LS')]:
+        for path in [p for d in ['COMM','TRAY','BOX','BG','COMMON'] for p in (ROOT/'fanuc-robot'/d).glob('*.LS')]:
             text=path.read_text(encoding='ascii')
             text=re.sub(r'((?:PR|R|F|DI|DO|GI|GO|UO|SI|SO)\[\d+(?:,\d+)?):[^\]]+\]',r'\1]',text)
             item_pattern=r'(?:PR\[\d+(?:,\d+)?\]|(?:R|F|DI|DO|GI|GO)\[\d+\]|\$[A-Z0-9_.$\[\]]+)|\d+(?:\.\d+)?|AND|OR|MOD|DIV|<>|>=|<=|[=+*/!<>-]'
@@ -607,7 +687,8 @@ class TrayChecks(unittest.TestCase):
                     self.assertLessEqual(len(re.findall(item_pattern,expression)),20,(path.name,line))
             for bank,num in re.findall(r'\b(R|F)\[(\d+)\]',text):self.assertIn((bank,int(num)),declarations)
             code='\n'.join(m[1] for row in text.splitlines() if (m:=re.match(r'\s*\d+:\s*(.*?)\s*;',row)) and not m[1].startswith('!'))
-            for callee in re.findall(r'\b(?:CALL|RUN) (\w+)',code):self.assertIn(callee,PROGRAMS.keys())
+            for callee in re.findall(r'\b(?:CALL|RUN) (\w+)',code):
+                self.assertTrue(callee in PROGRAMS or (ROOT/'fanuc-robot/BG'/f'{callee}.KL').is_file(),callee)
             if path.stem not in ['PLC_TX','BG_PLC']:
                 self.assertNotRegex(text,r'(?:DO|GO)\[\d+\]=')
             if path.stem.startswith('MAIN_'):

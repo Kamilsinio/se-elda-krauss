@@ -1,0 +1,21 @@
+F Number: E223212  
+VERSION : LR HandlingTool      
+$VERSION: V9.40509     10/10/2025
+DATE:     17-DEC-26 00:52 
+DCS Version: V4.5.15
+
+
+--- Signature number (Dec) -------------
+                Current        Latch
+1 Total:        1856062815            0
+  Time:16-DEC-26 09:54              None
+2 Base:        -1622769510            0
+  Time:16-DEC-26 09:54              None
+   Mastering:  -1022811420
+   Robot:       1522376639
+   Other:       -930978075
+3 Pos./Speed:  -1128030488            0
+  Time:10-DEC-25 23:26              None
+4 I/O connect:   -49428756            0
+  Time:16-DEC-26 09:54              None
+

@@ -31,12 +31,12 @@ def extend(x):
     bit=x['bit'];fail=x['fail'];taught=x['taught']
     # Additional P2/P3 bases get their own approval flags (PR80..89).
     for n in range(80,90):taught[str(n)]=x['flag']('taught.PR'+str(n))
-    init_path=root/'ROBOT/TRAY/RT_INIT.LS'
+    init_path=root/'fanuc-robot/TRAY/RT_INIT.LS'
     init_lines=[v.split(':  ',1)[1].rsplit(' ;',1)[0] for v in art[init_path].splitlines() if ':  ' in v]
     init_lines[-1:-1]=[no(taught[str(n)]) for n in range(80,90)]
     ls('RT_INIT',init_lines)
     # Extend APPLY before copying, so a bad candidate never partially changes active parameters.
-    path=root/'ROBOT/TRAY/RT_APPLY.LS'
+    path=root/'fanuc-robot/TRAY/RT_APPLY.LS'
     text=art[path];lines=[v.split(':  ',1)[1].rsplit(' ;',1)[0] for v in text.splitlines() if ':  ' in v]
     insert=next(i for i,v in enumerate(lines) if v==put(a['mask1'],s['mask1']))
     validation=[]
@@ -108,7 +108,7 @@ def extend(x):
         for key in ch['payload']:
             lines.append(put(app[key],p['stackId'] if key.endswith('.stackId') else p['trayIndex']))
         ls(name,lines+[yes(ch['submit']),'LBL[999]'])
-    done=root/'ROBOT/TRAY/RE_DONE.LS'
+    done=root/'fanuc-robot/TRAY/RE_DONE.LS'
     lines=[v.split(':  ',1)[1].rsplit(' ;',1)[0] for v in art[done].splitlines() if ':  ' in v]
     for code,event in [(9,'layerFinished'),(10,'spacerPlaced')]:
         ch=x['channels'][event]
@@ -121,13 +121,13 @@ def extend(x):
     state(200,'Oczekiwanie na pojemnik',[wait(60),iff(f'({rx["p2r.production.stopRequest"]} OR {rx["p2r.production.endOrderRequest"]}) AND {rx["p2r.imm.settled"]} AND ({rx["p2r.imm.unsettledCount"]}=0)',goto(700)),iff(f'{p["state"]}=700','JMP LBL[999]'),iff(f'{rx["p2r.area.elevator.valid"]} AND {rx["p2r.area.elevator.ready"]}',goto(210))])
     state(210,'Pojemnik przygotowany',[put(p['stackId'],rx['p2r.production.stackId']),yes(b['trayReady']),goto(10)])
     # NEW establishes first layer and P1 only on explicit empty-station confirmation.
-    path=root/'ROBOT/TRAY/RT_NEW.LS'
+    path=root/'fanuc-robot/TRAY/RT_NEW.LS'
     lines=[v.split(':  ',1)[1].rsplit(' ;',1)[0] for v in art[path].splitlines() if ':  ' in v]
     pos=next(i for i,v in enumerate(lines) if v.startswith(p['slot']+'='))
     lines[pos:pos]=[put(p['sectionIndex'],1),put(p['loadKind'],0),no(b['spacerNeeded']),no(b['spacerStarted']),no(b['terminalPending'])]
     ls('RT_NEW',lines)
     # Never reconstruct an uncertain layer/spacer/stack ACK automatically.
-    path=root/'ROBOT/TRAY/RT_RECOV.LS'
+    path=root/'fanuc-robot/TRAY/RT_RECOV.LS'
     lines=[v.split(':  ',1)[1].rsplit(' ;',1)[0] for v in art[path].splitlines() if ':  ' in v]
     lines.insert(0,iff(f'{b["terminalPending"]} OR {b["spacerStarted"]} OR ({p["loadKind"]}=2)','JMP LBL[999]'))
     lines.insert(1,'CALL RT_SECT')

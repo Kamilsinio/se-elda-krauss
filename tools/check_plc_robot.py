@@ -8,16 +8,16 @@ from plc_st_runtime import Runtime, Parser
 from build_plc_robot import field, artifacts
 
 ROOT=Path(__file__).resolve().parents[1]
-POUS=[f'Modules/{n.removeprefix("FB_")}/{n}.st' for n in (
+POUS=[f'MachineExpert/Modules/{n.removeprefix("FB_")}/{n}.st' for n in (
     'FB_RobotCodec','FB_RobotLink','FB_RobotEvents','FB_RobotCycleLedger',
     'FB_RobotGripper','FB_RobotAreas','FB_RobotHmi','FB_RobotManual','FB_RobotController')]
-POUS += ['Modules/ImmInterface/FB_ImmInterface.st','Modules/OrderManager/FB_OrderManager.st',
-         'Modules/RobotRecovery/FB_RobotRecovery.st','Modules/TraySequencer/FB_TraySequencer.st',
-         'Modules/BoxSequencer/FB_BoxSequencer.st','Modules/Storage/FB_Storage.st']
-POUS += ['Modules/StationCoils/FB_StationCoils.st','Modules/StationOutputPolicy/FB_StationOutputPolicy.st']
-POUS += [f'Modules/{n}/FB_{n}.st' for n in ('StationIo','StationMaterial','StationTransport','StationDrain','AlarmManager','StationManual','StationParameters','StationHmi')]
-POUS += [f'Modules/{n}/FB_{n}.st' for n in ('Cyl2Pos','StopperPair','Conveyor','TopFlowManager','Elevator','SafetyDoor','StationController','ElevatorDriveAdapter','StationRecovery')]
-POUS += ['Modules/BottomAccumulator/FB_BottomAccumulator_567.st']
+POUS += ['MachineExpert/Modules/ImmInterface/FB_ImmInterface.st','MachineExpert/Modules/OrderManager/FB_OrderManager.st',
+         'MachineExpert/Modules/RobotRecovery/FB_RobotRecovery.st','MachineExpert/Modules/TraySequencer/FB_TraySequencer.st',
+         'MachineExpert/Modules/BoxSequencer/FB_BoxSequencer.st','MachineExpert/Modules/Storage/FB_Storage.st']
+POUS += ['MachineExpert/Modules/StationCoils/FB_StationCoils.st','MachineExpert/Modules/StationOutputPolicy/FB_StationOutputPolicy.st']
+POUS += [f'MachineExpert/Modules/{n}/FB_{n}.st' for n in ('StationIo','StationMaterial','StationTransport','StationDrain','AlarmManager','StationManual','StationParameters','StationHmi')]
+POUS += [f'MachineExpert/Modules/{n}/FB_{n}.st' for n in ('Cyl2Pos','StopperPair','Conveyor','TopFlowManager','Elevator','SafetyDoor','StationController','ElevatorDriveAdapter','StationRecovery')]
+POUS += ['MachineExpert/Modules/BottomAccumulator/FB_BottomAccumulator_567.st']
 
 def runtime():
     r=Runtime(ROOT);r.load(*POUS);return r
@@ -55,7 +55,7 @@ class Checks(unittest.TestCase):
     def setUp(self):self.r=runtime()
 
     def test_codec_every_field_boundaries_reserves_and_generator(self):
-        rows=json.loads((ROOT/'ROBOT/COMM/mapping.json').read_text())['signals']
+        rows=json.loads((ROOT/'fanuc-robot/COMM/mapping.json').read_text())['signals']
         c=self.r.instance('FB_RobotCodec')
         for value in [0,1,32768,65535]:
             raw={i:0 for i in range(80)};tx=self.r.value('ST_RobotTxV2')
@@ -550,7 +550,7 @@ class AdditionalChecks(unittest.TestCase):
         from unittest.mock import patch
         from check_plc_structure import validate
         original_read=Path.read_text
-        station_path=(ROOT/'Modules/StationController/FB_StationController.st').resolve()
+        station_path=(ROOT/'MachineExpert/Modules/StationController/FB_StationController.st').resolve()
         for instance,block in [('fbTopFlow','FB_TopFlowManager'),('fbBottom567','FB_BottomAccumulator_567')]:
             def read_with_invalid_write(path,*args,**kwargs):
                 text=original_read(path,*args,**kwargs)

@@ -9,9 +9,9 @@ from check_plc_robot import runtime, context
 
 def station_runtime():
     r=runtime()
-    r.load('Modules/TopFlowManager/FB_TopFlowManager.st',
-           'Modules/BottomAccumulator/FB_BottomAccumulator_567.st',
-           'Modules/Cyl2Pos/FB_Cyl2Pos.st','Modules/StopperPair/FB_StopperPair.st')
+    r.load('MachineExpert/Modules/TopFlowManager/FB_TopFlowManager.st',
+           'MachineExpert/Modules/BottomAccumulator/FB_BottomAccumulator_567.st',
+           'MachineExpert/Modules/Cyl2Pos/FB_Cyl2Pos.st','MachineExpert/Modules/StopperPair/FB_StopperPair.st')
     return r
 
 
@@ -378,7 +378,7 @@ class IntegrationTests(unittest.TestCase):
         shared = cell.g['GVL_HMI']
         io = cell.r.value('ST_StationHmiIo')
         vijeo = shared['vijeo']
-        source = (cell.r.root / 'Modules/Vijeo/FB_VijeoPublish.st').read_text(encoding='utf-8')
+        source = (cell.r.root / 'MachineExpert/Modules/Vijeo/FB_VijeoPublish.st').read_text(encoding='utf-8')
         assignments = re.findall(
             r'GVL_HMI\.vijeo\.value\.(\w+) := Io\.value\.(\w+);', source)
         aliases = {name: alias for alias, name in assignments}
@@ -392,7 +392,7 @@ class IntegrationTests(unittest.TestCase):
         rows = re.findall(r'^\| [^|]+ \| (?:Wejście|Komenda PLC) \| `(\w+)` \|$', guide, re.M)
         self.assertTrue(rows)
         self.assertEqual(len(rows), len(set(rows)))
-        controller = (cell.r.root / 'Modules/StationController/FB_StationController.st').read_text(encoding='utf-8')
+        controller = (cell.r.root / 'MachineExpert/Modules/StationController/FB_StationController.st').read_text(encoding='utf-8')
         unavailable = set(re.findall(r'Outp\.hmi_hmiIo\.valid\.(\w+) := FALSE;', controller))
         self.assertTrue(set(rows) <= {alias for name, alias in aliases.items() if name not in unavailable})
         publisher = cell.main.v['vijeoPublish']

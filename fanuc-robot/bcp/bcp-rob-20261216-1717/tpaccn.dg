@@ -1,0 +1,45 @@
+                       TP Accounting
+
+F Number: E223212  
+VERSION : LR HandlingTool      
+$VERSION: V9.40509     10/10/2025
+DATE:     17-DEC-26 01:13 
+
+Menu                         Elapsed Time         #Sel       #Keys
+                     (YY-MM-DD HH:MM:SS)
+Id:  962, 1                       01:00            3          49
+File                        13 23:41:14           17         507
+Id:  381, 5                          06            3           0
+Home                              06:28            4           2
+Config                      05 01:55:30            7         464
+Alarm Log                10-18 11:56:12           21         252
+Version ID                        01:14           14          24
+Variables                            34            2          48
+DCS                                  26            3          33
+Position Display               04:11:14            3         417
+Customer Register        01-03 05:59:12           27         854
+Host Comm                         06:26            7         174
+General                              20            1           0
+Digital                           51:16           12        1219
+UOP                               16:44            4          64
+Hints                             02:18            1          12
+Space fnct.                          34            2          26
+SELECT                               18            7          41
+EDIT                              11:32            9          28
+Id:  1163, 2                      03:06            1           1
+Registers                            02            1           0
+Tool1                                12            1           0
+Flag                              23:14            2          65
+
+Full Menus:           01-00-06 01:49:12 
+Quick Menus:                         00 
+
+MENU Popup:                                       58
+[ TYPE ] Pullup:                                   5
+
+Functions at COLD start
+ABORT (ALL)                                        3
+START MODE                                         1
+
+Functions at CTRL start
+START (COLD)                                       3

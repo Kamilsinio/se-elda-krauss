@@ -1,0 +1,8 @@
+Func       Date      Time    Tick       NavID              Text
+POWR  72 10-DEC-25 23:26:38  8b16 Power Cycle 
+KEY   72 10-DEC-25 23:27:30  ef48 /wizard/guided/steps Initial Setup
+KEY   72 10-DEC-25 23:33:54  dd22 /wizard/guided/steps Initial Setup
+EXIT  72 10-DEC-25 23:33:54  dd24 34 6 
+POWR  72 29-JUL-26 18:02:06  3452 Power Cycle 
+POWR  72 20-OCT-26 16:58:12  33f2 Power Cycle 
+POWR  72 20-OCT-26 17:13:38  33fa Power Cycle 

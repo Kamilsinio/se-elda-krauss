@@ -1,0 +1,178 @@
+F Number: E223212  
+VERSION : LR HandlingTool      
+$VERSION: V9.40509     10/10/2025
+DATE:     17-DEC-26 01:13 
+
+ETHERNET CONFIGURATION::
+
+$HOSTNAME   :ROBOT
+TMI_ROUTER  :ROUTER
+TMI_ETHERAD :00:e0:e4:c7:a3:50
+Subnet mask :255.255.0.0
+Host Table [1]:         plc addr:    10.0.1.1
+Host Table [17]:      QUICC0 addr:   10.0.1.21
+Host Table [18]:      QUICC1
+Host Table [19]:      QUICC2
+Host Table [20]:      ROUTER addr:  10.0.0.200
+Host Table [21]:       PCJOG addr:192.168.0.100
+Host Table [22]:      CAMPRT addr:192.168.1.10
+Host Table [23]:      CAMRTR addr:192.168.1.10
+Host Table [24]:Software Operator Panel addr:192.168.0.100
+Server [1]:         FTP state: 3
+Server [2]:         FTP state: 3
+
+ETHERNET STATISTICS:
+-Interrupt count:     43213          
+-RX count:            0              
+-RX dequeue:          22039          
+-TX start:            21260          
+-TX count:            21260          
+-TX complete:         21260          
+-Busy count :         637            
+-TX error count:      0              
+-RX deliver:          22039          
+-RX length violation: 0              
+-RX alignment error:  0              
+-RX short frame:      0              
+-RX crc error:        0              
+-RX overrun:          0              
+-RX collision:        0              
+-TX wait:             0              
+-TX defer:            0              
+-TX late collision:   0              
+-Retransmission limit:0              
+-TX underrun:         0              
+-TX carrier lost:     0              
+-Full Duplex:         1              
+-Speed Mbps:          100            
+-Bucket Misses:       0              
+-link:                UP
+-High network traffic:0              
+-watermark:           0              
+-max bds:             4              
+-intr pkt defer:      0              
+-min pps:             37             
+-avg pps:             63             
+-max pps:             64             
+
+ETHERNET STATISTICS:
+-Interrupt count:     1              
+-RX count:            0              
+-RX dequeue:          0              
+-TX start:            0              
+-TX count:            0              
+-TX complete:         0              
+-Busy count :         0              
+-TX error count:      0              
+-RX deliver:          0              
+-RX length violation: 0              
+-RX alignment error:  0              
+-RX short frame:      0              
+-RX crc error:        0              
+-RX overrun:          0              
+-RX collision:        0              
+-TX wait:             0              
+-TX defer:            0              
+-TX late collision:   0              
+-Retransmission limit:0              
+-TX underrun:         0              
+-TX carrier lost:     0              
+-Full Duplex:         1              
+-Speed Mbps:          100            
+-Bucket Misses:       0              
+-link:                DOWN
+-High network traffic:0              
+-watermark:           0              
+-max bds:             0              
+-intr pkt defer:      3000           
+-min pps:             0              
+-avg pps:             0              
+-max pps:             0              
+
+Fusion Route Table
+Network              Gateway            Flags  Ref_count  Interface
+10.0.1.21            Direct Connect      1485      0       Quicc0         
+0.0.0.0              10.0.0.200            c1      0       Quicc0         
+224.0.0.1            Direct Connect      3485      0       Quicc0         
+1.1.0.10             Direct Connect      1485     2483       necd           
+
+
+
+Fusion Route Table
+Network              Gateway            Flags  Ref_count  Interface
+192.168.1.10         Direct Connect      1485      0       qoriq          
+0.0.0.0              192.168.1.10          c1      0       qoriq          
+
+
+
+Fusion Socket Table
+ID  Prot  Local IP,port     Foreign IP,port      Sndwind    Rcvwnd    State
+ 1 UDP    127.0.0.1,49153     127.0.0.1,49152          0        0     CLOSED         
+ 2 TCP    0.0.0.0,3080        0.0.0.0,0                0        0     LISTEN         
+ 3 TCP    0.0.0.0,3002        0.0.0.0,0                0        0     LISTEN         
+ 4 TCP    0.0.0.0,4880        0.0.0.0,0                0        0     LISTEN         
+ 5 UDP    0.0.0.0,60004       0.0.0.0,0                0        0     CLOSED         
+ 6 TCP    0.0.0.0,60011       0.0.0.0,0                0        0     LISTEN         
+ 7 TCP    1.1.0.10,60011      1.1.0.11,49152       16904     8192     ESTAB          
+ 8 TCP    0.0.0.0,0           0.0.0.0,0                0        0     CLOSED         
+ 9 TCP    10.0.1.21,44818     10.0.1.1,53781        4096     8192     ESTAB          
+10 TCP    0.0.0.0,21          0.0.0.0,0                0        0     LISTEN         
+11 TCP    0.0.0.0,18245       0.0.0.0,0                0        0     LISTEN         
+12 TCP    0.0.0.0,60008       0.0.0.0,0                0        0     LISTEN         
+19 UDP    0.0.0.0,49152       0.0.0.0,0                0        0     CLOSED         
+20 TCP    0.0.0.0,23          0.0.0.0,0                0        0     LISTEN         
+21 TCP    0.0.0.0,8080        0.0.0.0,0                0        0     LISTEN         
+22 TCP    1.1.0.10,60014      0.0.0.0,0                0        0     LISTEN         
+23 UDP    1.1.0.10,60012      0.0.0.0,0                0        0     CLOSED         
+24 UDP    0.0.0.0,60007       0.0.0.0,0                0        0     CLOSED         
+25 TCP    0.0.0.0,60005       0.0.0.0,0                0        0     LISTEN         
+26 TCP    0.0.0.0,60009       0.0.0.0,0                0        0     LISTEN         
+27 TCP    1.1.0.10,60014      1.1.0.11,49166       16920     8192     ESTAB          
+29 TCP    0.0.0.0,8193        0.0.0.0,0                0        0     LISTEN         
+30 UDP    0.0.0.0,2222        0.0.0.0,0                0        0     CLOSED         
+31 UDP    0.0.0.0,0           0.0.0.0,0                0        0     CLOSED         
+32 UDP    0.0.0.0,0           0.0.0.0,0                0        0     CLOSED         
+33 TCP    1.1.0.10,41283      1.1.0.11,60005       15632     8192     ESTAB          
+34 TCP    1.1.0.10,3002       1.1.0.11,49167       16088     8192     ESTAB          
+36 TCP    1.1.0.10,42052      1.1.0.11,21          16259     8192     ESTAB          
+50 TCP    1.1.0.10,49347      0.0.0.0,0                0        0     LISTEN         
+63 TCP    0.0.0.0,80          0.0.0.0,0                0        0     LISTEN         
+73 UDP    0.0.0.0,4840        127.0.0.1,4840           0        0     CLOSED         
+75 TCP    0.0.0.0,44818       0.0.0.0,0                0        0     LISTEN         
+76 UDP    0.0.0.0,44818       0.0.0.0,0                0        0     CLOSED         
+
+
+
+Fusion Socket Table
+ID  Prot  Local IP,port     Foreign IP,port      Sndwind    Rcvwnd    State
+ 1 UDP    192.168.1.10,49475  255.255.255.255,3956     0        0     CLOSED         
+
+
+Fusion Arp Table 1
+IP address            Ethernet address                Countdown
+1.1.0.11,2048          00 e0 e4 9b 37 09                14
+10.0.1.1,2048          00 00 54 c0 a1 d3                14
+
+Fusion Arp Table 1
+IP address            Ethernet address                Countdown
+
+Fusion Arp Table 2
+IP address            Ethernet address                Countdown
+
+Fusion Arp Table 2
+IP address            Ethernet address                Countdown
+
+TCP/IP Heap 
+Total: 1200000
+Avail: 804456
+Used : 395544
+Low water: 512
+Base @ 0x11699b78
+
+TCP/IP Heap 
+Total: 1200000
+Avail: 1065552
+Used : 134448
+Low water: 512
+Base @ 0x1209800
+

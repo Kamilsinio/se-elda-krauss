@@ -461,7 +461,7 @@ class EtherNetIpImageTests(unittest.TestCase):
         station = self.cell.g['GVL_Station']
         raw = self.cell.g['GVL_IO_RAW']['di']
         vijeo = self.cell.g['GVL_HMI']['vijeo']
-        source = self.cell.r.root / 'GVLs/ST_GVL_IO_DI_RAW.st'
+        source = self.cell.r.root / 'MachineExpert/GVLs/ST_GVL_IO_DI_RAW.st'
         addresses = re.findall(r'(\w+)\s+AT\s+(%IX\d+\.\d+)\s*:', source.read_text(encoding='utf-8'))
         self.assertEqual([name for name, addr in addresses if addr == '%IX7.4'],
                          ['ind_container_in_elevator_position'])
@@ -780,7 +780,7 @@ class EtherNetIpImageTests(unittest.TestCase):
     def test_wired_output_addresses_are_unique_and_leave_sto_out(self):
         import re
 
-        source = self.cell.r.root / 'GVLs/ST_GVL_IO_DO_RAW.st'
+        source = self.cell.r.root / 'MachineExpert/GVLs/ST_GVL_IO_DO_RAW.st'
         pairs = re.findall(r'(\w+)\s+AT\s+(%QX\d+\.\d+)\s*:', source.read_text(encoding='utf-8'))
         addresses = dict(pairs)
         self.assertEqual(len(pairs), len(set(addresses.values())))
@@ -804,9 +804,12 @@ class EtherNetIpImageTests(unittest.TestCase):
         self.assertEqual(addresses['ctrl_e67_imm_mould_area_free'], '%QX4.0')
         self.assertEqual(addresses['ctrl_e67_imm_enable_mould_closure'], '%QX4.1')
 
-    def test_space_outputs_require_physical_mapping_and_live_local_io(self):
+    def test_space_outputs_require_verified_mapping_and_live_io(self):
         g=self.cell.g
         flags=g['GVL_Robot']
+        flags['ScannerHealthy']=True
+        flags['ImageFresh']=True
+        flags['Sts']['session']=True
         imm=flags['Sts']['imm']
         raw=g['GVL_IO_RAW']['dout']
         signals=(('mouldAreaFree','ctrl_e67_imm_mould_area_free'),
@@ -819,10 +822,34 @@ class EtherNetIpImageTests(unittest.TestCase):
             self.assertFalse(raw[name])
             flags['immOutputsVerified']=True;g['PRG_IO_Write'].run()
             self.assertEqual({key for _,key in signals if raw[key]}, {name})
+            self.assertEqual(flags['EipOutWords'][36], int(flag == 'mouldEntryPermit'))
             imm[flag]=False
         imm['mouldClose']=True
         g['GVL_Station']['LocalIoHealthy']=False;g['PRG_IO_Write'].run()
         self.assertFalse(any(raw[name] for _,name in signals))
+
+    def test_space_bits_use_only_their_assigned_word_and_clear_on_link_loss(self):
+        g=self.cell.g
+        robot=self.robot
+        raw=g['GVL_IO_RAW']['di']
+        g['GVL_Station']['LocalIoHealthy']=True
+        robot['immOutputsVerified']=True
+        robot['Sts']['imm']['mouldEntryPermit']=True
+        for health, fresh, session in ((True, True, True), (False, True, True),
+                                       (True, False, True), (True, True, False)):
+            with self.subTest(health=health, fresh=fresh, session=session):
+                robot['ScannerHealthy']=health
+                robot['ImageFresh']=fresh
+                robot['Sts']['session']=session
+                robot['EipInWords'][32]=0xFFFE
+                g['PRG_IO_Read'].run()
+                self.assertFalse(raw['ind_robot_mould_space_clear'])
+                robot['EipInWords'][32]=0xFFFF
+                g['PRG_IO_Read'].run()
+                self.assertEqual(raw['ind_robot_mould_space_clear'], health and fresh)
+                g['PRG_IO_Write'].run()
+                self.assertEqual(robot['EipOutWords'][36], int(health and fresh and session))
+                self.assertEqual([robot['EipOutWords'][word] for word in (37, 38, 39)], [0, 0, 0])
 
     def test_festo_output_bits_have_independent_owners_and_clear_reserves(self):
         coil_order = (
@@ -856,7 +883,7 @@ class EtherNetIpImageTests(unittest.TestCase):
         import struct
         from check_plc_robot import ROOT
         from build_plc_robot import field
-        signals = json.loads((ROOT / 'ROBOT/COMM/mapping.json').read_text(encoding='utf-8'))['signals']
+        signals = json.loads((ROOT / 'fanuc-robot/COMM/mapping.json').read_text(encoding='utf-8'))['signals']
         self.robot['EipInWords'].update({index: 0xA55A for index in range(40)})
         self.robot['RawIn'].update({index: 0x5A for index in range(80)})
         for number, value in enumerate([0, 1, 32768, 65535, 0]):

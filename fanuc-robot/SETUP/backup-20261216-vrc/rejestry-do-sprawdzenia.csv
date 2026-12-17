@@ -1,0 +1,105 @@
+﻿Tryb;Rejestr;Komentarz w backupie;Komentarz projektu;Współrzędne w backupie 16.12.2026 16:10;Nazwa punktu;Dalszy krok
+TRAY;PR[2];TP2;TP2;Brak w backupie;SOURCE_ENTRY;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[3];TP3;TP3;Brak w backupie;SOURCE_APPROACH;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[4];TP4;TP4;Brak w backupie;SOURCE_SEARCH_START;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[5];;TP5;Brak w backupie;SOURCE_SEARCH_LIMIT;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[6];TP6;TP6;Brak w backupie;SOURCE_LIFT;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[7];TP7;TP7;Brak w backupie;SOURCE_EXIT;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[8];TP8;TP8;Brak w backupie;ELEVATOR_ENTRY;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[9];TP9;TP9;Brak w backupie;TRAY_APPROACH;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[10];TP10;TP10;Brak w backupie;TRAY_PLACE;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[11];TP11;TP11;Brak w backupie;ELEVATOR_EXIT;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[12];TP12;TP12;Brak w backupie;IMM_ENTRY;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[13];TP13;TP13;Brak w backupie;IMM_WAIT;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[14];TP14;TP14;Brak w backupie;IMM_APPROACH;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[15];TP15;TP15;Brak w backupie;IMM_PICK;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[16];TP16;TP16;Brak w backupie;IMM_RETRACT;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[17];TP17;TP17;Brak w backupie;IMM_EXIT;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[23];TP23;TP23;Brak w backupie;PRODUCT_APPROACH;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[24];TP24;TP24;Brak w backupie;SAMPLE_GROUP_1;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[25];TP25;TP25;Brak w backupie;SAMPLE_GROUP_2;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[26];TP26;TP26;Brak w backupie;SAMPLE_GROUP_3;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[27];TP27;TP27;Brak w backupie;SAMPLE_GROUP_4;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[28];;;Brak w backupie;SAMPLE_GROUP_5;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[29];TP29;TP29;Brak w backupie;PAIR_APPROACH_WORK;Obliczany przez program
+TRAY;PR[30];TP30;TP30;Brak w backupie;SEARCH_WORK;Obliczany przez program
+TRAY;PR[31];TP31;TP31;Brak w backupie;PAIR_DROP_WORK;Obliczany przez program
+TRAY;PR[32];TP32;TP32;Brak w backupie;SAMPLE_ENTRY;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[33];TP33;TP33;Brak w backupie;SAMPLE_EXIT;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[34];TP34;TP34;Brak w backupie;HOME_ENTRY;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[35];TP35;TP35;Brak w backupie;TRAY_LIFT;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[96];TP96;TP96;Brak w backupie;TRAY_PAIR_01;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[97];TP97;TP97;Brak w backupie;TRAY_PAIR_02;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[98];TP98;TP98;Brak w backupie;TRAY_PAIR_03;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[99];TP99;TP99;Brak w backupie;TRAY_PAIR_04;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[100];TP100;TP100;Brak w backupie;TRAY_PAIR_05;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[101];TP101;TP101;Brak w backupie;TRAY_PAIR_06;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[102];TP102;TP102;Brak w backupie;TRAY_PAIR_07;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[103];TP103;TP103;Brak w backupie;TRAY_PAIR_08;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[104];TP104;TP104;Brak w backupie;TRAY_PAIR_09;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[105];TP105;TP105;Brak w backupie;TRAY_PAIR_10;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[106];TP106;TP106;Brak w backupie;TRAY_PAIR_11;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[107];TP107;TP107;Brak w backupie;TRAY_PAIR_12;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[108];TP108;TP108;Brak w backupie;TRAY_PAIR_13;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[109];TP109;TP109;Brak w backupie;TRAY_PAIR_14;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[110];TP110;TP110;Brak w backupie;TRAY_PAIR_15;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[111];TP111;TP111;Brak w backupie;TRAY_PAIR_16;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[112];TP112;TP112;Brak w backupie;TRAY_PAIR_17;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[113];TP113;TP113;Brak w backupie;TRAY_PAIR_18;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[114];TP114;TP114;Brak w backupie;TRAY_PAIR_19;Sprawdzić, czy punkt jest nauczony
+TRAY;PR[115];TP115;TP115;Brak w backupie;TRAY_PAIR_20;Sprawdzić, czy punkt jest nauczony
+BOX;PR[41];BP41;BP41;Zapisane;SOURCE_ENTRY;Do odbioru na stanowisku
+BOX;PR[42];BP42;BP42;Zapisane;SOURCE_APPROACH;Do odbioru na stanowisku
+BOX;PR[43];BP43;BP43;Zapisane;SPACER_SEARCH_START;Do odbioru na stanowisku
+BOX;PR[44];;BP44;Zapisane;SPACER_SEARCH_LIMIT;Do odbioru na stanowisku
+BOX;PR[45];BP45;BP45;Zapisane;SPACER_LIFT;Do odbioru na stanowisku
+BOX;PR[46];BP46;BP46;Zapisane;SOURCE_EXIT;Do odbioru na stanowisku
+BOX;PR[47];BP47;BP47;Zapisane;ELEVATOR_ENTRY;Do odbioru na stanowisku
+BOX;PR[48];;;Brak w backupie;SPACER_APPROACH_FIRST_LAYER;Sprawdzić, czy punkt jest nauczony
+BOX;PR[49];BP49;BP49;Brak w backupie;SPACER_PLACE_FIRST_LAYER;Sprawdzić, czy punkt jest nauczony
+BOX;PR[50];BP50;BP50;Zapisane;ELEVATOR_EXIT;Do odbioru na stanowisku
+BOX;PR[51];BP51;BP51;Zapisane;IMM_ENTRY;Do odbioru na stanowisku
+BOX;PR[52];BP52;BP52;Zapisane;IMM_WAIT;Do odbioru na stanowisku
+BOX;PR[53];BP53;BP53;Zapisane;IMM_APPROACH;Do odbioru na stanowisku
+BOX;PR[54];BP54;BP54;Zapisane;IMM_PICK;Do odbioru na stanowisku
+BOX;PR[55];BP55;BP55;Zapisane;IMM_RETRACT;Do odbioru na stanowisku
+BOX;PR[56];BP56;BP56;Zapisane;IMM_EXIT;Do odbioru na stanowisku
+BOX;PR[57];BP57;BP57;Zapisane;PRODUCT_GROUP_1;Do odbioru na stanowisku
+BOX;PR[58];BP58;BP58;Zapisane;PRODUCT_GROUP_2;Do odbioru na stanowisku
+BOX;PR[59];BP59;BP59;Zapisane;PRODUCT_GROUP_3;Do odbioru na stanowisku
+BOX;PR[60];BP60;BP60;Zapisane;PRODUCT_GROUP_4;Do odbioru na stanowisku
+BOX;PR[61];BP61;BP61;Brak w backupie;PRODUCT_GROUP_5;Sprawdzić, czy punkt jest nauczony
+BOX;PR[62];BP62;BP62;Zapisane;PRODUCT_APPROACH;Do odbioru na stanowisku
+BOX;PR[63];BP63;BP63;Zapisane;SAMPLE_GROUP_1;Do odbioru na stanowisku
+BOX;PR[64];BP64;BP64;Brak w backupie;SAMPLE_GROUP_2;Sprawdzić, czy punkt jest nauczony
+BOX;PR[65];BP65;BP65;Brak w backupie;SAMPLE_GROUP_3;Sprawdzić, czy punkt jest nauczony
+BOX;PR[66];BP66;BP66;Brak w backupie;SAMPLE_GROUP_4;Sprawdzić, czy punkt jest nauczony
+BOX;PR[67];BP67;BP67;Brak w backupie;SAMPLE_GROUP_5;Sprawdzić, czy punkt jest nauczony
+BOX;PR[68];BP68;BP68;Brak w backupie;OFFSET_WORK;Obliczany przez program
+BOX;PR[69];BP69;BP69;Brak w backupie;SEARCH_WORK;Obliczany przez program
+BOX;PR[70];BP70;BP70;Brak w backupie;POSE_WORK;Obliczany przez program
+BOX;PR[71];BP71;BP71;Zapisane;SAMPLE_ENTRY;Do odbioru na stanowisku
+BOX;PR[72];BP72;BP72;Zapisane;SAMPLE_EXIT;Do odbioru na stanowisku
+BOX;PR[73];BP73;BP73;Brak w backupie;HOME_ENTRY;Sprawdzić, czy punkt jest nauczony
+BOX;PR[74];;;Brak w backupie;SPACER_LIFT;Sprawdzić, czy punkt jest nauczony
+BOX;PR[75];;;Brak w backupie;RESERVE;Sprawdzić, czy punkt jest nauczony
+BOX;PR[76];;;Brak w backupie;RESERVE;Sprawdzić, czy punkt jest nauczony
+BOX;PR[77];;;Brak w backupie;RESERVE;Sprawdzić, czy punkt jest nauczony
+BOX;PR[78];;;Brak w backupie;RESERVE;Sprawdzić, czy punkt jest nauczony
+BOX;PR[79];;;Brak w backupie;RESERVE;Sprawdzić, czy punkt jest nauczony
+BOX;PR[80];BP80;BP80;Brak w backupie;P2_PRODUCT_GROUP_1;Sprawdzić, czy punkt jest nauczony
+BOX;PR[81];BP81;BP81;Brak w backupie;P2_PRODUCT_GROUP_2;Sprawdzić, czy punkt jest nauczony
+BOX;PR[82];BP82;BP82;Brak w backupie;P2_PRODUCT_GROUP_3;Sprawdzić, czy punkt jest nauczony
+BOX;PR[83];BP83;BP83;Brak w backupie;P2_PRODUCT_GROUP_4;Sprawdzić, czy punkt jest nauczony
+BOX;PR[84];BP84;BP84;Brak w backupie;P2_PRODUCT_GROUP_5;Sprawdzić, czy punkt jest nauczony
+BOX;PR[85];BP85;BP85;Brak w backupie;P3_PRODUCT_GROUP_1;Sprawdzić, czy punkt jest nauczony
+BOX;PR[86];BP86;BP86;Brak w backupie;P3_PRODUCT_GROUP_2;Sprawdzić, czy punkt jest nauczony
+BOX;PR[87];BP87;BP87;Brak w backupie;P3_PRODUCT_GROUP_3;Sprawdzić, czy punkt jest nauczony
+BOX;PR[88];BP88;BP88;Brak w backupie;P3_PRODUCT_GROUP_4;Sprawdzić, czy punkt jest nauczony
+BOX;PR[89];BP89;BP89;Brak w backupie;P3_PRODUCT_GROUP_5;Sprawdzić, czy punkt jest nauczony
+BOX;PR[90];;;Brak w backupie;RESERVE;Sprawdzić, czy punkt jest nauczony
+BOX;PR[91];;;Brak w backupie;RESERVE;Sprawdzić, czy punkt jest nauczony
+BOX;PR[92];;;Brak w backupie;RESERVE;Sprawdzić, czy punkt jest nauczony
+BOX;PR[93];;;Brak w backupie;RESERVE;Sprawdzić, czy punkt jest nauczony
+BOX;PR[94];;;Brak w backupie;RESERVE;Sprawdzić, czy punkt jest nauczony
+BOX;PR[95];;;Brak w backupie;RESERVE;Sprawdzić, czy punkt jest nauczony
