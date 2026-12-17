@@ -21,6 +21,7 @@ END_VAR
 PRG_IO_Read();
 cfg.robot_Cfg := GVL_Robot.Cfg;
 cfg.robot_stationIoBound := GVL_Robot.stationIoBound AND GVL_Station.LocalIoHealthy;
+cfg.station_McmStatusCoversGuardLock := TRUE; // P0001, SoSafe D786H, odbiór KEC2/I13.
 cfg.robot_stationCoilPolicyVerified := GVL_Robot.stationCoilPolicyVerified;
 cfg.robot_stationCoilLossPolicy := GVL_Robot.stationCoilLossPolicy;
 cfg.station_IoCfg := GVL_Station.IoCfg;

@@ -76,8 +76,6 @@ STRUCT
     ind_button_container_ready : BOOL;
     ind_button_start_emptying_process : BOOL;
 
-    pressureValid : BOOL;
-    ind_low_pressure : BOOL;
     doorDeviceStatusValid : BOOL;
     doorDeviceOk : BOOL;
     ind_robot_cell_doors_closed : BOOL;

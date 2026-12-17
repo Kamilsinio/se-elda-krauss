@@ -214,6 +214,57 @@ class FullStationTests(unittest.TestCase):
         for _ in range(5):c.scan()
         self.assertFalse(c.controller.v['Outp']['robot_Sts']['order']['running'])
         self.assertTrue(c.controller.v['stationRecovery'].v['Required'])
+    def test_mcm_loss_blocks_v203_and_return_does_not_replay_a_held_request(self):
+        from plc_station_cosim import StationCell
+        cell = StationCell(2)
+        cell.cfg['station_McmStatusCoversGuardLock'] = True
+        cell.inp['io_di']['doorLockStatusValid'] = False
+        cell.command('modeManual')
+        cell.inp['station_ManualInterlocks']['allowPositive'][12] = True
+        cell.hmi['link']['uiActivePanel'] = 112
+        cmd = cell.hmi['stationManual']
+        cmd['sessionId'] = cell.hmi['link']['udiSessionId']
+        cell.scan()
+        cmd['positive'][12] = True
+        for _ in range(5):
+            cmd['holdCounter'][12] += 1
+            cell.scan()
+        self.assertTrue(cell.controller.v['Outp']['station_Coils'][7]['work'])
+
+        cell.inp['robot_Plant']['safetyOK'] = False
+        cell.scan()
+        out = cell.controller.v['Outp']
+        self.assertFalse(out['station_Coils'][7]['work'] or out['station_Coils'][7]['home'])
+        self.assertTrue(out['robot_Tx']['production_criticalBlock'])
+        self.assertFalse(out['robot_Sts']['session'])
+
+        cell.inp['robot_Plant']['safetyOK'] = True
+        for _ in range(5):
+            cmd['holdCounter'][12] += 1
+            cell.scan()
+            self.assertFalse(out['station_Coils'][7]['work'] or out['station_Coils'][7]['home'])
+        self.assertTrue(out['robot_Sts']['recoveryRequired'])
+
+        cell.proposal.update(copy.deepcopy(cell.c))
+        cell.proposal['occupancyKnown'] = True
+        cell.proposal['occupied'] = {i: load is not None for i, load in cell.positions.items()}
+        cell.proposal['elevatorLoadPresent'] = cell.positions[4] is not None
+        cell.command('recoveryConfirm')
+        cell.native.set(cell.native.b, 'contextChecked', True)
+        cell.native.set(cell.native.b, 'recoveryApproved', True)
+        cell.until(lambda: out['robot_Sts']['session'])
+        for _ in range(5):
+            cmd['holdCounter'][12] += 1
+            cell.scan()
+            self.assertFalse(out['station_Coils'][7]['work'] or out['station_Coils'][7]['home'])
+        cmd['positive'][12] = False
+        cell.scan()
+        cmd['positive'][12] = True
+        for _ in range(5):
+            cmd['holdCounter'][12] += 1
+            cell.scan()
+        self.assertTrue(out['station_Coils'][7]['work'])
+
     def test_io_return_does_not_resume_production(self):
         from plc_station_cosim import StationCell
         c=StationCell(2);c.start();c.inp['station_Inputs']['gatewayHealthy']=False;c.scan()
@@ -541,7 +592,7 @@ class EtherNetIpImageTests(unittest.TestCase):
         self.robot['stationIoBound'] = True
         self.robot['Cfg']['hmiTimeout'] = 60
         self.robot['Cfg']['manualHoldTimeout'] = 60
-        self.robot['Plant'].update(retentionVerified=True, safetyValid=True, safetyOK=True)
+        self.robot['Plant']['retentionVerified'] = True
         station.update(LocalIoHealthy=True, StopPolarityVerified=True, StopHighWhenPressed=True, ElevatorCfgVerified=True,
                        DriveFrequencyValid=True, ElevatorServiceMotionPermitted=True, ElevatorServiceMotionPermitValid=True)
         station['ElevatorCfg'].update(xFwdIsUp=True, rMaxSpeed_Hz=40, rStopSpeedThreshold_Hz=1,
@@ -549,7 +600,7 @@ class EtherNetIpImageTests(unittest.TestCase):
         context['stationParameters'][2].update(verified=True, slowHz=5, sensorStableMs=10,
                                               moveTimeoutMs=1000, stopDelayMs=30)
         self.cell.eip_health[257] = 1
-        raw['di'].update(ind_robot_cell_doors_closed=True, ind_robot_cell_doors_locked=True,
+        raw['di'].update(ind_mcm_ready=True, ind_robot_cell_doors_closed=True, ind_robot_cell_doors_locked=True,
                          doorDeviceStatusValid=True, doorLockStatusValid=True)
         controller.v['fbSafetyDoor'].v['Cfg']['tStable'] = 10
         # Manual zostało wybrane przed utratą łącza z robotem.
@@ -868,6 +919,7 @@ class EtherNetIpImageTests(unittest.TestCase):
         station = self.cell.g['GVL_Station']
         raw = self.cell.g['GVL_IO_RAW']['di']
         shared = self.cell.g['GVL_HMI']
+        controller = self.cell.main.v['station']
         station['LocalIoHealthy'] = True
         self.robot['stationIoBound'] = True
         raw.update(ind_robot_cell_doors_closed=True, doorDeviceStatusValid=True)
@@ -876,9 +928,30 @@ class EtherNetIpImageTests(unittest.TestCase):
             self.cell.scan()
             self.assertTrue(shared['vijeo']['valid']['ind_LCK1_X5_4'])
             self.assertEqual(shared['vijeo']['value']['ind_LCK1_X5_4'], fault)
-            self.assertFalse(shared['hmiIo']['valid']['ind_robot_cell_doors_locked'])
-            self.assertFalse(self.cell.main.v['station'].v['fbSafetyDoor'].v['Sts']['ReadyToRun'])
+            self.assertFalse(controller.v['Outp']['hmi_hmiIo']['valid']['ind_robot_cell_doors_locked'])
+            self.assertFalse(controller.v['fbSafetyDoor'].v['Sts']['ReadyToRun'])
         self.assertIn('OI', shared['hmiV2']['permit']['recoveryConfirm']['sReason'])
+
+    def test_mcm_input_controls_readiness_without_synthesizing_ol(self):
+        raw = self.cell.g['GVL_IO_RAW']['di']
+        self.cell.g['GVL_Station']['LocalIoHealthy'] = True
+        self.robot['stationIoBound'] = True
+        controller = self.cell.main.v['station']
+        raw.update(ind_mcm_ready=True, ind_robot_cell_doors_closed=True)
+        self.cell.scan()
+        self.assertTrue(self.robot['Plant']['safetyValid'] and self.robot['Plant']['safetyOK'])
+        self.assertTrue(controller.v['xSafetyOK'])
+        self.assertFalse(controller.v['Outp']['hmi_hmiIo']['valid']['ind_robot_cell_doors_locked'])
+        self.assertFalse(controller.v['Outp']['io_dout']['ctrl_open_robot_cell_doors_lock'])
+        for name, available in (('ind_mcm_ready', False), ('ind_robot_cell_doors_closed', False),
+                                ('ind_robot_cell_door_fault', True)):
+            previous = raw[name]
+            raw[name] = available
+            self.cell.scan()
+            self.assertTrue(self.robot['Plant']['safetyValid'])
+            self.assertFalse(controller.v['xSafetyOK'] or controller.v['plantNow']['safetyOK'])
+            self.assertTrue(controller.v['Outp']['station_Alarms']['entries'][12]['active'])
+            raw[name] = previous
 
     def test_festo_diagnostics_validate_module_numbers_and_expire(self):
         self.cell.connect_festo_scanner()

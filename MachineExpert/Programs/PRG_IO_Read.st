@@ -175,10 +175,11 @@ GVL_IO.di.ind_e67_imm_core_1_in_position_2 := GVL_IO_RAW.di.ind_e67_imm_core_1_i
 GVL_IO.di.ind_e67_imm_core_2_in_position_1 := GVL_IO_RAW.di.ind_e67_imm_core_2_in_position_1;
 GVL_IO.di.ind_e67_imm_core_2_in_position_2 := GVL_IO_RAW.di.ind_e67_imm_core_2_in_position_2;
 
-(* Zweryfikowane wiązania symboliczne projektu natywnego. *)
-GVL_IO.di.pressureValid := GVL_IO_RAW.di.pressureValid;
-GVL_IO.di.ind_low_pressure := GVL_IO_RAW.di.ind_low_pressure;
-GVL_IO.di.doorDeviceStatusValid := GVL_Station.LocalIoHealthy AND GVL_IO_RAW.di.doorDeviceStatusValid;
+(* Gotowość MCM pochodzi z fizycznego KEC2/I13. safetyValid potwierdza przypisanie kanału. *)
+GVL_Robot.Plant.safetyValid := GVL_Robot.stationIoBound;
+GVL_Robot.Plant.safetyOK := GVL_Robot.Plant.safetyValid AND GVL_IO_RAW.di.ind_mcm_ready;
+GVL_IO.di.doorDeviceStatusValid := GVL_Station.LocalIoHealthy AND
+    (GVL_Robot.stationIoBound OR GVL_IO_RAW.di.doorDeviceStatusValid);
 GVL_IO.di.doorDeviceOk := GVL_IO.di.doorDeviceStatusValid AND NOT GVL_IO_RAW.di.ind_robot_cell_door_fault;
 
 // --- ATV320 ---

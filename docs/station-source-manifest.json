@@ -40,7 +40,7 @@
     },
     {
       "path": "MachineExpert/GVLs/ST_GVL_IO_DI_RAW.st",
-      "sha256": "a60ed2d10a1e3c8002b1934b02ff65bc929a88d8f439a93cbab9d197bd7fbc39"
+      "sha256": "0dcb491f5d9f5a78731085b14bb55f2f250dbe63113993a4ae5b18de4049b428"
     },
     {
       "path": "MachineExpert/GVLs/ST_GVL_IO_DO_RAW.st",
@@ -64,7 +64,7 @@
     },
     {
       "path": "MachineExpert/Modules/AlarmManager/FB_AlarmManager.st",
-      "sha256": "4be6cc967899c3a1ee88cfc36ba12ed27d5d90682b4e3ea3fe8e4b9fb821f3dd"
+      "sha256": "3361feb52ec9c3df73e9d0da6bbf581142bdd843b2a3a499c723c73ae559d97b"
     },
     {
       "path": "MachineExpert/Modules/BottomAccumulator/DUTs/E_Bottom567Fault.st",
@@ -280,7 +280,7 @@
     },
     {
       "path": "MachineExpert/Modules/RobotController/FB_RobotController.st",
-      "sha256": "a57b227e55529069ec9cd541cf41f3f3bf292a6023454b2b050bcbcba98e9d72"
+      "sha256": "5994c3b4c03a4297d6faf3166b5ea324a4d3fe6f8b3e7b6bb205d5b95be611bb"
     },
     {
       "path": "MachineExpert/Modules/RobotCycleLedger/FB_RobotCycleLedger.st",
@@ -500,7 +500,7 @@
     },
     {
       "path": "MachineExpert/Modules/StationController/DUTs/ST_IO_DI.st",
-      "sha256": "3a44989069aa8acdabff3d34223a375a8f986d0f11ed0cf5beefd551c6a9ee81"
+      "sha256": "193236cf45caa0f41633ffd8e60002c7699c82fb545a2a7ab6efb6ffa01d3271"
     },
     {
       "path": "MachineExpert/Modules/StationController/DUTs/ST_IO_DO.st",
@@ -508,7 +508,7 @@
     },
     {
       "path": "MachineExpert/Modules/StationController/DUTs/ST_StationCfg.st",
-      "sha256": "5ed3c94eb524b70b6f8fbe3eda1825e66bf30985613e2b1bc48b405cbe796bb7"
+      "sha256": "8fa21a6e1bc4ac874ba4caa786e88f08d7322edea8999c4d28e738de62ffcd8c"
     },
     {
       "path": "MachineExpert/Modules/StationController/DUTs/ST_StationContext.st",
@@ -524,7 +524,7 @@
     },
     {
       "path": "MachineExpert/Modules/StationController/FB_StationController.st",
-      "sha256": "492ba4c013fbfa6760c7ecdc04038d6a4716793d9f3363b4ed4900af28f6aa50"
+      "sha256": "1cad2a044ef1f9ee98490a7beaf672eccf0e8a21eceb8cd361a6429f032bc92b"
     },
     {
       "path": "MachineExpert/Modules/StationDrain/DUTs/E_StationDrainState.st",
@@ -888,7 +888,7 @@
     },
     {
       "path": "MachineExpert/Programs/PRG_IO_Read.st",
-      "sha256": "db7cade513e54d5b894838ca48fe5bdd5db2bc855f8d226847345515ed749fe2"
+      "sha256": "10022dda860a2fb064eeefb185e34926c3abf67dde3f6085cb39b0f68c7a805f"
     },
     {
       "path": "MachineExpert/Programs/PRG_IO_Write.st",
@@ -896,7 +896,7 @@
     },
     {
       "path": "MachineExpert/Programs/PRG_Main.st",
-      "sha256": "3b2b65e8b9b535f710f87ec27b8bbad5c3ae3c7fd4677ddcf1fe64a9bc2d19e5"
+      "sha256": "6c2b652e51a74822738f5cabdd150d46436d331827c538b23fac4c7b367dd2b5"
     },
     {
       "path": "fanuc-robot/BG/BG_GUARD.LS",
@@ -1212,7 +1212,7 @@
     },
     {
       "path": "tools/check_plc_robot.py",
-      "sha256": "b30348e562fd0f3408a5d03324935c67145f44997033a077326fa53e77dd7f8a"
+      "sha256": "06124c1727dd8a65d18448e0c8aa83fc6dfdca489bd65ba0993ce99276dd6546"
     },
     {
       "path": "tools/check_plc_structure.py",
@@ -1224,11 +1224,11 @@
     },
     {
       "path": "tools/check_station.py",
-      "sha256": "0b8c183ca2c679ee813750bacf3d44684247c50759da8330191dcbf533be7672"
+      "sha256": "40daee524f4312f5d9f434bd371e513209ffccdacecd5db2553e302b1a3d530d"
     },
     {
       "path": "tools/check_station_integration.py",
-      "sha256": "2c142d9d52d69851f324e12d13d156fc2ca30f17e9d5695b88ff8b63dae8bd3e"
+      "sha256": "88130e7e4329f361d1052cc41afb46f03970bd185389f6ad23689f330fe8141c"
     },
     {
       "path": "tools/fanuc_bg.py",
@@ -1272,7 +1272,7 @@
     },
     {
       "path": "tools/plc_station_cosim.py",
-      "sha256": "4fb8bdca91a48ce37e979f8b602f2ac3cb383a473135a82650103f594cb5d45f"
+      "sha256": "50e18ea1f54bd31e8fecae73b26dd21307e41797d8e8fa8253f820b0efab643b"
     },
     {
       "path": "tools/plc_station_main.py",

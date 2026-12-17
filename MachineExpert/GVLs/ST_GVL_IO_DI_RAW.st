@@ -32,6 +32,7 @@ STRUCT
     ind_elevator_in_intermediate_bottom_pos AT %IX7.2 : BOOL;
     ind_elevator_in_bottom_pos AT %IX7.3 : BOOL;
     ind_container_in_elevator_position AT %IX7.4 : BOOL; // B205, KEC2/I12
+    ind_mcm_ready AT %IX7.5 : BOOL; // KEC2/I13, MCM KFA4:15, Status 07.
 
     // KEC3: potwierdzenia HOME/WORK chwytaka V502–V505.
     ind_gripper_1_home AT %IX8.0 : BOOL;
@@ -44,8 +45,6 @@ STRUCT
     ind_gripper_4_work AT %IX8.7 : BOOL;
 
     // Wejścia do powiązania symbolicznego po potwierdzeniu źródła i polaryzacji.
-    pressureValid : BOOL;
-    ind_low_pressure : BOOL;
     doorDeviceStatusValid : BOOL;
     ind_robot_cell_doors_locked : BOOL; // Osobne, zweryfikowane potwierdzenie rygla.
     doorLockStatusValid : BOOL;

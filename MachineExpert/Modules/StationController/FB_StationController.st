@@ -195,8 +195,16 @@ fbSafetyDoor.Inp.DoorClosed := Inp.io_di.ind_robot_cell_doors_closed;
 fbSafetyDoor.Inp.DoorLocked := Inp.io_di.ind_robot_cell_doors_locked;
 fbSafetyDoor.Inp.DeviceError := Inp.io_di.doorDeviceStatusValid AND NOT Inp.io_di.doorDeviceOk;
 fbSafetyDoor();
-xSafetyOK := Inp.robot_Plant.safetyValid AND Inp.robot_Plant.safetyOK AND fbSafetyDoor.Sts.ReadyToRun;
-xGlobalEnable := outputPolicy.Ready AND io.Sts.valid AND Inp.drive.valid AND Inp.drive.commHealthy AND Cfg.station_ElevatorCfgVerified AND Cfg.robot_stationIoBound AND Cfg.robot_stationCoilPolicyVerified AND xSafetyOK AND Inp.io_di.pressureValid AND NOT Inp.io_di.ind_low_pressure;
+xSafetyOK := Inp.robot_Plant.safetyValid AND Inp.robot_Plant.safetyOK;
+IF Cfg.station_McmStatusCoversGuardLock THEN
+ (* Status 07 obejmuje potwierdzenie rygla do ruchu. Sterowanie klamką korzysta z osobnego sygnału OL. *)
+ xSafetyOK := xSafetyOK AND Cfg.robot_stationIoBound AND Inp.io_di.ind_robot_cell_doors_closed AND
+  Inp.io_di.doorDeviceStatusValid AND Inp.io_di.doorDeviceOk AND NOT fbSafetyDoor.Sts.UnlockRequest AND
+  (NOT Inp.io_di.doorLockStatusValid OR fbSafetyDoor.Sts.ReadyToRun);
+ELSE
+ xSafetyOK := xSafetyOK AND fbSafetyDoor.Sts.ReadyToRun;
+END_IF;
+xGlobalEnable := outputPolicy.Ready AND io.Sts.valid AND Inp.drive.valid AND Inp.drive.commHealthy AND Cfg.station_ElevatorCfgVerified AND Cfg.robot_stationIoBound AND Cfg.robot_stationCoilPolicyVerified AND xSafetyOK;
 Outp.io_dout.ctrl_open_robot_cell_doors_lock := fbSafetyDoor.Outp.Q_Unlock;
 Outp.io_dout.ctrl_robot_cell_doors_LED_open_close := fbSafetyDoor.Outp.Q_LEDOpenClose;
 Outp.io_dout.ctrl_reset_robot_cell_doors := fbSafetyDoor.Outp.Q_DeviceReset;
@@ -208,12 +216,15 @@ ELSIF NOT plantNow.safetyValid THEN
  plantNow.stationInterlockReason := 'Brak waznego statusu sterownika safety w M241.';
 ELSIF NOT plantNow.safetyOK THEN
  plantNow.stationInterlockReason := 'Sterownik safety nie potwierdza gotowosci.';
-ELSIF NOT Inp.io_di.doorLockStatusValid THEN
+ELSIF NOT Inp.io_di.doorLockStatusValid AND NOT Cfg.station_McmStatusCoversGuardLock THEN
  plantNow.stationInterlockReason := 'Brak waznego potwierdzenia rygla drzwi.';
 ELSIF NOT Inp.io_di.doorDeviceStatusValid THEN
  plantNow.stationInterlockReason := 'Brak waznej diagnostyki klamki Euchner.';
-ELSIF NOT fbSafetyDoor.Sts.ReadyToRun THEN
+ELSIF NOT xSafetyOK THEN
  plantNow.stationInterlockReason := 'Drzwi lub rygiel nie potwierdzaja gotowosci.';
+END_IF;
+IF Cfg.station_McmStatusCoversGuardLock THEN
+ plantNow.safetyOK := xSafetyOK;
 END_IF;
 plantNow.taskDone := taskDoneNext;
 plantNow.stationCommandComplete := stationCommandComplete;
@@ -1469,7 +1480,7 @@ alarmIn.active[5] := fbPosM5.Diag.Fault OR stationCoils.RestartRequired[5]; alar
 alarmIn.active[7] := fbV202.Diag.Fault OR stationCoils.RestartRequired[8]; alarmIn.active[8] := fbPosM7.Diag.Fault OR stationCoils.RestartRequired[7];
 alarmIn.active[9] := fbLowerStop5.Diag.Fault OR stationCoils.RestartRequired[9]; alarmIn.active[10] := fbLowerStop6.Diag.Fault OR stationCoils.RestartRequired[10];
 alarmIn.active[11] := fbStorage.Diag.Fault;
-alarmIn.active[12] := NOT xSafetyOK; alarmIn.active[13] := Inp.io_di.pressureValid AND Inp.io_di.ind_low_pressure;
+alarmIn.active[12] := NOT xSafetyOK;
 alarmIn.active[14] := NOT Inp.robot_vfdCommHealthy; alarmIn.active[15] := elevStat.xFault;
 alarmIn.active[16] := fbConvTop.Diag.Fault; alarmIn.active[17] := fbConvElev.Diag.Fault;
 alarmIn.active[18] := fbConvBottom.Diag.Fault; alarmIn.active[19] := fbTopFlow.Diag.Fault;

@@ -172,6 +172,26 @@ class StationTests(unittest.TestCase):
         for i in range(12,53):cfg['configured'][i]=True
         a['active'][53]=True;f.run(Cfg=cfg,Inp=a)
         self.assertFalse(f.v['Sts']['policyReady']);self.assertFalse(f.v['Sts']['critical'])
+    def test_retired_alarm_is_cleared_and_ignored_by_policy(self):
+        manager = self.r.instance('FB_AlarmManager')
+        cfg = self.r.value('ST_StationAlarmCfg')
+        cfg['policyVerified'] = True
+        cfg['configured'].update({i: i != 13 for i in range(12, 53)})
+        cfg['critical'][13] = cfg['latched'][13] = True
+        inp = self.r.value('ST_StationAlarmIn')
+        inp['active'][13] = True
+        manager.v['Sts']['entries'][13].update(latched=True, active=True, text='Wycofany alarm')
+        manager.v['Sts']['activeCount'] = 1
+        manager.v['activeOrder'][1] = 13
+
+        manager.run(Cfg=cfg, Inp=inp)
+        status = manager.v['Sts']
+        self.assertTrue(status['policyReady'])
+        self.assertFalse(status['critical'])
+        self.assertEqual(status['count'], 0)
+        self.assertEqual(status['activeCount'], 0)
+        self.assertEqual(status['entries'][13], self.r.value('ST_StationAlarmEntry'))
+
     def test_cylinder_warning_never_global_critical_and_reset_does_not_clear_active(self):
         f=self.r.instance('FB_AlarmManager');cfg=self.r.value('ST_StationAlarmCfg');a=self.r.value('ST_StationAlarmIn')
         cfg['critical'][6]=True;a['active'][6]=True;a['reset']=True
@@ -438,7 +458,7 @@ class IntegrationTests(unittest.TestCase):
             io['alarms'] = manager.v['Sts']
             publisher.run(Hmi=cell.main.v['hmiRuntime'], Io=io, ReloadedStation=0)
             rows = alarms['activeRows']
-            self.assertEqual(alarms['activeCount'], len(active))
+            self.assertEqual(alarms['activeCount'], len(active - {13}))
             self.assertEqual([row['code'] for row in rows.values() if row['valid']], expected)
             self.assertEqual([rows[i] for i in range(len(expected), 12)], [empty] * (12 - len(expected)))
 

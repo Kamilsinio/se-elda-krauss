@@ -520,7 +520,8 @@ Hmi.state.xCanPhysicalStart := Order.Sts.canStart;
 Hmi.state.xHmiPausePending := Order.Sts.pausePending;
 Hmi.state.xHmiPaused := Order.Sts.paused;
 Hmi.state.xOpsSettled := Sts.settled;
-Hmi.state.xRobotDataValid := Sts.session;
+(* Lampka komunikacji na HMI pokazuje ważność ramki również podczas uzgodnienia. *)
+Hmi.state.xRobotDataValid := Sts.diagnosticValid;
 Hmi.state.xRecoveryRequired := Sts.recoveryRequired;
 Hmi.state.uiRobotStep := Rx.production_step;
 Hmi.state.uiRobotPhase := Rx.production_phase;

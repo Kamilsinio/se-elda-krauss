@@ -1,5 +1,5 @@
 (* 1..11: uzgodnione ostrzeżenia siłowników ST.1–ST.4.
-   12..52: źródła wymagające macierzy GAP-12; 53..64: jawne rozszerzenia. *)
+   12 i 14..52: źródła wymagające macierzy GAP-12; 53..64: jawne rozszerzenia. *)
 FUNCTION_BLOCK FB_AlarmManager
 VAR_INPUT
  Cfg : ST_StationAlarmCfg;
@@ -14,13 +14,14 @@ VAR
  activeOrder : ARRAY[1..64] OF INT;
  activeOrderSize : INT;
  activeCode : INT;
+ unusedEntry : ST_StationAlarmEntry;
 END_VAR
 
 (* Zachowaj aktywne kody w kolejności ich wystąpienia, od najstarszego. *)
 activeOrderSize := 0;
 FOR i := 1 TO TO_INT(Sts.activeCount) DO
  activeCode := activeOrder[i];
- IF Inp.active[activeCode] THEN
+ IF activeCode <> 13 AND Inp.active[activeCode] THEN
   activeOrderSize := activeOrderSize + 1;
   activeOrder[activeOrderSize] := activeCode;
  END_IF;
@@ -29,33 +30,39 @@ END_FOR;
 Sts.critical := FALSE; Sts.warning := FALSE; Sts.count := 0;
 Sts.policyReady := Cfg.policyVerified;
 FOR i := 1 TO 64 DO
- Sts.entries[i].code := TO_UINT(i);
- Sts.entries[i].station := Cfg.station[i];
- IF i <= 5 THEN Sts.entries[i].station := 1;
- ELSIF i <= 8 THEN Sts.entries[i].station := 2;
- ELSIF i <= 10 THEN Sts.entries[i].station := 3;
- ELSIF i = 11 THEN Sts.entries[i].station := 4; END_IF;
- Sts.entries[i].configured := Cfg.configured[i] OR i <= 11;
- Sts.entries[i].critical := Cfg.critical[i] AND i > 11;
- IF i > 11 AND i <= 52 AND NOT Cfg.configured[i] THEN Sts.policyReady := FALSE; END_IF;
- IF i > 11 AND Inp.active[i] AND NOT Cfg.configured[i] THEN Sts.policyReady := FALSE; END_IF;
- IF Inp.active[i] AND NOT wasActive[i] THEN
-  Sts.entries[i].acknowledged := FALSE;
-  activeOrderSize := activeOrderSize + 1;
-  activeOrder[activeOrderSize] := i;
+ IF i = 13 THEN
+  (* Wycofany kod zachowuje indeks w tablicach PLC i Vijeo. *)
+  Sts.entries[i] := unusedEntry;
+  wasActive[i] := FALSE;
+ ELSE
+  Sts.entries[i].code := TO_UINT(i);
+  Sts.entries[i].station := Cfg.station[i];
+  IF i <= 5 THEN Sts.entries[i].station := 1;
+  ELSIF i <= 8 THEN Sts.entries[i].station := 2;
+  ELSIF i <= 10 THEN Sts.entries[i].station := 3;
+  ELSIF i = 11 THEN Sts.entries[i].station := 4; END_IF;
+  Sts.entries[i].configured := Cfg.configured[i] OR i <= 11;
+  Sts.entries[i].critical := Cfg.critical[i] AND i > 11;
+  IF i > 11 AND i <= 52 AND NOT Cfg.configured[i] THEN Sts.policyReady := FALSE; END_IF;
+  IF i > 11 AND Inp.active[i] AND NOT Cfg.configured[i] THEN Sts.policyReady := FALSE; END_IF;
+  IF Inp.active[i] AND NOT wasActive[i] THEN
+   Sts.entries[i].acknowledged := FALSE;
+   activeOrderSize := activeOrderSize + 1;
+   activeOrder[activeOrderSize] := i;
+  END_IF;
+  IF Inp.active[i] THEN Sts.entries[i].latched := TRUE; END_IF;
+  Sts.entries[i].active := Inp.active[i];
+  Sts.entries[i].returned := NOT Inp.active[i] AND Sts.entries[i].latched;
+  Sts.entries[i].canReset := NOT Inp.active[i];
+  IF Inp.acknowledge THEN Sts.entries[i].acknowledged := TRUE; END_IF;
+  IF NOT Inp.active[i] AND (NOT Cfg.latched[i] OR Inp.reset) THEN Sts.entries[i].latched := FALSE; END_IF;
+  IF Sts.entries[i].latched THEN
+   Sts.count := Sts.count + 1;
+   IF Sts.entries[i].critical THEN Sts.critical := TRUE;
+   ELSIF Sts.entries[i].configured THEN Sts.warning := TRUE; END_IF;
+  END_IF;
+  wasActive[i] := Inp.active[i];
  END_IF;
- IF Inp.active[i] THEN Sts.entries[i].latched := TRUE; END_IF;
- Sts.entries[i].active := Inp.active[i];
- Sts.entries[i].returned := NOT Inp.active[i] AND Sts.entries[i].latched;
- Sts.entries[i].canReset := NOT Inp.active[i];
- IF Inp.acknowledge THEN Sts.entries[i].acknowledged := TRUE; END_IF;
- IF NOT Inp.active[i] AND (NOT Cfg.latched[i] OR Inp.reset) THEN Sts.entries[i].latched := FALSE; END_IF;
- IF Sts.entries[i].latched THEN
-  Sts.count := Sts.count + 1;
-  IF Sts.entries[i].critical THEN Sts.critical := TRUE;
-  ELSIF Sts.entries[i].configured THEN Sts.warning := TRUE; END_IF;
- END_IF;
- wasActive[i] := Inp.active[i];
 END_FOR;
 
 (* Najnowszy na górze. W tym samym skanie pierwszy jest większy kod. *)
@@ -92,8 +99,6 @@ Sts.entries[11].text := 'ST.4 oslony V401/V402';
 Sts.entries[11].actionText := 'Sprawdz przyczyne i rzeczywiste potwierdzenia; Reset nie uruchamia ruchu.';
 Sts.entries[12].text := 'Brak pozwolenia ukladu bezpieczenstwa';
 Sts.entries[12].actionText := 'Sprawdz przyczyne i rzeczywiste potwierdzenia; Reset nie uruchamia ruchu.';
-Sts.entries[13].text := 'Niskie cisnienie';
-Sts.entries[13].actionText := 'Sprawdz przyczyne i rzeczywiste potwierdzenia; Reset nie uruchamia ruchu.';
 Sts.entries[14].text := 'Komunikacja ATV320';
 Sts.entries[14].actionText := 'Sprawdz przyczyne i rzeczywiste potwierdzenia; Reset nie uruchamia ruchu.';
 Sts.entries[15].text := 'Blad windy';

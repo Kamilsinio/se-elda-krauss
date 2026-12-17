@@ -448,6 +448,31 @@ class Checks(unittest.TestCase):
         self.assertFalse(f.v['Sts']['session']);self.assertFalse(f.v['Tx']['production_newOperationPermit'])
         self.assertFalse(f.v['Tx']['imm_applied_mouldClose'])
 
+    def test_controller_reports_live_fanuc_data_during_blocked_recovery(self):
+        controller = self.r.instance('FB_RobotController')
+        hmi = self.r.value('ST_RobotHmiV2')
+        rx = self.r.value('ST_RobotRxV2')
+        rx.update(link_version=2, link_heartbeat=1, production_home=True, production_loadKnown=True)
+        args = dict(Cfg=config(self.r), ScannerHealthy=True, ImageFresh=True, Rx=rx,
+                    Plant=self.r.value('ST_RobotPlant'), Context=context(self.r), Proposal=context(self.r),
+                    Drain=self.r.value('ST_RobotDrain'), Hmi=hmi)
+        controller.run(**args)
+        rx.update(link_heartbeat=2, link_syncRequest=True, link_syncAck=True)
+        controller.run(**args)
+        rx.update(link_heartbeat=3, link_syncRequest=False, link_syncAck=False)
+        controller.run(**args)
+
+        self.assertTrue(hmi['state']['xRobotDataValid'])
+        self.assertTrue(hmi['state']['xRecoveryRequired'])
+        self.assertFalse(controller.v['Sts']['session'])
+        self.assertFalse(hmi['state']['xRobotHomeValid'])
+        self.assertFalse(hmi['permit']['modeManual']['xAllowed'])
+        self.assertFalse(controller.v['Tx']['production_newOperationPermit'])
+
+        args['ScannerHealthy'] = False
+        controller.run(**args)
+        self.assertFalse(hmi['state']['xRobotDataValid'])
+
     def test_runtime_rejects_unsupported_syntax(self):
         with self.assertRaises(ValueError): Parser("WHILE TRUE DO END_WHILE;").block({'<EOF>'})
         with self.assertRaises(ValueError): Parser("x := @bad;").block({'<EOF>'})

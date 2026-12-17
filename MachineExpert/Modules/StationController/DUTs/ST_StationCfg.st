@@ -2,6 +2,7 @@ TYPE ST_StationCfg :
 STRUCT
     robot_Cfg : ST_RobotCfg;
     robot_stationIoBound : BOOL;
+    station_McmStatusCoversGuardLock : BOOL; // Status 07 obejmuje nadzorowany rygiel celi.
     robot_stationCoilPolicyVerified : BOOL;
     robot_stationCoilLossPolicy : ARRAY[1..10] OF ST_StationCoil;
     station_IoCfg : ST_StationIoCfg;
