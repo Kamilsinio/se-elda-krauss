@@ -16,7 +16,7 @@ OUT = ROOT / 'fanuc-robot/COMM'
 EVENTS = ['blisterPicked','blisterPlaced','blisterFinished','spacerPlaced','productsPlaced','samplesPlaced','layerFinished','stackFinished','immPickupCompleted','rejectsPlaced']
 
 
-def build(test=False):
+def build(test=False, *, templates=False):
     out = ROOT / ('fanuc-robot/TEST/COMM' if test else 'fanuc-robot/COMM')
     contract = json.loads((ROOT/'docs/robot-plc-signals.json').read_text(encoding='utf-8'))
     signals = contract['signals']
@@ -279,8 +279,16 @@ def build(test=False):
     stream=io.StringIO(newline='');writer=csv.DictWriter(stream,fieldnames=list(mapping[0]),lineterminator='\n');writer.writeheader();writer.writerows(mapping);artifacts[out/'mapping.csv']=stream.getvalue()
     from fanuc_descriptions import describe_artifacts
     from fanuc_main import NAMES
-    for item in resources['allocations']:item['owner']=NAMES.get(item['owner'],item['owner'])
+    for item in resources['allocations']:
+        if not test and (item['owner'].startswith('RC_') or item['owner']=='PLC_TX'):
+            item['owner']='BG_PLC'
+        else:
+            item['owner']=NAMES.get(item['owner'],item['owner'])
     artifacts[out/'resources.json']=json.dumps(resources,ensure_ascii=False,indent=2)+'\n'
+    if templates:
+        return artifacts
+    if not test:
+        artifacts={path:text for path,text in artifacts.items() if not path.stem.startswith('RC_')}
     return describe_artifacts(artifacts,{},resources,profile,out)
 
 
@@ -289,9 +297,12 @@ def main():
     artifacts={**build(),**build(test=True)};different=[]
     from fanuc_main import NAMES
     for folder in [ROOT/'fanuc-robot/COMM',ROOT/'fanuc-robot/TEST/COMM']:
-        for old in NAMES:
-            path=folder/(old+'.LS')
-            if old.startswith('RC_') and path.exists():
+        retired={old for old in NAMES if old.startswith('RC_')}
+        if folder == OUT:
+            retired.update(NAMES[old] for old in tuple(retired))
+        for name in sorted(retired):
+            path=folder/(name+'.LS')
+            if path not in artifacts and path.exists():
                 if args.check:different.append(str(path.relative_to(ROOT)))
                 else:path.unlink()
     for path,text in artifacts.items():

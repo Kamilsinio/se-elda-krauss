@@ -11,7 +11,7 @@ import re
 import unittest
 import check_fanuc_comm as core
 import build_fanuc_tray
-from fanuc_bg import MAX_SEQUENCE, REGISTERS, SAMPLE_RADIX, SYSTEM_FLAGS, TASK_BITS
+from fanuc_bg import NATIVE_SOURCES, STARTUP, SYSTEM_FLAGS
 
 ROOT=Path(__file__).resolve().parents[1]
 RES=json.loads((ROOT/'fanuc-robot/TRAY/resources.json').read_text(encoding='utf-8'))
@@ -21,7 +21,7 @@ PROGRAMS=core.load_programs([ROOT/'fanuc-robot/COMM',ROOT/'fanuc-robot/TRAY',ROO
 BOX=json.loads((ROOT/'fanuc-robot/BOX/resources.json').read_text(encoding='utf-8'))
 COMMON=json.loads((ROOT/'fanuc-robot/COMMON/resources.json').read_text(encoding='utf-8'))
 WIRE={s['id']:f"{s['io']}[{s['number']}]" for s in MAP['signals']}
-bindings=json.loads((ROOT/'fanuc-robot/BG/bindings.json').read_text(encoding='utf-8'))
+bindings=NATIVE_SOURCES
 TEST_ENTRY_DI=bindings['space_entry_di']
 unbound_artifacts=build_fanuc_tray.build({**bindings, 'space_entry_di':None})
 UNBOUND_PROGRAMS={**PROGRAMS, **core.load_programs([ROOT/'fanuc-robot/BG'], source_overrides=unbound_artifacts)}
@@ -34,22 +34,17 @@ class Cell:
         self.mode=mode;self.main='MAIN_TRAY' if mode==2 else 'MAIN_BOX'
         self.res=RES if mode==2 else json.loads((ROOT/"fanuc-robot/BOX/resources.json").read_text(encoding="utf-8"))
         self.v=core.VM(PROGRAMS);self.t=0;self.inputs={};self.events=[];self.blow_counts=Counter()
-        self.task_status={mode:dict.fromkeys(fields,False) for mode,fields in TASK_BITS.items()}
-        self.monitor_sequence=0
-        self.monitor_active=True
+        self.task_status={name:{'running':False,'paused':False} for name in COMMON['tasks']}
         self.jobs=[];self.acked=set();self.active_events={};self.blow_active=set()
         self.area_block=set();self.vac_fail=set();self.suppress_events=set();self.pause_heartbeat=False
-        self.fail_blow={};self.stack=10
+        self.fail_blow={};self.pending_blows=set();self.stack=10
         self.space_clear=True
         self.entry_enabled=True
         self.block_cylinder=set()
         self.motion_cylinders=[]
         self.p=self.res['runtime'];self.b=self.res['flags'];self.a=self.res['active'];self.s=self.res['staging']
         self.c=COM['controls'];self.app=COM['application'];self.native=self.res['native'];self.global_flags=COMMON['flags'];self.task=COMMON['tasks']['tray' if mode==2 else 'box']
-        self.v.run('PLC_INIT')
-        # Wyłącznie model dostarcza tutaj syntetyczne, zweryfikowane źródła statusów.
-        self.v.run('BG_BIND')
-        for name in ['bindingsVerified','profileApproved','motionApproved','alarmApproved']:
+        for name in ['profileApproved','motionApproved','alarmApproved']:
             self.set(self.b,name,True)
         for name in ['autoMode','systemReady','home']:self.set(self.native,name,True)
         for n in map(int,self.res['taught']):
@@ -84,35 +79,24 @@ class Cell:
         self.quantity=8 if mode==2 else 7
         defaults.update(settings or {})
         for name,value in defaults.items():self.set(self.s,name,value)
-        self.set(self.c,'configured',True);self.set(self.c,'run',True)
         self.inputs.update({'p2r.link.version':2,'p2r.link.ready':True,'p2r.link.heartbeat':0,
              'p2r.production.expectedProgram':mode,'p2r.production.withRobot':True,
              'p2r.production.newOperationPermit':True,'p2r.production.finishPermit':True,
              'p2r.production.stackId':self.stack,'p2r.production.startToken':0,
              'p2r.imm.valid':True,'p2r.imm.withRobot':True,'p2r.imm.cycleKnown':True,'p2r.imm.newCyclePermit':True,
-             'p2r.imm.settled':True,'p2r.imm.mouldClosed':True,
+             'p2r.imm.settled':True,'p2r.imm.mouldClosed':True,'p2r.imm.mouldOpen':False,
              'p2r.imm.ejectorBack':True,'p2r.imm.ejectorForward':False})
-        self.set(self.global_flags,'capacityVerified',True)
-        self.set(self.global_flags,'initApproved',True);self.set(self.global_flags,'emptyConfirmed',True)
         self.devices()
         self.inputs['p2r.link.syncRequest']=True
         self.scan(False);self.scan(False)
         self.inputs['p2r.link.syncAck']=True;self.scan(False)
         self.inputs['p2r.link.syncRequest']=False;self.inputs['p2r.link.syncAck']=False;self.scan(False)
-        assert self.get(self.c,'state')==30
-        self.v.run('PLC_REC');self.scan(False)
         assert self.get(self.c,'session')
         # Start the actual annotated MAIN. Only native status is a synthetic fixture.
         self.set(self.task,'running',True)
         self.v.start_task(self.main);self.v.resume_task(self.main)
         self.scan(False)
         assert self.v.read(COMMON['owner'])==mode
-        self.scan()
-        # BOOT deliberately requires a fresh bilateral synchronization/recovery.
-        self.inputs['p2r.link.syncRequest']=True;self.scan()
-        self.inputs['p2r.link.syncAck']=True;self.scan()
-        self.inputs['p2r.link.syncRequest']=False;self.inputs['p2r.link.syncAck']=False;self.scan()
-        self.set(self.b,'newApproved',True);self.scan()
         self.scan()
         self.set(self.b,'stationIdleConfirmed',True);self.control('APPLY')
         assert self.get(self.b,'cfgApplied')
@@ -132,15 +116,10 @@ class Cell:
         elif group in COMMON['tasks'].values():
             mode='box' if group == COMMON['tasks']['box'] else 'tray'
             self.task_status[mode][key]=bool(value)
-            self.publish_monitor()
+            self.v.memory['DO[103]']=any(status['running'] for status in self.task_status.values())
+            self.v.memory['DO[104]']=any(status['paused'] for status in self.task_status.values())
         else:
             self.v.memory[group[key]]=value
-    def publish_monitor(self):
-        if self.monitor_active:
-            self.monitor_sequence=self.monitor_sequence % MAX_SEQUENCE + 1
-            flags=sum(weight for mode,fields in TASK_BITS.items() for key,weight in fields.items()
-                      if self.task_status[mode][key])
-            self.v.memory[REGISTERS['publication']]=self.monitor_sequence*SAMPLE_RADIX+flags
     def get(self,group,key):return self.v.read(group[key])
     def output(self,key):return self.v.read(WIRE[key])
     def snapshot(self):
@@ -178,9 +157,10 @@ class Cell:
             if valid:self.inputs[f'p2r.vac.{n}.ok']=hold and n not in self.vac_fail
             req=self.output(f'r2p.vac.{n}.blowReq')
             if req and n not in self.blow_active:
-                self.blow_active.add(n);self.blow_counts[n]+=1
+                self.blow_active.add(n)
+                if self.v.read(STARTUP['state'])!=10:self.blow_counts[n]+=1
             if not req:self.blow_active.discard(n)
-            self.inputs[f'p2r.vac.{n}.blowAck']=req
+            self.inputs[f'p2r.vac.{n}.blowAck']=req and n not in self.pending_blows
             self.inputs[f'p2r.vac.{n}.blowResult']=self.fail_blow.get(n,1) if req else 0
         if self.output('r2p.imm.req.mouldFullOpen'):
             self.inputs['p2r.imm.mouldOpen']=True;self.inputs['p2r.imm.mouldClosed']=False
@@ -218,23 +198,27 @@ class Cell:
         self.t+=advance;self.v.memory['$FAST_CLOCK']=self.t
         self.v.steps=0
         if not self.pause_heartbeat:self.inputs['p2r.link.heartbeat']=(self.inputs['p2r.link.heartbeat']+1)%65536
-        self.snapshot();self.publish_monitor();self.v.run('PLC_RX')
-        if monitors:self.v.run('BG_STATUS');self.v.run('BG_GUARD')
-        self.v.run('BG_PLC')
-        if service:self.v.run('PLC_SCAN')
+        self.snapshot()
+        if service:self.v.run('BG_PLC')
+        if monitors:self.v.run('BG_GUARD')
         if production:self.v.resume_task(self.main)
         self.devices();self.plc_events()
     def control(self,action):
-        key={'INIT':'initApproved','APPLY':'applyRequest','NEW':'newApproved',
+        key={'APPLY':'applyRequest','NEW':'newApproved',
              'RECOV':'recoveryApproved','EXIT':'exitRequest'}[action]
         self.set(self.b,key,True);self.scan()
     def start_other(self,mode):
         name='MAIN_TRAY' if mode==2 else 'MAIN_BOX'
         self.set(COMMON['tasks']['tray' if mode==2 else 'box'],'running',True)
         self.v.start_task(name);self.v.resume_task(name)
-    def start(self):
+    def start(self,*,wait_for_purge=True):
         self.inputs['p2r.production.startToken']=(self.inputs['p2r.production.startToken']+1)%65536
         self.scan()
+        if wait_for_purge:
+            for _ in range(5):
+                if self.v.read(STARTUP['state'])!=10:break
+                self.scan()
+            if self.v.read(STARTUP['state'])==20:self.scan()
     def stop(self):
         self.inputs['p2r.production.stopRequest']=True;self.inputs['p2r.production.newOperationPermit']=False
     def until(self,predicate,limit=600):
@@ -248,11 +232,96 @@ class Cell:
 
 
 class TrayChecks(unittest.TestCase):
-    def test_bg_status_alarms_for_either_expired_watchdog(self):
+    def test_cold_local_start_can_report_empty_for_plc_recovery_before_session(self):
+        for mask in (0,3):
+            with self.subTest(retained_mask=mask):
+                cell=Cell()
+                cell.v=core.VM(PROGRAMS)
+                cell.t=0
+                cell.inputs['p2r.production.orderActive']=False
+                cell.inputs['p2r.link.ready']=False
+                cell.inputs['p2r.production.recoveryRequired']=True
+                cell.set(cell.native,'autoMode',False)
+                cell.set(cell.native,'t1Mode',True)
+                cell.set(cell.native,'home',True)
+                cell.set(cell.app,'r2p.production.loadMask',mask)
+                cell.scan(False)
+                cell.scan(False)
+                self.assertFalse(cell.output('r2p.production.loadKnown'))
+                cell.set(cell.task,'running',True)
+                cell.v.start_task(cell.main);cell.v.resume_task(cell.main)
+                cell.scan()
+                self.assertFalse(cell.get(cell.c,'session'))
+                self.assertEqual(bool(cell.output('r2p.production.loadKnown')),mask==0)
+                self.assertEqual(cell.output('r2p.production.loadMask'),mask)
+                self.assertEqual(cell.v.read(COMMON['owner']),0)
+                self.assertFalse(cell.v.motions)
+
+    def test_startup_blow_requires_fresh_s5_and_five_neutral_successes(self):
+        for mode in (1,2):
+            with self.subTest(mode=mode):
+                cell=Cell(mode)
+                requests=[f'r2p.vac.{i}.blowReq' for i in range(1,6)]
+                cell.scan()
+                self.assertFalse(any(map(cell.output,requests)))
+                cell.pending_blows.add(5)
+                cell.start(wait_for_purge=False)
+                self.assertTrue(all(map(cell.output,requests)))
+                for _ in range(4):cell.scan()
+                self.assertTrue(cell.output(requests[4]))
+                self.assertFalse(cell.v.motions)
+                self.assertFalse(cell.get(cell.c,'appArm'))
+                self.assertFalse(any(cell.output(f'r2p.cyl.V{n}.{end}') for n in range(501,506) for end in ('home','work')))
+                cell.pending_blows.clear()
+                cell.scan()
+                cell.scan()
+                cell.scan()
+                self.assertFalse(cell.v.motions)
+                self.assertFalse(any(map(cell.output,requests)))
+                self.assertTrue(cell.v.read(STARTUP['ready']))
+                cell.scan()
+                self.assertEqual(cell.v.motions[0][2],'P[1]')
+
+    def test_startup_failures_clear_requests_without_retrying_old_s5(self):
+        for failure,code in [('preexisting_ack',1813),('refused',1814),('vacuum',1815),('permit',1811)]:
+            with self.subTest(failure=failure):
+                cell=Cell()
+                if failure=='preexisting_ack':cell.inputs['p2r.vac.5.blowAck']=True
+                if failure=='refused':cell.fail_blow[5]=2
+                if failure=='permit':cell.pending_blows.add(5)
+                cell.start(wait_for_purge=False)
+                if failure=='permit':cell.stop()
+                cell.scan()
+                if failure=='vacuum':cell.inputs['p2r.vac.5.ok']=True
+                cell.scan()
+                self.assertEqual(cell.v.read(STARTUP['error']),code)
+                cell.inputs['p2r.production.stopRequest']=False
+                cell.inputs['p2r.production.newOperationPermit']=True
+                for _ in range(4):cell.scan()
+                self.assertFalse(cell.v.motions)
+                self.assertFalse(cell.v.read(STARTUP['ready']))
+                self.assertFalse(any(cell.output(f'r2p.vac.{n}.blowReq') for n in range(1,6)))
+
+    def test_stop_after_purge_acceptance_blocks_the_first_move_with_finish_permit(self):
+        cell=Cell()
+        cell.start(wait_for_purge=False)
+        cell.scan()
+        cell.scan()
+        self.assertTrue(cell.v.read(STARTUP['ready']))
+        self.assertFalse(cell.v.motions)
+        cell.stop()
+        self.assertTrue(cell.inputs['p2r.production.finishPermit'])
+        for _ in range(3):cell.scan()
+        self.assertFalse(cell.v.motions)
+        self.assertFalse(cell.get(cell.c,'appArm'))
+        self.assertFalse(cell.v.read(STARTUP['ready']))
+        self.assertEqual(cell.v.read(STARTUP['error']),1811)
+
+    def test_bg_guard_alarms_for_either_expired_plc_stamp(self):
         controls = COM['controls']
         for mode, recipe in ((1, BOX), (2, RES)):
             flags = recipe['flags']
-            stamps = (recipe['bg']['guardAt'], controls['now'])
+            stamps = (recipe['bg']['statusAt'], controls['now'])
             for expired in stamps:
                 with self.subTest(mode=mode, expired=expired):
                     vm = core.VM(PROGRAMS)
@@ -262,16 +331,22 @@ class TrayChecks(unittest.TestCase):
                         flags['alarmApproved']: True,
                         '$FAST_CLOCK': 100,
                         controls['serviceTimeout']: 10,
+                        controls['session']: True,
+                        COMMON['native']['autoMode']: True,
+                        COMMON['flags']['statusValid']: True,
+                        COM['rx']['p2r.production.withRobot']: True,
+                        COM['rx']['p2r.production.orderActive']: True,
+                        COM['rx']['p2r.production.expectedProgram']: mode,
                         **dict.fromkeys(stamps, 90),
                     })
-                    vm.run('BG_STATUS')
+                    vm.run('BG_GUARD')
                     self.assertEqual(vm.alarms, [])
                     vm.memory[expired] = 89
-                    vm.run('BG_STATUS')
+                    vm.run('BG_GUARD')
                     self.assertEqual(vm.alarms, [1])
                     vm.alarms.clear()
                     vm.memory[flags['recoveryApproved']] = True
-                    vm.run('BG_STATUS')
+                    vm.run('BG_GUARD')
                     self.assertEqual(vm.alarms, [])
 
     def test_bg_guard_retains_inhibit_when_user_alarm_is_suppressed(self):
@@ -399,7 +474,7 @@ class TrayChecks(unittest.TestCase):
             cell=Cell();cell.inputs['p2r.production.orderActive']=False
             cell.set(cell.b,'stationIdleConfirmed',True)
             for k,v in changes.items():cell.set(cell.s,k,v)
-            cell.snapshot();cell.v.run('PLC_RX');cell.control('APPLY')
+            cell.scan(False);cell.control('APPLY')
             self.assertFalse(cell.get(cell.b,'cfgApplied'),changes)
         cell=Cell();cell.start();cell.begin(8,count=7)
         for _ in range(100):
@@ -433,7 +508,7 @@ class TrayChecks(unittest.TestCase):
             if cell.get(cell.p,'state')==900:break
         self.assertEqual(cell.get(cell.p,'state'),900)
         self.assertLessEqual(cell.get(cell.p,'searchDepth'),4)
-        cell=Cell();cell.fail_blow[5]=2;cell.start()
+        cell=Cell();cell.start();cell.fail_blow[5]=2
         for _ in range(100):
             cell.scan()
             if cell.get(cell.p,'state')==900:break
@@ -450,22 +525,20 @@ class TrayChecks(unittest.TestCase):
 
     def test_home_tracks_enabled_reference_position_with_unbound_status(self):
         vm=core.VM(UNBOUND_PROGRAMS)
-        vm.run('PLC_INIT')
-        vm.run('BG_BIND')
         for enabled,at_perch,expected in [(True,False,False),(True,True,True),
                                            (False,True,False),(True,False,False)]:
             with self.subTest(enabled=enabled,at_perch=at_perch):
                 vm.memory['$REFPOS1[1].$ENABLED']=enabled
                 vm.memory['$REFPOS1[1].$ATPERCH']=at_perch
-                vm.run('BG_STATUS')
+                vm.run('BG_PLC')
                 self.assertEqual(vm.read(RES['native']['home']),expected)
                 self.assertFalse(vm.read(COM['application']['r2p.production.home']))
-        self.assertFalse(vm.read(COMMON['flags']['sourceBound']))
+        self.assertFalse(vm.read(COMMON['flags']['statusValid']))
 
     def test_unbound_untaught_and_native_abort_block_motion(self):
-        cell=Cell();cell.v.programs=UNBOUND_PROGRAMS;cell.v.run('BG_BIND');cell.scan()
+        cell=Cell();cell.v.programs=UNBOUND_PROGRAMS;cell.scan()
         cell.start();self.assertFalse(cell.v.motions)
-        self.assertFalse(cell.get(cell.b,'sourceBound'))
+        self.assertFalse(cell.get(cell.b,'statusValid'))
         cell=Cell();cell.set(RES['taught'],'2',False);cell.start()
         for _ in range(10):cell.scan()
         self.assertEqual(cell.get(cell.p,'state'),900)
@@ -474,13 +547,14 @@ class TrayChecks(unittest.TestCase):
         self.assertTrue(cell.get(cell.b,'needsRecovery'))
         self.assertFalse(cell.get(cell.c,'appArm'))
         self.assertEqual(cell.get(cell.app,'r2p.production.program'),0)
-        cell.set(cell.native,'taskRunning',True);cell.scan()
+        cell.set(cell.native,'taskRunning',True)
+        cell.v.start_task(cell.main);cell.v.resume_task(cell.main);cell.scan()
         self.assertEqual(cell.get(cell.p,'state'),900)
 
     def test_status_not_service_running_and_monitor_failure(self):
-        cell=Cell();cell.set(cell.native,'taskRunning',False);cell.v.run('BG_STATUS')
+        cell=Cell();cell.set(cell.native,'taskPaused',True);cell.scan(False)
         self.assertFalse(cell.get(cell.app,'r2p.production.running'))
-        cell.set(cell.native,'taskRunning',True);cell.v.run('BG_STATUS')
+        cell.set(cell.native,'taskPaused',False);cell.scan(False)
         self.assertTrue(cell.get(cell.app,'r2p.production.running'))
         cell.start();cell.scan(advance=cell.get(cell.c,'serviceTimeout')+1,monitors=False)
         self.assertFalse(cell.get(cell.c,'session'))
@@ -493,37 +567,25 @@ class TrayChecks(unittest.TestCase):
             for output, uop in mirrors.values():
                 vm.memory[f'DO[{output}]'] = state
                 vm.memory[f'UO[{uop}]'] = not state
-            vm.run('BG_STATUS')
+            vm.run('BG_PLC')
             for name in mirrors:
                 self.assertEqual(vm.read(COMMON['native'][name]), state, name)
 
-    def test_native_snapshot_requires_new_sequence_and_rejects_invalid_states(self):
+    def test_native_abort_cannot_be_replaced_by_an_unrelated_uop_running_task(self):
         cell=Cell()
-        cell.monitor_active=False
         cell.start()
-        for _ in range(4):
-            cell.scan(advance=cell.get(cell.c,'serviceTimeout')//4)
-        self.assertFalse(cell.get(cell.global_flags,'statusValid'))
+        cell.set(cell.native,'taskRunning',False)
+        cell.scan(False)
         self.assertFalse(cell.get(cell.c,'appArm'))
         self.assertTrue(cell.get(cell.b,'needsRecovery'))
         self.assertEqual(cell.output('r2p.production.program'),0)
-        cell.v.memory[REGISTERS['publication']]=0
+        retained_state=cell.get(cell.p,'state')
+        cell.v.memory['DO[103]']=True
         cell.scan()
-        cell.monitor_sequence=MAX_SEQUENCE-1
-        cell.monitor_active=True
-        cell.scan()
-        self.assertFalse(cell.get(cell.global_flags,'statusValid'))
-        cell.scan()
-        self.assertTrue(cell.get(cell.global_flags,'statusValid'))
-        self.assertFalse(cell.get(cell.c,'appArm'))
-        self.assertEqual(cell.get(cell.p,'state'),900)
-
-        cell.monitor_active=False
-        cell.v.memory[REGISTERS['publication']]=2*SAMPLE_RADIX+12  # TRAY running i paused
-        cell.scan()
-        self.assertFalse(cell.get(cell.global_flags,'statusValid'))
         self.assertFalse(cell.get(cell.task,'running'))
-        self.assertFalse(cell.get(cell.task,'paused'))
+        self.assertEqual(cell.output('r2p.production.program'),0)
+        self.assertFalse(cell.get(cell.c,'appArm'))
+        self.assertEqual(cell.get(cell.p,'state'),retained_state)
 
     def test_bg_reads_selector_and_diagnostic_mask(self):
         cell=Cell()
@@ -673,7 +735,7 @@ class TrayChecks(unittest.TestCase):
     def test_static_resources_calls_and_real_motion_guard(self):
         declarations={(a['bank'],a['number']) for a in COM['allocations']+RES['allocations']+BOX['allocations']+COMMON['allocations']}
         self.assertEqual(len(declarations),len(COM['allocations'])+len(RES['allocations'])+len(BOX['allocations'])+len(COMMON['allocations']))
-        self.assertLessEqual(max(n for b,n in declarations if b=='R'),367)
+        self.assertLessEqual(max(n for b,n in declarations if b=='R'),400)
         self.assertLessEqual(max(n for b,n in declarations if b=='F'),1024)
         for path in [p for d in ['COMM','TRAY','BOX','BG','COMMON'] for p in (ROOT/'fanuc-robot'/d).glob('*.LS')]:
             text=path.read_text(encoding='ascii')
@@ -689,11 +751,11 @@ class TrayChecks(unittest.TestCase):
             code='\n'.join(m[1] for row in text.splitlines() if (m:=re.match(r'\s*\d+:\s*(.*?)\s*;',row)) and not m[1].startswith('!'))
             for callee in re.findall(r'\b(?:CALL|RUN) (\w+)',code):
                 self.assertTrue(callee in PROGRAMS or (ROOT/'fanuc-robot/BG'/f'{callee}.KL').is_file(),callee)
-            if path.stem not in ['PLC_TX','BG_PLC']:
+            if path.stem!='BG_PLC':
                 self.assertNotRegex(text,r'(?:DO|GO)\[\d+\]=')
             if path.stem.startswith('MAIN_'):
                 self.assertIn('DEFAULT_GROUP = 1,*,*,*,*;',text)
-            if path.stem in ['BG_STATUS','BG_GUARD','BG_PLC']:
+            if path.stem in ['BG_GUARD','BG_PLC']:
                 self.assertNotRegex(code,r'\b(CALL|RUN|WAIT)\b')
                 self.assertNotRegex(code,r'\b[JL] PR\[')
                 self.assertIn('DEFAULT_GROUP = *,*,*,*,*;',text)

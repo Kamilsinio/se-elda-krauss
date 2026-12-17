@@ -715,7 +715,7 @@
       "number": 501,
       "owner": "PLC_RX",
       "label": "RxWindZez",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: przyznany dostep do tego obszaru przy utrzymanym accessReq i blokadach. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: przyznany dostep do tego obszaru przy utrzymanym accessReq i blokadach. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.area.elevator.ready",
@@ -723,7 +723,7 @@
       "number": 502,
       "owner": "PLC_RX",
       "label": "RxWindGot",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: material/urzadzenie gotowe; nie jest przyznaniem dostepu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: material/urzadzenie gotowe; nie jest przyznaniem dostepu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.area.elevator.valid",
@@ -731,7 +731,7 @@
       "number": 503,
       "owner": "PLC_RX",
       "label": "RxWindWaz",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: aktualne dane zaleznych urzadzen. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: aktualne dane zaleznych urzadzen. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.area.source.granted",
@@ -739,7 +739,7 @@
       "number": 504,
       "owner": "PLC_RX",
       "label": "RxZrodZez",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: przyznany dostep do tego obszaru przy utrzymanym accessReq i blokadach. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: przyznany dostep do tego obszaru przy utrzymanym accessReq i blokadach. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.area.source.ready",
@@ -747,7 +747,7 @@
       "number": 505,
       "owner": "PLC_RX",
       "label": "RxZrodGot",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: material/urzadzenie gotowe; nie jest przyznaniem dostepu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: material/urzadzenie gotowe; nie jest przyznaniem dostepu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.area.source.valid",
@@ -755,7 +755,7 @@
       "number": 506,
       "owner": "PLC_RX",
       "label": "RxZrodWaz",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: aktualne dane zaleznych urzadzen. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: aktualne dane zaleznych urzadzen. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.area.storage.granted",
@@ -763,7 +763,7 @@
       "number": 507,
       "owner": "PLC_RX",
       "label": "RxMagZez",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: przyznany dostep do tego obszaru przy utrzymanym accessReq i blokadach. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: przyznany dostep do tego obszaru przy utrzymanym accessReq i blokadach. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.area.storage.ready",
@@ -771,7 +771,7 @@
       "number": 508,
       "owner": "PLC_RX",
       "label": "RxMagGot",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: material/urzadzenie gotowe; nie jest przyznaniem dostepu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: material/urzadzenie gotowe; nie jest przyznaniem dostepu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.area.storage.valid",
@@ -779,7 +779,7 @@
       "number": 509,
       "owner": "PLC_RX",
       "label": "RxMagWaz",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: aktualne dane zaleznych urzadzen. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: aktualne dane zaleznych urzadzen. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V501.acceptedHome",
@@ -787,7 +787,7 @@
       "number": 510,
       "owner": "PLC_RX",
       "label": "RxV501AkHome",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V501.acceptedWork",
@@ -795,7 +795,7 @@
       "number": 511,
       "owner": "PLC_RX",
       "label": "RxV501AkWork",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V501.atHome",
@@ -803,7 +803,7 @@
       "number": 512,
       "owner": "PLC_RX",
       "label": "RxV501WHome",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V501.atWork",
@@ -811,7 +811,7 @@
       "number": 513,
       "owner": "PLC_RX",
       "label": "RxV501WWork",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V501.busy",
@@ -819,7 +819,7 @@
       "number": 514,
       "owner": "PLC_RX",
       "label": "RxV501Trwa",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V501.valid",
@@ -827,7 +827,7 @@
       "number": 515,
       "owner": "PLC_RX",
       "label": "RxV501Waz",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V502.acceptedHome",
@@ -835,7 +835,7 @@
       "number": 516,
       "owner": "PLC_RX",
       "label": "RxV502AkHome",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V502.acceptedWork",
@@ -843,7 +843,7 @@
       "number": 517,
       "owner": "PLC_RX",
       "label": "RxV502AkWork",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V502.atHome",
@@ -851,7 +851,7 @@
       "number": 518,
       "owner": "PLC_RX",
       "label": "RxV502WHome",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V502.atWork",
@@ -859,7 +859,7 @@
       "number": 519,
       "owner": "PLC_RX",
       "label": "RxV502WWork",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V502.busy",
@@ -867,7 +867,7 @@
       "number": 520,
       "owner": "PLC_RX",
       "label": "RxV502Trwa",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V502.valid",
@@ -875,7 +875,7 @@
       "number": 521,
       "owner": "PLC_RX",
       "label": "RxV502Waz",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V503.acceptedHome",
@@ -883,7 +883,7 @@
       "number": 522,
       "owner": "PLC_RX",
       "label": "RxV503AkHome",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V503.acceptedWork",
@@ -891,7 +891,7 @@
       "number": 523,
       "owner": "PLC_RX",
       "label": "RxV503AkWork",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V503.atHome",
@@ -899,7 +899,7 @@
       "number": 524,
       "owner": "PLC_RX",
       "label": "RxV503WHome",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V503.atWork",
@@ -907,7 +907,7 @@
       "number": 525,
       "owner": "PLC_RX",
       "label": "RxV503WWork",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V503.busy",
@@ -915,7 +915,7 @@
       "number": 526,
       "owner": "PLC_RX",
       "label": "RxV503Trwa",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V503.valid",
@@ -923,7 +923,7 @@
       "number": 527,
       "owner": "PLC_RX",
       "label": "RxV503Waz",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V504.acceptedHome",
@@ -931,7 +931,7 @@
       "number": 528,
       "owner": "PLC_RX",
       "label": "RxV504AkHome",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V504.acceptedWork",
@@ -939,7 +939,7 @@
       "number": 529,
       "owner": "PLC_RX",
       "label": "RxV504AkWork",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V504.atHome",
@@ -947,7 +947,7 @@
       "number": 530,
       "owner": "PLC_RX",
       "label": "RxV504WHome",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V504.atWork",
@@ -955,7 +955,7 @@
       "number": 531,
       "owner": "PLC_RX",
       "label": "RxV504WWork",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V504.busy",
@@ -963,7 +963,7 @@
       "number": 532,
       "owner": "PLC_RX",
       "label": "RxV504Trwa",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V504.valid",
@@ -971,7 +971,7 @@
       "number": 533,
       "owner": "PLC_RX",
       "label": "RxV504Waz",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V505.acceptedHome",
@@ -979,7 +979,7 @@
       "number": 534,
       "owner": "PLC_RX",
       "label": "RxV505AkHome",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V505.acceptedWork",
@@ -987,7 +987,7 @@
       "number": 535,
       "owner": "PLC_RX",
       "label": "RxV505AkWork",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V505.atHome",
@@ -995,7 +995,7 @@
       "number": 536,
       "owner": "PLC_RX",
       "label": "RxV505WHome",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V505.atWork",
@@ -1003,7 +1003,7 @@
       "number": 537,
       "owner": "PLC_RX",
       "label": "RxV505WWork",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V505.busy",
@@ -1011,7 +1011,7 @@
       "number": 538,
       "owner": "PLC_RX",
       "label": "RxV505Trwa",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V505.valid",
@@ -1019,7 +1019,7 @@
       "number": 539,
       "owner": "PLC_RX",
       "label": "RxV505Waz",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.event.blisterFinished.ack",
@@ -1027,7 +1027,7 @@
       "number": 540,
       "owner": "PLC_RX",
       "label": "RxPelTacACK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: ukonczenie pojedynczego blistra zarejestrowane raz. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: ukonczenie pojedynczego blistra zarejestrowane raz. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.event.blisterPicked.ack",
@@ -1035,7 +1035,7 @@
       "number": 541,
       "owner": "PLC_RX",
       "label": "RxPobrTaACK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: zdarzenie blisterPicked zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: zdarzenie blisterPicked zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.event.blisterPlaced.ack",
@@ -1043,7 +1043,7 @@
       "number": 542,
       "owner": "PLC_RX",
       "label": "RxOdlTacACK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: zdarzenie blisterPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: zdarzenie blisterPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.event.immPickupCompleted.ack",
@@ -1051,7 +1051,7 @@
       "number": 543,
       "owner": "PLC_RX",
       "label": "RxPobrIMACK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: zdarzenie immPickupCompleted zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: zdarzenie immPickupCompleted zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.event.layerFinished.ack",
@@ -1059,7 +1059,7 @@
       "number": 544,
       "owner": "PLC_RX",
       "label": "RxWarstwACK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: zdarzenie layerFinished zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: zdarzenie layerFinished zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.event.productsPlaced.ack",
@@ -1067,7 +1067,7 @@
       "number": 545,
       "owner": "PLC_RX",
       "label": "RxDobreACK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: zdarzenie productsPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: zdarzenie productsPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.event.samplesPlaced.ack",
@@ -1075,7 +1075,7 @@
       "number": 546,
       "owner": "PLC_RX",
       "label": "RxProbkiACK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: zdarzenie samplesPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: zdarzenie samplesPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.event.spacerPlaced.ack",
@@ -1083,7 +1083,7 @@
       "number": 547,
       "owner": "PLC_RX",
       "label": "RxPrzeklACK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: zdarzenie spacerPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: zdarzenie spacerPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.event.stackFinished.ack",
@@ -1091,7 +1091,7 @@
       "number": 548,
       "owner": "PLC_RX",
       "label": "RxPelLadACK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: zdarzenie stackFinished zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: zdarzenie stackFinished zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.applied.ejectorBack",
@@ -1099,7 +1099,7 @@
       "number": 549,
       "owner": "PLC_RX",
       "label": "RxIMMPWyrzTyl",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: koncowy procesowy sygnal ejectorBack wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: koncowy procesowy sygnal ejectorBack wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.applied.ejectorForward",
@@ -1107,7 +1107,7 @@
       "number": 550,
       "owner": "PLC_RX",
       "label": "RxIMMPWyrzPrz",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: koncowy procesowy sygnal ejectorForward wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: koncowy procesowy sygnal ejectorForward wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.applied.mouldClose",
@@ -1115,7 +1115,7 @@
       "number": 551,
       "owner": "PLC_RX",
       "label": "RxIMMPZamForme",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: koncowy procesowy sygnal mouldClose wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: koncowy procesowy sygnal mouldClose wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.applied.mouldFullOpen",
@@ -1123,7 +1123,7 @@
       "number": 552,
       "owner": "PLC_RX",
       "label": "RxIMMPOtwForme",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: koncowy procesowy sygnal mouldFullOpen wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: koncowy procesowy sygnal mouldFullOpen wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.cycleKnown",
@@ -1131,7 +1131,7 @@
       "number": 553,
       "owner": "PLC_RX",
       "label": "RxIMMCyklZnany",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: model rozpoczetych wtryskow uzgodniony; 0: stan nieznany, blokada nowych cykli. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: model rozpoczetych wtryskow uzgodniony; 0: stan nieznany, blokada nowych cykli. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.ejectorBack",
@@ -1139,7 +1139,7 @@
       "number": 554,
       "owner": "PLC_RX",
       "label": "RxIMMWyrzTyl",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: wyrzutnik w pozycji tylnej. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: wyrzutnik w pozycji tylnej. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.ejectorForward",
@@ -1147,7 +1147,7 @@
       "number": 555,
       "owner": "PLC_RX",
       "label": "RxIMMWyrzPrz",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: wyrzutnik w pozycji przedniej. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: wyrzutnik w pozycji przedniej. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.mouldClosed",
@@ -1155,7 +1155,7 @@
       "number": 556,
       "owner": "PLC_RX",
       "label": "RxIMMFormaZam",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: potwierdzona forma zamknieta; nie dowodzi rozpoczecia wtrysku. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: potwierdzona forma zamknieta; nie dowodzi rozpoczecia wtrysku. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.mouldIntermediate",
@@ -1163,7 +1163,7 @@
       "number": 557,
       "owner": "PLC_RX",
       "label": "RxIMMFor_PozSr",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: potwierdzona pozycja posrednia; dostepnosc wg GAP-05. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: potwierdzona pozycja posrednia; dostepnosc wg GAP-05. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.mouldOpen",
@@ -1171,7 +1171,7 @@
       "number": 558,
       "owner": "PLC_RX",
       "label": "RxIMMFormaOtw",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: potwierdzona forma otwarta. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: potwierdzona forma otwarta. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.newCyclePermit",
@@ -1179,7 +1179,7 @@
       "number": 559,
       "owner": "PLC_RX",
       "label": "RxIMMNowyCykl",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: PLC pozwala na nowy wtrysk w biezacej fazie; 0: blokada nowych wtryskow. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: PLC pozwala na nowy wtrysk w biezacej fazie; 0: blokada nowych wtryskow. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.pickupPending",
@@ -1187,7 +1187,7 @@
       "number": 560,
       "owner": "PLC_RX",
       "label": "RxIMMDoPobr",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: cycleId przydzielono do nowego pobrania i jeszcze go nie potwierdzono przez immPickupCompleted; 0: nie rozpoczynac ponownego pobrania tego identyfikatora. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: cycleId przydzielono do nowego pobrania i jeszcze go nie potwierdzono przez immPickupCompleted; 0: nie rozpoczynac ponownego pobrania tego identyfikatora. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.reject",
@@ -1195,7 +1195,7 @@
       "number": 561,
       "owner": "PLC_RX",
       "label": "RxIMMOdrzut",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: odrzut detali w powiazanym cyklu; 0: brak odrzutu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: odrzut detali w powiazanym cyklu; 0: brak odrzutu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.settled",
@@ -1203,7 +1203,7 @@
       "number": 562,
       "owner": "PLC_RX",
       "label": "RxIMMRozlicz",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: rozliczone rozpoczete wtryski i wymagane operacje maszyny. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: rozliczone rozpoczete wtryski i wymagane operacje maszyny. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.valid",
@@ -1211,7 +1211,7 @@
       "number": 563,
       "owner": "PLC_RX",
       "label": "RxIMMWaz",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: dane EUROMAP aktualne i znormalizowane; 0: niewazne. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: dane EUROMAP aktualne i znormalizowane; 0: niewazne. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.withRobot",
@@ -1219,7 +1219,7 @@
       "number": 564,
       "owner": "PLC_RX",
       "label": "RxIMMZRobot",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: maszyna potwierdza wspolprace z robotem po normalizacji. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: maszyna potwierdza wspolprace z robotem po normalizacji. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.link.ready",
@@ -1227,7 +1227,7 @@
       "number": 565,
       "owner": "PLC_RX",
       "label": "RxLaczGot",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: lokalny interfejs gotowy; 0: brak gotowosci, nie jest to pozwolenie ruchu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: lokalny interfejs gotowy; 0: brak gotowosci, nie jest to pozwolenie ruchu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.link.syncAck",
@@ -1235,7 +1235,7 @@
       "number": 566,
       "owner": "PLC_RX",
       "label": "RxLaczSyncACK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: potwierdzenie zadania synchronizacji partnera; 0: brak potwierdzenia. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: potwierdzenie zadania synchronizacji partnera; 0: brak potwierdzenia. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.link.syncRequest",
@@ -1243,7 +1243,7 @@
       "number": 567,
       "owner": "PLC_RX",
       "label": "RxLaczSyncReq",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: zadanie nowej synchronizacji; 0: brak zadania. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: zadanie nowej synchronizacji; 0: brak zadania. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.production.criticalBlock",
@@ -1251,7 +1251,7 @@
       "number": 568,
       "owner": "PLC_RX",
       "label": "RxProdKrytBlok",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: blokada krytyczna; 0: brak zgloszonej blokady. Nie jest sygnalem safety. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: blokada krytyczna; 0: brak zgloszonej blokady. Nie jest sygnalem safety. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.production.endOrderRequest",
@@ -1259,7 +1259,7 @@
       "number": 569,
       "owner": "PLC_RX",
       "label": "RxProdKo_cZlec",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: zakonczyc operacje; PLC nastepnie oproznia stacje. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: zakonczyc operacje; PLC nastepnie oproznia stacje. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.production.finishPermit",
@@ -1267,7 +1267,7 @@
       "number": 570,
       "owner": "PLC_RX",
       "label": "RxProdDo_czZez",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: dozwolone dokonczenie rozliczanych operacji przy spelnionych blokadach; 0: brak pozwolenia. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: dozwolone dokonczenie rozliczanych operacji przy spelnionych blokadach; 0: brak pozwolenia. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.production.newOperationPermit",
@@ -1275,7 +1275,7 @@
       "number": 571,
       "owner": "PLC_RX",
       "label": "RxProdNoweZez",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: mozna rozpoczac nowa operacje produkcyjna; 0: nie rozpoczynac kolejnej. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: mozna rozpoczac nowa operacje produkcyjna; 0: nie rozpoczynac kolejnej. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.production.orderActive",
@@ -1283,7 +1283,7 @@
       "number": 572,
       "owner": "PLC_RX",
       "label": "RxProdZlecON",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: zlecenie otwarte; 0: brak aktywnego zlecenia. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: zlecenie otwarte; 0: brak aktywnego zlecenia. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.production.recoveryRequired",
@@ -1291,7 +1291,7 @@
       "number": 573,
       "owner": "PLC_RX",
       "label": "RxProdRecovery",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: wymagane uzgodnienie stanu; 0: uzgodniony stan. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: wymagane uzgodnienie stanu; 0: uzgodniony stan. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.production.stopRequest",
@@ -1299,7 +1299,7 @@
       "number": 574,
       "owner": "PLC_RX",
       "label": "RxProdStop",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: normalny Stop; trzymac do rozliczenia i swiadomego wznowienia. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: normalny Stop; trzymac do rozliczenia i swiadomego wznowienia. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.production.withRobot",
@@ -1307,7 +1307,7 @@
       "number": 575,
       "owner": "PLC_RX",
       "label": "RxProdZRobot",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: wspolpraca wybrana; 0: samodzielny Krauss po wymaganym Stop i HOME. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: wspolpraca wybrana; 0: samodzielny Krauss po wymaganym Stop i HOME. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.samples.req",
@@ -1315,7 +1315,7 @@
       "number": 576,
       "owner": "PLC_RX",
       "label": "RxProbkiReq",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: jednorazowe zadanie odlozenia probek; 0: zwolnienie kanalu po ACK. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: jednorazowe zadanie odlozenia probek; 0: zwolnienie kanalu po ACK. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.1.accepted",
@@ -1323,7 +1323,7 @@
       "number": 577,
       "owner": "PLC_RX",
       "label": "RxVac1Akc",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.1.blowAck",
@@ -1331,7 +1331,7 @@
       "number": 578,
       "owner": "PLC_RX",
       "label": "RxVac1DmACK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.1.busy",
@@ -1339,7 +1339,7 @@
       "number": 579,
       "owner": "PLC_RX",
       "label": "RxVac1Trwa",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.1.holdApplied",
@@ -1347,7 +1347,7 @@
       "number": 580,
       "owner": "PLC_RX",
       "label": "RxVac1TrzymAkt",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.1.ok",
@@ -1355,7 +1355,7 @@
       "number": 581,
       "owner": "PLC_RX",
       "label": "RxVac1OK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.1.valid",
@@ -1363,7 +1363,7 @@
       "number": 582,
       "owner": "PLC_RX",
       "label": "RxVac1Waz",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.2.accepted",
@@ -1371,7 +1371,7 @@
       "number": 583,
       "owner": "PLC_RX",
       "label": "RxVac2Akc",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.2.blowAck",
@@ -1379,7 +1379,7 @@
       "number": 584,
       "owner": "PLC_RX",
       "label": "RxVac2DmACK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.2.busy",
@@ -1387,7 +1387,7 @@
       "number": 585,
       "owner": "PLC_RX",
       "label": "RxVac2Trwa",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.2.holdApplied",
@@ -1395,7 +1395,7 @@
       "number": 586,
       "owner": "PLC_RX",
       "label": "RxVac2TrzymAkt",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.2.ok",
@@ -1403,7 +1403,7 @@
       "number": 587,
       "owner": "PLC_RX",
       "label": "RxVac2OK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.2.valid",
@@ -1411,7 +1411,7 @@
       "number": 588,
       "owner": "PLC_RX",
       "label": "RxVac2Waz",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.3.accepted",
@@ -1419,7 +1419,7 @@
       "number": 589,
       "owner": "PLC_RX",
       "label": "RxVac3Akc",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.3.blowAck",
@@ -1427,7 +1427,7 @@
       "number": 590,
       "owner": "PLC_RX",
       "label": "RxVac3DmACK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.3.busy",
@@ -1435,7 +1435,7 @@
       "number": 591,
       "owner": "PLC_RX",
       "label": "RxVac3Trwa",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.3.holdApplied",
@@ -1443,7 +1443,7 @@
       "number": 592,
       "owner": "PLC_RX",
       "label": "RxVac3TrzymAkt",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.3.ok",
@@ -1451,7 +1451,7 @@
       "number": 593,
       "owner": "PLC_RX",
       "label": "RxVac3OK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.3.valid",
@@ -1459,7 +1459,7 @@
       "number": 594,
       "owner": "PLC_RX",
       "label": "RxVac3Waz",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.4.accepted",
@@ -1467,7 +1467,7 @@
       "number": 595,
       "owner": "PLC_RX",
       "label": "RxVac4Akc",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.4.blowAck",
@@ -1475,7 +1475,7 @@
       "number": 596,
       "owner": "PLC_RX",
       "label": "RxVac4DmACK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.4.busy",
@@ -1483,7 +1483,7 @@
       "number": 597,
       "owner": "PLC_RX",
       "label": "RxVac4Trwa",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.4.holdApplied",
@@ -1491,7 +1491,7 @@
       "number": 598,
       "owner": "PLC_RX",
       "label": "RxVac4TrzymAkt",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.4.ok",
@@ -1499,7 +1499,7 @@
       "number": 599,
       "owner": "PLC_RX",
       "label": "RxVac4OK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.4.valid",
@@ -1507,7 +1507,7 @@
       "number": 600,
       "owner": "PLC_RX",
       "label": "RxVac4Waz",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.5.accepted",
@@ -1515,7 +1515,7 @@
       "number": 601,
       "owner": "PLC_RX",
       "label": "RxVac5Akc",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.5.blowAck",
@@ -1523,7 +1523,7 @@
       "number": 602,
       "owner": "PLC_RX",
       "label": "RxVac5DmACK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.5.busy",
@@ -1531,7 +1531,7 @@
       "number": 603,
       "owner": "PLC_RX",
       "label": "RxVac5Trwa",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.5.holdApplied",
@@ -1539,7 +1539,7 @@
       "number": 604,
       "owner": "PLC_RX",
       "label": "RxVac5TrzymAkt",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.5.ok",
@@ -1547,7 +1547,7 @@
       "number": 605,
       "owner": "PLC_RX",
       "label": "RxVac5OK",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.5.valid",
@@ -1555,7 +1555,7 @@
       "number": 606,
       "owner": "PLC_RX",
       "label": "RxVac5Waz",
-      "comment": "Snapshot odebrany przez PLC_RX. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.link.version",
@@ -1563,7 +1563,7 @@
       "number": 51,
       "owner": "PLC_RX",
       "label": "RxLaczWers",
-      "comment": "Snapshot odebrany przez PLC_RX. Wersja kontraktu: 2; inna wartosc blokuje uzbrojenie. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. Wersja kontraktu: 2; inna wartosc blokuje uzbrojenie. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.link.heartbeat",
@@ -1571,7 +1571,7 @@
       "number": 52,
       "owner": "PLC_RX",
       "label": "RxLaczHB",
-      "comment": "Snapshot odebrany przez PLC_RX. Licznik 0..65535 modulo 65536; cykliczny niezaleznie od WAIT programu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. Licznik 0..65535 modulo 65536; cykliczny niezaleznie od WAIT programu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.area.elevator.reason",
@@ -1579,7 +1579,7 @@
       "number": 53,
       "owner": "PLC_RX",
       "label": "RxWindPr_czyna",
-      "comment": "Snapshot odebrany przez PLC_RX. Kod blokady/oczekiwania; jak dla urzadzen. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. Kod blokady/oczekiwania; jak dla urzadzen. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.area.source.reason",
@@ -1587,7 +1587,7 @@
       "number": 54,
       "owner": "PLC_RX",
       "label": "RxZrodPr_czyna",
-      "comment": "Snapshot odebrany przez PLC_RX. Kod blokady/oczekiwania; jak dla urzadzen. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. Kod blokady/oczekiwania; jak dla urzadzen. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.area.storage.reason",
@@ -1595,7 +1595,7 @@
       "number": 55,
       "owner": "PLC_RX",
       "label": "RxMagPrzyczyna",
-      "comment": "Snapshot odebrany przez PLC_RX. Kod blokady/oczekiwania; jak dla urzadzen. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. Kod blokady/oczekiwania; jak dla urzadzen. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V501.reason",
@@ -1603,7 +1603,7 @@
       "number": 56,
       "owner": "PLC_RX",
       "label": "RxV501Pr_czyna",
-      "comment": "Snapshot odebrany przez PLC_RX. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V502.reason",
@@ -1611,7 +1611,7 @@
       "number": 57,
       "owner": "PLC_RX",
       "label": "RxV502Pr_czyna",
-      "comment": "Snapshot odebrany przez PLC_RX. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V503.reason",
@@ -1619,7 +1619,7 @@
       "number": 58,
       "owner": "PLC_RX",
       "label": "RxV503Pr_czyna",
-      "comment": "Snapshot odebrany przez PLC_RX. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V504.reason",
@@ -1627,7 +1627,7 @@
       "number": 59,
       "owner": "PLC_RX",
       "label": "RxV504Pr_czyna",
-      "comment": "Snapshot odebrany przez PLC_RX. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.cyl.V505.reason",
@@ -1635,7 +1635,7 @@
       "number": 60,
       "owner": "PLC_RX",
       "label": "RxV505Pr_czyna",
-      "comment": "Snapshot odebrany przez PLC_RX. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.cycleId",
@@ -1643,7 +1643,7 @@
       "number": 61,
       "owner": "PLC_RX",
       "label": "RxIMMCykl",
-      "comment": "Snapshot odebrany przez PLC_RX. Identyfikator rzeczywiscie rozpoczetego cyklu przydzielonego do pobrania; utrzymac do konca handshake immPickupCompleted. Nastepne starty PLC zapisuje osobno. Modulo 65536. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. Identyfikator rzeczywiscie rozpoczetego cyklu przydzielonego do pobrania; utrzymac do konca handshake immPickupCompleted. Nastepne starty PLC zapisuje osobno. Modulo 65536. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.reason",
@@ -1651,7 +1651,7 @@
       "number": 62,
       "owner": "PLC_RX",
       "label": "RxIMMPrzyczyna",
-      "comment": "Snapshot odebrany przez PLC_RX. Kod blokady w ImmInterface; jak dla urzadzen. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. Kod blokady w ImmInterface; jak dla urzadzen. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.unsettledCount",
@@ -1659,7 +1659,7 @@
       "number": 63,
       "owner": "PLC_RX",
       "label": "RxIMMNie_zlicz",
-      "comment": "Snapshot odebrany przez PLC_RX. Liczba rozpoczetych wtryskow, ktorych robot jeszcze nie rozliczyl; prowadzi PLC. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. Liczba rozpoczetych wtryskow, ktorych robot jeszcze nie rozliczyl; prowadzi PLC. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.production.blockCode",
@@ -1667,7 +1667,7 @@
       "number": 64,
       "owner": "PLC_RX",
       "label": "RxProdKodBlok",
-      "comment": "Snapshot odebrany przez PLC_RX. 0: brak; kody diagnostyczne wedlug kontraktu. 610: gotowosc makr; 611: przyjeto 601; 612: przyjeto 602; 619: odmowa. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 0: brak; kody diagnostyczne wedlug kontraktu. 610: gotowosc makr; 611: przyjeto 601; 612: przyjeto 602; 619: odmowa. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.production.expectedProgram",
@@ -1675,7 +1675,7 @@
       "number": 65,
       "owner": "PLC_RX",
       "label": "RxProdProgram",
-      "comment": "Snapshot odebrany przez PLC_RX. 0: brak wyboru; 1: Pojemniki; 2: Blistry. Nie wybiera programu na FANUC. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 0: brak wyboru; 1: Pojemniki; 2: Blistry. Nie wybiera programu na FANUC. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.production.stackId",
@@ -1683,7 +1683,7 @@
       "number": 66,
       "owner": "PLC_RX",
       "label": "RxProdLad",
-      "comment": "Snapshot odebrany przez PLC_RX. Identyfikator aktualnego stosu/pojemnika nadany przez PLC; nie zmieniac przed zakonczeniem wymian tego stosu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. Identyfikator aktualnego stosu/pojemnika nadany przez PLC; nie zmieniac przed zakonczeniem wymian tego stosu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.1.blowResult",
@@ -1691,7 +1691,7 @@
       "number": 67,
       "owner": "PLC_RX",
       "label": "RxVac1DmWyn",
-      "comment": "Snapshot odebrany przez PLC_RX. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.1.reason",
@@ -1699,7 +1699,7 @@
       "number": 68,
       "owner": "PLC_RX",
       "label": "RxVac1Pr_czyna",
-      "comment": "Snapshot odebrany przez PLC_RX. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.2.blowResult",
@@ -1707,7 +1707,7 @@
       "number": 69,
       "owner": "PLC_RX",
       "label": "RxVac2DmWyn",
-      "comment": "Snapshot odebrany przez PLC_RX. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.2.reason",
@@ -1715,7 +1715,7 @@
       "number": 70,
       "owner": "PLC_RX",
       "label": "RxVac2Pr_czyna",
-      "comment": "Snapshot odebrany przez PLC_RX. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.3.blowResult",
@@ -1723,7 +1723,7 @@
       "number": 71,
       "owner": "PLC_RX",
       "label": "RxVac3DmWyn",
-      "comment": "Snapshot odebrany przez PLC_RX. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.3.reason",
@@ -1731,7 +1731,7 @@
       "number": 72,
       "owner": "PLC_RX",
       "label": "RxVac3Pr_czyna",
-      "comment": "Snapshot odebrany przez PLC_RX. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.4.blowResult",
@@ -1739,7 +1739,7 @@
       "number": 73,
       "owner": "PLC_RX",
       "label": "RxVac4DmWyn",
-      "comment": "Snapshot odebrany przez PLC_RX. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.4.reason",
@@ -1747,7 +1747,7 @@
       "number": 74,
       "owner": "PLC_RX",
       "label": "RxVac4Pr_czyna",
-      "comment": "Snapshot odebrany przez PLC_RX. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.5.blowResult",
@@ -1755,7 +1755,7 @@
       "number": 75,
       "owner": "PLC_RX",
       "label": "RxVac5DmWyn",
-      "comment": "Snapshot odebrany przez PLC_RX. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.vac.5.reason",
@@ -1763,7 +1763,7 @@
       "number": 76,
       "owner": "PLC_RX",
       "label": "RxVac5Pr_czyna",
-      "comment": "Snapshot odebrany przez PLC_RX. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.imm.batchCount",
@@ -1771,7 +1771,7 @@
       "number": 77,
       "owner": "PLC_RX",
       "label": "RxIMMSztPart",
-      "comment": "Snapshot odebrany przez PLC_RX. Ilosc sztuk przypisana do przydzielonego cycleId (1..65535). Stabilna wraz z cycleId i reject do konca handshake immPickupCompleted; nie biezacy parametr HMI. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. Ilosc sztuk przypisana do przydzielonego cycleId (1..65535). Stabilna wraz z cycleId i reject do konca handshake immPickupCompleted; nie biezacy parametr HMI. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.production.startToken",
@@ -1779,7 +1779,7 @@
       "number": 78,
       "owner": "PLC_RX",
       "label": "RxProdStart",
-      "comment": "Snapshot odebrany przez PLC_RX. Licznik modulo 65536 zwiekszany wylacznie po przyjetym fizycznym Start. Zastana wartosc po inicjalizacji/recovery nie uruchamia pracy; potrzebna kolejna zmiana. Nie jest zdalnym START UOP. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. Licznik modulo 65536 zwiekszany wylacznie po przyjetym fizycznym Start. Zastana wartosc po inicjalizacji/recovery nie uruchamia pracy; potrzebna kolejna zmiana. Nie jest zdalnym START UOP. Kierunek: PLC do robota."
     },
     {
       "name": "rx.p2r.event.rejectsPlaced.ack",
@@ -1787,7 +1787,7 @@
       "number": 607,
       "owner": "PLC_RX",
       "label": "RxOdrzutACK",
-      "comment": "Snapshot odebrany przez PLC_RX. Odrzut zarejestrowany raz dla biezacego REQ; utrzymac ACK do REQ=0. Kierunek: PLC do robota."
+      "comment": "Migawka wejsciowa v2. Odrzut zarejestrowany raz dla biezacego REQ; utrzymac ACK do REQ=0. Kierunek: PLC do robota."
     },
     {
       "name": "app.r2p.area.elevator.accessReq",

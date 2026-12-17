@@ -137,9 +137,13 @@ class BoxChecks(unittest.TestCase):
         self.assertTrue(c.output('r2p.production.operationsSettled'))
 
     def test_stop_before_first_box_ready_does_not_wait_forever(self):
-        c=BoxCell();c.inputs['p2r.area.elevator.ready']=False
-        # Model keeps ready false explicitly for this test.
-        c.devices=lambda:None
+        c=BoxCell()
+        devices=c.devices
+        def elevator_not_ready():
+            devices()
+            c.inputs['p2r.area.elevator.ready']=False
+        c.devices=elevator_not_ready
+        c.devices()
         c.start();c.until(lambda:c.get(c.p,'state')==200);c.stop()
         c.until(lambda:c.get(c.p,'state')==710)
         self.assertEqual(c.event_count('immPickupCompleted'),0)
@@ -181,9 +185,9 @@ class BoxChecks(unittest.TestCase):
         c.area_block.add('storage');c.devices();before=len(c.v.motions);c.scan();c.scan()
         self.assertEqual(c.get(c.p,'state'),900);self.assertEqual(len(c.v.motions),before)
 
-    def test_no_motion_without_capacity_bindings_or_taught_points(self):
-        for field in ['capacityVerified','bindingsVerified']:
-            c=BoxCell();c.set(c.global_flags,field,False);c.start();c.begin(1)
+    def test_no_motion_without_approved_profile_and_taught_points(self):
+        for field in ['profileApproved','motionApproved','alarmApproved']:
+            c=BoxCell();c.set(c.b,field,False);c.start();c.begin(1)
             before=len(c.v.motions)
             for _ in range(20):c.scan()
             self.assertEqual(len(c.v.motions),before)
@@ -210,15 +214,9 @@ class BoxChecks(unittest.TestCase):
         c.inputs['p2r.production.orderActive']=False;c.scan()
         c.set(c.b,'stationIdleConfirmed',True);c.control('EXIT');c.scan(False)
         self.assertEqual(c.v.read(COMMON['owner']),0)
-        c.start_other(2)
-        c.set(COMMON['tasks']['tray'],'running',True);c.scan(False)
-        self.assertEqual(c.v.read(COMMON['owner']),0)
-        self.assertTrue(c.get(c.global_flags,'conflict'))
-        # Both native tasks running is a real conflict and must be reset with both stopped.
-        c.set(c.task,'running',False);c.set(COMMON['tasks']['tray'],'running',False)
-        c.set(c.global_flags,'initApproved',True);c.set(c.global_flags,'emptyConfirmed',True);c.scan(False)
+        c.set(c.task,'running',False);c.scan(False)
         self.assertFalse(c.get(c.global_flags,'conflict'))
-        c.set(c.global_flags,'trayRequest',True);c.set(COMMON['tasks']['tray'],'running',True);c.scan(False)
+        c.start_other(2);c.scan(False)
         self.assertEqual(c.v.read(COMMON['owner']),2)
         self.assertEqual(c.output('r2p.production.program'),2)
 
@@ -232,7 +230,7 @@ class BoxChecks(unittest.TestCase):
         all_alloc=COM['allocations']+RES['allocations']+BOX['allocations']+COMMON['allocations']
         declared={(v['bank'],v['number']) for v in all_alloc}
         self.assertEqual(len(declared),len(all_alloc))
-        self.assertLessEqual(max(n for b,n in declared if b=='R'),367)
+        self.assertLessEqual(max(n for b,n in declared if b=='R'),400)
         self.assertEqual(COMMON['required_numeric_capacity'],400)
         self.assertFalse(set(RES['taught']) & set(BOX['taught']))
         self.assertNotEqual(RES['local_points']['1']['approval'],BOX['local_points']['1']['approval'])
@@ -318,14 +316,15 @@ class BoxChecks(unittest.TestCase):
         self.assertEqual(c.get(c.app,'r2p.production.faultCode'),1502)
         self.assertFalse(c.get(c.b,'spacerStarted'));self.assertEqual(len(c.v.motions),before)
 
-    def test_box_init_clears_all_private_taught_flags_and_preserves_other_banks(self):
-        c=BoxCell();c.inputs['p2r.production.orderActive']=False
-        c.snapshot();c.v.run('PLC_RX');c.v.run('BG_STATUS')
+    def test_bg_restart_preserves_taught_flags_configuration_and_load(self):
+        c=BoxCell()
         c.v.memory[RES['staging']['qty1']]=321
-        c.set(c.global_flags,'bindingsVerified',True);c.set(c.b,'stationIdleConfirmed',True);c.control('INIT')
-        self.assertTrue(c.get(c.global_flags,'bindingsVerified'))
+        c.set(c.app,'r2p.production.loadMask',3)
+        c.scan(False,advance=c.get(c.c,'serviceTimeout')+1)
+        self.assertFalse(c.get(c.c,'session'))
+        self.assertEqual(c.get(c.app,'r2p.production.loadMask'),3)
         self.assertEqual(c.v.read(RES['staging']['qty1']),321)
-        for ref in BOX['taught'].values():self.assertFalse(c.v.read(ref))
+        for ref in BOX['taught'].values():self.assertTrue(c.v.read(ref))
 
 
 if __name__=='__main__':unittest.main(verbosity=2)

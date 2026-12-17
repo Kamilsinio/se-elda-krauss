@@ -8,7 +8,6 @@
     ],
     "TACKI": [
       "MAIN_TRAY",
-      "TR_INIT",
       "TR_APPLY",
       "TR_EXIT",
       "TR_CHECK",
@@ -24,7 +23,6 @@
     ],
     "POJEMNIKI": [
       "MAIN_BOX",
-      "BX_INIT",
       "BX_APPLY",
       "BX_EXIT",
       "BX_CHECK",
@@ -38,30 +36,14 @@
       "BX_BADSTATE",
       "BX_GUARD"
     ],
-    "WSPOLNE": [
-      "PLC_INIT",
-      "PLC_LIVE",
-      "PLC_REC",
-      "PLC_SVC",
-      "PLC_AREA",
-      "PLC_CMD",
-      "PLC_CYL",
-      "PLC_IMM",
-      "PLC_LINK",
-      "PLC_RX",
-      "PLC_SMPL",
-      "PLC_TX",
-      "PLC_VAC",
-      "PLC_SCAN",
-      "PLC_EVT",
-      "PLC_LOST"
+    "MAKRA": [
+      "MC_HOME",
+      "MC_AXIS7",
+      "MC_VAC4"
     ],
     "DIAGNOSTYKA": [
-      "BG_BIND",
-      "BG_STATUS",
-      "BG_GUARD",
       "BG_PLC",
-      "KRSTAT_ON"
+      "BG_GUARD"
     ]
   },
   "operator_programs": [

@@ -462,10 +462,10 @@ class Checks(unittest.TestCase):
         self.assertEqual(self.get(self.c,'state'),0)
         self.assertFalse(self.get(self.c,'localReady'))
 
-    def test_unconfigured_live_start_is_blocked(self):
-        self.v=VM(load_programs([ROOT/'fanuc-robot/COMM']));self.v.run('PLC_INIT');self.v.run('PLC_LIVE')
-        self.assertFalse(self.get(self.c,'run'))
-        self.assertFalse(self.get(self.c,'test'))
+    def test_live_package_has_only_macros_and_auto_started_bg(self):
+        names={p.stem for p in (ROOT/'fanuc-robot/COMM').glob('*.LS')}
+        self.assertEqual(names,{'MC_HOME','MC_AXIS7','MC_VAC4'})
+        self.assertEqual({p.stem for p in (ROOT/'fanuc-robot/BG').glob('*.LS')},{'BG_PLC','BG_GUARD'})
 
     def test_invalid_scalar_is_zeroed_and_requires_recovery(self):
         self.ready();self.app('r2p.production.phase',1.5);self.scan()
@@ -476,16 +476,18 @@ class Checks(unittest.TestCase):
         self.assertEqual(self.v.read(f"GO[{s['number']}]"),0)
 
     def test_live_io_translation_without_devices(self):
-        # In-memory digital/group banks only; PLC_LIVE is deliberately never launched.
-        self.v=VM(load_programs([ROOT/'fanuc-robot/COMM']));self.v.run('PLC_INIT')
-        self.put(self.c,'test',False)
+        # In-memory digital/group banks only.
+        self.v=VM(load_programs([ROOT/'fanuc-robot/BG']))
+        live=json.loads((ROOT/'fanuc-robot/COMM/resources.json').read_text(encoding='utf-8'))
+        self.v.memory['$FAST_CLOCK']=1
         incoming={s['id']:s for s in MAP['signals'] if s['direction']=='PLC_TO_ROBOT'}
         for key,value in [('p2r.link.version',2),('p2r.link.heartbeat',65535),('p2r.cyl.V501.valid',True)]:
             s=incoming[key];self.v.memory[f"{s['io']}[{s['number']}]"]=value
-        self.v.run('PLC_RX')
-        self.assertEqual(self.get(RES['rx'],'p2r.link.heartbeat'),65535)
-        self.assertTrue(self.get(RES['rx'],'p2r.cyl.V501.valid'))
-        self.app('r2p.production.loadMask',32768);self.v.run('PLC_TX')
+        self.v.run('BG_PLC')
+        self.assertEqual(self.get(live['rx'],'p2r.link.heartbeat'),65535)
+        self.assertTrue(self.get(live['rx'],'p2r.cyl.V501.valid'))
+        self.v.memory[live['application']['r2p.production.loadMask']]=32768
+        self.v.run('BG_PLC')
         s=next(s for s in MAP['signals'] if s['id']=='r2p.production.loadMask')
         self.assertEqual(self.v.read(f"GO[{s['number']}]"),32768)
 

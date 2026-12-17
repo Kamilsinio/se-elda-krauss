@@ -63,11 +63,11 @@ STAGE_REMARKS = {
 
 def template(mode="TRAY"):
     from fanuc_box import configure, extend
+    from fanuc_bg import STARTUP
     CFG, RUNTIME, FLAGS, POINTS = configure(mode)
     cr=json.loads(build_fanuc_comm.build()[ROOT/'fanuc-robot/COMM/resources.json'])
     c=cr['controls'];rx=cr['rx'];app=cr['application']
     channels={ch['name']:ch for ch in cr['channels']}
-    binding=json.loads((ROOT/'fanuc-robot/BG/bindings.json').read_text(encoding='utf-8'))
     available=(list(range(1,51))+list(range(177,201))) if mode=="TRAY" else list(range(201,331));alloc=[]
     if mode=="TRAY":
         # Keep the unaffected staging, active and runtime addresses stable.
@@ -82,7 +82,13 @@ def template(mode="TRAY"):
     def flag(name):
         nonlocal fnum
         n=fnum;fnum+=1;alloc.append(dict(name=name,bank='F',number=n));return f'F[{n}]'
-    b={n:flag('control.'+n) for n in FLAGS}
+    retired_flags={'initApproved','bindingsVerified','sourceBound'}
+    b={}
+    for name in FLAGS:
+        if name in retired_flags:
+            fnum+=1
+        else:
+            b[name]=flag('control.'+name)
     raw={n:flag('native.'+n) for n in RAW}
     entry_flag=489 if mode=='TRAY' else 490
     raw['immEntryPermit']=f'F[{entry_flag}]'
@@ -127,14 +133,6 @@ def template(mode="TRAY"):
 
     def cylinder_digit(pair):
         return f"({staging['pairCylinderMap']} DIV {10**(4-pair)}) MOD 10"
-
-    lines=[iff('!'+b['initApproved'],'JMP LBL[999]'),
-           iff(f"{b['selected']} AND {raw['taskRunning']}",'JMP LBL[999]'),
-           iff(f"{app['r2p.production.loadKnown']} AND ({app['r2p.production.loadMask']}<>0)",'JMP LBL[999]')]
-    for a in alloc:lines.append(put(f"{a['bank']}[{a['number']}]",'0' if a['bank']=='R' else 'OFF'))
-    lines += ['CALL RB_BIND',no(c['productionRequired']),no(c['productionPermit']),no(c['guardRequest']),
-              no(c['appArm']),no(app['r2p.production.loadKnown']),put(app['r2p.production.loadMask'],0),'LBL[999]']
-    ls('RT_INIT',lines)
 
     # Zastosowanie tylko przy potwierdzonym postoju i zamkniętym zleceniu; ruch nie czyta nastaw roboczych.
     lines=[no(b['applyDenied']),yes(b['candidateValid'])]
@@ -194,18 +192,7 @@ def template(mode="TRAY"):
               'LBL[9000]',no(b['cfgApplied']),put(app['r2p.production.faultCode'],1001),'LBL[999]']
     ls('RT_APPLY',lines)
 
-    complete=all(binding['sources'].get(n) for n in RAW)
-    ls('RB_BIND',[put(b['sourceBound'],'ON' if complete else 'OFF')],folder='BG')
-    lines=[]
-    for name in RAW:
-        source=binding['sources'].get(name)
-        if source:
-            refs=r'(?:\$[A-Za-z_][A-Za-z0-9_.$\[\]]*|(?:UO|SI|SO|F|DO)\[\d+\])'
-            assert re.search(refs,source),source
-            remainder=re.sub(refs,' ',source)
-            assert re.fullmatch(r'[\s0-9().!<>=+*/-]*(?:(?:AND|OR|MOD|DIV)[\s0-9().!<>=+*/-]*)*',remainder),source
-            lines.append(put(raw[name],source))
-    lines += [put(bg['statusAt'],'$FAST_CLOCK'),put(b['statusValid'],f"{b['sourceBound']} AND {b['bindingsVerified']}")]
+    lines=[put(bg['statusAt'],'$FAST_CLOCK')]
     for name in RAW[:10]:lines.append(put(app['r2p.production.'+name],f"{raw[name]} AND {b['statusValid']}"))
     lines += [put(app['r2p.production.program'],0),iff(f"{b['selected']} AND {b['statusValid']} AND ({raw['taskRunning']} OR {raw['taskPaused']})",put(app['r2p.production.program'],2)),
               put(app['r2p.production.running'],f"{b['selected']} AND {raw['taskRunning']} AND !{raw['taskPaused']} AND {b['statusValid']}"),
@@ -425,7 +412,7 @@ def template(mode="TRAY"):
               no(b['needsRecovery']),no(c['guardRequest']),no(c['appArm']),no(b['armed']),
               put(app['r2p.production.faultCode'],0),put(p['lastStart'],rx['p2r.production.startToken']),goto(10)]
     for name in ['sourceExited','elevatorExited','storageExited','immExited']:lines.append(yes(b[name]))
-    lines += [no(b['newApproved']),'CALL RC_RECOV','LBL[999]'];ls('RT_NEW',lines)
+    lines += [no(b['newApproved']),'LBL[999]'];ls('RT_NEW',lines)
     lines=[iff(f"!{b['recoveryApproved']} OR !{b['contextChecked']}",'JMP LBL[999]')]+base
     checked(lines,f"{b['cfgApplied']} AND {app['r2p.production.loadKnown']}",1401)
     lines += [put(p['sum'],0),put(p['mask'],0)]
@@ -452,9 +439,9 @@ def template(mode="TRAY"):
               no(b['needsRecovery']),no(c['guardRequest']),no(c['appArm']),no(b['armed']),no(b['releasing']),
               put(p['lastStart'],rx['p2r.production.startToken']),put(app['r2p.production.faultCode'],0)]
     for name in ['sourceExited','elevatorExited','storageExited','immExited']:lines.append(yes(b[name]))
-    lines += [no(b['sourceInside']),no(b['elevatorInside']),no(b['recoveryApproved']),no(b['contextChecked']),'CALL RC_RECOV','JMP LBL[999]',
+    lines += [no(b['sourceInside']),no(b['elevatorInside']),no(b['recoveryApproved']),no(b['contextChecked']),'JMP LBL[999]',
               'LBL[9000]',yes(b['needsRecovery']),goto(900),'LBL[999]'];ls('RT_RECOV',lines)
-    ls('RT_BOOT',['CALL RB_BIND',yes(b['selected']),yes(c['productionRequired']),no(b['armed']),no(c['appArm']),
+    ls('RT_BOOT',[yes(b['selected']),yes(c['productionRequired']),no(b['armed']),no(c['appArm']),
                  put(p['lastStart'],rx['p2r.production.startToken']),yes(b['booted']),
                  iff(f"{p['state']}<>710",yes(b['needsRecovery'])),iff(b['needsRecovery'],goto(900))])
 
@@ -627,7 +614,7 @@ def template(mode="TRAY"):
     state(710,'Postoj po rozliczeniu',[
         no(b['armed']),no(c['appArm']),
         iff(f"{rx['p2r.imm.pickupPending']} OR ({rx['p2r.imm.unsettledCount']}>0)",no(app['r2p.production.operationsSettled'])),
-        iff(f"({rx['p2r.imm.pickupPending']} OR ({rx['p2r.imm.unsettledCount']}>0)) AND {rx['p2r.production.finishPermit']}",yes(b['armed'])),
+        iff(f"({rx['p2r.imm.pickupPending']} OR ({rx['p2r.imm.unsettledCount']}>0)) AND {rx['p2r.production.finishPermit']} AND {STARTUP['ready']}",yes(b['armed'])),
         iff(b['armed'],yes(c['appArm'])),iff(b['armed'],goto(10)),iff(b['armed'],'JMP LBL[999]'),
         iff(f"{rx['p2r.imm.pickupPending']} OR ({rx['p2r.imm.unsettledCount']}>0)",'JMP LBL[999]'),
         no(b['armed']),no(c['appArm']),yes(app['r2p.production.operationsSettled']),
@@ -667,6 +654,8 @@ def template(mode="TRAY"):
               iff(f"{b['safe']} AND ({p['state']}=720)",no(b['stationIdleConfirmed'])),
               iff(f"{b['safe']} AND ({p['state']}<>720)",yes(b['needsRecovery'])),
               iff(f"{b['safe']} AND ({p['state']}<>720)",goto(900)),
+              iff(f"!{b['orderWasActive']} AND {rx['p2r.production.orderActive']}",no(b['newApproved'])),
+              iff(f"!{b['orderWasActive']} AND {rx['p2r.production.orderActive']} AND ({p['state']}=710)",put(p['stackId'],rx['p2r.production.stackId'])),
               put(b['orderWasActive'],rx['p2r.production.orderActive'])]
     start=f"({rx['p2r.production.startToken']}<>{p['lastStart']}) AND ({p['state']}<>720) AND {c['productionPermit']} AND {rx['p2r.production.orderActive']}"
     lines += [put(b['safe'],start),
@@ -678,7 +667,7 @@ def template(mode="TRAY"):
               put(p['lastStart'],rx['p2r.production.startToken']),
               put(app['r2p.production.stopping'],f"{rx['p2r.production.stopRequest']} OR {rx['p2r.production.endOrderRequest']}"),
               iff(f"!{c['session']} OR {c['guardRequest']} OR {b['needsRecovery']}",goto(900)),
-              iff(f"{rx['p2r.production.expectedProgram']}<>2",goto(900)),
+              iff(f"{rx['p2r.production.orderActive']} AND ({rx['p2r.production.expectedProgram']}<>2)",goto(900)),
               iff(f"{b['armed']} AND !{rx['p2r.production.orderActive']}",goto(900)),
               # Po recovery zlecenie można zakończyć przed pierwszym Start produkcji.
               # Potwierdzamy wyłącznie już obserwowany HOME z pustym chwytakiem i bez partii.
@@ -773,7 +762,8 @@ def main():
     artifacts=build();different=[]
     for folder in ['TRAY','BOX','COMMON','BG']:
         for old in (ROOT/'fanuc-robot'/folder).glob('*.LS'):
-            if old not in artifacts and old.stem.startswith(('RT_','RX_','RM_','XM_','RG_','RE_','RF_','RB_')):
+            retired={'BG_BIND','BG_STATUS','KRSTAT_ON','BX_INIT','TR_INIT'}
+            if old not in artifacts and (old.stem in retired or old.stem.startswith(('RT_','RX_','RM_','XM_','RG_','RE_','RF_','RB_'))):
                 if args.check:different.append(str(old.relative_to(ROOT)))
                 else:old.unlink()
     for path,text in artifacts.items():

@@ -176,9 +176,8 @@ class CoupledCell:
             rob.v.memory[WIRE[row['id']]]=value
         rob.set(rob.native,'immEntryPermit',self.plc.v['Sts']['imm']['mouldEntryPermit'])
         rob.t+=1;rob.v.memory['$FAST_CLOCK']=rob.t
-        rob.publish_monitor()
         rob.v.steps=0
-        rob.v.run('PLC_RX');rob.v.run('BG_STATUS');rob.v.run('BG_GUARD');rob.v.run('BG_PLC');rob.v.run('PLC_SCAN')
+        rob.v.run('BG_PLC');rob.v.run('BG_GUARD')
         rob.v.resume_task(rob.main)
         for event in ['productsPlaced','samplesPlaced','rejectsPlaced','blisterPicked','blisterPlaced',
                       'blisterFinished','layerFinished','spacerPlaced','stackFinished','immPickupCompleted']:

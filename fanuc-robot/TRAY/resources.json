@@ -78,7 +78,6 @@
     "resumeState": "R[200]"
   },
   "flags": {
-    "initApproved": "F[1]",
     "newApproved": "F[2]",
     "recoveryApproved": "F[3]",
     "contextChecked": "F[4]",
@@ -86,8 +85,6 @@
     "profileApproved": "F[6]",
     "motionApproved": "F[7]",
     "alarmApproved": "F[8]",
-    "bindingsVerified": "F[402]",
-    "sourceBound": "F[401]",
     "statusValid": "F[403]",
     "cfgApplied": "F[12]",
     "candidateValid": "F[13]",
@@ -743,13 +740,6 @@
       "comment": "Kontekst TRAY. Krok przed wejsciem w recovery; diagnostyka, nie automatyczne wznowienie."
     },
     {
-      "name": "control.initApproved",
-      "bank": "F",
-      "number": 1,
-      "label": "TZezInit",
-      "comment": "Jawne zadanie wyzerowania prywatnej konfiguracji/kontekstu przy potwierdzonym pustym postoju. ON: opisany warunek/zadanie; OFF: brak."
-    },
-    {
       "name": "control.newApproved",
       "bank": "F",
       "number": 2,
@@ -775,7 +765,7 @@
       "bank": "F",
       "number": 5,
       "label": "TStacjaPusta",
-      "comment": "Operator potwierdzil pusty postoj dla INIT/APPLY/zmiany programu; nie automatyczny czujnik. ON: opisany warunek/zadanie; OFF: brak."
+      "comment": "Operator potwierdzil pusty postoj do zastosowania nastaw lub zmiany programu. ON: opisany warunek/zadanie; OFF: brak."
     },
     {
       "name": "control.profileApproved",
@@ -1752,7 +1742,6 @@
   "require_position_registers": 115,
   "entry_program": "MAIN_TRAY",
   "operator_commands": {
-    "initApproved": "F[1]",
     "loadRecipeRequest": "F[485]",
     "applyRequest": "F[47]",
     "newApproved": "F[2]",
@@ -1761,7 +1750,6 @@
     "exitRequest": "F[48]"
   },
   "subprograms": [
-    "TR_INIT",
     "TR_APPLY",
     "TR_EXIT",
     "TR_CHECK",

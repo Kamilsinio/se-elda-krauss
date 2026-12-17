@@ -46,7 +46,7 @@ flag|initApproved|ZezInit|Jawne zadanie wyzerowania prywatnej konfiguracji/konte
 flag|newApproved|NowyKontekst|Jawna deklaracja nowego pustego kontekstu po oproznieniu i uzgodnieniu stacji.
 flag|recoveryApproved|ZezRecovery|Zgoda operatora na uzgodnienie recovery i kasowanie alarmu; sama nie dopuszcza ruchu.
 flag|contextChecked|StanSprawdz|Operator sprawdzil ladunek i rozliczenia PLC oraz uzgodnil kontekst.
-flag|stationIdleConfirmed|StacjaPusta|Operator potwierdzil pusty postoj dla INIT/APPLY/zmiany programu; nie automatyczny czujnik.
+flag|stationIdleConfirmed|StacjaPusta|Operator potwierdzil pusty postoj do zastosowania nastaw lub zmiany programu.
 flag|profileApproved|ProfilOK|Odebrano fizyczny profil chwytaka, maski i cele HOME/WORK.
 flag|motionApproved|DrogiOK|Odebrano trajektorie i geometrie tej produkcji na wlasciwym robocie.
 flag|alarmApproved|AlarmOdebr|Odebrano rzeczywiste zatrzymanie zadania ruchowego przez reakcje alarmowa.
@@ -118,7 +118,7 @@ native|fault|AlarmRobota|Rzeczywisty alarm kontrolera, nie kod bledu technologii
 native|inputSimulated|SymWejsc|Aktywna symulacja wejsc na kontrolerze; blokuje produkcje.
 native|outputSimulated|SymWyjsc|Aktywna symulacja wyjsc na kontrolerze; blokuje produkcje.
 native|home|W_HOME|Aktualna odebrana Reference Position grupy 1; nie flaga ostatniego ruchu.
-native|taskRunning|MainPracuje|Natywna praca main aktualnego wlasciciela; nie PLC_SVC.
+native|taskRunning|MainPracuje|Natywna praca main aktualnego wlasciciela wedlug UOP.
 native|taskPaused|MainPauza|Natywne PAUSE aktualnego main; nadal zajmuje wybor.
 control|state|StanLacza|Stan: 0 rozbrojone; 10 zadanie SYNC; 20 wygaszanie ACK; 30 recovery; 40 po jawnym recovery, gotowosc sesji.
 control|serviceSeq|CyklSerwisu|Licznik cykli PLC_SCAN do wykrycia zatrzymania PLC_SVC.

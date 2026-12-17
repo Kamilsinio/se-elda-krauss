@@ -324,537 +324,537 @@
     "F[501]": {
       "address": "F[501]",
       "label": "RxWindZez",
-      "description": "Snapshot odebrany przez PLC_RX. 1: przyznany dostep do tego obszaru przy utrzymanym accessReq i blokadach. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: przyznany dostep do tego obszaru przy utrzymanym accessReq i blokadach. Kierunek: PLC do robota."
     },
     "F[502]": {
       "address": "F[502]",
       "label": "RxWindGot",
-      "description": "Snapshot odebrany przez PLC_RX. 1: material/urzadzenie gotowe; nie jest przyznaniem dostepu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: material/urzadzenie gotowe; nie jest przyznaniem dostepu. Kierunek: PLC do robota."
     },
     "F[503]": {
       "address": "F[503]",
       "label": "RxWindWaz",
-      "description": "Snapshot odebrany przez PLC_RX. 1: aktualne dane zaleznych urzadzen. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: aktualne dane zaleznych urzadzen. Kierunek: PLC do robota."
     },
     "F[504]": {
       "address": "F[504]",
       "label": "RxZrodZez",
-      "description": "Snapshot odebrany przez PLC_RX. 1: przyznany dostep do tego obszaru przy utrzymanym accessReq i blokadach. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: przyznany dostep do tego obszaru przy utrzymanym accessReq i blokadach. Kierunek: PLC do robota."
     },
     "F[505]": {
       "address": "F[505]",
       "label": "RxZrodGot",
-      "description": "Snapshot odebrany przez PLC_RX. 1: material/urzadzenie gotowe; nie jest przyznaniem dostepu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: material/urzadzenie gotowe; nie jest przyznaniem dostepu. Kierunek: PLC do robota."
     },
     "F[506]": {
       "address": "F[506]",
       "label": "RxZrodWaz",
-      "description": "Snapshot odebrany przez PLC_RX. 1: aktualne dane zaleznych urzadzen. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: aktualne dane zaleznych urzadzen. Kierunek: PLC do robota."
     },
     "F[507]": {
       "address": "F[507]",
       "label": "RxMagZez",
-      "description": "Snapshot odebrany przez PLC_RX. 1: przyznany dostep do tego obszaru przy utrzymanym accessReq i blokadach. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: przyznany dostep do tego obszaru przy utrzymanym accessReq i blokadach. Kierunek: PLC do robota."
     },
     "F[508]": {
       "address": "F[508]",
       "label": "RxMagGot",
-      "description": "Snapshot odebrany przez PLC_RX. 1: material/urzadzenie gotowe; nie jest przyznaniem dostepu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: material/urzadzenie gotowe; nie jest przyznaniem dostepu. Kierunek: PLC do robota."
     },
     "F[509]": {
       "address": "F[509]",
       "label": "RxMagWaz",
-      "description": "Snapshot odebrany przez PLC_RX. 1: aktualne dane zaleznych urzadzen. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: aktualne dane zaleznych urzadzen. Kierunek: PLC do robota."
     },
     "F[510]": {
       "address": "F[510]",
       "label": "RxV501AkHome",
-      "description": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     "F[511]": {
       "address": "F[511]",
       "label": "RxV501AkWork",
-      "description": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     "F[512]": {
       "address": "F[512]",
       "label": "RxV501WHome",
-      "description": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
     },
     "F[513]": {
       "address": "F[513]",
       "label": "RxV501WWork",
-      "description": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
     },
     "F[514]": {
       "address": "F[514]",
       "label": "RxV501Trwa",
-      "description": "Snapshot odebrany przez PLC_RX. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
     },
     "F[515]": {
       "address": "F[515]",
       "label": "RxV501Waz",
-      "description": "Snapshot odebrany przez PLC_RX. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
     },
     "F[516]": {
       "address": "F[516]",
       "label": "RxV502AkHome",
-      "description": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     "F[517]": {
       "address": "F[517]",
       "label": "RxV502AkWork",
-      "description": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     "F[518]": {
       "address": "F[518]",
       "label": "RxV502WHome",
-      "description": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
     },
     "F[519]": {
       "address": "F[519]",
       "label": "RxV502WWork",
-      "description": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
     },
     "F[520]": {
       "address": "F[520]",
       "label": "RxV502Trwa",
-      "description": "Snapshot odebrany przez PLC_RX. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
     },
     "F[521]": {
       "address": "F[521]",
       "label": "RxV502Waz",
-      "description": "Snapshot odebrany przez PLC_RX. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
     },
     "F[522]": {
       "address": "F[522]",
       "label": "RxV503AkHome",
-      "description": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     "F[523]": {
       "address": "F[523]",
       "label": "RxV503AkWork",
-      "description": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     "F[524]": {
       "address": "F[524]",
       "label": "RxV503WHome",
-      "description": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
     },
     "F[525]": {
       "address": "F[525]",
       "label": "RxV503WWork",
-      "description": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
     },
     "F[526]": {
       "address": "F[526]",
       "label": "RxV503Trwa",
-      "description": "Snapshot odebrany przez PLC_RX. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
     },
     "F[527]": {
       "address": "F[527]",
       "label": "RxV503Waz",
-      "description": "Snapshot odebrany przez PLC_RX. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
     },
     "F[528]": {
       "address": "F[528]",
       "label": "RxV504AkHome",
-      "description": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     "F[529]": {
       "address": "F[529]",
       "label": "RxV504AkWork",
-      "description": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     "F[530]": {
       "address": "F[530]",
       "label": "RxV504WHome",
-      "description": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
     },
     "F[531]": {
       "address": "F[531]",
       "label": "RxV504WWork",
-      "description": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
     },
     "F[532]": {
       "address": "F[532]",
       "label": "RxV504Trwa",
-      "description": "Snapshot odebrany przez PLC_RX. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
     },
     "F[533]": {
       "address": "F[533]",
       "label": "RxV504Waz",
-      "description": "Snapshot odebrany przez PLC_RX. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
     },
     "F[534]": {
       "address": "F[534]",
       "label": "RxV505AkHome",
-      "description": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: biezace zadanie HOME przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     "F[535]": {
       "address": "F[535]",
       "label": "RxV505AkWork",
-      "description": "Snapshot odebrany przez PLC_RX. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: biezace zadanie WORK przyjete przez arbitraz. Kierunek: PLC do robota."
     },
     "F[536]": {
       "address": "F[536]",
       "label": "RxV505WHome",
-      "description": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: rzeczywiste HOME po filtracji; 0: brak potwierdzenia HOME. Kierunek: PLC do robota."
     },
     "F[537]": {
       "address": "F[537]",
       "label": "RxV505WWork",
-      "description": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: rzeczywiste WORK po filtracji; 0: brak potwierdzenia WORK. Kierunek: PLC do robota."
     },
     "F[538]": {
       "address": "F[538]",
       "label": "RxV505Trwa",
-      "description": "Snapshot odebrany przez PLC_RX. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: trwa ruch do przyjetego celu. Kierunek: PLC do robota."
     },
     "F[539]": {
       "address": "F[539]",
       "label": "RxV505Waz",
-      "description": "Snapshot odebrany przez PLC_RX. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: aktualne czujniki i diagnostyka; 0: nie uzywac potwierdzen. Kierunek: PLC do robota."
     },
     "F[540]": {
       "address": "F[540]",
       "label": "RxPelTacACK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: ukonczenie pojedynczego blistra zarejestrowane raz. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: ukonczenie pojedynczego blistra zarejestrowane raz. Kierunek: PLC do robota."
     },
     "F[541]": {
       "address": "F[541]",
       "label": "RxPobrTaACK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: zdarzenie blisterPicked zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: zdarzenie blisterPicked zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
     },
     "F[542]": {
       "address": "F[542]",
       "label": "RxOdlTacACK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: zdarzenie blisterPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: zdarzenie blisterPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
     },
     "F[543]": {
       "address": "F[543]",
       "label": "RxPobrIMACK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: zdarzenie immPickupCompleted zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: zdarzenie immPickupCompleted zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
     },
     "F[544]": {
       "address": "F[544]",
       "label": "RxWarstwACK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: zdarzenie layerFinished zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: zdarzenie layerFinished zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
     },
     "F[545]": {
       "address": "F[545]",
       "label": "RxDobreACK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: zdarzenie productsPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: zdarzenie productsPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
     },
     "F[546]": {
       "address": "F[546]",
       "label": "RxProbkiACK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: zdarzenie samplesPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: zdarzenie samplesPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
     },
     "F[547]": {
       "address": "F[547]",
       "label": "RxPrzeklACK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: zdarzenie spacerPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: zdarzenie spacerPlaced zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
     },
     "F[548]": {
       "address": "F[548]",
       "label": "RxPelLadACK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: zdarzenie stackFinished zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: zdarzenie stackFinished zarejestrowane dokladnie raz w biezacej sesji; 0: kanal wolny po req=0. Kierunek: PLC do robota."
     },
     "F[549]": {
       "address": "F[549]",
       "label": "RxIMMPWyrzTyl",
-      "description": "Snapshot odebrany przez PLC_RX. 1: koncowy procesowy sygnal ejectorBack wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: koncowy procesowy sygnal ejectorBack wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota."
     },
     "F[550]": {
       "address": "F[550]",
       "label": "RxIMMPWyrzPrz",
-      "description": "Snapshot odebrany przez PLC_RX. 1: koncowy procesowy sygnal ejectorForward wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: koncowy procesowy sygnal ejectorForward wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota."
     },
     "F[551]": {
       "address": "F[551]",
       "label": "RxIMMPZamForme",
-      "description": "Snapshot odebrany przez PLC_RX. 1: koncowy procesowy sygnal mouldClose wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: koncowy procesowy sygnal mouldClose wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota."
     },
     "F[552]": {
       "address": "F[552]",
       "label": "RxIMMPOtwForme",
-      "description": "Snapshot odebrany przez PLC_RX. 1: koncowy procesowy sygnal mouldFullOpen wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: koncowy procesowy sygnal mouldFullOpen wystawiony po arbitrazu; 0: niewystawiony. Nie potwierdza ruchu maszyny. Kierunek: PLC do robota."
     },
     "F[553]": {
       "address": "F[553]",
       "label": "RxIMMCyklZnany",
-      "description": "Snapshot odebrany przez PLC_RX. 1: model rozpoczetych wtryskow uzgodniony; 0: stan nieznany, blokada nowych cykli. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: model rozpoczetych wtryskow uzgodniony; 0: stan nieznany, blokada nowych cykli. Kierunek: PLC do robota."
     },
     "F[554]": {
       "address": "F[554]",
       "label": "RxIMMWyrzTyl",
-      "description": "Snapshot odebrany przez PLC_RX. 1: wyrzutnik w pozycji tylnej. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: wyrzutnik w pozycji tylnej. Kierunek: PLC do robota."
     },
     "F[555]": {
       "address": "F[555]",
       "label": "RxIMMWyrzPrz",
-      "description": "Snapshot odebrany przez PLC_RX. 1: wyrzutnik w pozycji przedniej. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: wyrzutnik w pozycji przedniej. Kierunek: PLC do robota."
     },
     "F[556]": {
       "address": "F[556]",
       "label": "RxIMMFormaZam",
-      "description": "Snapshot odebrany przez PLC_RX. 1: potwierdzona forma zamknieta; nie dowodzi rozpoczecia wtrysku. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: potwierdzona forma zamknieta; nie dowodzi rozpoczecia wtrysku. Kierunek: PLC do robota."
     },
     "F[557]": {
       "address": "F[557]",
       "label": "RxIMMFor_PozSr",
-      "description": "Snapshot odebrany przez PLC_RX. 1: potwierdzona pozycja posrednia; dostepnosc wg GAP-05. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: potwierdzona pozycja posrednia; dostepnosc wg GAP-05. Kierunek: PLC do robota."
     },
     "F[558]": {
       "address": "F[558]",
       "label": "RxIMMFormaOtw",
-      "description": "Snapshot odebrany przez PLC_RX. 1: potwierdzona forma otwarta. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: potwierdzona forma otwarta. Kierunek: PLC do robota."
     },
     "F[559]": {
       "address": "F[559]",
       "label": "RxIMMNowyCykl",
-      "description": "Snapshot odebrany przez PLC_RX. 1: PLC pozwala na nowy wtrysk w biezacej fazie; 0: blokada nowych wtryskow. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: PLC pozwala na nowy wtrysk w biezacej fazie; 0: blokada nowych wtryskow. Kierunek: PLC do robota."
     },
     "F[560]": {
       "address": "F[560]",
       "label": "RxIMMDoPobr",
-      "description": "Snapshot odebrany przez PLC_RX. 1: cycleId przydzielono do nowego pobrania i jeszcze go nie potwierdzono przez immPickupCompleted; 0: nie rozpoczynac ponownego pobrania tego identyfikatora. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: cycleId przydzielono do nowego pobrania i jeszcze go nie potwierdzono przez immPickupCompleted; 0: nie rozpoczynac ponownego pobrania tego identyfikatora. Kierunek: PLC do robota."
     },
     "F[561]": {
       "address": "F[561]",
       "label": "RxIMMOdrzut",
-      "description": "Snapshot odebrany przez PLC_RX. 1: odrzut detali w powiazanym cyklu; 0: brak odrzutu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: odrzut detali w powiazanym cyklu; 0: brak odrzutu. Kierunek: PLC do robota."
     },
     "F[562]": {
       "address": "F[562]",
       "label": "RxIMMRozlicz",
-      "description": "Snapshot odebrany przez PLC_RX. 1: rozliczone rozpoczete wtryski i wymagane operacje maszyny. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: rozliczone rozpoczete wtryski i wymagane operacje maszyny. Kierunek: PLC do robota."
     },
     "F[563]": {
       "address": "F[563]",
       "label": "RxIMMWaz",
-      "description": "Snapshot odebrany przez PLC_RX. 1: dane EUROMAP aktualne i znormalizowane; 0: niewazne. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: dane EUROMAP aktualne i znormalizowane; 0: niewazne. Kierunek: PLC do robota."
     },
     "F[564]": {
       "address": "F[564]",
       "label": "RxIMMZRobot",
-      "description": "Snapshot odebrany przez PLC_RX. 1: maszyna potwierdza wspolprace z robotem po normalizacji. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: maszyna potwierdza wspolprace z robotem po normalizacji. Kierunek: PLC do robota."
     },
     "F[565]": {
       "address": "F[565]",
       "label": "RxLaczGot",
-      "description": "Snapshot odebrany przez PLC_RX. 1: lokalny interfejs gotowy; 0: brak gotowosci, nie jest to pozwolenie ruchu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: lokalny interfejs gotowy; 0: brak gotowosci, nie jest to pozwolenie ruchu. Kierunek: PLC do robota."
     },
     "F[566]": {
       "address": "F[566]",
       "label": "RxLaczSyncACK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: potwierdzenie zadania synchronizacji partnera; 0: brak potwierdzenia. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: potwierdzenie zadania synchronizacji partnera; 0: brak potwierdzenia. Kierunek: PLC do robota."
     },
     "F[567]": {
       "address": "F[567]",
       "label": "RxLaczSyncReq",
-      "description": "Snapshot odebrany przez PLC_RX. 1: zadanie nowej synchronizacji; 0: brak zadania. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: zadanie nowej synchronizacji; 0: brak zadania. Kierunek: PLC do robota."
     },
     "F[568]": {
       "address": "F[568]",
       "label": "RxProdKrytBlok",
-      "description": "Snapshot odebrany przez PLC_RX. 1: blokada krytyczna; 0: brak zgloszonej blokady. Nie jest sygnalem safety. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: blokada krytyczna; 0: brak zgloszonej blokady. Nie jest sygnalem safety. Kierunek: PLC do robota."
     },
     "F[569]": {
       "address": "F[569]",
       "label": "RxProdKo_cZlec",
-      "description": "Snapshot odebrany przez PLC_RX. 1: zakonczyc operacje; PLC nastepnie oproznia stacje. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: zakonczyc operacje; PLC nastepnie oproznia stacje. Kierunek: PLC do robota."
     },
     "F[570]": {
       "address": "F[570]",
       "label": "RxProdDo_czZez",
-      "description": "Snapshot odebrany przez PLC_RX. 1: dozwolone dokonczenie rozliczanych operacji przy spelnionych blokadach; 0: brak pozwolenia. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: dozwolone dokonczenie rozliczanych operacji przy spelnionych blokadach; 0: brak pozwolenia. Kierunek: PLC do robota."
     },
     "F[571]": {
       "address": "F[571]",
       "label": "RxProdNoweZez",
-      "description": "Snapshot odebrany przez PLC_RX. 1: mozna rozpoczac nowa operacje produkcyjna; 0: nie rozpoczynac kolejnej. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: mozna rozpoczac nowa operacje produkcyjna; 0: nie rozpoczynac kolejnej. Kierunek: PLC do robota."
     },
     "F[572]": {
       "address": "F[572]",
       "label": "RxProdZlecON",
-      "description": "Snapshot odebrany przez PLC_RX. 1: zlecenie otwarte; 0: brak aktywnego zlecenia. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: zlecenie otwarte; 0: brak aktywnego zlecenia. Kierunek: PLC do robota."
     },
     "F[573]": {
       "address": "F[573]",
       "label": "RxProdRecovery",
-      "description": "Snapshot odebrany przez PLC_RX. 1: wymagane uzgodnienie stanu; 0: uzgodniony stan. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: wymagane uzgodnienie stanu; 0: uzgodniony stan. Kierunek: PLC do robota."
     },
     "F[574]": {
       "address": "F[574]",
       "label": "RxProdStop",
-      "description": "Snapshot odebrany przez PLC_RX. 1: normalny Stop; trzymac do rozliczenia i swiadomego wznowienia. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: normalny Stop; trzymac do rozliczenia i swiadomego wznowienia. Kierunek: PLC do robota."
     },
     "F[575]": {
       "address": "F[575]",
       "label": "RxProdZRobot",
-      "description": "Snapshot odebrany przez PLC_RX. 1: wspolpraca wybrana; 0: samodzielny Krauss po wymaganym Stop i HOME. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: wspolpraca wybrana; 0: samodzielny Krauss po wymaganym Stop i HOME. Kierunek: PLC do robota."
     },
     "F[576]": {
       "address": "F[576]",
       "label": "RxProbkiReq",
-      "description": "Snapshot odebrany przez PLC_RX. 1: jednorazowe zadanie odlozenia probek; 0: zwolnienie kanalu po ACK. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: jednorazowe zadanie odlozenia probek; 0: zwolnienie kanalu po ACK. Kierunek: PLC do robota."
     },
     "F[577]": {
       "address": "F[577]",
       "label": "RxVac1Akc",
-      "description": "Snapshot odebrany przez PLC_RX. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
     },
     "F[578]": {
       "address": "F[578]",
       "label": "RxVac1DmACK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
     },
     "F[579]": {
       "address": "F[579]",
       "label": "RxVac1Trwa",
-      "description": "Snapshot odebrany przez PLC_RX. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
     },
     "F[580]": {
       "address": "F[580]",
       "label": "RxVac1TrzymAkt",
-      "description": "Snapshot odebrany przez PLC_RX. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
     },
     "F[581]": {
       "address": "F[581]",
       "label": "RxVac1OK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
     },
     "F[582]": {
       "address": "F[582]",
       "label": "RxVac1Waz",
-      "description": "Snapshot odebrany przez PLC_RX. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
     },
     "F[583]": {
       "address": "F[583]",
       "label": "RxVac2Akc",
-      "description": "Snapshot odebrany przez PLC_RX. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
     },
     "F[584]": {
       "address": "F[584]",
       "label": "RxVac2DmACK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
     },
     "F[585]": {
       "address": "F[585]",
       "label": "RxVac2Trwa",
-      "description": "Snapshot odebrany przez PLC_RX. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
     },
     "F[586]": {
       "address": "F[586]",
       "label": "RxVac2TrzymAkt",
-      "description": "Snapshot odebrany przez PLC_RX. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
     },
     "F[587]": {
       "address": "F[587]",
       "label": "RxVac2OK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
     },
     "F[588]": {
       "address": "F[588]",
       "label": "RxVac2Waz",
-      "description": "Snapshot odebrany przez PLC_RX. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
     },
     "F[589]": {
       "address": "F[589]",
       "label": "RxVac3Akc",
-      "description": "Snapshot odebrany przez PLC_RX. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
     },
     "F[590]": {
       "address": "F[590]",
       "label": "RxVac3DmACK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
     },
     "F[591]": {
       "address": "F[591]",
       "label": "RxVac3Trwa",
-      "description": "Snapshot odebrany przez PLC_RX. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
     },
     "F[592]": {
       "address": "F[592]",
       "label": "RxVac3TrzymAkt",
-      "description": "Snapshot odebrany przez PLC_RX. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
     },
     "F[593]": {
       "address": "F[593]",
       "label": "RxVac3OK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
     },
     "F[594]": {
       "address": "F[594]",
       "label": "RxVac3Waz",
-      "description": "Snapshot odebrany przez PLC_RX. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
     },
     "F[595]": {
       "address": "F[595]",
       "label": "RxVac4Akc",
-      "description": "Snapshot odebrany przez PLC_RX. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
     },
     "F[596]": {
       "address": "F[596]",
       "label": "RxVac4DmACK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
     },
     "F[597]": {
       "address": "F[597]",
       "label": "RxVac4Trwa",
-      "description": "Snapshot odebrany przez PLC_RX. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
     },
     "F[598]": {
       "address": "F[598]",
       "label": "RxVac4TrzymAkt",
-      "description": "Snapshot odebrany przez PLC_RX. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
     },
     "F[599]": {
       "address": "F[599]",
       "label": "RxVac4OK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
     },
     "F[600]": {
       "address": "F[600]",
       "label": "RxVac4Waz",
-      "description": "Snapshot odebrany przez PLC_RX. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
     },
     "F[601]": {
       "address": "F[601]",
       "label": "RxVac5Akc",
-      "description": "Snapshot odebrany przez PLC_RX. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: biezacy cmdValid/hold zostal przyjety. Kierunek: PLC do robota."
     },
     "F[602]": {
       "address": "F[602]",
       "label": "RxVac5DmACK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: terminalny wynik przedmuchu dostepny; trzymany do blowReq=0. Kierunek: PLC do robota."
     },
     "F[603]": {
       "address": "F[603]",
       "label": "RxVac5Trwa",
-      "description": "Snapshot odebrany przez PLC_RX. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: wykonywanie przedmuchu lub oczekiwanie na prog po przyjetym zadaniu. Kierunek: PLC do robota."
     },
     "F[604]": {
       "address": "F[604]",
       "label": "RxVac5TrzymAkt",
-      "description": "Snapshot odebrany przez PLC_RX. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: koncowa komenda prozni jest zalaczona; nie jest pomiarem podcisnienia. Kierunek: PLC do robota."
     },
     "F[605]": {
       "address": "F[605]",
       "label": "RxVac5OK",
-      "description": "Snapshot odebrany przez PLC_RX. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: rzeczywiste podcisnienie OK; 0: prog nieosiagniety; wazne z valid. Kierunek: PLC do robota."
     },
     "F[606]": {
       "address": "F[606]",
       "label": "RxVac5Waz",
-      "description": "Snapshot odebrany przez PLC_RX. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 1: aktualne wejscia i diagnostyka obwodu. Kierunek: PLC do robota."
     },
     "F[607]": {
       "address": "F[607]",
       "label": "RxOdrzutACK",
-      "description": "Snapshot odebrany przez PLC_RX. Odrzut zarejestrowany raz dla biezacego REQ; utrzymac ACK do REQ=0. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. Odrzut zarejestrowany raz dla biezacego REQ; utrzymac ACK do REQ=0. Kierunek: PLC do robota."
     },
     "F[608]": {
       "address": "F[608]",
@@ -2794,47 +2794,47 @@
     "R[51]": {
       "address": "R[51]",
       "label": "RxLaczWers",
-      "description": "Snapshot odebrany przez PLC_RX. Wersja kontraktu: 2; inna wartosc blokuje uzbrojenie. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. Wersja kontraktu: 2; inna wartosc blokuje uzbrojenie. Kierunek: PLC do robota."
     },
     "R[52]": {
       "address": "R[52]",
       "label": "RxLaczHB",
-      "description": "Snapshot odebrany przez PLC_RX. Licznik 0..65535 modulo 65536; cykliczny niezaleznie od WAIT programu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. Licznik 0..65535 modulo 65536; cykliczny niezaleznie od WAIT programu. Kierunek: PLC do robota."
     },
     "R[53]": {
       "address": "R[53]",
       "label": "RxWindPr_czyna",
-      "description": "Snapshot odebrany przez PLC_RX. Kod blokady/oczekiwania; jak dla urzadzen. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. Kod blokady/oczekiwania; jak dla urzadzen. Kierunek: PLC do robota."
     },
     "R[54]": {
       "address": "R[54]",
       "label": "RxZrodPr_czyna",
-      "description": "Snapshot odebrany przez PLC_RX. Kod blokady/oczekiwania; jak dla urzadzen. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. Kod blokady/oczekiwania; jak dla urzadzen. Kierunek: PLC do robota."
     },
     "R[55]": {
       "address": "R[55]",
       "label": "RxMagPrzyczyna",
-      "description": "Snapshot odebrany przez PLC_RX. Kod blokady/oczekiwania; jak dla urzadzen. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. Kod blokady/oczekiwania; jak dla urzadzen. Kierunek: PLC do robota."
     },
     "R[56]": {
       "address": "R[56]",
       "label": "RxV501Pr_czyna",
-      "description": "Snapshot odebrany przez PLC_RX. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
     },
     "R[57]": {
       "address": "R[57]",
       "label": "RxV502Pr_czyna",
-      "description": "Snapshot odebrany przez PLC_RX. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
     },
     "R[58]": {
       "address": "R[58]",
       "label": "RxV503Pr_czyna",
-      "description": "Snapshot odebrany przez PLC_RX. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
     },
     "R[59]": {
       "address": "R[59]",
       "label": "RxV504Pr_czyna",
-      "description": "Snapshot odebrany przez PLC_RX. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
     },
     "R[5]": {
       "address": "R[5]",
@@ -2844,52 +2844,52 @@
     "R[60]": {
       "address": "R[60]",
       "label": "RxV505Pr_czyna",
-      "description": "Snapshot odebrany przez PLC_RX. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 0 brak; 10 brak sesji; 20 tryb; 30 blokada; 40 konflikt; 50 nieaktualne wejscia; 60 timeout; 70 sprzeczne czujniki; 80 odzyskiwanie. Kierunek: PLC do robota."
     },
     "R[61]": {
       "address": "R[61]",
       "label": "RxIMMCykl",
-      "description": "Snapshot odebrany przez PLC_RX. Identyfikator rzeczywiscie rozpoczetego cyklu przydzielonego do pobrania; utrzymac do konca handshake immPickupCompleted. Nastepne starty PLC zapisuje osobno. Modulo 65536. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. Identyfikator rzeczywiscie rozpoczetego cyklu przydzielonego do pobrania; utrzymac do konca handshake immPickupCompleted. Nastepne starty PLC zapisuje osobno. Modulo 65536. Kierunek: PLC do robota."
     },
     "R[62]": {
       "address": "R[62]",
       "label": "RxIMMPrzyczyna",
-      "description": "Snapshot odebrany przez PLC_RX. Kod blokady w ImmInterface; jak dla urzadzen. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. Kod blokady w ImmInterface; jak dla urzadzen. Kierunek: PLC do robota."
     },
     "R[63]": {
       "address": "R[63]",
       "label": "RxIMMNie_zlicz",
-      "description": "Snapshot odebrany przez PLC_RX. Liczba rozpoczetych wtryskow, ktorych robot jeszcze nie rozliczyl; prowadzi PLC. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. Liczba rozpoczetych wtryskow, ktorych robot jeszcze nie rozliczyl; prowadzi PLC. Kierunek: PLC do robota."
     },
     "R[64]": {
       "address": "R[64]",
       "label": "RxProdKodBlok",
-      "description": "Snapshot odebrany przez PLC_RX. 0: brak; kody diagnostyczne wedlug kontraktu. 610: gotowosc makr; 611: przyjeto 601; 612: przyjeto 602; 619: odmowa. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 0: brak; kody diagnostyczne wedlug kontraktu. 610: gotowosc makr; 611: przyjeto 601; 612: przyjeto 602; 619: odmowa. Kierunek: PLC do robota."
     },
     "R[65]": {
       "address": "R[65]",
       "label": "RxProdProgram",
-      "description": "Snapshot odebrany przez PLC_RX. 0: brak wyboru; 1: Pojemniki; 2: Blistry. Nie wybiera programu na FANUC. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 0: brak wyboru; 1: Pojemniki; 2: Blistry. Nie wybiera programu na FANUC. Kierunek: PLC do robota."
     },
     "R[66]": {
       "address": "R[66]",
       "label": "RxProdLad",
-      "description": "Snapshot odebrany przez PLC_RX. Identyfikator aktualnego stosu/pojemnika nadany przez PLC; nie zmieniac przed zakonczeniem wymian tego stosu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. Identyfikator aktualnego stosu/pojemnika nadany przez PLC; nie zmieniac przed zakonczeniem wymian tego stosu. Kierunek: PLC do robota."
     },
     "R[67]": {
       "address": "R[67]",
       "label": "RxVac1DmWyn",
-      "description": "Snapshot odebrany przez PLC_RX. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
     },
     "R[68]": {
       "address": "R[68]",
       "label": "RxVac1Pr_czyna",
-      "description": "Snapshot odebrany przez PLC_RX. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
     },
     "R[69]": {
       "address": "R[69]",
       "label": "RxVac2DmWyn",
-      "description": "Snapshot odebrany przez PLC_RX. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
     },
     "R[6]": {
       "address": "R[6]",
@@ -2899,47 +2899,47 @@
     "R[70]": {
       "address": "R[70]",
       "label": "RxVac2Pr_czyna",
-      "description": "Snapshot odebrany przez PLC_RX. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
     },
     "R[71]": {
       "address": "R[71]",
       "label": "RxVac3DmWyn",
-      "description": "Snapshot odebrany przez PLC_RX. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
     },
     "R[72]": {
       "address": "R[72]",
       "label": "RxVac3Pr_czyna",
-      "description": "Snapshot odebrany przez PLC_RX. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
     },
     "R[73]": {
       "address": "R[73]",
       "label": "RxVac4DmWyn",
-      "description": "Snapshot odebrany przez PLC_RX. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
     },
     "R[74]": {
       "address": "R[74]",
       "label": "RxVac4Pr_czyna",
-      "description": "Snapshot odebrany przez PLC_RX. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
     },
     "R[75]": {
       "address": "R[75]",
       "label": "RxVac5DmWyn",
-      "description": "Snapshot odebrany przez PLC_RX. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. 0 brak; 1 impuls zakonczony i potwierdzenie zwolnienia aktualne; 2 odrzucono; 3 usterka/timeout. Stabilne przy blowAck=1. Kierunek: PLC do robota."
     },
     "R[76]": {
       "address": "R[76]",
       "label": "RxVac5Pr_czyna",
-      "description": "Snapshot odebrany przez PLC_RX. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. Kody przyczyn jak dla silownikow; 90 utrata prozni; 100 brak potwierdzonej konfiguracji przedmuchu. Kierunek: PLC do robota."
     },
     "R[77]": {
       "address": "R[77]",
       "label": "RxIMMSztPart",
-      "description": "Snapshot odebrany przez PLC_RX. Ilosc sztuk przypisana do przydzielonego cycleId (1..65535). Stabilna wraz z cycleId i reject do konca handshake immPickupCompleted; nie biezacy parametr HMI. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. Ilosc sztuk przypisana do przydzielonego cycleId (1..65535). Stabilna wraz z cycleId i reject do konca handshake immPickupCompleted; nie biezacy parametr HMI. Kierunek: PLC do robota."
     },
     "R[78]": {
       "address": "R[78]",
       "label": "RxProdStart",
-      "description": "Snapshot odebrany przez PLC_RX. Licznik modulo 65536 zwiekszany wylacznie po przyjetym fizycznym Start. Zastana wartosc po inicjalizacji/recovery nie uruchamia pracy; potrzebna kolejna zmiana. Nie jest zdalnym START UOP. Kierunek: PLC do robota."
+      "description": "Migawka wejsciowa v2. Licznik modulo 65536 zwiekszany wylacznie po przyjetym fizycznym Start. Zastana wartosc po inicjalizacji/recovery nie uruchamia pracy; potrzebna kolejna zmiana. Nie jest zdalnym START UOP. Kierunek: PLC do robota."
     },
     "R[79]": {
       "address": "R[79]",
@@ -3083,9 +3083,7 @@
     "PLC_SMPL": "Zadanie i ACK probek",
     "PLC_TEST": "Izolowany test lacza",
     "BG_PLC": "Watchdog i heartbeat PLC",
-    "BG_STATUS": "Native i wybor main",
     "BG_GUARD": "Blokady i alarm procesu",
-    "BG_BIND": "Komplet zrodel native",
     "MC_AXIS7": "Przelaczenie pneumatycznej osi 7",
     "MC_VAC4": "Wspolne przelaczenie prozni detali",
     "MC_HOME": "Reczny przejazd osiowy do HOME"

@@ -1,6 +1,6 @@
 # Lista I/O PLC ↔ FANUC — Krauss
 
-FANUC M‑20iD/25 wymienia dane procesowe wyłącznie z PLC Schneider M241 przez EtherNet/IP. DI/DO/GI/GO w tej mapie to logiczne sygnały adaptera `89/1`. Fizyczne I/O procesowe robota, w tym CRMA15 z racku 48, jest niepodłączone. PLC pośredniczy w wymianie z wtryskarką Krauss przez EUROMAP 67. Raport VRC potwierdza bazową mapę v2. Backup fizycznego R‑30iB Mate Plus z 20.10.2026 pokazuje starszy blok EtherNet/IP `DI[121–184]` i `DO[121–184]`. Pełna mapa i dodatkowe kanały Space Function wymagają odbioru na docelowym robocie. [Konfiguracja FANUC–PLC](fanuc-konfiguracja-komunikacji.md) · [Raport VRC](../fanuc-robot/bcp/BACKUP-2026-11-30/SUMMARY.DG)
+FANUC wymienia dane procesowe z PLC Schneider M241 przez EtherNet/IP. DI/DO/GI/GO w tej mapie to logiczne sygnały adaptera `89/1`. PLC pośredniczy w wymianie z wtryskarką Krauss przez EUROMAP 67. [Konfiguracja FANUC–PLC](fanuc-konfiguracja-komunikacji.md) · [Najnowszy backup](../fanuc-robot/BG/README.md#najnowszy-backup-fizyczny)
 
 ## Forma i Space Function
 
@@ -15,38 +15,32 @@ FANUC M‑20iD/25 wymienia dane procesowe wyłącznie z PLC Schneider M241 przez
 
 W `SETUP → Space fnct → G1 → DETAIL` wybierz `IMM`. Projekt przewiduje `Inside/Outside = Inside` oraz `Priority = High`. `DI[178]` i `DI[176]` pozostają statusami otwarcia i zamknięcia formy. Proponowane kanały strefy korzystają z dwóch wolnych bitów tego samego obrazu EtherNet/IP po 80 B. [Instrukcja FANUC B-83284EN/09, §3.14](https://robochallenge.pl/wp-content/uploads/2021/10/R-30iB_Plus_basic_operator_manual_B-83284EN_09_Robo_Challenge.pdf#page=154) · [Mapa I/O Krauss](io-mapping-krauss.csv)
 
-**Status wdrożenia.** Kod PLC używa obu bitów. `PRG_IO_Write` wysyła `SPACE_ENTRY` po końcowym arbitrażu przy zdrowym skanerze, świeżym obrazie i aktywnej sesji. `PRG_IO_Read` zeruje odczyt `SPACE_CLEAR` przy utracie kondycji skanera lub świeżości obrazu. BG odczytuje `DI[249]`, a `KRIO_CHK` z KRAUSSIO R5 obejmuje oba kanały. Przed włączeniem strefy do procesu odbierz rzeczywiste źródło potwierdzenia blokady Krauss, zanik i powrót komunikacji oraz sekwencję wolna → zajęta → wolna. [Zapis PLC](../MachineExpert/Programs/PRG_IO_Write.st) · [Odczyt PLC](../MachineExpert/Programs/PRG_IO_Read.st) · [Wiązania BG](../fanuc-robot/BG/bindings.json) · [Audyt FANUC](../fanuc-robot/SETUP/KRAUSSIO.KL)
+**Status wdrożenia.** Kod PLC używa obu bitów. `PRG_IO_Write` wysyła `SPACE_ENTRY` po końcowym arbitrażu przy zdrowym skanerze, świeżym obrazie i aktywnej sesji. `PRG_IO_Read` zeruje odczyt `SPACE_CLEAR` przy utracie kondycji skanera lub świeżości obrazu. `BG_PLC` odczytuje `DI[249]`. Przed włączeniem strefy do procesu odbierz rzeczywiste źródło potwierdzenia blokady Krauss, zanik i powrót komunikacji oraz sekwencję wolna → zajęta → wolna. [Zapis PLC](../MachineExpert/Programs/PRG_IO_Write.st) · [Odczyt PLC](../MachineExpert/Programs/PRG_IO_Read.st) · [Odczyt BG](../fanuc-robot/BG/BG_PLC.LS)
 
 PLC może wystawić `SPACE_ENTRY`, gdy strefa jest uzbrojona, została zarezerwowana, `KF202` jest zdjęte co najmniej przez poprzedni skan PLC, forma jest w pełni otwarta (`KF103 = 1`, `KF102 = 0`, `KF104 = 0`) i Krauss potwierdza blokadę zamykania na `GVL_IO_RAW.di.ind_imm_mould_closing_blocked`. Adres tego potwierdzenia pozostaje otwarty. `DI[171]` informuje o wystawieniu komendy zamykania przez PLC. `KF201` (`%QX4.0`) przekazuje do Krauss informację o wolnej strefie, a `KF202` (`%QX4.1`) zgodę na zamknięcie. Funkcje bezpieczeństwa realizują oddzielne obwody. [Logika formy](../MachineExpert/Modules/ImmInterface/FB_ImmInterface.st) · [Wejścia PLC](../MachineExpert/Programs/PRG_Main.st) · [Wyjścia PLC](../MachineExpert/Programs/PRG_IO_Write.st)
 
 ## Statusy robota do konfiguracji
 
-Adresy wyjściowe FANUC poniżej należą do mapy v2 i są zapisywane przez aplikację. Kolumna „Źródło FANUC” wskazuje sygnał, który ma zasilać odpowiednie pole `sources` w `fanuc-robot/BG/bindings.json`. HOME ma wpisane źródło. Pozostałe źródła wymienione jako otwarte wymagają powiązania i sprawdzenia na V9.40. [Wiązania](../fanuc-robot/BG/bindings.json) · [BG_STATUS](../fanuc-robot/BG/BG_STATUS.LS) · [PLC_TX](../fanuc-robot/COMM/PLC_TX.LS)
+Adresy wyjściowe FANUC poniżej należą do mapy v2 i są zapisywane przez `BG_PLC`. Źródła wewnętrzne sprawdź na docelowym kontrolerze podczas odbioru. [Źródła BG](../fanuc-robot/BG/README.md#statusy-kontrolera)
 
 | Status | Wejście w PLC i znaczenie | Wyjście FANUC | Źródło FANUC i konfiguracja |
 | --- | --- | --- | --- |
 | **HOME** | `EipInWords[2]` bit **3**, `Rx.production_home` — robot w tolerancji HOME. | **`DO[156]`**, `89/1/36` | `home` → `F[425]`. `SETUP → Ref Position → G1 → 1`: naucz pozycję zgodną z HOME obu programów, ustaw tolerancje i `ENABLE`. BG odczytuje `$REFPOS1[1].$ENABLED` oraz `$REFPOS1[1].$ATPERCH`. `UO[7] ATPERCH` można wykorzystać do porównania podczas próby. |
-| **AUTO** | `EipInWords[2]` bit **0**, `Rx.production_autoMode` — selektor w AUTO. | **`DO[153]`**, `89/1/33` | `autoMode` → `F[416]`. Rzeczywisty tryb kontrolera. Powiązanie otwarte. |
-| **T1** | `EipInWords[2]` bit **11**, `Rx.production_t1Mode` — selektor w T1. | **`DO[164]`**, `89/1/44` | `t1Mode` → `F[417]`. Rzeczywisty tryb kontrolera. Powiązanie otwarte. |
-| **T2** | `EipInWords[2]` bit **12**, `Rx.production_t2Mode` — selektor w T2. | **`DO[165]`**, `89/1/45` | `t2Mode` → `F[418]`. Rzeczywisty tryb kontrolera. Powiązanie otwarte. |
-| **Alarm** | `EipInWords[2]` bit **2**, `Rx.production_fault` — zgłoszony błąd lub wymagane uzgodnienie przez aktywny main. | **`DO[155]`**, `89/1/35` | `fault` → `F[422]`. `UO[6] FAULT` jest kandydatem do odczytu natywnego alarmu. BG może dodatkowo wystawić alarm aplikacji. Powiązanie otwarte. |
-| E‑STOP diagnostyczny | `EipInWords[2]` bit **1**, `Rx.production_estopActive` — aktywny E‑STOP raportowany przez robota. | `DO[154]`, `89/1/34` | `estopActive` → `F[421]`. Zbiorczy stan E‑STOP kontrolera. Powiązanie otwarte. |
-| System gotowy | `EipInWords[2]` bit **10**, `Rx.production_systemReady` — gotowość kontrolera. | `DO[163]`, `89/1/43` | `systemReady` → `F[420]`. Kandydat `UO[2] SYSRDY`. Powiązanie otwarte. |
-| Pendant włączony | `EipInWords[2]` bit **13**, `Rx.production_tpEnabled` — włączony Teach Pendant. | `DO[166]`, `89/1/46` | `tpEnabled` → `F[419]`. Kandydat `UO[8] TPENBL`. Powiązanie otwarte. |
-| Symulacja wejść | `EipInWords[2]` bit **4**, `Rx.production_inputSimulated` — aktywna symulacja wejść. | `DO[157]`, `89/1/37` | `inputSimulated` → `F[423]`. Powiązanie otwarte. |
-| Symulacja wyjść | `EipInWords[2]` bit **7**, `Rx.production_outputSimulated` — aktywna symulacja wyjść. | `DO[160]`, `89/1/40` | `outputSimulated` → `F[424]`. Powiązanie otwarte. |
-| Program pracuje | `EipInWords[2]` bit **8**, `Rx.production_running` — wybrany program produkcyjny wykonuje się. | `DO[161]`, `89/1/41` | Oddzielne `running` i `paused` dla `MAIN_TRAY` i `MAIN_BOX`. Powiązania otwarte. |
+| **AUTO** | `EipInWords[2]` bit **0**, `Rx.production_autoMode` — selektor w AUTO. | **`DO[153]`**, `89/1/33` | `autoMode` → `F[416]`. Systemowe źródło trybu `F[432]`. |
+| **T1** | `EipInWords[2]` bit **11**, `Rx.production_t1Mode` — selektor w T1. | **`DO[164]`**, `89/1/44` | `t1Mode` → `F[417]`. Systemowe źródło trybu `F[433]`. |
+| **T2** | `EipInWords[2]` bit **12**, `Rx.production_t2Mode` — selektor w T2. | **`DO[165]`**, `89/1/45` | `t2Mode` → `F[418]`. Systemowe źródło trybu `F[434]`. |
+| **Alarm** | `EipInWords[2]` bit **2**, `Rx.production_fault` — zgłoszony błąd lub wymagane uzgodnienie przez aktywny main. | **`DO[155]`**, `89/1/35` | `fault` → `F[422]`. `DO[106]` z UOP FAULT. BG może dodatkowo wystawić wymagane uzgodnienie. |
+| E‑STOP diagnostyczny | `EipInWords[2]` bit **1**, `Rx.production_estopActive` — aktywny E‑STOP raportowany przez robota. | `DO[154]`, `89/1/34` | `estopActive` → `F[421]`. Diagnostyka z `$MOR.$SAFETY_STAT`. |
+| System gotowy | `EipInWords[2]` bit **10**, `Rx.production_systemReady` — gotowość kontrolera. | `DO[163]`, `89/1/43` | `systemReady` → `F[420]`. `DO[102]` z UOP SYSRDY. |
+| Pendant włączony | `EipInWords[2]` bit **13**, `Rx.production_tpEnabled` — włączony Teach Pendant. | `DO[166]`, `89/1/46` | `tpEnabled` → `F[419]`. `DO[108]` z UOP TPENBL. |
+| Symulacja wejść | `EipInWords[2]` bit **4**, `Rx.production_inputSimulated` — aktywna symulacja wejść. | `DO[157]`, `89/1/37` | `inputSimulated` → `F[423]` z `F[435]`. |
+| Symulacja wyjść | `EipInWords[2]` bit **7**, `Rx.production_outputSimulated` — aktywna symulacja wyjść. | `DO[160]`, `89/1/40` | `outputSimulated` → `F[424]` z `F[436]`. |
+| Program pracuje | `EipInWords[2]` bit **8**, `Rx.production_running` — wybrany program produkcyjny wykonuje się. | `DO[161]`, `89/1/41` | Zgłoszenie właściwego MAIN oraz PROGRUN `DO[103]` i PAUSED `DO[104]`. |
 | Zatrzymywanie procesu | `EipInWords[2]` bit **9**, `Rx.production_stopping` — robot rozlicza rozpoczęte operacje. | `DO[162]`, `89/1/42` | Stan aplikacji robota. |
 | Oczekiwanie na wznowienie | `EipInWords[2]` bit **14**, `Rx.production_waitingResume` — robot czeka na świadome wznowienie. | `DO[167]`, `89/1/47` | Stan aplikacji robota. |
 | Kod błędu aplikacji | `EipInWords[22]` — całe słowo, `Rx.production_faultCode`. | `GO[19]`, `89/1/353` | Kod aplikacji z `R[97]`. `0` oznacza brak kodu aplikacyjnego. |
 
-W `I/O → TYPE → SOP` porównaj `SI[8]` i `SI[9]` w każdej pozycji selektora. Dla AUTO instrukcja FANUC podaje oba sygnały w stanie ON. Na docelowym kontrolerze sprawdź kombinacje T1/T2 i wzajemną wyłączność wyprowadzonych statusów. Generator przyjmuje zweryfikowane odczyty `SI`, `SO`, `UO`, `DI`, flagi i zmienne systemowe. [Instrukcja FANUC, warunki AUTO](https://www.robochallenge.pl/wp-content/uploads/2023/09/R-30iB_Plus_basic_operator_manual_B-83284EN_10-5.pdf#page=95) · [Generator powiązań](../tools/fanuc_common.py#L145)
-
-W `SYSTEM → Config` pola `Signal to set in AUTO mode`, `Signal to set in T1 mode`, `Signal to set in T2 mode`, `Signal to set if E-STOP` oraz pola symulacji wejść i wyjść mogą wystawić natywne statusy na osobnych wolnych DO. DO z tabeli zapisuje `PLC_TX`. Powiązanie BG oparte na odczycie dodatkowego DO wymaga rozszerzenia listy operandów generatora. [Instrukcja FANUC, `SYSTEM → Config`](https://www.robochallenge.pl/wp-content/uploads/2023/09/R-30iB_Plus_basic_operator_manual_B-83284EN_10-5.pdf#page=168) · [Odbiór powiązań BG](../fanuc-robot/BG/README.md)
-
-`BG_BIND` ustawia `F[401]` na ON, gdy źródła są wpisane w konfiguracji. Publikacja m.in. HOME i trybów zależy od `F[403]`, czyli kompletności i odbioru powiązań, odbioru zasobów i świeżości monitora (`F[401]`, `F[402]`, `F[404]`, `F[445]`). Podczas próby HOME sprawdź przejścia przez tolerancję, `F[425]`, `F[403]`, `DO[156]` i bit PLC. [BG_BIND](../fanuc-robot/BG/BG_BIND.LS) · [BG_STATUS](../fanuc-robot/BG/BG_STATUS.LS)
-
-`UO[6] FAULT` jest kandydatem na wewnętrzne źródło statusu w BG. Przypisanie `48/1/22` widoczne w mapie UOP backupu dotyczy niepodłączonego I/O. PLC odbiera alarm aplikacji przez EtherNet/IP, na `DO[155]` przypisanym do `89/1/35`. [Raport VRC z mapą UOP](../fanuc-robot/bcp/BACKUP-2026-11-30/SUMMARY.DG#L1381) · [Konfiguracja FANUC–PLC](fanuc-konfiguracja-komunikacji.md)
+Podczas odbioru potwierdź wyłączność trybów, przejścia HOME przez tolerancję oraz cykl RUN–PAUSE–ABORT każdego MAIN z ekranem UOP i statusem PLC. [Odbiór natywnych statusów](../fanuc-robot/BG/README.md)
 
 ## Sterowanie procesem z PLC
 

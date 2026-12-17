@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-01",
+  "date": "2026-12-17",
   "verification": "Offline source checks. Native build evidence and hardware acceptance are recorded in station-integration.md.",
   "hashNormalization": "UTF-8 source with LF line endings",
   "contextSchema": 4,
@@ -265,18 +265,6 @@
     {
       "path": "MachineExpert/Modules/OrderManager/FB_OrderManager.st",
       "sha256": "34a955a56b40f1a246ff1b19a00d6fd02f7c15cca166e8c80dd3691dae582624"
-    },
-    {
-      "path": "MachineExpert/Programs/PRG_IO_Read.st",
-      "sha256": "1abbf64e113915dacd718fb9a516aa35ba3291a40ffa215430cdd16ebf576946"
-    },
-    {
-      "path": "MachineExpert/Programs/PRG_IO_Write.st",
-      "sha256": "847e90a48028a37e7763504545c5417358020d60522b24c3005767a1e5f22066"
-    },
-    {
-      "path": "MachineExpert/Programs/PRG_Main.st",
-      "sha256": "94cff37a66a4ddc9c5d6eb8d1cd648a769cf5860e8e3445151ca31e9f56c571c"
     },
     {
       "path": "MachineExpert/Modules/RobotAreas/FB_RobotAreas.st",
@@ -891,40 +879,36 @@
       "sha256": "0da9692aebf039d2deee157119dba241505873df835ce1142be317384f58be1a"
     },
     {
-      "path": "fanuc-robot/BG/BG_BIND.LS",
-      "sha256": "7c9d5f85866d8d59ee08f657c4a2dac5b55787f7f156ba87f9d3280ca6c9e048"
+      "path": "MachineExpert/Programs/PRG_IO_Read.st",
+      "sha256": "1abbf64e113915dacd718fb9a516aa35ba3291a40ffa215430cdd16ebf576946"
+    },
+    {
+      "path": "MachineExpert/Programs/PRG_IO_Write.st",
+      "sha256": "847e90a48028a37e7763504545c5417358020d60522b24c3005767a1e5f22066"
+    },
+    {
+      "path": "MachineExpert/Programs/PRG_Main.st",
+      "sha256": "94cff37a66a4ddc9c5d6eb8d1cd648a769cf5860e8e3445151ca31e9f56c571c"
     },
     {
       "path": "fanuc-robot/BG/BG_GUARD.LS",
       "sha256": "84f639cbcbe40d96e8e3ede5931574723d664578ab53269fa7cb37a0f6cc9ed8"
     },
     {
-      "path": "fanuc-robot/BG/BG_STATUS.LS",
-      "sha256": "9fd5ccf58da84401e9ffee24a8ecc45c2762ed44e7edeed918965c1a2bb86293"
-    },
-    {
-      "path": "fanuc-robot/BG/KRSTAT.KL",
-      "sha256": "c4d813e03c6b242105ad468da45774af534f7f9b42c9066101705a9558e60e2e"
-    },
-    {
-      "path": "fanuc-robot/BG/KRSTAT_ON.LS",
-      "sha256": "400a6f6a62d6f8fbc4e6a12a1dbc8ea8181abab9a1e545d76b48674742f468b4"
-    },
-    {
-      "path": "fanuc-robot/BG/bindings.json",
-      "sha256": "e88705f73bdc6fb6a901b5dd6b1199e9a5c2904fa0e69b3d22c4eac9fdbe7785"
+      "path": "fanuc-robot/BG/BG_PLC.LS",
+      "sha256": "b6e056cc7937cc3f1e5d332dc93efc39a9b6bcaf13c567529e9527ec6fd1b6cd"
     },
     {
       "path": "fanuc-robot/BOX/BX_APPLY.LS",
-      "sha256": "d738ee9510a2f1a763ef6d55c5456f719adfaee61c5d1860f12ca107f2468a21"
+      "sha256": "dfc05bc10b3aa88741a47bc908ca93ce38f29efefb7da7b08781ad461f65146b"
     },
     {
       "path": "fanuc-robot/BOX/BX_BADSTATE.LS",
-      "sha256": "2e1bae7662c2bd8d92a5e655a2c0558f4b8e1f03c091f41249ba02c95e36bb22"
+      "sha256": "996ca393ea5acfd69cd4ff7f6d42b2eef72d18bed1bbad7f8a92a92c33441bd7"
     },
     {
       "path": "fanuc-robot/BOX/BX_CHECK.LS",
-      "sha256": "dea29ee0aa35724119b56132f848fef127aa448663ef7b151a0db37805690d9c"
+      "sha256": "772dcfa6637fa0e89bf41279cf44334f7d1a4957432be77d87c7124014799dc9"
     },
     {
       "path": "fanuc-robot/BOX/BX_DROP.LS",
@@ -932,7 +916,7 @@
     },
     {
       "path": "fanuc-robot/BOX/BX_EXIT.LS",
-      "sha256": "cebb8a0e0d9c661dbf5be3cc37cb4055fc0d8d9c5c278680994e8e21936628aa"
+      "sha256": "65b59aadba674635f90978e790e171b6db9f1fcc6866eddadaa1f90dbb9ee15a"
     },
     {
       "path": "fanuc-robot/BOX/BX_FULL.LS",
@@ -940,15 +924,11 @@
     },
     {
       "path": "fanuc-robot/BOX/BX_GUARD.LS",
-      "sha256": "dfa972efa29220cb16331fb9b3dee586934938b6470a4eae29b325ff131b78f7"
+      "sha256": "03ffa92a5ef3929138a864f6ef145266dbb26d017c16cd934ce73a2ddf174d88"
     },
     {
       "path": "fanuc-robot/BOX/BX_IMM.LS",
       "sha256": "b10b1800d64f45cda783363a59f37e5a56d30eae95875d71bc11d1b2f35e3431"
-    },
-    {
-      "path": "fanuc-robot/BOX/BX_INIT.LS",
-      "sha256": "259832b419ff2834b2c28278835980e9bc04d946a4da30f1bc575ada6a73824e"
     },
     {
       "path": "fanuc-robot/BOX/BX_PACK.LS",
@@ -964,11 +944,11 @@
     },
     {
       "path": "fanuc-robot/BOX/BX_STOP.LS",
-      "sha256": "ad511188f9040e4599d651688e03fa255043901909e3a8a5cafe3f27489fbcbf"
+      "sha256": "c076d5822490b1adb225f58fc20d8efb9e8e84fbd8d379d8e6b7d136602a2097"
     },
     {
       "path": "fanuc-robot/BOX/MAIN_BOX.LS",
-      "sha256": "8dc5845da60c33a6879cfd6bbf11d9db4fb493bb2a01c92429849b4f8633a3d0"
+      "sha256": "2df5f135c0bb8fc13775525a0b6ec960e6350b7301c99570b7914fb5f378e2f8"
     },
     {
       "path": "fanuc-robot/BOX/points.csv",
@@ -976,11 +956,7 @@
     },
     {
       "path": "fanuc-robot/BOX/resources.json",
-      "sha256": "c4fe93c41f7fbb8bcfe147db45e063637efd94af5a603d40a1d1b0283631ac4e"
-    },
-    {
-      "path": "fanuc-robot/COMM/BG_PLC.LS",
-      "sha256": "cd9f88ba1f22e9784b20fd8c5cd6bd5c3924dd7d3347527dc56f26d6b06e2f95"
+      "sha256": "153c3f843101cfd947ae2d163b53a0f4e01ec8cc0f24e7f04bf092a7184be138"
     },
     {
       "path": "fanuc-robot/COMM/MC_AXIS7.LS",
@@ -995,76 +971,12 @@
       "sha256": "2ecad856b5e265dd229c36a01aa5ec6c00837033e91ab3a9830ab38cd366a58e"
     },
     {
-      "path": "fanuc-robot/COMM/PLC_AREA.LS",
-      "sha256": "03abbec4b36e9e532028524443bff5da9a230ffc9d5ef723808955b595170ab6"
-    },
-    {
-      "path": "fanuc-robot/COMM/PLC_CMD.LS",
-      "sha256": "b72cfb086f34c16c0bf8e97ae249a34d754a95fd319816e5707501ff9d560557"
-    },
-    {
-      "path": "fanuc-robot/COMM/PLC_CYL.LS",
-      "sha256": "2c07b3b0358c296bea9085902f8062e5173715922d284deb9dd33b578bba8b99"
-    },
-    {
-      "path": "fanuc-robot/COMM/PLC_EVT.LS",
-      "sha256": "92927f52ec03ce4b1e299e01074f0ab552c609fe9b5edd971657368d33376fba"
-    },
-    {
-      "path": "fanuc-robot/COMM/PLC_IMM.LS",
-      "sha256": "8700d21b1af4179d0c6a33b9d9d05ca46970c658dfd9df8e2d2087d21e1338c8"
-    },
-    {
-      "path": "fanuc-robot/COMM/PLC_INIT.LS",
-      "sha256": "3991821811d2653264d7eadb055f09df6517e6ff7dccb29ff4968056900c3920"
-    },
-    {
-      "path": "fanuc-robot/COMM/PLC_LINK.LS",
-      "sha256": "437454ddcdb70bb4ff88116f566327caf03ade02eb3cc9602ed40ebf74617d26"
-    },
-    {
-      "path": "fanuc-robot/COMM/PLC_LIVE.LS",
-      "sha256": "04af463c24e68739d1ce8973aac5d577d8135c301c72da5d6afdc4a8920db080"
-    },
-    {
-      "path": "fanuc-robot/COMM/PLC_LOST.LS",
-      "sha256": "3469d8452d64ca27526e45f8d8e04c6b5e24d51c9f2159fbca7572c7624dd950"
-    },
-    {
-      "path": "fanuc-robot/COMM/PLC_REC.LS",
-      "sha256": "518e48fba4f887eb284f01f454f9b8e58ae2892f7943910008bdd807ba8cf263"
-    },
-    {
-      "path": "fanuc-robot/COMM/PLC_RX.LS",
-      "sha256": "8a01371796842b641464235b8a1860fe315f92483f9a9e5dff3d7b0a969173b1"
-    },
-    {
-      "path": "fanuc-robot/COMM/PLC_SCAN.LS",
-      "sha256": "2aaf6a5ae7ba32d19f781742d36fdb85f996cb1b9cd4e8bc2b873be6b5b19d28"
-    },
-    {
-      "path": "fanuc-robot/COMM/PLC_SMPL.LS",
-      "sha256": "700dc639746cde6bf06b713d2b44d44fc98117a98e3be74498d2e63c27bf5907"
-    },
-    {
-      "path": "fanuc-robot/COMM/PLC_SVC.LS",
-      "sha256": "51aea53757704a4c6040c07f11b43c39d49e01a9649ee050b5a42958e2cf16fd"
-    },
-    {
-      "path": "fanuc-robot/COMM/PLC_TX.LS",
-      "sha256": "f6752c7aa96107434658f75c0b171bd72654d306d9a2c7f72efe20172db58f13"
-    },
-    {
-      "path": "fanuc-robot/COMM/PLC_VAC.LS",
-      "sha256": "5a02a4f951e88de8baf61cf5a3b49795aea72461ab67cf710cb1d2e21e9ba9eb"
-    },
-    {
       "path": "fanuc-robot/COMM/descriptions.csv",
-      "sha256": "0e638fe422bd46ffd7ba9b62eff142f4209b14110153d13bd04830e57cbe4e74"
+      "sha256": "11343d3046e0b02d73d9c571fa8e5c2e5969919474f9c461b9fe59adad15fb0b"
     },
     {
       "path": "fanuc-robot/COMM/descriptions.json",
-      "sha256": "e5873cbe738922a1690af3e7752fc621f2911167b6de30518935f09767af47fb"
+      "sha256": "7348b65d4ed95ebcaa09b881e2acc84821d28dcc8e629a1cd66f079c843eda6e"
     },
     {
       "path": "fanuc-robot/COMM/mapping.csv",
@@ -1076,27 +988,27 @@
     },
     {
       "path": "fanuc-robot/COMM/resources.json",
-      "sha256": "91e7bd2f113aaf2fefdc5e78b69859f13e3cc46596538932f953fc1e8e726b05"
+      "sha256": "4d154b7950af7342eccb1f448b97a6a606d4358a5e43d81e82ee1cb3c5ae0a91"
     },
     {
       "path": "fanuc-robot/COMMON/collections.json",
-      "sha256": "f6637ba5d87449b702aafd43a0ddde3657ef2c53eb0c244a757e177d18e1476c"
+      "sha256": "71f43dad83e621ac8eacdb64d75c2263548e188ad410e67d0e5a69c868ad4c54"
     },
     {
       "path": "fanuc-robot/COMMON/descriptions.csv",
-      "sha256": "b29717adfe7d89308462a45c2eeec7d1415376eb974374e71077e29d67a22ea1"
+      "sha256": "f843d6d02e14a4f7f0ed647f9726753547ce43f81fe23de0307dbb2eb3f3164f"
     },
     {
       "path": "fanuc-robot/COMMON/descriptions.json",
-      "sha256": "56feffcb5806a45288137d5fac8bafd094420ac110fbe9ca57cd6a63280b8a68"
+      "sha256": "a0bb95453a9dd811b325e99264b12a3bcba43ca6f2d3de4f398897788c408c38"
     },
     {
       "path": "fanuc-robot/COMMON/resources.json",
-      "sha256": "cb15f239d1bf660a5480d48b586e790415207053efc6a5ad850670a5445bbfda"
+      "sha256": "0da05262f480725bbd004486042f1339eec569ad3dae03a2a70251b6efbbfe2d"
     },
     {
       "path": "fanuc-robot/README.md",
-      "sha256": "2c0193ace6e5de13c9aaa607a8eb3981511101bcd672d1971ec94e1b95cf6cb3"
+      "sha256": "512c47cff90b4169f846f3ac3a7d240a823e7ee6b74b310bc32c840aca67f3fe"
     },
     {
       "path": "fanuc-robot/TEST/COMM/BG_PLC.LS",
@@ -1172,11 +1084,11 @@
     },
     {
       "path": "fanuc-robot/TEST/COMM/descriptions.csv",
-      "sha256": "29748dff8fc9d10b0ba6ce15f7a378ba047a577f01e3fd84d867d045a3545667"
+      "sha256": "28df420f2da5a852c5ad80ebcc7417a9a57018a230f72b7784a3072970b0425d"
     },
     {
       "path": "fanuc-robot/TEST/COMM/descriptions.json",
-      "sha256": "6e2475402ae70a78bca21b7eb83ae91d3dddcc9adbfe74765222097b1301db59"
+      "sha256": "f88cee27797371b1a9e0d8c63b7b32273013fd5a832869f67919f5532967600b"
     },
     {
       "path": "fanuc-robot/TEST/COMM/mapping.csv",
@@ -1188,23 +1100,23 @@
     },
     {
       "path": "fanuc-robot/TEST/COMM/resources.json",
-      "sha256": "f9f9dfddd10c88b18058874dc045fd2fe221d3ae4f1a54f9068877489447524d"
+      "sha256": "8a120a0647516497f3d502db64bb639fae8cca3adde8e3a8f565fb678e15f844"
     },
     {
       "path": "fanuc-robot/TRAY/MAIN_TRAY.LS",
-      "sha256": "cb1da8104eef8c507ab8ea231858ab00ec1e98ae70532c85ae82bc9fd68a54e7"
+      "sha256": "3603f07fae430f1a6d13b1102c84d80b9818c639db213244a0f53a233d7617e7"
     },
     {
       "path": "fanuc-robot/TRAY/TR_APPLY.LS",
-      "sha256": "19706a54eaa03ad2af0f449c789c32f16308bb680bf0e424f30d0d00a53ce48b"
+      "sha256": "744bda7f9191c5f954a98772b74168bc0e806c14cebef93afb21acc6c6439422"
     },
     {
       "path": "fanuc-robot/TRAY/TR_BADSTATE.LS",
-      "sha256": "e99554dd8d9e03492f7d44a52ef0c993e8ffc6fd4e429c428ea220726bf13d55"
+      "sha256": "49bde68f7959768abf1fedd521cbab3ab550d15fb2c8642dd824c352f34a61cc"
     },
     {
       "path": "fanuc-robot/TRAY/TR_CHECK.LS",
-      "sha256": "dcc95dee2a4ebc413ad7558ba8a3ca11c29b4619be6f1d063f9626adc24406bc"
+      "sha256": "5c1df8b5eec01d2b4bda6f7c884595deb40252b728f80c4ea26a912eaaba1c94"
     },
     {
       "path": "fanuc-robot/TRAY/TR_DROP.LS",
@@ -1212,7 +1124,7 @@
     },
     {
       "path": "fanuc-robot/TRAY/TR_EXIT.LS",
-      "sha256": "08d1854124438ecc3c9c245d220d570343a0ba0834bda6ed1bdc267db4d4ccc4"
+      "sha256": "aa634fca41bd30eb73bc778c9abd45f35a7b89160c4a73bcecef889d2b419a63"
     },
     {
       "path": "fanuc-robot/TRAY/TR_FULL.LS",
@@ -1220,15 +1132,11 @@
     },
     {
       "path": "fanuc-robot/TRAY/TR_GUARD.LS",
-      "sha256": "f2209dc0d32ab159e9d95550621acbbeb3ced5182ff6659b5ea3ec1070a2abff"
+      "sha256": "2e6c50cda4edd1932a6c6cbb5dcfb8715769ecf2359d5024af5d2a8237bb99d9"
     },
     {
       "path": "fanuc-robot/TRAY/TR_IMM.LS",
       "sha256": "473bfb528cc4168b768c6fe8135a9217618120d7af9a721b9af1918413c3682b"
-    },
-    {
-      "path": "fanuc-robot/TRAY/TR_INIT.LS",
-      "sha256": "b586b5aa790c0e799851cc47f07c28b4c574c81a3d4160900167b6aabcf65989"
     },
     {
       "path": "fanuc-robot/TRAY/TR_PACK.LS",
@@ -1244,7 +1152,7 @@
     },
     {
       "path": "fanuc-robot/TRAY/TR_STOP.LS",
-      "sha256": "8fe5f69e4b1cb5a4b148888f23024ae76ad60984bc55239a6fd977e9c770daf5"
+      "sha256": "01096f8403bb968904ab3ddc929167a60da7b77f09a1a523c3a44755c4611087"
     },
     {
       "path": "fanuc-robot/TRAY/points.csv",
@@ -1252,19 +1160,19 @@
     },
     {
       "path": "fanuc-robot/TRAY/resources.json",
-      "sha256": "6af126c9dd615d1bcd599c2b2cd58c021d50c59d15ff11f2b6258eca18fb525b"
+      "sha256": "fa4e4e8abd372c9950aef57807f4b9fb61e6ca419875f9b801698de41c731228"
     },
     {
       "path": "fanuc-robot/program-migration.csv",
-      "sha256": "e80c59199dd7bcd60a5a39aa39c6eb5ace0d976399b22efe20b20e13b4302a9a"
+      "sha256": "2c19bdc4acf21bcbaa04c0577fc7e78b012cdd9c6aaeef6cb03398d5cd13e522"
     },
     {
       "path": "tools/build_fanuc_comm.py",
-      "sha256": "bc19628eebcf25b9ae07a656d40fb5fd2bf36db354b434c930e2d19564f6d466"
+      "sha256": "4a682ccd4721ed2495f1f433bbab8e5012bf10f1501a37dda380db718d7df07d"
     },
     {
       "path": "tools/build_fanuc_tray.py",
-      "sha256": "da889822c9d77cf7cf2d52400be2e2bbdcfd79927b5a824462b15bf2bbf2cae4"
+      "sha256": "cbd746081bc26be2af6b4a1d189cabdc2bdf3f2baaa8cc680be31aadc9b58e7d"
     },
     {
       "path": "tools/build_plc_robot.py",
@@ -1272,11 +1180,11 @@
     },
     {
       "path": "tools/check_fanuc_box.py",
-      "sha256": "92b95804137b4ebfa1a2f61b1b360af56d86350d6740e68e1590305fe24e1705"
+      "sha256": "8c98c9ce20922682a46fa2ae5e9d5851a3ea974c21c6c103a406ccffbda28dc8"
     },
     {
       "path": "tools/check_fanuc_comm.py",
-      "sha256": "d9a344d74766f3fc608b08e33b52c729d80298a2c731f33395072a0cd58fa9ba"
+      "sha256": "30be279f8098a83c99bae6489f21ff47d1c188fb72b1989a40ba7707e60c751f"
     },
     {
       "path": "tools/check_fanuc_readability.py",
@@ -1284,7 +1192,7 @@
     },
     {
       "path": "tools/check_fanuc_tray.py",
-      "sha256": "5db5ebb6ca0c3a72d987df4741fe0a5d116c8e6d658e7ccb828480100a6d1d0c"
+      "sha256": "c0e45e31f9d10d2d5c65203c93a06340ac7127b988cdc26f835ca24e5d35719b"
     },
     {
       "path": "tools/check_plc_release.py",
@@ -1316,27 +1224,27 @@
     },
     {
       "path": "tools/fanuc_bg.py",
-      "sha256": "59872bb276c5980e91bb7d981720f5194895d9c2ced60162222279b21015fac5"
+      "sha256": "45b65b9dae78eeb46c886ce858996cac9d1cdde4de976b2511918bf4f11f7da2"
     },
     {
       "path": "tools/fanuc_box.py",
-      "sha256": "21d8fac7beedbed15e1d4c61d7f0e9eb4f62be396754a039624e7e84db9021fc"
+      "sha256": "592391442db07ab5d0213ba6d4417e57404cfff4616174e4ad0726187ff92e13"
     },
     {
       "path": "tools/fanuc_common.py",
-      "sha256": "52ebe6c2e9b4a71fc80b2a6b4a0655e1e9142916b7f99af2fd54c44245d1a322"
+      "sha256": "ce663950dfb7a3bf5b520b665e87310532ce0ce3617cf20df78804fc9c6e05a4"
     },
     {
       "path": "tools/fanuc_descriptions.py",
-      "sha256": "6bab94135010f21566b48121f3e14e88b33fa8c6688b3a35491d8b53311155cd"
+      "sha256": "e029ef80e032d1cf24901605cdeda98d10a5947912e2c15913bdef8e2d81b3ed"
     },
     {
       "path": "tools/fanuc_main.py",
-      "sha256": "26fd30581d5a2746bfe898b5960185b9e3378abb6422ce09d5ba0467cea435be"
+      "sha256": "30db30b1ddc47e72cf67ed9c2d23b71229732fbead7d2b1417040ff41edc0c33"
     },
     {
       "path": "tools/fanuc_meanings.csv",
-      "sha256": "2d12a3e1e3ce46ca07a18ffca9afbf2ddc933cee03e49cbf1363b1db460f4310"
+      "sha256": "f21ac12398b106403a1dacfda343d284251e82e556cfb3acdd2451f212aef40e"
     },
     {
       "path": "tools/fixtures/NativeAtv.st",
@@ -1344,7 +1252,7 @@
     },
     {
       "path": "tools/plc_robot_cosim.py",
-      "sha256": "1039af20138812bdff4abc84395b8b1f3c08291d4461299aff647298de5c344b"
+      "sha256": "a886fb8e69ec21906598d57c161e7ae29c8e5277ea0dc533dbb7a086ab0e43bd"
     },
     {
       "path": "tools/plc_st_runtime.py",
@@ -1352,7 +1260,7 @@
     },
     {
       "path": "tools/plc_station_cosim.py",
-      "sha256": "27508ef26a9bace925e851b2ef5581cdc1eeccea4697240f7adb9fb1c4cb9fcb"
+      "sha256": "62233493d3bd14f8de5e134a49de3a342ca2d31f095e5f7f26ddd556cfe6d61c"
     },
     {
       "path": "tools/plc_station_main.py",

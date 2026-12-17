@@ -9,7 +9,6 @@ from pathlib import Path
 from fanuc_common import body, emit, put, yes, no, iff
 
 STAGES = {
-    'INIT': ('Inicjalizacja prywatnego kontekstu', 'Inicjalizacja'),
     'APPLY': ('Walidacja i zastosowanie nastaw', 'Zastosuj nastawy'),
     'EXIT': ('Zwolnienie wyboru programu', 'Zwolnij wybor'),
     'CHECK': ('Pozwolenia i przygotowanie nastepnego kroku', 'Sprawdz warunki'),
@@ -26,7 +25,6 @@ STAGES = {
 PHASE_STAGE = {'IDLE':'READY','TACK':'PACK','PICK':'IMM','PLACE':'DROP','FULL':'FULL','STOP':'STOP'}
 STAGE_PREFIX = {'TRAY':'TR', 'BOX':'BX'}
 STAGE_REMARKS = {
-    'INIT': '! INIT tylko na pustym postoju',
     'APPLY': '! Walidacja i zapis nastaw',
     'CHECK': '! Czekaj na nowy Start PLC',
     'GUARD': '! Blokady przed ruchem HOME',
@@ -35,14 +33,13 @@ STAGE_REMARKS = {
 NAMES={
     **{n:'PLC_'+n[3:] for n in ['RC_AREA','RC_CMD','RC_CYL','RC_IMM','RC_INIT','RC_LINK','RC_LIVE','RC_RX','RC_SMPL','RC_SVC','RC_TX','RC_VAC','RC_TEST']},
     'RC_MON':'BG_PLC','RC_TICK':'PLC_SCAN','RC_EVENTS':'PLC_EVT','RC_RECOV':'PLC_REC','RC_DROP':'PLC_LOST',
-    'RB_STATUS':'BG_STATUS','RB_GUARD':'BG_GUARD','RB_BIND':'BG_BIND',
+    'RB_GUARD':'BG_GUARD',
 }
 def names(text):
     return re.sub(r'\b(?:RC|RB)_[A-Z]+\b',lambda m:NAMES.get(m[0],m[0]),text)
 
 TITLES={
  'BOOT':'Przyjecie lokalnego wyboru main i bazowego tokenu Start',
- 'INIT':'Jawna inicjalizacja prywatnych danych przy pustym postoju',
  'SAFE':'Sprawdzenie aktualnych pozwolen przed ruchem',
  'GROUP':'Wybor maski i ilosci kolejnej grupy detali',
  'OFFSET':'Obliczenie przesuniecia odkladania X Y Z',
@@ -111,9 +108,11 @@ def simplify_jumps(seq):
         seq=out
 
 def consolidate(art,root):
+    from fanuc_bg import REGISTERS, STARTUP, SYSTEM_FLAGS, plc_scan
+
     manifest={d:json.loads(art[root/f'fanuc-robot/{d}/resources.json']) for d in ('TRAY','BOX','COMMON')}
     shared=manifest['COMMON'];gb=shared['flags'];owner=shared['owner']
-    comm=__import__('build_fanuc_comm').build()
+    comm=__import__('build_fanuc_comm').build(templates=True)
     com=json.loads(comm[root/'fanuc-robot/COMM/resources.json']);c=com['controls'];app=com['application'];rx=com['rx']
     programs={p.stem:body(text) for p,text in art.items() if p.suffix=='.LS'}
     output={p:text for p,text in art.items() if p.suffix!='.LS'}
@@ -154,13 +153,6 @@ def consolidate(art,root):
             lines=[fix(v) for v in (overrides[name] if overrides and name in overrides else programs[name])]
             # No runtime mailbox; arguments and results are private R/F of this main.
             lines=[v for v in lines if shared['flags']['apiValid'] not in v]
-            if name==prefix+'_INIT':
-                lines=[v for v in lines if not (v.startswith('IF ') or v.startswith('CALL '))]
-                preserve={b['selected'],b['booted']}
-                lines=[v for v in lines if not any(v.startswith(ref+'=') for ref in preserve)]
-                lines=[v for v in lines if v!='LBL[999]']
-                lines += [no(b[k]) for k in ('booted',*fields)]
-                lines.append(put(p['lastStart'],rx['p2r.production.startToken']))
             if any('JMP LBL[999]' in v for v in lines) and 'LBL[999]' not in lines:lines.append('LBL[999]')
             labels={int(z[1]):label() for v in lines if (z:=re.fullmatch(r'LBL\[(\d+)\]',v))}
             if exit_to is not None and 999 in labels:labels[999]=exit_to
@@ -187,19 +179,15 @@ def consolidate(art,root):
                 else:result.append(line)
             return result
         main_name='MAIN_'+folder
-        lines=['! Lokalny wybor programu']
+        other_request=gb['trayRequest' if mode==1 else 'boxRequest']
+        lines=['! Operator sprawdzil chwytak',iff(other_request,yes(gb['conflict'])),iff(other_request,'JMP LBL[999]'),
+               iff(f'({owner}<>0) AND ({owner}<>{mode})','JMP LBL[999]'),no(c['appArm']),
+               no(STARTUP['ready']),put(STARTUP['state'],0),put(STARTUP['token'],rx['p2r.production.startToken'])]
         lines += expand(prefix+'_BOOT')
         lines += [no(b['startHomeMove']),no(b['loadRecipeRequest']),'LBL[1]',
+                  iff(f'{m["native"]["t1Mode"]} AND {gb["initialized"]} AND !{STARTUP["operatorChecked"]}','JMP LBL[999]'),
                   iff(f'({owner}<>{mode}) AND !{gb["boxRequest" if mode==1 else "trayRequest"]}',no(b['selected'])),
                   iff(f'{owner}<>{mode}','JMP LBL[2]')]
-        # The only local INIT entry is in the selected, unarmed main at verified idle.
-        skip=label()
-        lines += [iff('!'+b['initApproved'],f'JMP LBL[{skip}]'),
-                  iff(f'!{gb["ownershipSafe"]} OR {gb["conflict"]}',f'JMP LBL[{skip}]'),
-                  iff(f'{b["armed"]} OR !{b["stationIdleConfirmed"]}',f'JMP LBL[{skip}]'),
-                  iff(f'{b["batchAssigned"]} OR ({p["remaining"]}<>0)',f'JMP LBL[{skip}]')]
-        save_stage('INIT',expand(prefix+'_INIT'))
-        lines += [call_stage('INIT'), f'LBL[{skip}]']
         recipe_file=root/f'fanuc-robot/{folder}/recipe.json'
         recipe={name:0 for name in m['staging']}
         if recipe_file.is_file():
@@ -227,6 +215,17 @@ def consolidate(art,root):
         tick=programs[prefix+'_TICK'];begin=next(i for i,v in enumerate(tick) if v.startswith('SELECT '))
         end=next(i for i,v in enumerate(tick) if v.startswith('ELSE,CALL '))
         pre=tick[:begin]
+        start_inhibited=f'!{STARTUP["ready"]} OR !{rx["p2r.production.newOperationPermit"]} OR {rx["p2r.production.stopRequest"]} OR {rx["p2r.production.endOrderRequest"]}'
+        pre[0:0]=[iff(f'!{c["session"]} AND ({p["state"]}=710) AND !{b["armed"]}','JMP LBL[999]'),
+                  iff(f'!{b["startHomeMove"]} OR !({start_inhibited})','JMP LBL[988]'),
+                  no(b['startHomeMove']),no(b['armed']),no(c['appArm']),
+                  no(STARTUP['ready']),put(STARTUP['state'],0),put(STARTUP['token'],rx['p2r.production.startToken']),
+                  put(p['state'],710),'JMP LBL[999]','LBL[988]']
+        start_check=next(i for i,v in enumerate(pre) if v.startswith(b['safe']+'=(') and rx['p2r.production.startToken'] in v)
+        pre.insert(start_check+1,put(b['safe'],f'{b["safe"]} AND {STARTUP["ready"]}'))
+        start_update=put(p['lastStart'],rx['p2r.production.startToken'])
+        occurrences=[i for i,v in enumerate(pre) if v==start_update]
+        pre[occurrences[-1]]=iff(STARTUP['ready'],start_update)
         arm=pre.index(iff(b['safe'],yes(b['armed'])))
         pre.insert(arm,iff(f'{b["safe"]} AND {m["native"]["home"]} AND (({p["state"]}=710) OR ({p["state"]}=10))',yes(b['startHomeMove'])))
         save_stage('CHECK',expand(prefix+'_CHECK',overrides={prefix+'_CHECK':pre+[yes(b['dispatchReady']),'LBL[999]']}))
@@ -248,11 +247,11 @@ def consolidate(art,root):
         start_done=label();home_label=label();report_label=label();bad_home=label()
         lines += ['! Pierwszy ruch do HOME',iff(f'{p["dispatch"]}<>10',no(b['startHomeMove'])),
                   iff('!'+b['startHomeMove'],f'JMP LBL[{start_done}]'),
-                  iff('!'+c['allowCommands'],'JMP LBL[2]'),no(b['startHomeMove']),
+                  iff(f'{start_inhibited} OR !{c["allowCommands"]}','JMP LBL[2]'),no(b['startHomeMove']),
                   no(b['safe']),call_stage('GUARD'),iff('!'+b['safe'],f'JMP LBL[{report_label}]'),
                   iff('!'+m['taught']['1'],f'JMP LBL[{bad_home}]'),
                   f'UTOOL_NUM={m["active"]["tool"]}',f'UFRAME_NUM={m["active"]["frame"]}',
-                  f'J P[1] {m["active"]["speed"]}% FINE',f'LBL[{start_done}]',
+                  put(STARTUP['state'],40),f'J P[1] {m["active"]["speed"]}% FINE',f'LBL[{start_done}]',
                   iff(f'{p["dispatch"]}=700',f'JMP LBL[{home_label}]')]
         families={};selectors=[]
         for stmt in tick[begin:end]:
@@ -274,7 +273,7 @@ def consolidate(art,root):
         lines += expand(prefix+'_HOME',exit_to=report_label,overrides={prefix+'_HOME':home_state,home_move:path})
         lines += [f'JMP LBL[{report_label}]',f'LBL[{bad_home}]',put(app['r2p.production.faultCode'],1101),
                   yes(b['needsRecovery']),f'LBL[{report_label}]',call_stage('REPORT')]
-        lines += ['LBL[2]','WAIT   .02(sec)',iff(b['selected'],'JMP LBL[1]')]
+        lines += ['LBL[2]','WAIT   .02(sec)',iff(b['selected'],'JMP LBL[1]'),'LBL[999]']
         teaching_file=root/f'fanuc-robot/{folder}/home.pos'
         teaching=None
         if teaching_file.is_file():
@@ -282,7 +281,7 @@ def consolidate(art,root):
             if not re.fullmatch(r'P\[1\]\s*\{[^{}]+\};',teaching) or not all(re.search(rf'\bJ{n}\s*=',teaching) for n in range(1,7)):
                 raise ValueError(f'{teaching_file}: expected the native joint P[1] record with J1–J6')
         output[root/f'fanuc-robot/{folder}/{main_name}.LS']=emit(main_name,names('\n'.join(simplify_jumps(lines))).splitlines(),motion=True,positions=teaching)
-        m['entry_program']=main_name;m['operator_commands']={key:b[key] for key in ['initApproved','loadRecipeRequest','applyRequest','newApproved','recoveryApproved','contextChecked','exitRequest']}
+        m['entry_program']=main_name;m['operator_commands']={key:b[key] for key in ['loadRecipeRequest','applyRequest','newApproved','recoveryApproved','contextChecked','exitRequest']}
         m['subprograms']=list(child_names.values())
         point_status='TAUGHT_REQUIRES_APPROVAL' if teaching else 'UNTAUGHT'
         m['local_points']={'1':{'name':'HOME','approval':m['taught'].pop('1'),'status':point_status}}
@@ -297,22 +296,22 @@ def consolidate(art,root):
     # BG keeps its single owner. Runtime mailbox references and allocations disappear.
     unused={shared['flags'][n] for n in ('apiBusy','apiValid')}
     unused.update(shared['api_flags'].values());unused.update(shared['api_registers'].values());unused.add('R[332]')
-    for old,new in [('RB_BIND','BG_BIND'),('RB_STATUS','BG_STATUS'),('RB_GUARD','BG_GUARD')]:
+    for old,new in [('RB_STATUS','BG_PLC'),('RB_GUARD','BG_GUARD')]:
         seq=programs[old]
         seq=[v for v in seq if not any(v.startswith(ref+'=') for ref in unused)]
         seq=[v.replace(' AND !'+shared['flags']['apiBusy'],'') for v in seq]
+        if new=='BG_PLC':
+            templates={path.stem:body(code) for path,code in comm.items() if path.stem.startswith('RC_') and path.suffix=='.LS'}
+            seq=plc_scan(templates,seq,com,shared,manifest)
         output[root/f'fanuc-robot/BG/{new}.LS']=emit(new,names('\n'.join(seq)).splitlines())
     shared['flags']={k:v for k,v in shared['flags'].items() if v not in unused}
     shared.pop('api_flags');shared.pop('api_registers')
     shared['allocations']=[v for v in shared['allocations'] if f'{v["bank"]}[{v["number"]}]' not in unused]
-    from fanuc_bg import FRESH, REGISTERS, SYSTEM_FLAGS
-    monitor_flags={**SYSTEM_FLAGS,'fresh':FRESH}
-    for group, refs in [('monitorRegister',REGISTERS),('monitorFlag',monitor_flags)]:
+    for group, refs in [('monitorRegister',REGISTERS),('monitorFlag',SYSTEM_FLAGS),('startup',STARTUP)]:
         for key,ref in refs.items():
             shared['allocations'].append(dict(name=f'{group}.{key}',bank=ref[0],number=int(ref[2:-1])))
-    shared['task_monitor']={'program':'KRSTAT','launcher':'KRSTAT_ON','registers':REGISTERS,'flags':monitor_flags}
-    shared['unused_reserved']={'R_ranges':[[332,349]],'F_ranges':[[410,411],[438,443]]}
-    output[root/'fanuc-robot/BG/KRSTAT_ON.LS']=emit('KRSTAT_ON',['RUN KRSTAT'])
+    shared['startup']=STARTUP
+    shared['system_flags']=SYSTEM_FLAGS
     shared['program_names']={'tray':'MAIN_TRAY','box':'MAIN_BOX'}
     shared['required_flag_capacity']=max(a['number'] for m in (*manifest.values(),com) for a in m['allocations'] if a['bank']=='F')
     shared['required_position_capacity']=max(int(point) for m in manifest.values() for point in m.get('points',{}))
@@ -322,8 +321,8 @@ def consolidate(art,root):
         'PRODUKCJA': production,
         'TACKI': ['MAIN_TRAY']+manifest['TRAY']['subprograms'],
         'POJEMNIKI': ['MAIN_BOX']+manifest['BOX']['subprograms'],
-        'WSPOLNE': ['PLC_INIT','PLC_LIVE','PLC_REC','PLC_SVC']+[name for name in NAMES.values() if name.startswith('PLC_') and name not in ('PLC_INIT','PLC_LIVE','PLC_REC','PLC_SVC','PLC_TEST')],
-        'DIAGNOSTYKA': ['BG_BIND','BG_STATUS','BG_GUARD','BG_PLC','KRSTAT_ON'],
+        'MAKRA': ['MC_HOME','MC_AXIS7','MC_VAC4'],
+        'DIAGNOSTYKA': ['BG_PLC','BG_GUARD'],
     }
     output[root/'fanuc-robot/COMMON/collections.json']=json.dumps(dict(
         select='SELECT > TYPE > Collections', subtype='CO', collections=collections,
@@ -338,21 +337,28 @@ def consolidate(art,root):
             target='';kind='REMOVE_MAILBOX';note='Brak runtime kopiowania miedzy bankami'
         else:
             folder=old_path.parent.name
-            stage={f'{prefix}_{key}':key for prefix in ('RT','RX') for key in ('INIT','APPLY','EXIT','BADSTATE')}.get(old)
+            stage={f'{prefix}_{key}':key for prefix in ('RT','RX') for key in ('APPLY','EXIT','BADSTATE')}.get(old)
             target=migration_targets.get((folder,old))
             if not target and stage:target=STAGE_PREFIX[folder]+'_'+stage
-            if target:
+            if old=='RB_STATUS':
+                target='BG_PLC';kind='INLINE';note='Natywne statusy UOP'
+            elif target:
                 kind='STAGE';note=title(old)
             else:
                 target='MAIN_'+folder if old.endswith(('_BOOT','_HOME','_MAIN')) or old.startswith(('RM_HOME','XM_HOME')) else 'Program etapu TRAY/BOX'
                 if folder not in ('TRAY','BOX'):target='Program etapu TRAY/BOX'
                 kind='INLINE';note='Wbudowana obsluga: '+title(old)
         migration.append([old_path.relative_to(root).as_posix(),target,kind,note])
+    for retired in ('BG/BG_BIND','BG/KRSTAT_ON','BOX/BX_INIT','TRAY/TR_INIT','SETUP/KRIO_APL','SETUP/KRIO_CHK'):
+        migration.append(['fanuc-robot/'+retired+'.LS','','REMOVE','Wycofany program uruchomieniowy'])
     for old,new in NAMES.items():
         if not old.startswith('RC_'):continue
         for folder in ['fanuc-robot/COMM','fanuc-robot/TEST/COMM']:
             if old=='RC_TEST' and folder=='fanuc-robot/COMM':continue
-            migration.append([folder+'/'+old+'.LS',new,'RENAME','Komunikacja bez zmiany wire v2'])
+            if folder.endswith('TEST/COMM'):
+                migration.append([folder+'/'+old+'.LS',new,'RENAME','Izolowana symulacja komunikacji'])
+            else:
+                migration.append([folder+'/'+old+'.LS','BG_PLC','INLINE','Komunikacja bez zmiany ramki v2'])
     stream=io.StringIO(newline='');writer=csv.writer(stream,lineterminator='\n')
     writer.writerow(['old_path','new_program','change','meaning']);writer.writerows(sorted(migration))
     output[root/'fanuc-robot/program-migration.csv']=stream.getvalue()

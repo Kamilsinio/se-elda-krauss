@@ -115,7 +115,6 @@
     "loadKind": "R[307]"
   },
   "flags": {
-    "initApproved": "F[101]",
     "newApproved": "F[102]",
     "recoveryApproved": "F[103]",
     "contextChecked": "F[104]",
@@ -123,8 +122,6 @@
     "profileApproved": "F[106]",
     "motionApproved": "F[107]",
     "alarmApproved": "F[108]",
-    "bindingsVerified": "F[402]",
-    "sourceBound": "F[401]",
     "statusValid": "F[403]",
     "cfgApplied": "F[112]",
     "candidateValid": "F[113]",
@@ -1049,13 +1046,6 @@
       "comment": "Kontekst BOX. Operacja BOX: 0 brak przypisanego ladunku; 1 produkty; 2 przekladka. Fizyczna pewnosc jest osobno w loadKnown/loadMask."
     },
     {
-      "name": "control.initApproved",
-      "bank": "F",
-      "number": 101,
-      "label": "BZezInit",
-      "comment": "Jawne zadanie wyzerowania prywatnej konfiguracji/kontekstu przy potwierdzonym pustym postoju. ON: opisany warunek/zadanie; OFF: brak."
-    },
-    {
       "name": "control.newApproved",
       "bank": "F",
       "number": 102,
@@ -1081,7 +1071,7 @@
       "bank": "F",
       "number": 105,
       "label": "BStacjaPusta",
-      "comment": "Operator potwierdzil pusty postoj dla INIT/APPLY/zmiany programu; nie automatyczny czujnik. ON: opisany warunek/zadanie; OFF: brak."
+      "comment": "Operator potwierdzil pusty postoj do zastosowania nastaw lub zmiany programu. ON: opisany warunek/zadanie; OFF: brak."
     },
     {
       "name": "control.profileApproved",
@@ -1947,7 +1937,6 @@
   },
   "entry_program": "MAIN_BOX",
   "operator_commands": {
-    "initApproved": "F[101]",
     "loadRecipeRequest": "F[486]",
     "applyRequest": "F[151]",
     "newApproved": "F[102]",
@@ -1956,7 +1945,6 @@
     "exitRequest": "F[152]"
   },
   "subprograms": [
-    "BX_INIT",
     "BX_APPLY",
     "BX_EXIT",
     "BX_CHECK",

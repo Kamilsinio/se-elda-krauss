@@ -1,7 +1,9 @@
 old_path,new_program,change,meaning
-fanuc-robot/BG/RB_BIND.LS,BG_BIND,RENAME,"Ta sama rola techniczna, nowa czytelna nazwa"
+fanuc-robot/BG/BG_BIND.LS,,REMOVE,Wycofany program uruchomieniowy
+fanuc-robot/BG/KRSTAT_ON.LS,,REMOVE,Wycofany program uruchomieniowy
 fanuc-robot/BG/RB_GUARD.LS,BG_GUARD,RENAME,"Ta sama rola techniczna, nowa czytelna nazwa"
-fanuc-robot/BG/RB_STATUS.LS,BG_STATUS,RENAME,"Ta sama rola techniczna, nowa czytelna nazwa"
+fanuc-robot/BG/RB_STATUS.LS,BG_PLC,INLINE,Natywne statusy UOP
+fanuc-robot/BOX/BX_INIT.LS,,REMOVE,Wycofany program uruchomieniowy
 fanuc-robot/BOX/RX_APPLY.LS,BX_APPLY,STAGE,Sprawdzenie i zastosowanie nastaw operatora
 fanuc-robot/BOX/RX_ASSIGN.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Przypisanie cyklu IMM i ilosci detali
 fanuc-robot/BOX/RX_BADSTATE.LS,BX_BADSTATE,STAGE,Blad nieznanego kroku technologii
@@ -11,7 +13,6 @@ fanuc-robot/BOX/RX_FULL.LS,BX_FULL,STAGE,Obsluga procesu FULL
 fanuc-robot/BOX/RX_GROUP.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Wybor maski i ilosci kolejnej grupy detali
 fanuc-robot/BOX/RX_IDLE.LS,BX_READY,STAGE,Obsluga procesu IDLE
 fanuc-robot/BOX/RX_IMMREQ.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Zadania do wtryskarki przez PLC
-fanuc-robot/BOX/RX_INIT.LS,BX_INIT,STAGE,Jawna inicjalizacja prywatnych danych przy pustym postoju
 fanuc-robot/BOX/RX_MAIN.LS,MAIN_BOX,INLINE,Wbudowana obsluga: Obsluga procesu MAIN
 fanuc-robot/BOX/RX_NEW.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Jawne przygotowanie nowego pustego kontekstu
 fanuc-robot/BOX/RX_OFFSET.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Obliczenie przesuniecia odkladania X Y Z
@@ -52,23 +53,23 @@ fanuc-robot/BOX/XM_SRCIN.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Wej
 fanuc-robot/BOX/XM_SRCOUT.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Podniesienie i wyjazd ze zrodla
 fanuc-robot/BOX/XM_TRAYIN.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Odlozenie pustej tacki lub przekladki
 fanuc-robot/BOX/XM_TRAYOUT.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Podniesienie i wyjazd po odlozeniu
-fanuc-robot/COMM/RC_AREA.LS,PLC_AREA,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/COMM/RC_CMD.LS,PLC_CMD,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/COMM/RC_CYL.LS,PLC_CYL,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/COMM/RC_DROP.LS,PLC_LOST,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/COMM/RC_EVENTS.LS,PLC_EVT,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/COMM/RC_IMM.LS,PLC_IMM,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/COMM/RC_INIT.LS,PLC_INIT,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/COMM/RC_LINK.LS,PLC_LINK,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/COMM/RC_LIVE.LS,PLC_LIVE,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/COMM/RC_MON.LS,BG_PLC,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/COMM/RC_RECOV.LS,PLC_REC,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/COMM/RC_RX.LS,PLC_RX,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/COMM/RC_SMPL.LS,PLC_SMPL,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/COMM/RC_SVC.LS,PLC_SVC,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/COMM/RC_TICK.LS,PLC_SCAN,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/COMM/RC_TX.LS,PLC_TX,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/COMM/RC_VAC.LS,PLC_VAC,RENAME,Komunikacja bez zmiany wire v2
+fanuc-robot/COMM/RC_AREA.LS,BG_PLC,INLINE,Komunikacja bez zmiany ramki v2
+fanuc-robot/COMM/RC_CMD.LS,BG_PLC,INLINE,Komunikacja bez zmiany ramki v2
+fanuc-robot/COMM/RC_CYL.LS,BG_PLC,INLINE,Komunikacja bez zmiany ramki v2
+fanuc-robot/COMM/RC_DROP.LS,BG_PLC,INLINE,Komunikacja bez zmiany ramki v2
+fanuc-robot/COMM/RC_EVENTS.LS,BG_PLC,INLINE,Komunikacja bez zmiany ramki v2
+fanuc-robot/COMM/RC_IMM.LS,BG_PLC,INLINE,Komunikacja bez zmiany ramki v2
+fanuc-robot/COMM/RC_INIT.LS,BG_PLC,INLINE,Komunikacja bez zmiany ramki v2
+fanuc-robot/COMM/RC_LINK.LS,BG_PLC,INLINE,Komunikacja bez zmiany ramki v2
+fanuc-robot/COMM/RC_LIVE.LS,BG_PLC,INLINE,Komunikacja bez zmiany ramki v2
+fanuc-robot/COMM/RC_MON.LS,BG_PLC,INLINE,Komunikacja bez zmiany ramki v2
+fanuc-robot/COMM/RC_RECOV.LS,BG_PLC,INLINE,Komunikacja bez zmiany ramki v2
+fanuc-robot/COMM/RC_RX.LS,BG_PLC,INLINE,Komunikacja bez zmiany ramki v2
+fanuc-robot/COMM/RC_SMPL.LS,BG_PLC,INLINE,Komunikacja bez zmiany ramki v2
+fanuc-robot/COMM/RC_SVC.LS,BG_PLC,INLINE,Komunikacja bez zmiany ramki v2
+fanuc-robot/COMM/RC_TICK.LS,BG_PLC,INLINE,Komunikacja bez zmiany ramki v2
+fanuc-robot/COMM/RC_TX.LS,BG_PLC,INLINE,Komunikacja bez zmiany ramki v2
+fanuc-robot/COMM/RC_VAC.LS,BG_PLC,INLINE,Komunikacja bez zmiany ramki v2
 fanuc-robot/COMMON/RE_BLFULL.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Zgloszenie napelnienia pojedynczej tacki
 fanuc-robot/COMMON/RE_BLPICK.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Zgloszenie pobrania pustej tacki
 fanuc-robot/COMMON/RE_BLPLACE.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Zgloszenie odlozenia pustej tacki
@@ -90,24 +91,26 @@ fanuc-robot/COMMON/RG_RELEASED.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obslug
 fanuc-robot/COMMON/RG_STRAIGHT.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Cele silownikow do pobrania z formy
 fanuc-robot/COMMON/RG_TARGET.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Cele silownikow dla wybranej grupy
 fanuc-robot/COMMON/RG_VACON.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Wlaczenie i potwierdzenie podcisnienia
-fanuc-robot/TEST/COMM/RC_AREA.LS,PLC_AREA,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/TEST/COMM/RC_CMD.LS,PLC_CMD,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/TEST/COMM/RC_CYL.LS,PLC_CYL,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/TEST/COMM/RC_DROP.LS,PLC_LOST,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/TEST/COMM/RC_EVENTS.LS,PLC_EVT,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/TEST/COMM/RC_IMM.LS,PLC_IMM,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/TEST/COMM/RC_INIT.LS,PLC_INIT,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/TEST/COMM/RC_LINK.LS,PLC_LINK,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/TEST/COMM/RC_LIVE.LS,PLC_LIVE,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/TEST/COMM/RC_MON.LS,BG_PLC,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/TEST/COMM/RC_RECOV.LS,PLC_REC,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/TEST/COMM/RC_RX.LS,PLC_RX,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/TEST/COMM/RC_SMPL.LS,PLC_SMPL,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/TEST/COMM/RC_SVC.LS,PLC_SVC,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/TEST/COMM/RC_TEST.LS,PLC_TEST,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/TEST/COMM/RC_TICK.LS,PLC_SCAN,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/TEST/COMM/RC_TX.LS,PLC_TX,RENAME,Komunikacja bez zmiany wire v2
-fanuc-robot/TEST/COMM/RC_VAC.LS,PLC_VAC,RENAME,Komunikacja bez zmiany wire v2
+fanuc-robot/SETUP/KRIO_APL.LS,,REMOVE,Wycofany program uruchomieniowy
+fanuc-robot/SETUP/KRIO_CHK.LS,,REMOVE,Wycofany program uruchomieniowy
+fanuc-robot/TEST/COMM/RC_AREA.LS,PLC_AREA,RENAME,Izolowana symulacja komunikacji
+fanuc-robot/TEST/COMM/RC_CMD.LS,PLC_CMD,RENAME,Izolowana symulacja komunikacji
+fanuc-robot/TEST/COMM/RC_CYL.LS,PLC_CYL,RENAME,Izolowana symulacja komunikacji
+fanuc-robot/TEST/COMM/RC_DROP.LS,PLC_LOST,RENAME,Izolowana symulacja komunikacji
+fanuc-robot/TEST/COMM/RC_EVENTS.LS,PLC_EVT,RENAME,Izolowana symulacja komunikacji
+fanuc-robot/TEST/COMM/RC_IMM.LS,PLC_IMM,RENAME,Izolowana symulacja komunikacji
+fanuc-robot/TEST/COMM/RC_INIT.LS,PLC_INIT,RENAME,Izolowana symulacja komunikacji
+fanuc-robot/TEST/COMM/RC_LINK.LS,PLC_LINK,RENAME,Izolowana symulacja komunikacji
+fanuc-robot/TEST/COMM/RC_LIVE.LS,PLC_LIVE,RENAME,Izolowana symulacja komunikacji
+fanuc-robot/TEST/COMM/RC_MON.LS,BG_PLC,RENAME,Izolowana symulacja komunikacji
+fanuc-robot/TEST/COMM/RC_RECOV.LS,PLC_REC,RENAME,Izolowana symulacja komunikacji
+fanuc-robot/TEST/COMM/RC_RX.LS,PLC_RX,RENAME,Izolowana symulacja komunikacji
+fanuc-robot/TEST/COMM/RC_SMPL.LS,PLC_SMPL,RENAME,Izolowana symulacja komunikacji
+fanuc-robot/TEST/COMM/RC_SVC.LS,PLC_SVC,RENAME,Izolowana symulacja komunikacji
+fanuc-robot/TEST/COMM/RC_TEST.LS,PLC_TEST,RENAME,Izolowana symulacja komunikacji
+fanuc-robot/TEST/COMM/RC_TICK.LS,PLC_SCAN,RENAME,Izolowana symulacja komunikacji
+fanuc-robot/TEST/COMM/RC_TX.LS,PLC_TX,RENAME,Izolowana symulacja komunikacji
+fanuc-robot/TEST/COMM/RC_VAC.LS,PLC_VAC,RENAME,Izolowana symulacja komunikacji
 fanuc-robot/TRAY/RM_HOME.LS,MAIN_TRAY,INLINE,Wbudowana obsluga: Dojazd do potwierdzonego HOME
 fanuc-robot/TRAY/RM_IMMIN.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Dojazd do wtryskarki
 fanuc-robot/TRAY/RM_IMMOUT.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Wyjazd z formy
@@ -134,7 +137,6 @@ fanuc-robot/TRAY/RT_FULL.LS,TR_FULL,STAGE,Obsluga procesu FULL
 fanuc-robot/TRAY/RT_GROUP.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Wybor maski i ilosci kolejnej grupy detali
 fanuc-robot/TRAY/RT_IDLE.LS,TR_READY,STAGE,Obsluga procesu IDLE
 fanuc-robot/TRAY/RT_IMMREQ.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Zadania do wtryskarki przez PLC
-fanuc-robot/TRAY/RT_INIT.LS,TR_INIT,STAGE,Jawna inicjalizacja prywatnych danych przy pustym postoju
 fanuc-robot/TRAY/RT_MAIN.LS,MAIN_TRAY,INLINE,Wbudowana obsluga: Obsluga procesu MAIN
 fanuc-robot/TRAY/RT_NEW.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Jawne przygotowanie nowego pustego kontekstu
 fanuc-robot/TRAY/RT_PAIRPOSE.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Obsluga procesu PAIRPOSE
@@ -145,3 +147,4 @@ fanuc-robot/TRAY/RT_SAFE.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Spr
 fanuc-robot/TRAY/RT_STOP.LS,TR_STOP,STAGE,Obsluga procesu STOP
 fanuc-robot/TRAY/RT_TACK.LS,TR_PACK,STAGE,Obsluga procesu TACK
 fanuc-robot/TRAY/RT_TICK.LS,Program etapu TRAY/BOX,INLINE,Wbudowana obsluga: Obsluga procesu TICK
+fanuc-robot/TRAY/TR_INIT.LS,,REMOVE,Wycofany program uruchomieniowy

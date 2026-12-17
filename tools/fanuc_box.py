@@ -31,10 +31,6 @@ def extend(x):
     bit=x['bit'];fail=x['fail'];taught=x['taught']
     # Additional P2/P3 bases get their own approval flags (PR80..89).
     for n in range(80,90):taught[str(n)]=x['flag']('taught.PR'+str(n))
-    init_path=root/'fanuc-robot/TRAY/RT_INIT.LS'
-    init_lines=[v.split(':  ',1)[1].rsplit(' ;',1)[0] for v in art[init_path].splitlines() if ':  ' in v]
-    init_lines[-1:-1]=[no(taught[str(n)]) for n in range(80,90)]
-    ls('RT_INIT',init_lines)
     # Extend APPLY before copying, so a bad candidate never partially changes active parameters.
     path=root/'fanuc-robot/TRAY/RT_APPLY.LS'
     text=art[path];lines=[v.split(':  ',1)[1].rsplit(' ;',1)[0] for v in text.splitlines() if ':  ' in v]

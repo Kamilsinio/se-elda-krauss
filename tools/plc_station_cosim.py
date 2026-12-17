@@ -173,9 +173,8 @@ class StationCell:
             rob.v.memory[WIRE[row['id']]]=bool(word&(1<<row['bit'])) if row['type']=='BOOL' else word
         rob.set(rob.native,'immEntryPermit',self.controller.v['Outp']['robot_Sts']['imm']['mouldEntryPermit'])
         rob.t+=1;rob.v.memory['$FAST_CLOCK']=rob.t
-        rob.publish_monitor()
         rob.v.steps=0 # bounded per scan, WAIT task program counter remains persistent
-        for program in ['PLC_RX','BG_STATUS','BG_GUARD','BG_PLC','PLC_SCAN']:rob.v.run(program)
+        for program in ['BG_PLC','BG_GUARD']:rob.v.run(program)
         rob.v.resume_task(rob.main)
         for event in ['productsPlaced','samplesPlaced','rejectsPlaced','blisterPicked','blisterPlaced','stackFinished','immPickupCompleted']:
             active=rob.output('r2p.event.'+event+'.req')

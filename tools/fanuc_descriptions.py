@@ -61,7 +61,7 @@ PROGRAMS={
 'PLC_EVT':'Kanaly zdarzen i ACK','PLC_CMD':'Walidacja komend PLC','PLC_CYL':'Zadania silownikow',
 'PLC_VAC':'Zadania podcisnienia','PLC_IMM':'Zadania EUROMAP do PLC','PLC_AREA':'Rezerwacje obszarow',
 'PLC_SMPL':'Zadanie i ACK probek','PLC_TEST':'Izolowany test lacza','BG_PLC':'Watchdog i heartbeat PLC',
-'BG_STATUS':'Native i wybor main','BG_GUARD':'Blokady i alarm procesu','BG_BIND':'Komplet zrodel native',
+'BG_GUARD':'Blokady i alarm procesu',
 'MC_AXIS7':'Przelaczenie pneumatycznej osi 7','MC_VAC4':'Wspolne przelaczenie prozni detali',
 'MC_HOME':'Reczny przejazd osiowy do HOME'}
 ATTRIBUTES={
@@ -70,7 +70,7 @@ ATTRIBUTES={
 'PLC_LOST':'Utrata lacza','PLC_REC':'Recovery lacza','PLC_LIVE':'Start serwisu','PLC_EVT':'Zdarzenia i ACK',
 'PLC_CMD':'Walidacja komend','PLC_CYL':'Cele silownikow','PLC_VAC':'Podcisnienie','PLC_IMM':'Zadania IMM',
 'PLC_AREA':'Dostep obszarow','PLC_SMPL':'Obsluga probek','PLC_TEST':'Test izolowany',
-'BG_PLC':'Watchdog PLC','BG_STATUS':'Status i wybor','BG_GUARD':'Blokady procesu','BG_BIND':'Zrodla native',
+'BG_PLC':'Watchdog PLC','BG_GUARD':'Blokady procesu',
 'MC_AXIS7':'Os 7 chwytaka','MC_VAC4':'Proznia detali','MC_HOME':'Przejazd HOME'}
 
 def point_meaning(name):
@@ -108,16 +108,31 @@ def dictionary(manifests,com,mapping):
         if id=='r2p.production.waitCode':desc+=' 0 brak; 20 partia; 30 forma; 40 chwytak; 50 proznia/przedmuch; 60 obszar/nosnik; 70 ACK; 80 operator lub Start.'
         if id=='r2p.production.phase':desc+=' 10 gotowosc; 20 IMM; 30 odkladanie; 40 pusty nosnik/przekladki/koniec; 50 probki/odrzuty; 60 powrot HOME; 70 postoj; 900 recovery.'
         return alias,desc
+    live=com['profile']=='LIVE'
+    live_controls={
+        'bgHealthy':'BG_GUARD odswiezyl znacznik czasu w dopuszczalnym limicie.',
+        'configured':'Automatyczna inicjalizacja parametrow lacza przez BG_PLC.',
+        'lastNow':'Zegar pierwszego skanu po inicjalizacji lub zaniku BG.',
+        'mockClock':'Czas ostatniego ukonczonego skanu BG_PLC [ticki].',
+        'recover':'Warunki READY po synchronizacji i uzgodnieniu PLC.',
+        'run':'Wartosc ustawiana automatycznie w BG_PLC.',
+        'serviceTimeout':'Limit wieku skanu BG [ticki].',
+        'testResult':'Czas ostatniego skanu BG_GUARD [ticki].',
+        'manualMacro':'Zadanie makra: 0 brak, 601 przelacz os 7, 602 przelacz proznie detali. BG_PLC wysyla w GO24.',
+    }
+    for key in ('serviceSeq','lastServiceSeq','serviceChangedAt','serviceSeen','clockOk','testFail','heartbeatPulse'):
+        live_controls[key]='Zarezerwowany adres. Uzywany w osobnym pakiecie TEST.'
     for item in com['allocations']:
         name=item['name'];ref=f'{item["bank"]}[{item["number"]}]';parts=name.split('.')
         if parts[0] in ('rx','app','tx','frozen','mock'):
             alias,desc=signal('.'.join(parts[1:]))
-            role={'rx':('Rx','Snapshot odebrany przez PLC_RX. '),'app':('Cmd','Lokalne zadanie lub status aplikacji. '),
+            role={'rx':('Rx','Migawka wejsciowa v2. '),'app':('Cmd','Lokalne zadanie lub status aplikacji. '),
                   'tx':('Tx','Bufor wyjscia po walidacji. '),'frozen':('ACK','Payload zamrozony od REQ do ACK=0. '),
                   'mock':('M','Syntetyczne wejscie tylko izolowanego TEST. ')}[parts[0]]
             add(ref,role[0]+alias,role[1]+desc)
         elif parts[0]=='control':
             alias,desc=data['control',parts[1]]
+            if live:desc=live_controls.get(parts[1],desc)
             if item['bank']=='F':desc+=' ON opisany warunek/zadanie; OFF brak.'
             add(ref,alias,desc)
         elif parts[0]=='channel':
@@ -158,32 +173,33 @@ def dictionary(manifests,com,mapping):
             elif parts[0]=='native':
                 if parts[1] in ('box','tray'):
                     task=parts[1].upper();field=parts[2]
-                    add(ref,task+('Praca' if field=='running' else 'Pauza'),f'Natywny MAIN_{task}: '+('wykonywany' if field=='running' else 'PAUSE')+'. ON tak, OFF nie; nie status PLC_SVC.')
+                    add(ref,task+('Praca' if field=='running' else 'Pauza'),f'MAIN_{task} wedlug lokalnego wyboru i UOP: '+('wykonywany' if field=='running' else 'PAUSE')+'. ON tak, OFF nie.')
                 else:
                     alias,desc=data['native',parts[1]];add(ref,alias,desc+' ON tak; OFF nie. Wymaga odbioru V9.40.')
             elif parts[0]=='monitorFlag':
-                if parts[1]=='fresh':
-                    add(ref,'KRSTATSwiezy','BG_STATUS widzi poprawna, aktualna probke z KRSTAT.')
-                else:
-                    alias,desc=data['native',parts[1]]
-                    add(ref,'Sys'+alias,'Wewnetrzne wyjscie diagnostyczne skonfigurowane w SYSTEM Config. '+desc)
+                alias,desc=data['native',parts[1]]
+                add(ref,'Sys'+alias,'Wewnetrzne wyjscie diagnostyczne skonfigurowane w SYSTEM Config. '+desc)
             elif parts[0]=='monitorRegister':
+                add(ref,'StopDiagBity','Probka MOR.SAFETY_STAT: diagnostyka E-STOP z panelu, TP i toru zewnetrznego.')
+            elif parts[0]=='startup':
                 alias,desc={
-                    'publication':('KRSTATDane','Jedyny pisarz KRSTAT. Licznik razy 64 plus bity zadan i UOP. 0 oznacza odczyt niewazny.'),
-                    'sample':('KRSTATProbka','Jednorazowy odczyt publikacji w biezacym skanie BG_STATUS.'),
-                    'sequence':('KRSTATLicznik','Numer biezacej probki w zakresie 1..65535.'),
-                    'previousSequence':('KRSTATPoprz','Ostatni numer probki zaobserwowany przez BG_STATUS.'),
-                    'changedAt':('KRSTATZmiana','Ostatnia zmiana numeru probki [ticki FAST_CLOCK].'),
-                    'clock':('KRSTATZegar','Zegar skanu nadzoru KRSTAT [ticki FAST_CLOCK].'),
-                    'safetyStatus':('StopDiagBity','Probka MOR.SAFETY_STAT: diagnostyka E-STOP z panelu, TP i toru zewnetrznego.'),
+                    'state':('PrzedmuchStan','0 oczekiwanie na S5, 10 w toku, 20 wynik gotowy, 40 wykorzystano w MAIN.'),
+                    'token':('PrzedmuchS5','Ostatni numer Start przyjety lub pominiety dla przedmuchu.'),
+                    'startedAt':('PrzedmuchCzas','Zegar startu przedmuchu.'),
+                    'software':('BGWersja','Znacznik inicjalizacji cyklicznej obslugi v2.'),
+                    'error':('PrzedmuchKod','Ostatnia blokada przedmuchu startowego. 0 po pomyslnym zakonczeniu.'),
+                    'eligible':('PrzedmuchZgoda','Wszystkie biezace warunki przedmuchu ze Start S5.'),
+                    'vacuumClear':('BezPodcisn','Na pieciu obwodach poprawny odczyt, brak podcisnienia i wysterowania ssania.'),
+                    'terminal':('PrzedmuchACK','Wszystkie obwody zakonczyly z wynikiem 1 i wrocily do neutralnego ACK=0.'),
+                    'ready':('PrzedmuchOK','Przedmuch i odczyty potwierdzone dla uruchomienia MAIN.'),
+                    'active':('PrzedmuchStart','Wyjatek dla pieciu komend przedmuchu przy zablokowanych komendach cyklu.'),
+                    'operatorChecked':('MainKontrola','Uruchomiono MAIN po fizycznym sprawdzeniu chwytaka przez operatora.'),
                 }[parts[1]]
                 add(ref,alias,desc)
-            elif name=='owner':add(ref,'WybranyMain','Jedyny pisarz BG_STATUS: 0 brak; 1 MAIN_BOX; 2 MAIN_TRAY. Nie wpisywac recznie.')
+            elif name=='owner':add(ref,'WybranyMain','Jedyny pisarz BG_PLC. 0 brak, 1 MAIN_BOX, 2 MAIN_TRAY.')
             elif ('flag',name) in data:
                 alias,desc=data['flag',name]
-                if name=='initApproved':desc='Jawna zgoda na wspolna inicjalizacje wyboru przy obu zakonczonych main, HOME i pustej rozliczonej stacji.'
-                if name=='sourceBound':desc='BG_BIND ma komplet zrodel statusow i potwierdzony numer DI SPACE_ENTRY.'
-                if name=='statusValid':desc='Komplet odebranych zrodel, zweryfikowane zasoby i swieza probka KRSTAT.'
+                if name=='statusValid':desc='Wygenerowany komplet zrodel kontrolera, odswiezany przez BG_PLC.'
                 add(ref,alias,desc+' ON tak/zadanie; OFF nie.')
             else:raise AssertionError('Missing resource meaning: '+name)
         for key,point in m.get('points',{}).items():
@@ -200,6 +216,8 @@ def dictionary(manifests,com,mapping):
         add('UO[6]','FAULT','Natywny alarm FANUC, do odbioru w konfiguracji UOP.')
         add('UO[8]','TPENBL','Natywny stan wlaczenia Teach Pendanta.')
         add('DO[102]','UOPGotowy','Odczyt SYSRDY UO[2] przez przypisanie rack 48, slot 1, port 2.')
+        add('DO[103]','UOPPraca','Odczyt PROGRUN UO[3] przez przypisanie rack 48, slot 1, port 3.')
+        add('DO[104]','UOPPauza','Odczyt PAUSED UO[4] przez przypisanie rack 48, slot 1, port 4.')
         add('DO[106]','UOPAlarm','Odczyt FAULT UO[6] przez przypisanie rack 48, slot 1, port 6.')
         add('DO[108]','UOPPendant','Odczyt TPENBL UO[8] przez przypisanie rack 48, slot 1, port 8.')
         add('SO[7]','TPEnable','Alternatywny odczyt stanu wlaczenia Teach Pendanta z SOP.')
@@ -218,8 +236,8 @@ def describe_artifacts(art,manifests,com,mapping,export_folder):
     from fanuc_main import names, STAGE_PREFIX, STAGES
     programs=dict(PROGRAMS);attributes=dict(ATTRIBUTES)
     if manifests:
-        programs['KRSTAT_ON']='Start monitora zadan'
-        attributes['KRSTAT_ON']='Start monitora'
+        programs['BG_PLC']='Komunikacja EtherNet/IP v2 i przedmuch startowy'
+        attributes['BG_PLC']='Komunikacja v2'
         for prefix in STAGE_PREFIX.values():
             for stage,(description,attribute) in STAGES.items():
                 name=f'{prefix}_{stage}';programs[name]=description;attributes[name]=attribute

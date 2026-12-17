@@ -2,13 +2,8 @@
   "status": "PREPARED_NOT_COMMISSIONED",
   "owner": "R[331]",
   "flags": {
-    "sourceBound": "F[401]",
-    "bindingsVerified": "F[402]",
     "statusValid": "F[403]",
-    "capacityVerified": "F[404]",
     "initialized": "F[405]",
-    "initApproved": "F[406]",
-    "emptyConfirmed": "F[407]",
     "conflict": "F[408]",
     "ownershipSafe": "F[409]",
     "boxRequest": "F[412]",
@@ -47,35 +42,14 @@
       "bank": "R",
       "number": 331,
       "label": "WybranyMain",
-      "comment": "Jedyny pisarz BG_STATUS: 0 brak; 1 MAIN_BOX; 2 MAIN_TRAY. Nie wpisywac recznie."
-    },
-    {
-      "name": "sourceBound",
-      "bank": "F",
-      "number": 401,
-      "label": "NativeKompl",
-      "comment": "BG_BIND ma komplet zrodel statusow i potwierdzony numer DI SPACE_ENTRY. ON tak/zadanie; OFF nie."
-    },
-    {
-      "name": "bindingsVerified",
-      "bank": "F",
-      "number": 402,
-      "label": "NativeOdebr",
-      "comment": "Na V9.40 odebrano znaczenie i aktualnosc wszystkich zrodel native. ON tak/zadanie; OFF nie."
+      "comment": "Jedyny pisarz BG_PLC. 0 brak, 1 MAIN_BOX, 2 MAIN_TRAY."
     },
     {
       "name": "statusValid",
       "bank": "F",
       "number": 403,
       "label": "NativeWazne",
-      "comment": "Komplet odebranych zrodel, zweryfikowane zasoby i swieza probka KRSTAT. ON tak/zadanie; OFF nie."
-    },
-    {
-      "name": "capacityVerified",
-      "bank": "F",
-      "number": 404,
-      "label": "PamiecOdebr",
-      "comment": "Sprawdzono R1..400, wymagane F/PR i brak kolizji; domyslnie OFF. ON tak/zadanie; OFF nie."
+      "comment": "Wygenerowany komplet zrodel kontrolera, odswiezany przez BG_PLC. ON tak/zadanie; OFF nie."
     },
     {
       "name": "initialized",
@@ -83,20 +57,6 @@
       "number": 405,
       "label": "ArbiterInit",
       "comment": "Jawnie zainicjalizowano pusty postoj; nie oznacza odbioru ruchu. ON tak/zadanie; OFF nie."
-    },
-    {
-      "name": "initApproved",
-      "bank": "F",
-      "number": 406,
-      "label": "ZezInit",
-      "comment": "Jawna zgoda na wspolna inicjalizacje wyboru przy obu zakonczonych main, HOME i pustej rozliczonej stacji. ON tak/zadanie; OFF nie."
-    },
-    {
-      "name": "emptyConfirmed",
-      "bank": "F",
-      "number": 407,
-      "label": "PustoPotw",
-      "comment": "Fizyczne potwierdzenie pustej stacji i chwytaka dla wspolnej inicjalizacji; konsumowane przez BG. ON tak/zadanie; OFF nie."
     },
     {
       "name": "conflict",
@@ -215,7 +175,7 @@
       "bank": "F",
       "number": 426,
       "label": "MainPracuje",
-      "comment": "Natywna praca main aktualnego wlasciciela; nie PLC_SVC. ON tak; OFF nie. Wymaga odbioru V9.40."
+      "comment": "Natywna praca main aktualnego wlasciciela wedlug UOP. ON tak; OFF nie. Wymaga odbioru V9.40."
     },
     {
       "name": "native.taskPaused",
@@ -229,28 +189,28 @@
       "bank": "F",
       "number": 428,
       "label": "BOXPraca",
-      "comment": "Natywny MAIN_BOX: wykonywany. ON tak, OFF nie; nie status PLC_SVC."
+      "comment": "MAIN_BOX wedlug lokalnego wyboru i UOP: wykonywany. ON tak, OFF nie."
     },
     {
       "name": "native.box.paused",
       "bank": "F",
       "number": 429,
       "label": "BOXPauza",
-      "comment": "Natywny MAIN_BOX: PAUSE. ON tak, OFF nie; nie status PLC_SVC."
+      "comment": "MAIN_BOX wedlug lokalnego wyboru i UOP: PAUSE. ON tak, OFF nie."
     },
     {
       "name": "native.tray.running",
       "bank": "F",
       "number": 430,
       "label": "TRAYPraca",
-      "comment": "Natywny MAIN_TRAY: wykonywany. ON tak, OFF nie; nie status PLC_SVC."
+      "comment": "MAIN_TRAY wedlug lokalnego wyboru i UOP: wykonywany. ON tak, OFF nie."
     },
     {
       "name": "native.tray.paused",
       "bank": "F",
       "number": 431,
       "label": "TRAYPauza",
-      "comment": "Natywny MAIN_TRAY: PAUSE. ON tak, OFF nie; nie status PLC_SVC."
+      "comment": "MAIN_TRAY wedlug lokalnego wyboru i UOP: PAUSE. ON tak, OFF nie."
     },
     {
       "name": "native.immEntryPermit",
@@ -258,48 +218,6 @@
       "number": 444,
       "label": "ZezWejFormy",
       "comment": "Dedykowana zgoda PLC poza ramka EIP v2 po potwierdzeniu pelnego otwarcia i zdjeciu KF202. ON tak; OFF nie. Wymaga odbioru V9.40."
-    },
-    {
-      "name": "monitorRegister.publication",
-      "bank": "R",
-      "number": 361,
-      "label": "KRSTATDane",
-      "comment": "Jedyny pisarz KRSTAT. Licznik razy 64 plus bity zadan i UOP. 0 oznacza odczyt niewazny."
-    },
-    {
-      "name": "monitorRegister.sample",
-      "bank": "R",
-      "number": 362,
-      "label": "KRSTATProbka",
-      "comment": "Jednorazowy odczyt publikacji w biezacym skanie BG_STATUS."
-    },
-    {
-      "name": "monitorRegister.sequence",
-      "bank": "R",
-      "number": 363,
-      "label": "KRSTATLicznik",
-      "comment": "Numer biezacej probki w zakresie 1..65535."
-    },
-    {
-      "name": "monitorRegister.previousSequence",
-      "bank": "R",
-      "number": 364,
-      "label": "KRSTATPoprz",
-      "comment": "Ostatni numer probki zaobserwowany przez BG_STATUS."
-    },
-    {
-      "name": "monitorRegister.changedAt",
-      "bank": "R",
-      "number": 365,
-      "label": "KRSTATZmiana",
-      "comment": "Ostatnia zmiana numeru probki [ticki FAST_CLOCK]."
-    },
-    {
-      "name": "monitorRegister.clock",
-      "bank": "R",
-      "number": 366,
-      "label": "KRSTATZegar",
-      "comment": "Zegar skanu nadzoru KRSTAT [ticki FAST_CLOCK]."
     },
     {
       "name": "monitorRegister.safetyStatus",
@@ -351,11 +269,81 @@
       "comment": "Wewnetrzne wyjscie diagnostyczne skonfigurowane w SYSTEM Config. Diagnostyczny E-STOP; nie zastepuje ukladu bezpieczenstwa."
     },
     {
-      "name": "monitorFlag.fresh",
+      "name": "startup.state",
+      "bank": "R",
+      "number": 368,
+      "label": "PrzedmuchStan",
+      "comment": "0 oczekiwanie na S5, 10 w toku, 20 wynik gotowy, 40 wykorzystano w MAIN."
+    },
+    {
+      "name": "startup.token",
+      "bank": "R",
+      "number": 369,
+      "label": "PrzedmuchS5",
+      "comment": "Ostatni numer Start przyjety lub pominiety dla przedmuchu."
+    },
+    {
+      "name": "startup.startedAt",
+      "bank": "R",
+      "number": 370,
+      "label": "PrzedmuchCzas",
+      "comment": "Zegar startu przedmuchu."
+    },
+    {
+      "name": "startup.software",
+      "bank": "R",
+      "number": 371,
+      "label": "BGWersja",
+      "comment": "Znacznik inicjalizacji cyklicznej obslugi v2."
+    },
+    {
+      "name": "startup.error",
+      "bank": "R",
+      "number": 372,
+      "label": "PrzedmuchKod",
+      "comment": "Ostatnia blokada przedmuchu startowego. 0 po pomyslnym zakonczeniu."
+    },
+    {
+      "name": "startup.eligible",
       "bank": "F",
-      "number": 445,
-      "label": "KRSTATSwiezy",
-      "comment": "BG_STATUS widzi poprawna, aktualna probke z KRSTAT."
+      "number": 446,
+      "label": "PrzedmuchZgoda",
+      "comment": "Wszystkie biezace warunki przedmuchu ze Start S5."
+    },
+    {
+      "name": "startup.vacuumClear",
+      "bank": "F",
+      "number": 447,
+      "label": "BezPodcisn",
+      "comment": "Na pieciu obwodach poprawny odczyt, brak podcisnienia i wysterowania ssania."
+    },
+    {
+      "name": "startup.terminal",
+      "bank": "F",
+      "number": 448,
+      "label": "PrzedmuchACK",
+      "comment": "Wszystkie obwody zakonczyly z wynikiem 1 i wrocily do neutralnego ACK=0."
+    },
+    {
+      "name": "startup.ready",
+      "bank": "F",
+      "number": 449,
+      "label": "PrzedmuchOK",
+      "comment": "Przedmuch i odczyty potwierdzone dla uruchomienia MAIN."
+    },
+    {
+      "name": "startup.active",
+      "bank": "F",
+      "number": 450,
+      "label": "PrzedmuchStart",
+      "comment": "Wyjatek dla pieciu komend przedmuchu przy zablokowanych komendach cyklu."
+    },
+    {
+      "name": "startup.operatorChecked",
+      "bank": "F",
+      "number": 451,
+      "label": "MainKontrola",
+      "comment": "Uruchomiono MAIN po fizycznym sprawdzeniu chwytaka przez operatora."
     }
   ],
   "required_numeric_capacity": 400,
@@ -372,10 +360,10 @@
     ],
     "COMMON_R": [
       331,
-      367
+      372
     ],
     "SPARE_R": [
-      368,
+      373,
       400
     ],
     "BOX_F": [
@@ -391,45 +379,26 @@
       95
     ]
   },
-  "task_monitor": {
-    "program": "KRSTAT",
-    "launcher": "KRSTAT_ON",
-    "registers": {
-      "publication": "R[361]",
-      "sample": "R[362]",
-      "sequence": "R[363]",
-      "previousSequence": "R[364]",
-      "changedAt": "R[365]",
-      "clock": "R[366]",
-      "safetyStatus": "R[367]"
-    },
-    "flags": {
-      "autoMode": "F[432]",
-      "t1Mode": "F[433]",
-      "t2Mode": "F[434]",
-      "inputSimulated": "F[435]",
-      "outputSimulated": "F[436]",
-      "estopActive": "F[437]",
-      "fresh": "F[445]"
-    }
+  "startup": {
+    "state": "R[368]",
+    "token": "R[369]",
+    "startedAt": "R[370]",
+    "software": "R[371]",
+    "error": "R[372]",
+    "eligible": "F[446]",
+    "vacuumClear": "F[447]",
+    "terminal": "F[448]",
+    "ready": "F[449]",
+    "active": "F[450]",
+    "operatorChecked": "F[451]"
   },
-  "unused_reserved": {
-    "R_ranges": [
-      [
-        332,
-        349
-      ]
-    ],
-    "F_ranges": [
-      [
-        410,
-        411
-      ],
-      [
-        438,
-        443
-      ]
-    ]
+  "system_flags": {
+    "autoMode": "F[432]",
+    "t1Mode": "F[433]",
+    "t2Mode": "F[434]",
+    "inputSimulated": "F[435]",
+    "outputSimulated": "F[436]",
+    "estopActive": "F[437]"
   },
   "program_names": {
     "tray": "MAIN_TRAY",

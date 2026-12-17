@@ -2,7 +2,7 @@
 
 Stanowisko paletyzacji detali z wtryskarki Krauss. Obsługuje dwa tryby produkcji, **Pojemniki** i **Blistry**, oraz załadunek, windę, rozładunek i magazyn przekładek.
 
-PLC Schneider Electric M241 steruje transportem, windą ATV320 i pneumatyką chwytaka. FANUC M-20iD/25 na kontrolerze R-30iB Mate Plus wymienia dane procesowe wyłącznie z PLC, przez EtherNet/IP. Fizyczne wejścia i wyjścia procesowe FANUC są niepodłączone. PLC obsługuje też Festo CPX-AP-A-EP przez EtherNet/IP i wtryskarkę Krauss przez przewodowy EUROMAP 67. Operator uruchamia program robota lokalnie.
+PLC Schneider Electric M241 steruje transportem, windą ATV320 i pneumatyką chwytaka. FANUC ARC Mate 120iD na kontrolerze R-30iB Mate Plus wymienia dane procesowe wyłącznie z PLC, przez EtherNet/IP. Fizyczne wejścia i wyjścia procesowe FANUC są niepodłączone. PLC obsługuje też Festo CPX-AP-A-EP przez EtherNet/IP i wtryskarkę Krauss przez przewodowy EUROMAP 67. Operator uruchamia program robota lokalnie.
 
 ## Stan uruchomienia
 
