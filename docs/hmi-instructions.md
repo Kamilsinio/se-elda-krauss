@@ -1,6 +1,6 @@
 # HMI Krauss w Vijeo Designer
 
-Instrukcja 20 paneli dla kontraktu `uiContractVersion=4`. Do symboli w tabelach dodaj prefiks `_SoM.MyController.Application.` i podstaw wskazane indeksy. Dostęp R/RW określa [wykaz symboli](hmi-vijeo-symbols.txt). Próby przy docelowym PLC i panelu są otwarte.
+Instrukcja 20 paneli dla kontraktu `uiContractVersion=4`. Do symboli w tabelach dodaj prefiks `_SoM.MyController.Application.` i podstaw wskazane indeksy. Dostęp R/RW określa [wykaz symboli](hmi-vijeo-symbols.md). Próby przy docelowym PLC i panelu są otwarte.
 
 ## Panele i nawigacja
 
@@ -57,8 +57,8 @@ Na 121–124 użyj poniższych elementów, gdzie `n=1…4` to numer stacji. ST.1
 |---|---|
 | Rewizja edycji / aktywna | 2 × Numeric Display, `GVL_HMI.vijeo.stationEditRevision[n-1]` i `GVL_HMI.vijeo.stationRevision[n-1]`. Przy różnicy wczytaj ponownie. |
 | Zestaw zatwierdzony | 2 × Lamp, `GVL_HMI.vijeo.stationEdit[n-1].verified` i `stationActual[n-1].verified`. Dla 124 użyj `storageEdit.verified` i `storageActual.verified` w tej samej gałęzi. |
-| Wczytaj / Anuluj | Transakcja `GVL_HMI.hmiV2.cmd.station{n}ParamReload.xReq`. Wczytuje aktywny zestaw wraz z rewizją i porzuca edycję. |
-| Zastosuj | Transakcja `GVL_HMI.hmiV2.cmd.station{n}ParamApply.xReq`. PLC sprawdza cały zestaw i rewizję z chwili wczytania. |
+| Wczytaj / Anuluj | `GVL_HMI.diManualFrame`, grupa 7, baza `4*n`, polecenie 2. Wczytuje aktywny zestaw wraz z rewizją i porzuca edycję. |
+| Zastosuj | `GVL_HMI.diManualFrame`, grupa 7, baza `4*n`, polecenie 1. PLC sprawdza cały zestaw i rewizję z chwili wczytania. |
 | Reset stanu | Transakcja `GVL_HMI.hmiV2.cmd.station{n}ResetState.xReq` także dla `n=5`. Wymaga potwierdzenia, trybu Manual i postoju. PLC zgłasza potrzebę uzgodnienia i zachowuje ładunki, liczniki i zobowiązania. |
 
 ## Zawartość paneli
@@ -116,7 +116,7 @@ Ustaw tytuł „Alarmy aktywne”. PLC przekazuje maksymalnie 12 zgłoszeń z ak
 | Wiersz 1–12 · Kod / Stacja / Treść | 2 × Numeric Display + String Display | Wiersz 1 czyta indeks `[0]`, wiersz 12 indeks `[11]`. We wszystkich trzech polach danego wiersza ustaw ten sam indeks. Pole `valid` steruje widocznością wszystkich pól tego wiersza. | `GVL_HMI.vijeo.alarms.activeRows[i-1].code`<br>`GVL_HMI.vijeo.alarms.activeRows[i-1].station`<br>`GVL_HMI.vijeo.alarms.activeRows[i-1].text`<br>`GVL_HMI.vijeo.alarms.activeRows[i-1].valid` |
 | Liczba aktywnych | Numeric Display | Pokaż łączną liczbę aktywnych zgłoszeń. Wynik powyżej 12 oznacza, że lista pokazuje 12 najnowszych. | `GVL_HMI.vijeo.alarms.activeCount` |
 | Potwierdź alarmy | Switch / transakcja | Zarejestruj potwierdzenie w PLC. Aktywny wpis zachowuje pozycję. | `GVL_HMI.hmiV2.cmd.alarmAckAll.xReq` |
-| Reset alarmów | Switch / transakcja | Kasuj zatrzaśnięcia zgodnie z polityką PLC po ustąpieniu przyczyny. Reset przy utrzymanej przyczynie pozostawia wpis na liście. | Przejdź do funkcji Reset na HOME. |
+| Reset alarmów | Switch / transakcja | Kasuj zatrzaśnięcia zgodnie z polityką PLC po ustąpieniu przyczyny. Reset przy utrzymanej przyczynie pozostawia wpis na liście. | `diManualFrame`, ekran 3, grupa 7, baza 20, polecenie 2 |
 
 W polach widoczności połącz `valid` z dobrą jakością komunikacji i świeżym `GVL_HMI.hmiV2.link.uiPlcHeartbeat`. Przy utracie łącza ukryj wiersze i licznik oraz pokaż „Brak danych”. Przy aktualnych danych i `activeCount=0` pokaż „Brak aktywnych alarmów”.
 
@@ -617,7 +617,7 @@ Dla kierunku podaj lokalny kod 2, gdy odpowiedni `GVL_HMI.hmiStatus.xConvTopRunn
 ## Import symboli
 
 1. Ustal pełny model bazowy, rozdzielczość, firmware i wersję Vijeo z Service Packiem. HMIDT351 oznacza wyświetlacz. Dobierz driver i adresy do projektu PLC.
-2. W Machine Expert włącz Symbol Configuration. Wybierz całe GVL_HMI oraz pola GVL_Robot i GVL_Station według [wykazu](hmi-vijeo-symbols.txt). Sprawdź Members, w tym `hmiIo.barrierBlocked`, `barrierValid` i `dataValid`.
+2. W Machine Expert włącz Symbol Configuration. Wybierz całe GVL_HMI oraz pola GVL_Robot i GVL_Station według [wykazu](hmi-vijeo-symbols.md). Sprawdź Members, w tym `hmiIo.barrierBlocked`, `barrierValid` i `dataValid`.
 3. Uruchom Build → Generate Code. W aktualnym pliku `<projekt>.<sterownik>.<aplikacja>.xml` sprawdź obecność GVL_HMI, `ST_VijeoAlarmStatus.activeCount` i `activeRows`, a dla panelu 112 również `elevatorMaintenanceToggle`, `xElevatorServiceArmed`, `xElevatorServiceUpAllowed` i `xElevatorServiceDownAllowed`.
 4. W projekcie zintegrowanym użyj Export Symbols to Vijeo-Designer i Variables → Import Variables From SoMachine. [Eksport symboli w projekcie zintegrowanym](https://product-help.schneider-electric.com/Machine%20Expert/V2.2/en/SoMProg/SoMProg/D-SE-0092535.html).
 5. W Vijeo 6.3 przy importowaniu XML bezpośrednio użyj Variables → Link Variables → SoMachine Motion symbol files (*.xml). Wybierz istniejące urządzenie SOM_MyController. Dodaj `hmiIo`, `hmiStatus`, `hmiV2` i `vijeo` jako Elements in equipment folder. Korzystaj z pól w utworzonym folderze PLC_SOM_MyController. Po kolejnym eksporcie użyj Update.

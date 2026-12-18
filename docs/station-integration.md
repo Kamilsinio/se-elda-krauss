@@ -9,7 +9,7 @@ PLC Schneider M241 (TM241CE24T według schematu) koordynuje ST.1–ST.5. FANUC A
 | PLC | [PRG_Main](../MachineExpert/Programs/PRG_Main.st) raz na skan odczytuje I/O, wywołuje typowany [StationController](../MachineExpert/Modules/StationController/FB_StationController.st), publikuje stan, wywołuje [adapter GIATV](../MachineExpert/Modules/ElevatorDriveAdapter/FB_ElevatorDriveAdapter.st) i zapisuje I/O. Do zadania przypisać PRG_Main. Kontroler stacji operuje na danych logicznych bez adresów sprzętowych. |
 | I/O | [Mapa I/O Krauss](io-mapping-krauss.csv), [Festo](../festo-remote-io/README.md), [materiały klienta](sources/README.md). Ważność kanału zależy od jego źródła i świeżości. Po arbitrażu każde wyjście ma jedną końcową komendę. |
 | FANUC | [Kontrakt v2](robot-plc-signals.json), 227 pól, 80 bajtów w każdym kierunku. PLC wymienia 40 słów, w parze bajtów najpierw młodszy. [Programy](../fanuc-robot/README.md) i [konfiguracja](fanuc-konfiguracja-komunikacji.md). |
-| HMI i retencja | Kontrakt HMI v4 jest publikowany pod symbolem `hmiV2`. Kontekst PLC ma `schema=4`. [Wiązania ekranów](hmi-instructions.md) i [symbole](hmi-vijeo-symbols.txt). |
+| HMI i retencja | Kontrakt HMI v4 jest publikowany pod symbolem `hmiV2`. Kontekst PLC ma `schema=4`. [Wiązania ekranów](hmi-instructions.md) i [symbole](hmi-vijeo-symbols.md). |
 
 ## Uzgodnione zachowanie
 

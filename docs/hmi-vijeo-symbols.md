@@ -7,8 +7,9 @@ Oznaczenia dotyczą roli pola w HMI. Kolumna Access Rights w edytorze
 PLC konfiguruje dostęp na poziomie wybranego symbolu. Złożone symbole
 vijeo i hmiV2 mają zarówno pola zapisu, jak i pola odczytu.
 W Symbol Configuration zaznacz całe GVL_HMI.
-Z GVL_Robot i GVL_Station dodaj odczyty z checklisty poniżej. ManualFrameReady
-jest eksportowany atrybutem tylko do odczytu.
+Z GVL_Robot i GVL_Station dodaj wyłącznie symbole z checklisty poniżej.
+Nie zaznaczaj całych GVL_Robot i GVL_Station. Dla struktur użyj kolumny Members.
+ManualFrameReady zaznacz w Symbol Configuration z dostępem Read.
 
 RW GVL_HMI.diManualFrame
 R GVL_HMI.sManualReason
@@ -51,6 +52,9 @@ CHECKLISTA SYMBOL CONFIGURATION
 
 [GVL_Station.Io]
   reason
+
+[GVL_Station.ManualFrameReady]
+  (zaznacz sam symbol, Read)
 
 [GVL_Station.ParameterCfg]
   limitsVerified, maxHz, maxTimeMs, minTimeMs
