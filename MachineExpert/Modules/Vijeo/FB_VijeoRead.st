@@ -72,6 +72,9 @@ CASE panelCode OF
         IF buttons <= 18 THEN
             setupStation := TO_UINT(SHR(buttons, 2));
             IF setupStation = 0 THEN framePanel := 1; ELSE framePanel := 120 + setupStation; END_IF;
+        ELSIF buttons = 20 OR buttons = 22 THEN
+            (* Panel alarmów ma własną neutralną próbkę i wyłącznie Reset. *)
+            framePanel := 3;
         END_IF;
         buttons := buttons AND 3;
         channelCount := 1;
@@ -89,7 +92,7 @@ IF Hmi.manualFrameValid AND panelCode = 7 THEN
         actionReleased := TRUE;
     ELSIF actionReleased THEN
         IF setupStation = 0 THEN
-            Hmi.manualSelect := buttons = 1;
+            Hmi.manualSelect := framePanel = 1 AND buttons = 1;
             Hmi.manualReset := buttons = 2;
         ELSIF buttons = 1 THEN
             Hmi.setupApply := setupStation;

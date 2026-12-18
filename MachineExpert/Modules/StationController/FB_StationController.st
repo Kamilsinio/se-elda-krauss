@@ -198,8 +198,20 @@ stationIdle := Inp.drive.valid AND Inp.drive.commHealthy AND
  ABS(Inp.drive.actualHz) < Cfg.station_ElevatorCfg.rStopSpeedThreshold_Hz AND Inp.station_Inputs.beltsStopped[1] AND Inp.station_Inputs.beltsStopped[2] AND Inp.station_Inputs.beltsStopped[3] AND NOT fbConvTop.Sts.Running AND NOT fbConvElev.Sts.Running AND NOT fbConvBottom.Sts.Running AND
  NOT elevStat.xBusy AND NOT elevStat.xVfdRunning AND NOT fbTopFlow.Sts.Busy AND NOT fbBottom567.Sts.Busy;
 
+plantNow := Inp.robot_Plant;
+physicalIdle := Inp.station_Inputs.beltsStopped[1] AND Inp.station_Inputs.beltsStopped[2] AND
+ Inp.station_Inputs.beltsStopped[3] AND Inp.drive.valid AND
+ ABS(Inp.drive.actualHz) < Cfg.station_ElevatorCfg.rStopSpeedThreshold_Hz;
+plantNow.physicalIdle := physicalIdle;
+topTransferActive := fbTopFlow.Sts.State <> E_TopFlowState.IDLE AND fbTopFlow.Sts.State <> E_TopFlowState.INIT;
+plantNow.transferBusy := plantNow.transferBusy OR (topTransferActive AND NOT physicalIdle) OR (elevStat.xBusy AND NOT physicalIdle) OR
+    (fbBottom567.Sts.Busy AND NOT physicalIdle);
+resetAtStandstill := physicalIdle AND NOT plantNow.transferBusy AND NOT robot.Sts.order.running AND
+ NOT robot.Sts.order.starting AND NOT Drain.runPermit AND transport.Sts.owner = E_StationOwner.NONE;
 fbSafetyDoor.Enable := Cfg.robot_stationIoBound AND Inp.io_di.doorDeviceStatusValid AND Inp.io_di.doorLockStatusValid;
-fbSafetyDoor.ResetFault := robot.Panel.Cmd.reset AND Hmi.link.xArmed;
+(* Klamka wylicza gotowość przed robot(). Zastosuj zaakceptowany impuls Reset z poprzedniego skanu,
+   ponownie sprawdzając postój i brak fizycznego Startu. *)
+fbSafetyDoor.ResetFault := xResetAll AND resetAtStandstill AND NOT Inp.io_di.ind_button_start_process;
 fbSafetyDoor.Inp.BtnOpenClose := Inp.io_di.ind_button_open_close_robot_cell_doors;
 fbSafetyDoor.Inp.DoorClosed := Inp.io_di.ind_robot_cell_doors_closed;
 fbSafetyDoor.Inp.DoorLocked := Inp.io_di.ind_robot_cell_doors_locked;
@@ -218,7 +230,6 @@ xGlobalEnable := outputPolicy.Ready AND io.Sts.valid AND Inp.drive.valid AND Inp
 Outp.io_dout.ctrl_open_robot_cell_doors_lock := fbSafetyDoor.Outp.Q_Unlock;
 Outp.io_dout.ctrl_robot_cell_doors_LED_open_close := fbSafetyDoor.Outp.Q_LEDOpenClose;
 Outp.io_dout.ctrl_reset_robot_cell_doors := fbSafetyDoor.Outp.Q_DeviceReset;
-plantNow := Inp.robot_Plant;
 plantNow.stationInterlockReason := '';
 IF Inp.io_di.doorDeviceStatusValid AND NOT Inp.io_di.doorDeviceOk THEN
  plantNow.stationInterlockReason := 'Klamka Euchner: aktywny sygnal bledu OI.';
@@ -244,10 +255,6 @@ plantNow.physicalStart := Inp.io_di.ind_button_start_process AND Cfg.robot_stati
 (* S4 trafia do logiki procesu po normalizacji i ocenie ważności w PRG_IO_Read. *)
 plantNow.sampleButton := Inp.io_di.ind_button_samples AND Cfg.robot_stationIoBound;
 plantNow.processOK := plantNow.processOK AND xGlobalEnable AND alarms.Sts.policyReady AND stationParametersReady;
-physicalIdle := Inp.station_Inputs.beltsStopped[1] AND Inp.station_Inputs.beltsStopped[2] AND
- Inp.station_Inputs.beltsStopped[3] AND Inp.drive.valid AND
- ABS(Inp.drive.actualHz) < Cfg.station_ElevatorCfg.rStopSpeedThreshold_Hz;
-plantNow.physicalIdle := physicalIdle;
 stationIdle := stationIdle AND io.Sts.valid AND
  (fbPosM1.Sts.IsUp OR fbPosM1.Sts.IsDown) AND (fbStopM2.Sts.IsUp OR fbStopM2.Sts.IsDown) AND
  (fbStopM3.Sts.IsUp OR fbStopM3.Sts.IsDown) AND (fbStopM4.Sts.IsUp OR fbStopM4.Sts.IsDown) AND
@@ -270,9 +277,6 @@ plantNow.stationRecoveryBlocked := NOT io.Sts.valid OR NOT Inp.drive.valid OR NO
 plantNow.stationEmptyConfirmed := plantNow.stationEmptyConfirmed AND
  (NOT material.Sts.known OR material.Sts.emptyConfirmed);
 plantNow.imm.processInterlocks := plantNow.imm.processInterlocks AND xGlobalEnable;
-topTransferActive := fbTopFlow.Sts.State <> E_TopFlowState.IDLE AND fbTopFlow.Sts.State <> E_TopFlowState.INIT;
-plantNow.transferBusy := plantNow.transferBusy OR (topTransferActive AND NOT physicalIdle) OR (elevStat.xBusy AND NOT physicalIdle) OR
-    (fbBottom567.Sts.Busy AND NOT physicalIdle);
 plantNow.critical := plantNow.critical OR outputPolicy.Fault OR alarms.Sts.critical OR stationCoils.Fault OR elevStat.xFault OR fbConvTop.Diag.Fault OR
     fbConvElev.Diag.Fault OR fbConvBottom.Diag.Fault OR fbTraySeq.Diag.Fault OR fbBoxSeq.Diag.Fault;
 plantNow.warning := plantNow.warning OR fbPosM1.Diag.Fault OR fbStopM2.Diag.Fault OR
@@ -337,10 +341,11 @@ END_IF;
 FOR i := 1 TO 10 DO taskDoneNext[i] := FALSE; END_FOR;
 resetAtStandstill := physicalIdle AND NOT plantNow.transferBusy AND NOT robot.Sts.order.running AND
  NOT robot.Sts.order.starting AND NOT Drain.runPermit AND transport.Sts.owner = E_StationOwner.NONE;
-xResetAll := Hmi.manualReset AND resetAtStandstill;
-Hmi.permit.resetFaults.xAllowed := Hmi.manualFrameValid AND resetAtStandstill;
+Hmi.permit.resetFaults.xAllowed := Hmi.manualFrameValid AND resetAtStandstill AND
+ (Hmi.link.uiActivePanel = 1 OR Hmi.link.uiActivePanel = 3);
+xResetAll := Hmi.manualReset AND Hmi.permit.resetFaults.xAllowed;
 Hmi.permit.resetFaults.sReason := '';
-IF NOT Hmi.permit.resetFaults.xAllowed THEN Hmi.permit.resetFaults.sReason := 'Wymagany aktualny ekran HOME i potwierdzony postoj.'; END_IF;
+IF NOT Hmi.permit.resetFaults.xAllowed THEN Hmi.permit.resetFaults.sReason := 'Wymagany aktualny ekran HOME lub Alarmy i potwierdzony postoj.'; END_IF;
 xModeTray := Context.program_ = 2;
 xModeBox := Context.program_ = 1;
 xHmiManualMode := robot.Sts.order.manual;
