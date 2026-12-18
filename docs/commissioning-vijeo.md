@@ -4,7 +4,7 @@ Zmiany wprowadź w **HMI Application** w kopii projektu Machine Expert. Zapisz d
 
 ## 1. Symbole i pola lokalne
 
-1. W Machine Expert wykonaj **Generate Code**, potem **Export Symbols to Vijeo-Designer**. W osadzonym Vijeo sprawdź połączenie z aplikacją `KEB1.Application` i zaktualizuj zmienne z eksportu. Zachowaj istniejący driver i adres PLC. [Eksport symboli z Machine Expert](https://www.se.com/uk/en/faqs/FA411965/)
+1. W Machine Expert wykonaj **Generate Code**. W **Symbol Configuration** zaznacz `GVL_HMI.diManualFrame` z dostępem Read/Write oraz `GVL_HMI.sManualReason`, `GVL_HMI.uiSetupResult` i `GVL_Station.ManualFrameReady` z dostępem Read. Wykonaj ponownie **Generate Code**, potem **Export Symbols to Vijeo-Designer**. W osadzonym Vijeo sprawdź połączenie z aplikacją `KEB1.Application` i zaktualizuj zmienne z eksportu. Zachowaj istniejący driver i adres PLC. [Eksport symboli z Machine Expert](https://www.se.com/uk/en/faqs/FA411965/)
 2. Utwórz aliasy skryptowe bez kropek. `ManualFrame` ma wskazywać na `GVL_HMI.diManualFrame` (`DINT`, zapis). `CurrentPanel` wskazuje na istniejący zapis `GVL_HMI.hmiV2.link.uiActivePanel`. `GVL_Station.ManualFrameReady`, `GVL_HMI.sManualReason` i `GVL_HMI.uiSetupResult` służą do odczytu.
 3. Utwórz lokalne zmienne całkowite `ManualSeq`, `ManualGroup`, `ManualBase`, `ManualOwner`, wszystkie z wartością początkową `0` i bez zachowania wartości po restarcie. Jedynym zapisem żądania PLC w akcjach niżej jest zapis `ManualFrame`.
 4. Zachowaj ogólny heartbeat HMI co 1 s. Lampkę połączenia HMI powiąż z aktualnością heartbeat PLC. Lampkę komunikacji FANUC odczytuj z `GVL_HMI.hmiV2.state.xRobotDataValid`. Gotowość cyklu, HOME i alarm FANUC mają osobne wskazania.

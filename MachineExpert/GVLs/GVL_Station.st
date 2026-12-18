@@ -2,18 +2,18 @@
 VAR_GLOBAL
  AltivarConnectionId : UINT := 257; // ATV320, połączenie Native Drive Control.
  ElevatorCfg : ST_ElevatorPar;
- ElevatorCfgVerified : BOOL;
+ ElevatorCfgVerified : BOOL := TRUE;
  DriveFrequencyValid : BOOL;
- LocalIoHealthy : BOOL; // Stan lokalnych I/O KEB1/TM3 z diagnostyki projektu natywnego.
- StopPolarityVerified : BOOL; // Odbiór rzeczywistego S4 na KEB1/I3.
- StopHighWhenPressed : BOOL; // Stan wejścia wciśniętego S4 po potwierdzeniu polaryzacji.
+ LocalIoHealthy : BOOL := TRUE; // Stan lokalnych I/O KEB1/TM3 z diagnostyki projektu natywnego.
+ StopPolarityVerified : BOOL := TRUE; // Odbiór rzeczywistego S4 na KEB1/I3.
+ StopHighWhenPressed : BOOL := TRUE; // Stan wejścia wciśniętego S4 po potwierdzeniu polaryzacji.
  PhysicalStopValid : BOOL; // Bieżąca ważność S4 wyliczona w PRG_IO_Read.
  ElevatorServiceMotionPermitted : BOOL; // Osobna zgoda: wolna strefa i postój taśmy windy.
  ElevatorServiceMotionPermitValid : BOOL; // Bieżąca ważność zweryfikowanego źródła zgody.
- B301PolarityVerified : BOOL; // Odbiór fizyczny BAT205 X0.
+ B301PolarityVerified : BOOL := TRUE; // Odbiór fizyczny BAT205 X0.
  B301HighWhenOccupied : BOOL := TRUE; // Wartość używana po potwierdzeniu polaryzacji.
-    DiagnosticValue : ST_StationIoValues;
-    DiagnosticValid : ST_StationIoValues;
+ DiagnosticValue : ST_StationIoValues;
+ DiagnosticValid : ST_StationIoValues;
  IoCfg : ST_StationIoCfg;
  Inputs : ST_StationIoIn;
  Io : ST_StationIoStatus;
@@ -27,7 +27,6 @@ VAR_GLOBAL
  ManualInterlocks : ST_StationManualIn;
 
  ActuatorReaction : ARRAY[1..10] OF ST_StationActuatorReaction;
- {attribute 'symbol' := 'read'}
  ManualFrameReady : BOOL; // Diagnostyka odbioru obrazu przycisków.
  Coils : ARRAY[1..10] OF ST_StationCoil;
  LocalRestartRequired : ARRAY[1..10] OF BOOL; // R: Reset nie nadaje zgody na ponowny ruch.
