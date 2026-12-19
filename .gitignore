@@ -15,6 +15,7 @@ __pycache__/
 /outputs/**/*.project.Application.map
 /outputs/**/Archive.prj
 /outputs/**/*.~u
+/outputs/**/*.~u~
 
 # Log lokalnego narzędzia kompilacji FANUC
 /fanuc-robot/scripts/Kompiluj-LS.log
