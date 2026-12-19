@@ -99,9 +99,11 @@ class StationCell:
         imm['startConfirmed']=False
         self.scan()
         self.until(lambda:self.controller.v['Outp']['robot_Sts']['imm']['mouldClose'])
-        imm.update(startConfirmed=True,settled=False,rejectResultValid=False,mouldOpen=False,mouldClosed=True)
+        imm.update(startConfirmed=True,settled=False,rejectResultValid=False,mouldOpen=False,mouldClosed=True,completionFullOpen=True)
         self.scan()
-        imm.update(startConfirmed=False,mouldOpen=True,mouldClosed=False,reject=reject,rejectResultValid=True)
+        imm['startConfirmed']=False
+        self.until(lambda:self.controller.v['Outp']['robot_Sts']['imm']['mouldFullOpen'])
+        imm.update(completionFullOpen=False,mouldOpen=True,mouldClosed=False,reject=reject,rejectResultValid=True)
     def inputs(self):
         v=self.controller.v;out=v['Outp'];d=self.inp['io_di'];a=self.inp['station_Inputs']
         for i in range(1,11):
@@ -164,9 +166,9 @@ class StationCell:
             p['vacuum'][i].update(ok=status['vacuum'][i]['hold'],releaseConfirmed=not status['vacuum'][i]['hold'])
         imm=status['imm']
         p['imm'].update(spaceClear=self.native.space_clear,mouldClosingBlocked=not imm['mouldClose'])
-        if imm['mouldFullOpen']:p['imm'].update(mouldOpen=True,mouldClosed=False)
-        if imm['ejectorForward']:p['imm'].update(ejectorForward=True,ejectorBack=False)
-        if imm['ejectorBack']:p['imm'].update(ejectorBack=True,ejectorForward=False)
+        if imm['mouldFullOpen'] and not status['order']['manual']:p['imm'].update(mouldOpen=True,mouldClosed=False)
+        if imm['ejectorForward'] and not status['order']['manual']:p['imm'].update(ejectorForward=True,ejectorBack=False)
+        if imm['ejectorBack'] and not status['order']['manual']:p['imm'].update(ejectorBack=True,ejectorForward=False)
         if status['session'] and v['robot'].v['Ledger'].v['Unsettled']==0:p['imm']['settled']=True
     def scan(self):
         self.step+=1;self.inputs();raw={i:0 for i in range(80)}

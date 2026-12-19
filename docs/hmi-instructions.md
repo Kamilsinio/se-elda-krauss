@@ -1,6 +1,6 @@
 # HMI Krauss w Vijeo Designer
 
-Instrukcja 20 paneli dla kontraktu `uiContractVersion=4`. Do symboli w tabelach dodaj prefiks `_SoM.MyController.Application.` i podstaw wskazane indeksy. Dostęp R/RW określa [wykaz symboli](hmi-vijeo-symbols.md). Próby przy docelowym PLC i panelu są otwarte.
+Instrukcja 20 paneli dla kontraktu `uiContractVersion=4`. Do symboli w tabelach dodaj prefiks `_SoM.KEB1.Application.` i podstaw wskazane indeksy. Dostęp R/RW określa [wykaz symboli](hmi-vijeo-symbols.md). Próby przy docelowym PLC i panelu są otwarte.
 
 ## Panele i nawigacja
 
@@ -13,7 +13,7 @@ Instrukcja 20 paneli dla kontraktu `uiContractVersion=4`. Do symboli w tabelach 
 | ST.4 Magazyn przekładek | [104](#panel-104) | [114](#panel-114) | [124](#panel-124) |
 | ST.5 Robot i chwytak | [105](#panel-105), [201 Wtryskarka](#panel-201) | [115](#panel-115) | [125](#panel-125) |
 
-Na każdym panelu umieść tytuł i odnośniki do 1, 2, 3 i 301. Z HOME otwieraj Status wybranej stacji. Na kartach stacji utrzymuj tę samą kolejność zakładek Status, Manual, Parametry. Wstecz prowadzi z 201 do 105, z Manual i Parametrów do Statusu tej samej stacji, z 2, 3, 101–105 i 301 do HOME. Przy wejściu zapisz numer w `GVL_HMI.hmiV2.link.uiActivePanel`. Zakładki lokalne i okna potwierdzeń dzielą numer panelu.
+Na każdym panelu umieść tytuł i odnośniki do 1, 2, 3 i 301. Z HOME otwieraj Status wybranej stacji. Na kartach stacji utrzymuj tę samą kolejność zakładek Status, Manual, Parametry. Wstecz prowadzi z 201 do 105, z Manual i Parametrów do Statusu tej samej stacji, z 2, 3, 101–105 i 301 do HOME. Numer w `GVL_HMI.hmiV2.link.uiActivePanel` aktualizuje globalna akcja `Manual_100ms` na podstawie `_CurPanelID`. Zakładki lokalne i okna potwierdzeń dzielą numer panelu.
 
 <a id="szablon"></a>
 
@@ -32,11 +32,11 @@ Na każdym panelu umieść tytuł i odnośniki do 1, 2, 3 i 301. Z HOME otwieraj
 | Niebieski pasek alarmu | Pokaż `GVL_HMI.vijeo.alarms.activeRows[0]`. Numeric Display dla `code` i `station`, String Display dla `level` i `text`. Widoczność wymaga `valid` i świeżego łącza. Dotknięcie otwiera 3. Przy utracie łącza pokaż „Brak danych”. |
 | Potwierdź / Anuluj | Otwórz okno z nazwą czynności dla resetów stanów i uzgodnienia. Potwierdzenie wysyła żądanie, anulowanie zamyka okno. |
 
-Twórz osobny obiekt dla każdej wskazanej wartości i każdego indeksu. Przy numerach logicznych używaj indeksu o jeden mniejszego. [Vijeo Designer 6.2](https://download.se.com/doc/VD-userguide-V6.2/Vijeo-Designer-Starting-guide-English.pdf) · [Momentary ON](https://www.se.com/us/en/faqs/FA232961/).
+Twórz osobny obiekt dla każdej wskazanej wartości i każdego indeksu. Przy numerach logicznych używaj indeksu o jeden mniejszego. [Vijeo Designer 6.2](https://download.se.com/doc/VD-userguide-V6.2/Vijeo-Designer-Starting-guide-English.pdf) · [Akcje gestów](../outputs/vijeo-fix/akcje.html).
 
 ## Sesja i polecenia
 
-**Sesja.** Przy dobrej jakości łącza i zgodnej wersji zwiększaj `GVL_HMI.hmiV2.link.uiHmiHeartbeat` co 1 s (UINT, 65535 → 0). W akcji globalnej Vijeo `Word → Add` ustaw źródło `1` i cel `uiHmiHeartbeat`. Akcja działa również przed uzbrojeniem. PLC nadzoruje sesję przez 3 s i publikuje ten czas w `GVL_HMI.vijeo.hmiTimeoutMs`. Po uruchomieniu lub utracie sesji wyzeruj `xArmReq`, wszystkie `GVL_HMI.hmiV2.cmd.*.xReq` i obraz `GVL_HMI.diManualFrame`. Przy neutralnych przyciskach, zerowych `GVL_HMI.hmiV2.rsp.*.xAck` oraz świeżym heartbeat, na świadomy gest operatora ustaw zbocze `GVL_HMI.hmiV2.link.xArmReq`. Poczekaj na `xArmed` i nowe `udiSessionId`, po czym wyzeruj `xArmReq`. Po odtworzeniu łączności wymagaj świeżego gestu. [Osobna sesja serwisowa windy](#panel-112).
+**Sesja.** Przy dobrej jakości łącza i zgodnej wersji zwiększaj `GVL_HMI.hmiV2.link.uiHmiHeartbeat` co 1 s (UINT, 65535 → 0). W akcji globalnej Vijeo `Word → Add` ustaw źródło `1` i cel `uiHmiHeartbeat`. Akcja działa również przed uzbrojeniem. PLC nadzoruje sesję przez 3 s i publikuje ten czas w `GVL_HMI.vijeo.hmiTimeoutMs`. Po uruchomieniu lub utracie sesji każdy nadawca wycofuje swoje żądania. `Manual_Session` obsługuje ARM i osiem transakcji z [instrukcji](commissioning-vijeo.md), w tym Pauza i Wznów. Tylko `Manual_100ms` zapisuje ramkę. Przy neutralnych przyciskach, zerowych `GVL_HMI.hmiV2.rsp.*.xAck` oraz świeżym heartbeat, na świadomy gest operatora ustaw zbocze `GVL_HMI.hmiV2.link.xArmReq`. Poczekaj na `xArmed` i nowe `udiSessionId`, po czym wyzeruj `xArmReq`. Po odtworzeniu łączności wymagaj świeżego gestu. [Osobna sesja serwisowa windy](#panel-112).
 
 **Transakcja.** Obsługuj jedną naraz. W tabelach `K` to klucz ze ścieżki `GVL_HMI.hmiV2.cmd.K.xReq`.
 
@@ -47,11 +47,11 @@ Twórz osobny obiekt dla każdej wskazanej wartości i każdego indeksu. Przy nu
 | ACK | Przy `GVL_HMI.hmiV2.rsp.K.xAck=1` sprawdź oba ID. Pokaż `uiResult` (1 Przyjęto, 2 Odmowa), `uiReason` i `sReason`. Czynność potwierdza właściwy stan procesu. |
 | Koniec | Wyzeruj `xReq` i poczekaj na `xAck=0`. Przy utracie połączenia pokaż brak potwierdzenia. Po uzbrojeniu nowej sesji sprawdź aktualny stan procesu. |
 
-**Manual i odbiór.** Polecenia ruchu, wybór Manual, reset alarmów PLC i nastawy ST.1–ST.4 przesyła `GVL_HMI.diManualFrame`. Zmiany w projekcie Vijeo, mapę przycisków i testy opisuje [migracja do jednego toru Manual](commissioning-vijeo.md). Sesja produkcyjna nadal obsługuje zlecenie, Auto, uzgodnienie i KF601.
+**Manual i odbiór.** Polecenia ruchu, wybór Manual, reset alarmów PLC i nastawy ST.1–ST.4 przesyła `GVL_HMI.diManualFrame`. PLC zwraca odebraną ramkę w `GVL_HMI.diManualFrameAck`, a HMI oczekuje na echo przed wysłaniem kolejnego numeru. Zmiany w projekcie Vijeo, mapę przycisków i testy opisuje [migracja do jednego toru Manual](commissioning-vijeo.md). Dla gestów grupy 7 `GVL_HMI.diManualReply` potwierdza wynik konkretnego nacisku. Reset na 1 i 3 wymaga potwierdzonego postoju robota oraz mechaniki. ACK alarmu pozostaje osobną operacją. Sesja produkcyjna nadal obsługuje zlecenie, Auto, uzgodnienie i KF601.
 
 Dla każdego pola nastawy pokaż edytowalną wartość obok aktywnego odczytu. Czasy wpisuj jako UDINT w ms, częstotliwości jako REAL w Hz z jedną cyfrą po przecinku. Zakresy podają `GVL_Station.ParameterCfg.minTimeMs`, `maxTimeMs`, `maxHz` i `limitsVerified`. Czasy ruchu i siłownika muszą przekraczać stabilizację. PLC zapisuje `verified` i rewizje. Przy braku zatwierdzenia pokaż „Wymagane zatwierdzenie nastaw w PLC”.
 
-Na 121–124 użyj poniższych elementów, gdzie `n=1…4` to numer stacji. ST.1–ST.4 wymagają postoju, braku recovery i zgodnej rewizji przy Apply. Zablokuj edycję na czas transakcji i odśwież zestaw po przyjęciu. Ilość ST.5 ma osobny bufor i wymaga zamkniętego zlecenia.
+Na 121–124 użyj poniższych elementów, gdzie `n=1…4` to numer stacji. Zastosuj wymaga Wczytaj na tym samym panelu, postoju, zgodnej rewizji i braku oczekującego uzgodnienia. Pierwsze przygotowanie nastaw przy rewizji 0 ma [osobne warunki](commissioning-vijeo.md#3-mapa-przycisków). Po zapisie, opuszczeniu panelu lub utracie ramki ponów Wczytaj. Zablokuj edycję na czas transakcji i odśwież zestaw po przyjęciu. Ilość ST.5 ma osobny bufor i wymaga zamkniętego zlecenia.
 
 | Element | Wiązanie i działanie |
 |---|---|
@@ -59,7 +59,7 @@ Na 121–124 użyj poniższych elementów, gdzie `n=1…4` to numer stacji. ST.1
 | Zestaw zatwierdzony | 2 × Lamp, `GVL_HMI.vijeo.stationEdit[n-1].verified` i `stationActual[n-1].verified`. Dla 124 użyj `storageEdit.verified` i `storageActual.verified` w tej samej gałęzi. |
 | Wczytaj / Anuluj | `GVL_HMI.diManualFrame`, grupa 7, baza `4*n`, polecenie 2. Wczytuje aktywny zestaw wraz z rewizją i porzuca edycję. |
 | Zastosuj | `GVL_HMI.diManualFrame`, grupa 7, baza `4*n`, polecenie 1. PLC sprawdza cały zestaw i rewizję z chwili wczytania. |
-| Reset stanu | Transakcja `GVL_HMI.hmiV2.cmd.station{n}ResetState.xReq` także dla `n=5`. Wymaga potwierdzenia, trybu Manual i postoju. PLC zgłasza potrzebę uzgodnienia i zachowuje ładunki, liczniki i zobowiązania. |
+
 
 ## Zawartość paneli
 
@@ -71,13 +71,14 @@ Na 121–124 użyj poniższych elementów, gdzie `n=1…4` to numer stacji. ST.1
 |---|---|---|---|
 | ST.1 Załadunek / ST.2 Winda / ST.3 Rozładunek / ST.4 Magazyn przekładek / ST.5 Robot | 5 × Switch / Change Panel | Otwórz odpowiednio 101 / 102 / 103 / 104 / 105. Kolor według skonfigurowanych, zatrzaśniętych alarmów tej stacji. Krytyczny czerwony, ostrzeżenie pomarańczowe, nieważne dane szare. | `GVL_HMI.vijeo.alarms.entries[i-1].station`<br>`GVL_HMI.vijeo.alarms.entries[i-1].configured`<br>`GVL_HMI.vijeo.alarms.entries[i-1].latched`<br>`GVL_HMI.vijeo.alarms.entries[i-1].critical`<br>`GVL_HMI.hmiIo.dataValid`<br>`GVL_HMI.hmiV2.state.xRobotDataValid` |
 | Auto | Switch / transakcja | Poproś o tryb automatyczny po rozliczeniu operacji. | `GVL_HMI.hmiV2.cmd.modeAuto.xReq` |
-| Manual | Switch / transakcja | Poproś o tryb ręczny po zatrzymaniu. | `diManualFrame`, ekran 1, grupa 7, polecenie 1 |
+| Manual | Switch / skrypty gestu | Poproś o tryb ręczny po zatrzymaniu. | `diManualFrame`, ekran 1, grupa 7, polecenie 1 |
 | Praca z robotem — Włącz | Switch / transakcja | Włącz współpracę przy potwierdzonym HOME i rozliczonych operacjach. | `GVL_HMI.hmiV2.cmd.robotEnable.xReq` |
 | Praca z robotem — Wyłącz | Switch / transakcja | Wyłącz współpracę po zatrzymaniu, przy potwierdzonym HOME. | `GVL_HMI.hmiV2.cmd.robotDisable.xReq` |
 | Praca z robotem / HOME | 2 × Lamp | Pokaż przyjętą opcję oraz HOME potwierdzone w sesji z rozpoznanym ładunkiem. | `GVL_HMI.hmiV2.state.xWorkWithRobot`<br>`GVL_HMI.hmiV2.state.xRobotHomeValid` |
-| Reset alarmów | Switch / transakcja | Zażądaj skasowania po usunięciu przyczyny. Wznowienie wymaga odrębnej czynności. | `diManualFrame`, ekran 1, grupa 7, polecenie 2 |
+| Reset alarmów | Switch / skrypty gestu | Zażądaj skasowania po usunięciu przyczyny. Wznowienie wymaga odrębnej czynności. | `diManualFrame`, ekran 1, grupa 7, polecenie 2 |
+| Wymuś uzgodnienie stanu | Switch / transakcja po potwierdzeniu | Dodaj `ResetStanu` pod Resetem alarmów C04. Wymaga sesji, Manual i postoju. PLC zgłasza potrzebę uzgodnienia całego stanowiska i zachowuje ładunki, liczniki i zobowiązania. | `GVL_HMI.hmiV2.cmd.station1ResetState.xReq` · [Akcje i potwierdzenie](commissioning-vijeo.md#wymuś-uzgodnienie-stanu-na-home) |
 | Zlecenie / produkcja / wykonanie | 3 × Text Display | Opisy kodów jak na panelu 2. | `GVL_HMI.hmiV2.state.uiOrderState`<br>`GVL_HMI.hmiV2.state.uiProduction`<br>`GVL_HMI.hmiV2.state.uiExecutionState` |
-| Pauza / Wznów / stan pauzy | 2 × Switch + 2 × Lamp | Użyj [zestawu z panelu 2](#panel-2). | Jak na panelu 2 |
+| Pauza / Wznów / stan pauzy | Nawigacja + 2 × Lamp | Przejdź do [panelu 2](#panel-2), gdzie znajdują się transakcje Pauza i Wznów. | `GVL_HMI.hmiV2.state.xHmiPausePending`<br>`GVL_HMI.hmiV2.state.xHmiPaused` |
 | Gotowość na fizyczny START · lampka i tekst | Lamp + String Display | Wyświetl pozwolenie na Start oraz powód blokady. | `GVL_HMI.hmiV2.state.xCanPhysicalStart`<br>`GVL_HMI.hmiV2.state.sStartBlockReason` |
 | PLC/HMI / FANUC / Festo / ATV320 | 4 × Lamp | HMI według jakości drivera i zmiany heartbeat. FANUC według aktualności ramki i heartbeat, również podczas uzgodnienia. Bramka Festo według świeżości i diagnostyki BAT100, napęd według komunikacji. | `GVL_HMI.hmiV2.link.uiPlcHeartbeat`<br>`GVL_HMI.hmiV2.state.xRobotDataValid`<br>`GVL_Station.Inputs.gatewayHealthy`<br>`GVL_Station.Inputs.imageFresh`<br>`GVL_HMI.vijeo.modules[0]`<br>`GVL_HMI.hmiStatus.xVfdCommOk` |
 | Krytyczne / ostrzeżenia | 2 × Numeric Display + Switch / Change Panel | Oblicz lokalnie liczbę skonfigurowanych zatrzaśniętych rekordów odpowiedniej klasy. Dotknięcie otwiera panel 3. | `GVL_HMI.vijeo.alarms.entries[i-1].configured`<br>`GVL_HMI.vijeo.alarms.entries[i-1].latched`<br>`GVL_HMI.vijeo.alarms.entries[i-1].critical` |
@@ -92,8 +93,8 @@ Na 121–124 użyj poniższych elementów, gdzie `n=1…4` to numer stacji. ST.1
 | Pojemniki / Blistry | 2 × Switch / akcja zapisu wartości | Przy zamkniętym zleceniu i uzbrojonej sesji zapisz 1 dla Pojemników albo 2 dla Blistrów. Podświetl wybór z odczytu bufora. Zezwolenie orderOpen steruje przyciskiem Start zlecenia. | RW `GVL_HMI.hmiV2.edit.uiProgram` |
 | Start zlecenia | Switch / transakcja | Zatwierdź wybraną produkcję i otwórz zlecenie. Ruch rozpoczyna fizyczny Start, FANUC uruchamia operator na robocie. | `GVL_HMI.hmiV2.cmd.orderOpen.xReq` |
 | Koniec zlecenia | Switch / transakcja | PLC rozlicza rozpoczęte operacje, opróżnia stację i czeka na odbiór przy B304. Przy żądaniu z postoju opróżnianie wymaga fizycznego Start. | `GVL_HMI.hmiV2.cmd.orderEnd.xReq` |
-| Pauza | Switch / transakcja | Zatrzymaj automat lub opróżnianie po rozliczeniu rozpoczętych operacji. PLC blokuje nowe operacje i zachowuje zlecenie. | `GVL_HMI.hmiV2.cmd.pause.xReq` |
-| Wznów | Switch / transakcja | Wznów pracę po pauzie zadanej z HMI i po spełnieniu warunków Startu. | `GVL_HMI.hmiV2.cmd.resume.xReq` |
+| Pauza | Switch / transakcja | C05, skrypt When Touch i akcja `Manual_pause`. PLC blokuje nowe operacje, rozlicza rozpoczęte czynności i zachowuje zlecenie. | [Wygenerowane akcje](../outputs/vijeo-fix/akcje.html) |
+| Wznów | Switch / transakcja | C06, skrypt When Touch i akcja `Manual_resume`. Wznów pracę po pauzie zadanej z HMI i po spełnieniu warunków Startu. | [Wygenerowane akcje](../outputs/vijeo-fix/akcje.html) |
 | Pauza z HMI | 2 × Lamp | Pokaż „Kończenie operacji” podczas przechodzenia do pauzy i „Pauza” po rozliczeniu operacji. | `GVL_HMI.hmiV2.state.xHmiPausePending`<br>`GVL_HMI.hmiV2.state.xHmiPaused` |
 | Zatwierdzona produkcja | 2 × Text Display | Pokaż oba kody według słownika i oddziel zatwierdzoną produkcję od edycji. | `GVL_HMI.hmiV2.state.uiProduction`<br>`GVL_HMI.hmiV2.actual.uiProgram` |
 | Stan zlecenia | Text Display | Według słownika. | `GVL_HMI.hmiV2.state.uiOrderState` |
@@ -116,7 +117,7 @@ Ustaw tytuł „Alarmy aktywne”. PLC przekazuje maksymalnie 12 zgłoszeń z ak
 | Wiersz 1–12 · Kod / Stacja / Treść | 2 × Numeric Display + String Display | Wiersz 1 czyta indeks `[0]`, wiersz 12 indeks `[11]`. We wszystkich trzech polach danego wiersza ustaw ten sam indeks. Pole `valid` steruje widocznością wszystkich pól tego wiersza. | `GVL_HMI.vijeo.alarms.activeRows[i-1].code`<br>`GVL_HMI.vijeo.alarms.activeRows[i-1].station`<br>`GVL_HMI.vijeo.alarms.activeRows[i-1].text`<br>`GVL_HMI.vijeo.alarms.activeRows[i-1].valid` |
 | Liczba aktywnych | Numeric Display | Pokaż łączną liczbę aktywnych zgłoszeń. Wynik powyżej 12 oznacza, że lista pokazuje 12 najnowszych. | `GVL_HMI.vijeo.alarms.activeCount` |
 | Potwierdź alarmy | Switch / transakcja | Zarejestruj potwierdzenie w PLC. Aktywny wpis zachowuje pozycję. | `GVL_HMI.hmiV2.cmd.alarmAckAll.xReq` |
-| Reset alarmów | Switch / transakcja | Kasuj zatrzaśnięcia zgodnie z polityką PLC po ustąpieniu przyczyny. Reset przy utrzymanej przyczynie pozostawia wpis na liście. | `diManualFrame`, ekran 3, grupa 7, baza 20, polecenie 2 |
+| Reset alarmów | Switch / skrypty gestu | Kasuj zatrzaśnięcia zgodnie z polityką PLC po ustąpieniu przyczyny. Reset przy utrzymanej przyczynie pozostawia wpis na liście. | `diManualFrame`, ekran 3, grupa 7, baza 20, polecenie 2 |
 
 W polach widoczności połącz `valid` z dobrą jakością komunikacji i świeżym `GVL_HMI.hmiV2.link.uiPlcHeartbeat`. Przy utracie łącza ukryj wiersze i licznik oraz pokaż „Brak danych”. Przy aktualnych danych i `activeCount=0` pokaż „Brak aktywnych alarmów”.
 
@@ -152,12 +153,12 @@ Powtórz lampki krańcówek, ruchu i ostrzeżeń oraz komendę, kierunek i diagn
 
 | Element | Typ i tryb | Działanie | Zmienna lub akcja |
 |---|---|---|---|
-| Transporter naprzód | Switch / Momentary ON | Trzymaj, aby żądać ruchu taśmy w dostępnym kierunku naprzód. | `diManualFrame` polecenie 1 |
-| V101/V102 WORK / HOME | 2 × Switch / Momentary ON | Wspólny kierunek dla pary M2. Postój górnej taśmy i wolny obszar wymagane. | `diManualFrame` polecenie 16/32 |
-| V103/V104 WORK / HOME | 2 × Switch / Momentary ON | Wspólny kierunek dla pary M3. Postój górnej taśmy i wolny obszar wymagane. | `diManualFrame` polecenie 64/128 |
-| V105/V106 WORK / HOME | 2 × Switch / Momentary ON | Wspólny kierunek dla pary M4. Postój górnej taśmy i wolny obszar wymagane. | `diManualFrame` polecenie 256/512 |
-| V107/V108 WORK / HOME | 2 × Switch / Momentary ON | Wspólny kierunek dla pary M1. Postój górnej taśmy i wolny obszar wymagane. | `diManualFrame` polecenie 4/8 |
-| V109/V110 WORK / HOME | 2 × Switch / Momentary ON | Wspólny kierunek dla pary M5. Postój górnej taśmy i wolny obszar wymagane. | `diManualFrame` polecenie 1024/2048 |
+| Transporter naprzód | Switch / skrypty gestu | Trzymaj, aby żądać ruchu taśmy w dostępnym kierunku naprzód. | `diManualFrame` polecenie 1 |
+| V101/V102 WORK / HOME | 2 × Switch / skrypty gestu | Wspólny kierunek dla pary M2. Postój górnej taśmy i wolny obszar wymagane. | `diManualFrame` polecenie 16/32 |
+| V103/V104 WORK / HOME | 2 × Switch / skrypty gestu | Wspólny kierunek dla pary M3. Postój górnej taśmy i wolny obszar wymagane. | `diManualFrame` polecenie 64/128 |
+| V105/V106 WORK / HOME | 2 × Switch / skrypty gestu | Wspólny kierunek dla pary M4. Postój górnej taśmy i wolny obszar wymagane. | `diManualFrame` polecenie 256/512 |
+| V107/V108 WORK / HOME | 2 × Switch / skrypty gestu | Wspólny kierunek dla pary M1. Postój górnej taśmy i wolny obszar wymagane. | `diManualFrame` polecenie 4/8 |
+| V109/V110 WORK / HOME | 2 × Switch / skrypty gestu | Wspólny kierunek dla pary M5. Postój górnej taśmy i wolny obszar wymagane. | `diManualFrame` polecenie 1024/2048 |
 | Wymagane wznowienie | 5 × Lamp | W kolejności par V101/V102, V103/V104, V105/V106, V107/V108 i V109/V110 pokaż wymóg usunięcia przyczyny, resetu i świeżego polecenia. | `GVL_HMI.vijeo.localRestartRequired[1]`<br>`GVL_HMI.vijeo.localRestartRequired[2]`<br>`GVL_HMI.vijeo.localRestartRequired[3]`<br>`GVL_HMI.vijeo.localRestartRequired[0]`<br>`GVL_HMI.vijeo.localRestartRequired[4]` |
 | Postój / rezerwacja / właściciel | 2 × Lamp + Text Display | Pokaż warunki blokujące żądanie. | `GVL_HMI.vijeo.beltsStopped[0]`<br>`GVL_HMI.vijeo.sourceArea.reserved`<br>`GVL_HMI.hmiV2.station.owner` |
 
@@ -165,7 +166,7 @@ Powtórz lampki krańcówek, ruchu i ostrzeżeń oraz komendę, kierunek i diagn
 
 ### Panel 121 — ST.1 — PARAMETRY · Załadunek
 
-Dodaj [wspólne kontrolki parametrów i resetu](#parametry-stacji).
+Dodaj [wspólne kontrolki parametrów](#parametry-stacji). Usuń C03, ponieważ wspólne wymuszenie uzgodnienia znajduje się na HOME.
 
 | Element | Typ i tryb | Działanie | Zmienna lub akcja |
 |---|---|---|---|
@@ -202,22 +203,22 @@ Powtórz lampki B201–B205, krańcówki V201–V203 oraz odczyt Hz, stan i diag
 
 | Element | Typ i tryb | Działanie | Zmienna lub akcja |
 |---|---|---|---|
-| Oś windy — góra / dół | 2 × Switch / Momentary ON | Żądaj ruchu osi tylko przy trzymaniu. Kod ustawia ręczną prędkość wolną. W serwisie użyj osobnych zezwoleń dla obu kierunków. | `diManualFrame` polecenie 4/8 |
+| Oś windy — góra / dół | 2 × Switch / skrypty gestu | Żądaj ruchu osi tylko przy trzymaniu. Kod ustawia ręczną prędkość wolną. W serwisie użyj osobnych zezwoleń dla obu kierunków. | `diManualFrame` polecenie 4/8 |
 | Tryb serwisowy windy | Switch / transakcja | Każde przyjęte naciśnięcie przełącza KF601. Lampkę powiąż z komendą wyjścia. | `GVL_HMI.hmiV2.cmd.elevatorMaintenanceToggle.xReq`<br>`GVL_HMI.hmiStatus.xElevatorMaintenanceActive` |
-| Taśma windy — IN / OUT | 2 × Switch / Momentary ON | Dodatni kierunek załącza IN, ujemny załącza OUT. Potwierdź etykiety kierunków na maszynie. | `diManualFrame` polecenie 1/2 |
-| V201 lewy pozycjoner blistrów — WORK / HOME | 2 × Switch / Momentary ON | Żądaj osobno wybranego położenia. | `diManualFrame` polecenie 16/32 |
-| V202 prawy pozycjoner blistrów — WORK / HOME | 2 × Switch / Momentary ON | Żądaj osobno wybranego położenia. | `diManualFrame` polecenie 64/128 |
-| V203 pozycjoner pojemnika — WORK / HOME | 2 × Switch / Momentary ON | Żądaj osobno wybranego położenia. | `diManualFrame` polecenie 256/512 |
+| Taśma windy — IN / OUT | 2 × Switch / skrypty gestu | Dodatni kierunek załącza IN, ujemny załącza OUT. Potwierdź etykiety kierunków na maszynie. | `diManualFrame` polecenie 1/2 |
+| V201 lewy pozycjoner blistrów — WORK / HOME | 2 × Switch / skrypty gestu | Żądaj osobno wybranego położenia. | `diManualFrame` polecenie 16/32 |
+| V202 prawy pozycjoner blistrów — WORK / HOME | 2 × Switch / skrypty gestu | Żądaj osobno wybranego położenia. | `diManualFrame` polecenie 64/128 |
+| V203 pozycjoner pojemnika — WORK / HOME | 2 × Switch / skrypty gestu | Żądaj osobno wybranego położenia. | `diManualFrame` polecenie 256/512 |
 | Blokady | Lamp | Postój taśmy, zajętość osi, rezerwacja obszaru windy. | `GVL_HMI.vijeo.beltsStopped[1]`<br>`GVL_HMI.hmiStatus.xElevBusy`<br>`GVL_HMI.vijeo.elevatorAreaReserved` |
 | Wymagane wznowienie | 3 × Lamp | W kolejności V201, V202, V203 pokaż wymóg resetu i nowego naciśnięcia po usunięciu przyczyny. | `GVL_HMI.vijeo.localRestartRequired[5]`<br>`GVL_HMI.vijeo.localRestartRequired[7]`<br>`GVL_HMI.vijeo.localRestartRequired[6]` |
 
-KF601 korzysta z transakcji `elevatorMaintenanceToggle` i sesji `xElevatorServiceArmed`. Strzałki korzystają z obrazu Manual. Dla aktywnego serwisu lampki dopuszczeń kierunków odczytują `GVL_HMI.hmiStatus.xElevatorServiceUpAllowed` i `xElevatorServiceDownAllowed`.
+KF601 korzysta z transakcji `elevatorMaintenanceToggle` i sesji `xElevatorServiceArmed`. Opuszczenie 112 wyłącza serwis. Dla strzałek w obu trybach wymagane są aktualne dane ATV, ważny OL, zamknięte i zaryglowane drzwi oraz właściwy kierunek względem B201 i B204. Po blokadzie wymagane jest zwolnienie i nowy nacisk. Dla aktywnego serwisu lampki dopuszczeń kierunków odczytują `GVL_HMI.hmiStatus.xElevatorServiceUpAllowed` i `xElevatorServiceDownAllowed`.
 
 <a id="panel-122"></a>
 
 ### Panel 122 — ST.2 — PARAMETRY · Winda
 
-Dodaj [wspólne kontrolki parametrów i resetu](#parametry-stacji).
+Dodaj [wspólne kontrolki parametrów](#parametry-stacji). Usuń C03, ponieważ wspólne wymuszenie uzgodnienia znajduje się na HOME.
 
 | Element | Typ i tryb | Działanie | Zmienna lub akcja |
 |---|---|---|---|
@@ -236,7 +237,7 @@ Liczba blistrów w stosie oraz osobne progi Blistry/Pojemniki, próg zatrzymania
 
 | Element | Typ i tryb | Działanie | Zmienna lub akcja |
 |---|---|---|---|
-| B301 | Lamp | Strefa wyjazdu z windy wolna po potwierdzeniu polaryzacji B301. | `GVL_HMI.vijeo.value.ind_B301` |
+| B301 | Lamp | Strefa wyjazdu z windy wolna przy ważnym sygnale i fizycznym B301 = 0. | `GVL_HMI.vijeo.value.ind_B301`<br>`GVL_HMI.vijeo.valid.ind_B301` |
 | B302 / P5 | Lamp | Obecność ładunku na pozycji P5. | `GVL_HMI.vijeo.value.ind_B302` |
 | B303 / P6 | Lamp | Obecność ładunku na pozycji P6. | `GVL_HMI.vijeo.value.ind_B303` |
 | B304 / P7 | Lamp | Obecność ładunku na pozycji P7. | `GVL_HMI.vijeo.value.ind_B304` |
@@ -258,9 +259,9 @@ Powtórz lampki B301–B304, krańcówki V301–V304 oraz komendę, kierunek i d
 
 | Element | Typ i tryb | Działanie | Zmienna lub akcja |
 |---|---|---|---|
-| Taśma rozładunku — na zewnątrz | Switch / Momentary ON | PLC obsługuje kierunek KF31. Kierunek do windy czeka na potwierdzenie wyjścia i napędu. | `diManualFrame` polecenie 1 |
-| V301/V302 — WORK / HOME | 2 × Switch / Momentary ON | Wspólne żądanie pierwszej pary przy zatrzymanej taśmie. | `diManualFrame` polecenie 4/8 |
-| V303/V304 — WORK / HOME | 2 × Switch / Momentary ON | Wspólne żądanie drugiej pary przy zatrzymanej taśmie. | `diManualFrame` polecenie 16/32 |
+| Taśma rozładunku — na zewnątrz | Switch / skrypty gestu | PLC obsługuje kierunek KF31. Kierunek do windy czeka na potwierdzenie wyjścia i napędu. | `diManualFrame` polecenie 1 |
+| V301/V302 — WORK / HOME | 2 × Switch / skrypty gestu | Wspólne żądanie pierwszej pary przy zatrzymanej taśmie. | `diManualFrame` polecenie 4/8 |
+| V303/V304 — WORK / HOME | 2 × Switch / skrypty gestu | Wspólne żądanie drugiej pary przy zatrzymanej taśmie. | `diManualFrame` polecenie 16/32 |
 | Wymagane wznowienie | 2 × Lamp | W kolejności V301/V302 i V303/V304 pokaż wymóg resetu i nowego naciśnięcia po usunięciu przyczyny. | `GVL_HMI.vijeo.localRestartRequired[8]`<br>`GVL_HMI.vijeo.localRestartRequired[9]` |
 | Blokada i właściciel transferu | Lamp + 2 × Text Display | Pokaż zatrzymanie taśmy, właściciela i operację. Pojedyncze wydanie inicjuje przycisk fizyczny. | `GVL_HMI.vijeo.beltsStopped[2]`<br>`GVL_HMI.hmiV2.station.owner`<br>`GVL_HMI.hmiV2.station.action_` |
 
@@ -268,7 +269,7 @@ Powtórz lampki B301–B304, krańcówki V301–V304 oraz komendę, kierunek i d
 
 ### Panel 123 — ST.3 — PARAMETRY · Rozładunek
 
-Dodaj [wspólne kontrolki parametrów i resetu](#parametry-stacji).
+Wczytaj to `Commutateur09`, Zastosuj to `Commutateur02`. Usuń `Commutateur03` wraz z dawnym zapisem do ST.2. Wspólny reset stanu jest na HOME.
 
 | Element | Typ i tryb | Działanie | Zmienna lub akcja |
 |---|---|---|---|
@@ -309,7 +310,7 @@ Panel 114 służy do podglądu. Wspólne otwieranie i zamykanie działa w automa
 
 ### Panel 124 — ST.4 — PARAMETRY · Magazyn przekładek
 
-Dodaj [wspólne kontrolki parametrów i resetu](#parametry-stacji).
+Dodaj [wspólne kontrolki parametrów](#parametry-stacji). Usuń C03, ponieważ wspólne wymuszenie uzgodnienia znajduje się na HOME.
 
 | Element | Typ i tryb | Działanie | Zmienna lub akcja |
 |---|---|---|---|
@@ -343,13 +344,13 @@ Na [105](#panel-105) i [115](#panel-115) `GVL_HMI.vijeo.cylinders[0].atHome` i `
 
 ### Panel 115 — ST.5 — MANUAL · Chwytak
 
-Powtórz wszystkie lampki i odczyty siłowników V501–V505 oraz obwodów V509–V513 z [105](#panel-105). Zastosuj wskazaną tam ważność odczytu V501.
+Do odebrania reakcji przedmuchu przy zwolnieniu i utracie zgody zablokuj funkcję Przedmuch dla operatora. Powtórz wszystkie lampki i odczyty siłowników V501–V505 oraz obwodów V509–V513 z [105](#panel-105). Zastosuj wskazaną tam ważność odczytu V501.
 
 | Element | Typ i tryb | Działanie | Zmienna lub akcja |
 |---|---|---|---|
 | Zezwolenie ręczne | Text Display + 3 × Lamp | Pokaż Manual, wyłączoną współpracę, potwierdzone HOME i przekazanie chwytaka. Pozwolenia i potwierdzenia poszczególnych obwodów są poniżej. | `GVL_HMI.hmiV2.state.uiMode`<br>`GVL_HMI.hmiV2.state.xWorkWithRobot`<br>`GVL_HMI.hmiV2.state.xRobotHomeValid`<br>`GVL_Robot.Plant.manualGripperHandover` |
-| V501–V505 — HOME / WORK | 2 × Switch / Momentary ON na siłownik | i=0…4 w kolejności V501–V505. Na nacisk zgłoś jeden kierunek. PLC może zachować przyjęty cel. | `diManualFrame`, grupa 5, [mapa poleceń](commissioning-vijeo.md#3-mapa-przycisków) |
-| V509–V513 — Załącz / Wyłącz / Przedmuch | 3 × Switch / Momentary ON ze skryptem na obwód | i=0…4 w kolejności V509–V513. Załącz: hold=1, valid=1. Wyłącz: hold=0, valid=1. Przedmuch: hold=0, valid=1, blowReq=1. | `diManualFrame`, grupa 5, [mapa poleceń](commissioning-vijeo.md#3-mapa-przycisków) |
+| V501–V505 — HOME / WORK | 2 × Switch / skrypty gestu na siłownik | i=0…4 w kolejności V501–V505. Na nacisk zgłoś jeden kierunek. PLC może zachować przyjęty cel. | `diManualFrame`, grupa 5, [mapa poleceń](commissioning-vijeo.md#3-mapa-przycisków) |
+| V509–V513 — Załącz / Wyłącz / Przedmuch | 3 × Switch / skrypty gestu na obwód | i=0…4 w kolejności V509–V513. Załącz: hold=1, valid=1. Wyłącz: hold=0, valid=1. Przedmuch: hold=0, valid=1, blowReq=1. | `diManualFrame`, grupa 5, [mapa poleceń](commissioning-vijeo.md#3-mapa-przycisków) |
 | Przyjęcie pozycji / potwierdzenia | 2 × Lamp + Numeric Display / siłownik | Dla i=1…5 pokaż przyjęcie celu obok potwierdzeń urządzenia. Kod reason opisuje odmowę. | `GVL_HMI.vijeo.cylinders[i-1].acceptedHome`<br>`GVL_HMI.vijeo.cylinders[i-1].acceptedWork`<br>`GVL_HMI.vijeo.cylinders[i-1].reason` |
 | Przyjęcie próżni / wynik przedmuchu · lampki i kod | 2 × Lamp + 2 × Numeric Display / obwód | Wyświetl wynik obok potwierdzeń obwodu. Jedno żądanie przedmuchu na nacisk. PLC kończy przyjęty impuls. Po blowAck odczytaj blowResult (1 wykonano, 2 odmowa, 3 błąd) i powróć do neutralnego żądania przed następnym. | `GVL_HMI.vijeo.vacuum[i-1].accepted`<br>`GVL_HMI.vijeo.vacuum[i-1].reason`<br>`GVL_HMI.vijeo.vacuum[i-1].blowAck`<br>`GVL_HMI.vijeo.vacuum[i-1].blowResult` |
 | Pozwolenia · wskaźniki dla obwodu | 4 × Lamp / obwód | Pokaż zezwolenie na ssanie, zwolnienie i przedmuch. Wstrzymaj aktywację przy braku potwierdzenia pneumatyki GAP-03/08. | `GVL_HMI.vijeo.vacuumInput[i-1].onAllowed`<br>`GVL_HMI.vijeo.vacuumInput[i-1].offAllowed`<br>`GVL_HMI.vijeo.vacuumInput[i-1].blowAllowed`<br>`GVL_HMI.vijeo.vacuumInput[i-1].blowConfigured` |
@@ -360,7 +361,7 @@ Przy Załącz i Wyłącz wymagaj `blowReq=0`. Przy zwolnieniu wycofaj bity `cylH
 
 ### Panel 125 — ST.5 — PARAMETRY · Detale na wtrysk
 
-Dodaj [wspólny Reset stanu](#parametry-stacji) dla n=5.
+Usuń C03. Wspólne wymuszenie uzgodnienia znajduje się na HOME.
 
 | Element | Typ i tryb | Działanie | Zmienna lub akcja |
 |---|---|---|---|
@@ -375,16 +376,16 @@ Dodaj [wspólny Reset stanu](#parametry-stacji) dla n=5.
 
 | Element | Typ i tryb | Działanie | Zmienna lub akcja |
 |---|---|---|---|
-| Podgląd / Manual | 2 × Switch / akcja lokalna | Zachowaj uiActivePanel=201. Przy przejściu do Podglądu wyzeruj `ManualGroup`, `ManualOwner` i `ManualFrame`. | Lokalnie w Vijeo |
+| Obsługa ręczna | 4 × Switch / skrypty gestu | Każdy świeży nacisk przełącza pozwolenie PLC. Wymaga Manual, HOME, postoju i wyłączonej współpracy. | [Wykaz](commissioning-vijeo.md#3-mapa-przycisków) |
 | KF101–KF111 | 11 × Lamp | Nazwy i aliasy wejść Krauss z [wykazu I/O](#io-euromap). | `GVL_HMI.vijeo.value.ind_KF{nr}` i `GVL_HMI.vijeo.valid.ind_KF{nr}`, nr 101–111 |
-| KF202 · Zezwól na zamknięcie formy | Switch / Momentary ON + 2 × Lamp | Przytrzymaj, aby zgłosić zezwolenie w Manual. Dwie lampki odczytują niezależnie żądanie FANUC oraz logiczne pozwolenie PLC. | `diManualFrame`, grupa 6, polecenie 1<br>FANUC `GVL_Robot.Rx.imm_req_mouldClose`<br>PLC `GVL_Robot.Sts.imm.mouldClose` |
-| KF203 · Zezwól na pełne otwarcie formy | Switch / Momentary ON + 2 × Lamp | Przytrzymaj, aby zgłosić zezwolenie w Manual. Dwie lampki odczytują niezależnie żądanie FANUC oraz logiczne pozwolenie PLC. | `diManualFrame`, grupa 6, polecenie 4<br>FANUC `GVL_Robot.Rx.imm_req_mouldFullOpen`<br>PLC `GVL_Robot.Sts.imm.mouldFullOpen` |
-| KF205 · Zezwól na wyrzutnik w tył | Switch / Momentary ON + 2 × Lamp | Przytrzymaj, aby zgłosić zezwolenie w Manual. Dwie lampki odczytują niezależnie żądanie FANUC oraz logiczne pozwolenie PLC. | `diManualFrame`, grupa 6, polecenie 16<br>FANUC `GVL_Robot.Rx.imm_req_ejectorBack`<br>PLC `GVL_Robot.Sts.imm.ejectorBack` |
-| KF206 · Zezwól na wyrzutnik w przód | Switch / Momentary ON + 2 × Lamp | Przytrzymaj, aby zgłosić zezwolenie w Manual. Dwie lampki odczytują niezależnie żądanie FANUC oraz logiczne pozwolenie PLC. | `diManualFrame`, grupa 6, polecenie 64<br>FANUC `GVL_Robot.Rx.imm_req_ejectorForward`<br>PLC `GVL_Robot.Sts.imm.ejectorForward` |
+| KF202 · Zezwól na zamknięcie formy | 2 × Lamp | Oddziel żądanie FANUC i decyzję PLC. | FANUC `GVL_Robot.Rx.imm_req_mouldClose`<br>PLC `GVL_HMI.vijeo.value.ctrl_KF202` / `valid.ctrl_KF202` |
+| KF203 · Zezwól na pełne otwarcie formy | 2 × Lamp | Oddziel żądanie FANUC i decyzję PLC. | FANUC `GVL_Robot.Rx.imm_req_mouldFullOpen`<br>PLC `GVL_HMI.vijeo.value.ctrl_KF203` / `valid.ctrl_KF203` |
+| KF205 · Zezwól na wyrzutnik w tył | 2 × Lamp | Oddziel żądanie FANUC i decyzję PLC. | FANUC `GVL_Robot.Rx.imm_req_ejectorBack`<br>PLC `GVL_HMI.vijeo.value.ctrl_KF205` / `valid.ctrl_KF205` |
+| KF206 · Zezwól na wyrzutnik w przód | 2 × Lamp | Oddziel żądanie FANUC i decyzję PLC. | FANUC `GVL_Robot.Rx.imm_req_ejectorForward`<br>PLC `GVL_HMI.vijeo.value.ctrl_KF206` / `valid.ctrl_KF206` |
 | Warunki trybu ręcznego | Text Display + 3 × Lamp + 2 × Numeric Display | Manual, aktualne HOME, współpraca wyłączona, postój i brak nierozliczonych wtrysków. Zezwolenia i ich blokady ocenia PLC. Pokaż ważność oraz kod przyczyny. | `GVL_HMI.hmiV2.state.uiMode`<br>`GVL_HMI.hmiV2.state.xRobotHomeValid`<br>`GVL_HMI.hmiV2.state.xWorkWithRobot`<br>`GVL_HMI.hmiV2.state.uiUnsettled`<br>`GVL_Robot.Sts.imm.valid`<br>`GVL_Robot.Sts.imm.reason` |
-| Współpraca / cykl · wskaźniki | 4 × Lamp + Numeric Display | Wskaż opcję współpracy (KF204 logicznie), pozwolenie nowego cyklu, znany stan wtrysku, ostatni identyfikator i rozliczenie. Żądanie i końcowe zezwolenie są odrębne od wejść potwierdzenia Krauss. | `GVL_Robot.Sts.imm.withRobot`<br>`GVL_Robot.Sts.imm.newCyclePermit`<br>`GVL_Robot.Tx.imm_cycleKnown`<br>`GVL_Robot.Tx.imm_cycleId`<br>`GVL_Robot.Tx.imm_settled` |
+| Współpraca / cykl · wskaźniki | 4 × Lamp + Numeric Display | Wskaż opcję współpracy (KF204 = HIGH przy pracy bez robota), pozwolenie nowego cyklu, znany stan wtrysku, ostatni identyfikator i rozliczenie. Żądanie i końcowe zezwolenie są odrębne od wejść potwierdzenia Krauss. | `GVL_Robot.Sts.imm.withRobot`<br>`GVL_Robot.Sts.imm.newCyclePermit`<br>`GVL_Robot.Tx.imm_cycleKnown`<br>`GVL_Robot.Tx.imm_cycleId`<br>`GVL_Robot.Tx.imm_settled` |
 
-Cztery przyciski Manual udostępnij po potwierdzeniu konfiguracji elektrycznej i blokad Krauss (GAP-05). PLC odrzuca przeciwstawne żądania i wymaga pełnego otwarcia formy dla zezwoleń wyrzutnika. Wskaźniki logiczne pokazują decyzję PLC, a lampki KF101–KF111 pokazują wejścia Krauss. Status urządzeń bezpieczeństwa można pokazać tylko z zatwierdzonych danych diagnostycznych.
+Po potwierdzeniu okablowania i sekwencji BOX przyciski KF202/203/205/206 przełączają zezwolenia. Wyrzutniki wymagają KF103. Naciśnięcie przeciwnego kierunku wycofuje poprzednie zezwolenie. Zezwolenie zamknięcia wycofuje zezwolenia wyrzutnika i odwrotnie. Opuszczenie 201, utrata warunków lub Auto kasują zezwolenia ręczne. Wskaźniki pokazują komendy wyjść PLC, a lampki KF101–KF111 wejścia Krauss. Krauss nie przekazuje osobnej diagnostyki zasilania interfejsu. Sekwencja Blistry wymaga odrębnego odbioru.
 
 <a id="panel-301"></a>
 
@@ -585,7 +586,7 @@ Dla każdego wiersza utwórz etykietę Text oraz trójstanową Lamp. W pole wart
 | PFA10-R — andon czerwony | Komenda PLC | `ctrl_PFA10_R` |
 | PFA10-5 — sygnał dźwiękowy andon | Komenda PLC | `ctrl_PFA10_5` |
 
-Przy niezatwierdzonym module, czujniku lub mapie pokaż „Brak danych”. Dotyczy to m.in. polaryzacji B301 oraz połączeń IMM. S4 jest procesowym Stopem z KEB1/I3. `ind_S4` pokazuje znormalizowane naciśnięcie przy ważnym wejściu, a `ctrl_H4` stan wyjścia lampki Stop.
+Przy niezatwierdzonym module, czujniku lub mapie pokaż „Brak danych”. Dotyczy to m.in. oczekujących na potwierdzenie połączeń IMM. S4 jest procesowym Stopem z KEB1/I3. `ind_S4` pokazuje znormalizowane naciśnięcie przy ważnym wejściu, a `ctrl_H4` stan wyjścia lampki Stop.
 
 <a id="zasoby-tekstowe"></a>
 

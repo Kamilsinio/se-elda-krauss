@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<title>Krauss · Akcje Vijeo 6.3</title>
+<style>
+*{box-sizing:border-box} body{background:#f0f4f5;color:#18323a;font:16px/1.5 system-ui;margin:30px auto;max-width:1220px;padding:0 24px}
+h1{font-size:27px;letter-spacing:-.4px;margin:12px 0 0}
+p{margin:8px 0 16px}small{color:#24645c;letter-spacing:1px;font-weight:650}
+.controls,section{display:flex;gap:14px;align-items:end;flex-wrap:wrap}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;flex:auto}
+button,select{font:15px system-ui;border-radius:6px;border:1px solid #b0bec1;background:white;color:#1c3e45;padding:10px;max-width:100%}
+button{color:white;background:#09605c;border:0;padding:11px 20px;cursor:pointer} button:disabled{background:#6f7e81}
+textarea{display:block;width:100%;height:55vh;border:0;border-radius:7px;background:#102e36;color:#ecf5f5;font:15px/1.55 Consolas,monospace;padding:16px}
+#note{font-weight:550;margin-top:22px}#msg{color:#145c58} section{margin-top:12px;align-items:center}
+</style>
+<small>KEB1 · HMIG2U_HMIDT351 · OFFLINE</small>
+<h1>Akcje Vijeo Designer 6.3</h1>
+<p>Wybierz obiekt i zdarzenie. Zastąp poprzednią akcję. Usuń również stare zapisy bitowe. Sprawdź każdy skrypt w edytorze i wykonaj pełny Build kopii.</p>
+<section style="margin-bottom:20px"><button id="actions">Skrypty i zmienne</button><button id="indicators">Wskazania i ważność</button></section>
+<div id="scripts">
+<div class="controls">
+<label>Panel<select id="panel"></select></label>
+<label>Obiekt<select id="obj"></select></label>
+<label>Zdarzenie<select id="event"></select></label>
+<button id="copy">Kopiuj skrypt</button>
+</div>
+<p id="panelNote" hidden></p>
+<p id="note"></p>
+<textarea readonly spellcheck="false" wrap="off" id="code" aria-label="Treść skryptu"></textarea>
+<section><button id="next">Następne zdarzenie →</button><span id="msg" role="status"></span></section>
+</div>
+<div id="table" hidden>
+<div class="controls"><label>Ekran<select id="screen"></select></label><label>Obiekt, opis lub tag<input id="search" style="font:15px system-ui;padding:10px;border:1px solid #b0bec1;border-radius:6px" placeholder="np. V203, Voyant11"></label></div>
+<p>Wymagaj aktualnego heartbeat PLC i dobrej jakości każdego tagu. Jeśli którykolwiek warunek zawiedzie, ukryj wartość i pokaż „Brak danych”. Kliknij ścieżkę, aby ją skopiować.</p>
+<small id="count"></small><div id="rows"></div>
+</div>
+<script>
+const data=__JSON__, labels=__LABELS__;
+const get=id=>document.getElementById(id);
+const [p,o,e,box]=['panel','obj','event','code'].map(get);
+const groups=new Map();
+const notes=new Map();
+function add(panel,name,events){
+  if (!groups.has(panel)) groups.set(panel,new Map());
+  groups.get(panel).set(name,events);
+}
+add("Konfiguracja","Zmienne lokalne",{"Internal DINT":data.locals.join("\n")});
+for (const [name,text] of Object.entries(data.periodic)) add("Akcje globalne",name,{"Periodic 0.1 s":text});
+add("1","HOME",{"On Open":data.open["1"]});
+add("1","ARM",{"When Touch":data.arm});
+for (const [panel,buttons] of Object.entries(data.buttons)) {
+  for (const [name,act] of Object.entries(buttons)){
+    const disabled=act.every(text=>!text);
+    const retiredReset=Number(panel)>=121 && Number(panel)<=125 && name==="Commutateur03";
+    const title=(retiredReset?"USUŃ · ":disabled?"WYŁĄCZ · ":"")+name+(labels[panel+"."+name]?" · "+labels[panel+"."+name]:"");
+    add(panel,title,{"When Touch":act[0],"While Touch · 0.1 s":act[1],"When Release":act[2]});
+    if (retiredReset) notes.set(panel+"."+title,"Usuń dawny przycisk resetu stacji i jego akcje. Jeżeli dodano tu PotwierdzReset, AnulujReset i tekst potwierdzenia, usuń również te obiekty. Wspólna funkcja jest na HOME.");
+    else if (disabled) notes.set(panel+"."+title,
+      "Usuń akcje sterowania i wyłącz dotyk do odbioru kierunku taśmy.");
+    else if (panel==="201") {
+      const relay={"Commutateur02":"KF202","Commutateur01":"KF203","Commutateur04":"KF205","Commutateur05":"KF206"}[name];
+      notes.set(panel+"."+title,"Switch z trzema skryptami gestu. PLC przełącza zezwolenie po nowym nacisku. Wskaźnik stanu: GVL_HMI.vijeo.value.ctrl_"+relay+" i valid.ctrl_"+relay+".");
+    }
+    else if (panel==="1") {
+      if (name==="ResetStanu") notes.set(panel+"."+title,"Dodaj Switch pod Commutateur04 (Reset alarmów). Etykieta „Wymuś uzgodnienie stanu”, np. w dwóch wierszach. Skrypt When Touch otwiera potwierdzenie.");
+      if (name==="PotwierdzReset") notes.set(panel+"."+title,"Dodaj Switch z etykietą Potwierdź i tym skryptem When Touch. Pokaż go tylko gdy ComConfirmPanel = 1.");
+      if (name==="AnulujReset") notes.set(panel+"."+title,"Dodaj Switch z etykietą Anuluj. Pokaż go tylko gdy ComConfirmPanel = 1.");
+    }
+  }
+}
+add("114","Podgląd",{"Bez sterowania":""});
+function options(select,values){select.replaceChildren(...Array.from(values,key=>new Option(key,key)))}
+function show(){
+  const text=groups.get(p.value).get(o.value)[e.value];
+  box.value=text;
+  get("copy").disabled=!text;
+  get("msg").textContent="";
+  const panelNote=get("panelNote");
+  panelNote.textContent=p.value==="201"?"201 · Zmiana zezwolenia po każdym nowym naciśnięciu. Wymaga Manual, HOME, postoju i wyłączonej współpracy. Wyrzutniki tylko przy KF103. PLC kasuje zezwolenia po zaniku warunków lub opuszczeniu 201. Operator steruje ruchem na Krauss.":
+    p.value==="1"?"HOME · Pod Resetem alarmów dodaj ResetStanu. Na tym samym ekranie dodaj tekst „Wymusić uzgodnienie całego stanowiska?” oraz przyciski Potwierdź i Anuluj, widoczne wyłącznie gdy ComConfirmPanel = 1. Potwierdzenie wygasa po 10 s. Pokaż ComResult i ComReason.":
+    Number(p.value)>=121 && Number(p.value)<=125?"Reset stanu przeniesiono na HOME. Usuń C03 oraz ewentualne lokalne obiekty potwierdzenia.":"";
+  panelNote.hidden=!panelNote.textContent;
+  const note=notes.get(p.value+"."+o.value);
+  get("note").textContent=note?note+(!text?" Zdarzenie pozostaw bez akcji.":""):!text?"Usuń wszystkie zapisy dla tego zdarzenia. Pozostaw je puste.":
+    p.value==="Konfiguracja"?"Utwórz każdą zmienną raz. Wartość początkowa 0, bez retencji.":
+    p.value==="Akcje globalne"?"Jedna akcja na każdy skrypt. Zachowaj osobny Heartbeat 1 s.":
+    "Panel "+p.value+" · "+o.value+" · "+e.value;
+}
+function choose(){options(e,Object.keys(groups.get(p.value).get(o.value)));show()}
+function change(){options(o,groups.get(p.value).keys());choose()}
+options(p,groups.keys());change();
+p.onchange=change;o.onchange=choose;e.onchange=show;
+get("copy").onclick=async()=>{
+  box.focus();box.select();
+  try{await navigator.clipboard.writeText(box.value);get("msg").textContent="Skopiowano."}
+  catch{get("msg").textContent="Użyj Ctrl+C, aby skopiować zaznaczony tekst."}
+};
+get("next").onclick=()=>{
+  for (const element of [e,o,p]) {
+    if (element.selectedIndex+1<element.options.length){element.selectedIndex++;element.onchange();return}
+  }
+  get("msg").textContent="Koniec listy. Sprawdź walidację i kompilację w edytorze.";
+};
+const fields=__FIELDS__;
+const screenFilter=get("screen"), search=get("search");
+options(screenFilter,["Wszystkie",...new Set(fields.map(f=>f.Panel))]);
+function elem(where,tag,value){
+ const node=document.createElement(tag);node.textContent=value;where.append(node);return node;
+}
+function tagLine(root,name,tag){
+ if (!tag) return;
+ elem(root,"small",name);
+ const link=elem(root,"button",tag);
+ link.style.cssText="display:block;width:100%;margin:4px 0 7px;text-align:left;background:#e8f4f3;color:#144441;font:15px Consolas,monospace;overflow-wrap:anywhere";
+ link.onclick=async()=>{try{await navigator.clipboard.writeText(tag);link.style.background="#b8e4d8";}catch{
+  const range=document.createRange();range.selectNodeContents(link);
+  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+ }};
+}
+function render(){
+ const dst=get("rows");dst.replaceChildren();
+ const selected=fields.filter(r=>(screenFilter.selectedIndex===0||screenFilter.value===r.Panel)&&
+  Object.values(r).join(' ').toLowerCase().includes(search.value.trim().toLowerCase()));
+ get("count").textContent=selected.length+" / "+fields.length+" pozycji";
+ for (const row of selected) {
+  const block=elem(dst,"article","");block.style.cssText="padding:18px;background:white;border-radius:8px;margin:12px 0";
+  elem(block,"small",row.Panel+" · "+row.Ekran+" · "+row.Obiekt+(row["Obok obiektu"]?" przy "+row["Obok obiektu"]:""));
+  elem(block,"h3",row["Opis wskazania"]).style.margin="4px 0";
+  elem(block,"p",[row["Działanie w edytorze"],row["Tryb docelowy"],row["Typ PLC"],row.Jednostka,row["Miejsca po przecinku"]?"Miejsca po przecinku "+row["Miejsca po przecinku"]:""].filter(Boolean).join(" · "));
+  if (row["Tag docelowy"]!=="Brak danych") tagLine(block,"ŹRÓDŁO",row["Tag docelowy"]);
+  else elem(block,"b","Brak danych");
+  const conditions=row["Warunki PLC wymagane równocześnie"];
+  if(conditions)for(const tag of conditions.split(" AND ")) tagLine(block,"WYMAGANY WARUNEK",tag);
+  if(row["Uwagi do odbioru"])elem(block,"p",row["Uwagi do odbioru"]);
+ }
+}
+screenFilter.onchange=render;search.oninput=render;
+get("indicators").onclick=()=>{get("scripts").hidden=true;get("table").hidden=false;render()};
+get("actions").onclick=()=>{get("table").hidden=true;get("scripts").hidden=false};
+</script>
+</html>

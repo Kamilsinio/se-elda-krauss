@@ -58,6 +58,8 @@ VAR
     criticalNow : BOOL;
     orderCommand : ST_RobotCommands;
     localManualIdle : BOOL;
+    manualWithoutProduction : BOOL;
+    localGripperReset : BOOL;
     processOK : BOOL;
     replyReason : UINT;
     replyText : STRING[80];
@@ -221,11 +223,30 @@ FOR i := 1 TO 5 DO
   NOT Gripper.Vac[i].busy AND NOT Gripper.Vac[i].blow AND NOT
   (Hmi.manual.cylHome[i] OR Hmi.manual.cylWork[i] OR Hmi.manual.vacValid[i] OR Hmi.manual.blowReq[i]);
 END_FOR;
-Sts.manualStandstill := Link.HeaderValid AND Rx.production_home AND Rx.production_loadKnown AND
+(* Uruchamianie lokalne po fizycznym uzgodnieniu ladunku nie wymaga cyklu IMM.
+   Nie wolno przejac urzadzen przy otwartym zleceniu, aktywnych zadaniach ani ruchu robota. *)
+manualWithoutProduction := Link.HeaderValid AND Rx.production_home AND NOT Rx.production_running AND
+    NOT Rx.production_stopping AND Rx.production_loadMask = 0 AND neutral AND
+    Plant.safetyValid AND Plant.safetyOK AND NOT Plant.physicalStop AND
+    Plant.robotContextConfirmed AND Plant.loadsConfirmed AND NOT protocolFault AND
+    NOT Context.orderActive AND NOT Context.withRobot AND NOT Context.ending AND NOT Context.drainRequested AND
+    NOT Context.drainResumeRequired AND NOT Context.assigned AND NOT Context.pickupPending AND
+    NOT Context.sampleAccepted AND NOT Context.sampleAwaitCycle AND NOT Drain.request AND NOT Drain.runPermit AND
+    (Context.stationOwner = E_StationOwner.NONE OR Context.stationOwner = E_StationOwner.MANUAL) AND
+    Ledger.Unsettled = 0 AND allTasksIdle AND areasClearNow;
+Sts.manualStandstill := Link.HeaderValid AND Rx.production_home AND (Rx.production_loadKnown OR manualWithoutProduction) AND
     (NOT Rx.production_running OR Rx.production_operationsSettled) AND NOT Rx.production_estopActive AND
     NOT Rx.production_fault AND NOT Rx.production_inputSimulated AND NOT Rx.production_outputSimulated AND
     NOT accessReq[1] AND NOT accessReq[2] AND NOT accessReq[3];
 localManualIdle := Sts.manualStandstill AND Plant.physicalIdle AND NOT Plant.transferBusy AND areasClearNow;
+localGripperReset := Hmi.manualReset AND Hmi.manualFrameValid AND
+    (Hmi.link.uiActivePanel = 1 OR Hmi.link.uiActivePanel = 3) AND manualWithoutProduction AND
+    localManualIdle AND NOT protocolFault AND NOT Plant.physicalStart;
+FOR i := 1 TO 5 DO
+    localGripperReset := localGripperReset AND NOT Gripper.Cyl[i].busy AND NOT Gripper.Vac[i].busy AND
+        NOT Gripper.Vac[i].blow AND NOT Hmi.manual.cylHome[i] AND NOT Hmi.manual.cylWork[i] AND
+        NOT Hmi.manual.vacValid[i] AND NOT Hmi.manual.blowReq[i];
+END_FOR;
 orderCommand := Panel.Cmd;
 orderCommand.manual := Hmi.manualSelect AND localManualIdle;
 Order(Cmd := orderCommand, PhysicalStart := Plant.physicalStart, PhysicalStop := Plant.physicalStop,
@@ -271,7 +292,7 @@ END_IF;
 IF Link.Session AND sampleState = 20 AND NOT Rx.samples_ack THEN sampleState := 0; END_IF;
 FOR i := 1 TO 5 DO manualBlowAck[i] := Gripper.Vac[i].blowAck AND NOT PreviousOutputBlocked; END_FOR;
 manualGripperPermit := Order.Sts.manual AND NOT Context.withRobot AND
-    Plant.manualGripperHandover AND homeValid AND areasClearNow AND NOT Plant.transferBusy AND
+    Plant.manualGripperHandover AND (homeValid OR (manualWithoutProduction AND Sts.manualStandstill)) AND areasClearNow AND NOT Plant.transferBusy AND
     NOT Plant.physicalStop AND NOT criticalNow AND NOT PreviousOutputBlocked;
 Manual(Cmd := Hmi.manual,
     ActivePanel := Hmi.link.uiActivePanel, Permit := manualGripperPermit,
@@ -281,7 +302,7 @@ IF Order.Sts.manual THEN
     cylHome := Manual.CylHome; cylWork := Manual.CylWork;
     vacValid := Manual.VacValid; vacHold := Manual.VacHold; blowReq := Manual.BlowReq;
 END_IF;
-macroPermit := manualGripperPermit AND Plant.mappingVerified AND Plant.stationIdleConfirmed AND Plant.physicalIdle AND
+macroPermit := manualGripperPermit AND homeValid AND Plant.mappingVerified AND Plant.stationIdleConfirmed AND Plant.physicalIdle AND
     NOT Context.orderActive AND NOT Recovery.Required AND NOT Plant.stationRecoveryRequired AND
     NOT protocolFault AND NOT criticalNow AND NOT PreviousOutputBlocked AND
     Rx.production_t1Mode AND Rx.production_tpEnabled AND NOT Rx.production_autoMode AND NOT Rx.production_t2Mode AND
@@ -311,11 +332,13 @@ ELSIF macroReply = 0 THEN
     END_IF;
     macroArmed := FALSE;
 END_IF;
-Gripper(Cfg := Cfg.gripper, Session := Link.Session AND NOT Recovery.Required AND NOT protocolFault,
+Gripper(Cfg := Cfg.gripper, Session := ((Link.Session AND NOT Recovery.Required) OR
+    (manualWithoutProduction AND Sts.manualStandstill AND manualGripperPermit)) AND NOT protocolFault,
     Permit := Order.Sts.newPermit OR Order.Sts.finishPermit OR manualGripperPermit,
     Critical := criticalNow OR PreviousOutputBlocked,
     RestoreApplied := PreviousOutputBlocked, AppliedHold := AppliedVacuumHold,
-    Reset := Recovery.Approved, CylHome := cylHome, CylWork := cylWork,
+    Reset := Recovery.Approved OR localGripperReset, CylHome := cylHome, CylWork := cylWork,
+    ManualCylinderRequest := Order.Sts.manual AND NOT macroAxis,
     CancelBlow := Order.Sts.startupInterrupted AND NOT Order.Sts.manual,
     VacValid := vacValid, VacHold := vacHold, BlowReq := blowReq,
     TogglePartsVacuum := macroVacuum,
@@ -325,7 +348,7 @@ Gripper(Cfg := Cfg.gripper, Session := Link.Session AND NOT Recovery.Required AN
 IF macroAxis AND (Gripper.Cyl[1].acceptedHome OR Gripper.Cyl[1].acceptedWork) THEN macroReply := 611; END_IF;
 IF macroVacuum AND Gripper.Vac[1].accepted AND Gripper.Vac[2].accepted AND
     Gripper.Vac[3].accepted AND Gripper.Vac[4].accepted THEN macroReply := 612; END_IF;
-IF Gripper.Fault THEN protocolFault := TRUE; END_IF;
+IF Gripper.Fault AND NOT (manualWithoutProduction AND Order.Sts.manual) THEN protocolFault := TRUE; END_IF;
 Areas(Session := Link.Session AND NOT Recovery.Required AND NOT protocolFault,
     Permit := (Order.Sts.newPermit OR Order.Sts.finishPermit) AND NOT criticalNow,
     Recover := Recovery.Approved, AccessReq := accessReq, Clear := areaClear, Inp := Plant.areas, Context := Context);
@@ -381,7 +404,7 @@ Tx.production_newOperationPermit := Sts.order.newPermit;
 Tx.production_finishPermit := Sts.order.finishPermit;
 Tx.production_stopRequest := NOT Sts.order.newPermit;
 Tx.production_endOrderRequest := Context.ending;
-Tx.production_criticalBlock := criticalNow OR protocolFault;
+Tx.production_criticalBlock := criticalNow OR protocolFault OR Gripper.Fault;
 Tx.production_recoveryRequired := Sts.recoveryRequired;
 Tx.production_blockCode := Sts.diag.code;
 IF Sts.session AND NOT Sts.recoveryRequired THEN
@@ -529,7 +552,7 @@ IF Order.Sts.stopped THEN Hmi.state.uiExecutionState := 40; END_IF;
 IF Drain.request THEN Hmi.state.uiExecutionState := 50; END_IF;
 IF Sts.recoveryRequired THEN Hmi.state.uiExecutionState := 90; END_IF;
 Hmi.state.xWorkWithRobot := Context.withRobot;
-Hmi.state.xRobotHomeValid := homeValid;
+Hmi.state.xRobotHomeValid := homeValid OR (Order.Sts.manual AND manualWithoutProduction AND Sts.manualStandstill);
 Hmi.state.xCanPhysicalStart := Order.Sts.canStart;
 Hmi.state.xHmiPausePending := Order.Sts.pausePending;
 Hmi.state.xHmiPaused := Order.Sts.paused;

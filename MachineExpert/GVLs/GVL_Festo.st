@@ -8,7 +8,7 @@ VAR_GLOBAL
     ConnectionId : UINT := 260; // CPX-AP-A-EP 10.0.1.41, profil Exact I/O size.
     // Festo -> PLC: kolejne bajty obrazu wejsciowego.
     EipInBytes : ARRAY[0..32] OF BYTE;
-    VacuumFeedbackCfg : ARRAY[1..5] OF ST_FestoVacuumFeedbackCfg; // AP18–AP22, progi w jednostkach obrazu.
+    VacuumFeedbackCfg : ARRAY[1..5] OF ST_FestoVacuumFeedbackCfg; // AP18–AP22, OUT B, ciśnienie w jednostkach 0,01 kPa.
     VacuumModuleHealthy : ARRAY[1..5] OF BOOL; // Oddzielna diagnostyka aktualna dla AP18–AP22.
 
     // PLC -> Festo: 8 slow = 16 bajtow; komendy z koncowej logiki wyjsc.

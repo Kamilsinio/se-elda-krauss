@@ -278,6 +278,7 @@ class FullStationTests(unittest.TestCase):
         from plc_station_cosim import StationCell
         c=StationCell(2);c.command('robotDisable');c.command('modeManual')
         c.start()
+        c.cfg['immCloseVerified']=True
         c.cfg['robot_Cfg']['manualHoldTimeout']=30
         c.hmi['link']['uiActivePanel']=201;c.scan()
         c.hmi['immManual']['positive'][1]=True;c.scan()
@@ -537,6 +538,7 @@ class EtherNetIpImageTests(unittest.TestCase):
 
     def test_atv_communication_lamp_tracks_link_while_elevator_is_disabled(self):
         station = self.cell.g['GVL_Station']
+        station['ElevatorCfgVerified'] = False
         hmi_status = self.cell.g['GVL_HMI']
         elevator = self.cell.main.v['station'].v['fbElevator']
         self.cell.g['GVL_IO_RAW']['di']['ATV320_stsWord_ETA3201'] = 0x0250
@@ -551,6 +553,62 @@ class EtherNetIpImageTests(unittest.TestCase):
                 self.assertEqual(hmi_status['hmiStatus']['xVfdCommOk'], expected)
                 self.assertEqual(elevator.v['stIn']['xCommOk'], expected)
                 self.assertFalse(elevator.v['stOut']['Drive']['enable'])
+
+    def test_conveyor_standstill_follows_final_plc_outputs(self):
+        outputs = self.cell.g['GVL_IO_RAW']['dout']
+        inputs = self.cell.g['GVL_Station']['Inputs']
+        signals = [('ctrl_turn_on_top_conveyor', 1), ('ctrl_turn_on_elevator_conveyor_in', 2),
+                   ('ctrl_turn_on_elevator_conveyor_out', 2), ('ctrl_turn_on_bottom_conveyor', 3)]
+        self.cell.scan()
+        self.assertTrue(all(inputs['beltsStopped'].values()))
+        for signal, belt in signals:
+            outputs[signal] = True
+            self.cell.scan()
+            self.assertEqual(inputs['beltsStopped'], {i: i != belt for i in range(1, 4)})
+            outputs[signal] = False
+            self.cell.scan()
+            self.assertTrue(all(inputs['beltsStopped'].values()))
+        self.cell.g['PLC_GVL']['PLC_R']['i_lwSystemFault_1'] = 1
+        self.cell.scan()
+        self.assertFalse(any(inputs['beltsStopped'].values()))
+
+    def test_confirmed_io_configuration_is_loaded_at_startup(self):
+        station = self.cell.g['GVL_Station']
+        self.assertTrue(station['Inputs']['mappingVerified'])
+        self.assertTrue(station['IoCfg']['configured'])
+        self.assertEqual(station['IoCfg']['stable'], 50)
+        self.assertTrue(self.robot['stationIoBound'])
+        self.assertTrue(self.robot['Plant']['retentionVerified'])
+        self.assertEqual(station['ElevatorCfg']['rMaxSpeed_Hz'], 15.0)
+        self.assertEqual(station['ElevatorCfg']['rStopSpeedThreshold_Hz'], 0.1)
+        self.cell.scan()
+        context = self.cell.g['GVL_RobotRetain']['Context']
+        self.assertTrue(all(row['verified'] for row in context['stationParameters'].values()))
+        self.assertEqual(context['stationParameters'][2]['fastHz'], 15.0)
+        self.assertTrue(station['AlarmCfg']['policyVerified'])
+        self.assertTrue(station['AlarmCfg']['critical'][25])
+        self.assertFalse(station['AlarmCfg']['critical'][49])
+        self.assertFalse(station['AlarmCfg']['latched'][49])
+        self.assertFalse(self.robot['Plant']['loadsConfirmed'])
+        self.assertFalse(self.robot['Plant']['robotContextConfirmed'])
+        self.assertFalse(self.cell.main.v['station'].v['robot'].v['Gripper'].v['Fault'])
+        context['stationParameters'][2]['stopDelayMs'] = 2500
+        self.assertFalse(station['Inputs']['imageFresh'])
+        self.assertFalse(any(station['Inputs']['moduleHealthy'].values()))
+        self.assertFalse(self.robot['Plant']['safetyOK'])
+        self.cell.connect_festo_scanner()
+        self.assertEqual(context['stationParameters'][2]['stopDelayMs'], 2500)
+        self.assertTrue(station['Inputs']['imageFresh'])
+        self.assertTrue(all(station['Inputs']['moduleHealthy'][i] for i in range(1, 12)))
+        self.cell.g['GVL_IO_RAW']['di']['ind_mcm_ready'] = True
+        self.cell.g['PLC_GVL']['PLC_R']['i_lwSystemFault_1'] = 1
+        self.cell.scan()
+        self.assertFalse(self.robot['Plant']['safetyValid'])
+        self.assertFalse(self.robot['Plant']['safetyOK'])
+        self.cell.eip_health[260] = 0
+        self.cell.scan()
+        self.assertFalse(station['Inputs']['imageFresh'])
+        self.assertFalse(any(station['Inputs']['moduleHealthy'].values()))
 
     def test_wired_b205_supplies_p4_and_hmi_with_local_io_validity(self):
         import re
@@ -798,6 +856,7 @@ class EtherNetIpImageTests(unittest.TestCase):
 
     def test_feedback_reaches_consumers_and_stale_values_lose_validity(self):
         station = self.cell.g['GVL_Station']
+        station['B301PolarityVerified'] = False
         station['IoCfg'].update(configured=True, stable=10)
         self.cell.connect_festo_scanner()
         station.update(LocalIoHealthy=True, StopPolarityVerified=True, StopHighWhenPressed=True)
@@ -880,7 +939,7 @@ class EtherNetIpImageTests(unittest.TestCase):
         station = self.cell.g['GVL_Station']
         raw = self.cell.g['GVL_IO_RAW']['di']
         self.robot['stationIoBound'] = True
-        station.update(LocalIoHealthy=True, StopHighWhenPressed=False)
+        station.update(LocalIoHealthy=True, StopPolarityVerified=False, StopHighWhenPressed=False)
         raw['ind_button_stop_process'] = True
         self.cell.scan()
         self.assertTrue(self.cell.main.v['inp']['robot_Plant']['physicalStop'])
@@ -899,7 +958,7 @@ class EtherNetIpImageTests(unittest.TestCase):
     def test_vacuum_feedback_needs_valid_status_and_live_process_image(self):
         festo = self.cell.g['GVL_Festo']
         self.cell.connect_festo_scanner()
-        festo['VacuumFeedbackCfg'][1].update(verified=True, vacuumBelowThreshold=True,
+        festo['VacuumFeedbackCfg'][1].update(verified=True, useOutB=False, vacuumBelowThreshold=True,
             holdThreshold=-300, releaseThreshold=-20, statusMask=1, statusExpected=1,
             qualityMask=3, qualityExpected=2)
         festo['EipInBytes'].update({13: 0x70, 14: 0xFE, 15: 1, 16: 2})
@@ -918,6 +977,42 @@ class EtherNetIpImageTests(unittest.TestCase):
         self.cell.eip_health[260] = 0
         self.cell.scan()
         self.assertFalse(feedback()['valid'] or feedback()['releaseConfirmed'])
+
+    def test_vacuum_out_b_uses_module_hysteresis_and_releases_at_minus_5_kpa(self):
+        festo = self.cell.g['GVL_Festo']
+        self.cell.connect_festo_scanner()
+        for index in range(1, 6):
+            cfg = festo['VacuumFeedbackCfg'][index]
+            self.assertTrue(cfg['useOutB'])
+            self.assertEqual(cfg['releaseThreshold'], -500)
+            cfg['verified'] = True
+        def pressure_sample(index, pressure, status, quality):
+            start = 13 + 4 * (index - 1)
+            raw_value = pressure & 0xFFFF
+            festo['EipInBytes'].update({start: raw_value & 0xFF, start + 1: raw_value >> 8,
+                                      start + 2: status, start + 3: quality})
+        def feedback(index):
+            return self.cell.main.v['inp']['robot_Plant']['vacuum'][index]
+        for index in range(1, 6):
+            pressure_sample(index, -3500, 0x02, 75)
+        self.cell.scan()
+        for index in range(1, 6):
+            self.assertTrue(feedback(index)['valid'] and feedback(index)['ok'])
+            self.assertFalse(feedback(index)['releaseConfirmed'])
+        pressure_sample(1, -2900, 0, 50)
+        pressure_sample(2, -501, 0, 33)
+        pressure_sample(3, -500, 0, 0)
+        pressure_sample(4, 0, 0x02, 0)
+        pressure_sample(5, -6000, 0x0A, 100)
+        self.cell.scan()
+        self.assertTrue(feedback(1)['valid']);self.assertFalse(feedback(1)['ok'])
+        self.assertFalse(feedback(2)['releaseConfirmed'])
+        self.assertTrue(feedback(3)['releaseConfirmed'])
+        self.assertFalse(feedback(4)['releaseConfirmed'])
+        self.assertFalse(feedback(5)['valid'] or feedback(5)['ok'])
+        self.cell.eip_health[260] = 0
+        self.cell.scan()
+        self.assertFalse(any(feedback(i)['valid'] or feedback(i)['ok'] or feedback(i)['releaseConfirmed'] for i in range(1, 6)))
 
     def test_oi_fault_is_never_used_as_lock_confirmation(self):
         station = self.cell.g['GVL_Station']
@@ -1016,6 +1111,10 @@ class EtherNetIpImageTests(unittest.TestCase):
         raw=g['GVL_IO_RAW']['dout']
         signals=(('mouldAreaFree','ctrl_e67_imm_mould_area_free'),
                  ('mouldClose','ctrl_e67_imm_enable_mould_closure'),
+                 ('mouldFullOpen','ctrl_e67_imm_enable_full_mould_opening'),
+                 ('standaloneAllowed','ctrl_e67_imm_robot_operation_mode'),
+                 ('ejectorBack','ctrl_e67_imm_enable_ejector_back'),
+                 ('ejectorForward','ctrl_e67_imm_enable_ejector_forward'),
                  ('mouldEntryPermit','ctrl_robot_mould_entry_permit'))
         g['GVL_Station']['LocalIoHealthy']=True
         for flag,name in signals:

@@ -380,7 +380,13 @@ class IntegrationTests(unittest.TestCase):
         cell.g['GVL_Robot']['Cfg'].update(hmiTimeout=300, manualHoldTimeout=100)
         hmi = cell.main.v['hmiRuntime']
         for seq, (panel, code, buttons) in enumerate(((112, 2, 1 << 8), (201, 6, 1), (115, 5, 2)), 1):
-            cell.publish_manual_frame(panel, code, buttons, seq)
+            cell.publish_manual_frame(panel, code, 0, 2 * seq - 1)
+            cell.scan()
+            self.assertTrue(hmi['manualFrameValid'])
+            self.assertFalse(any(hmi['stationManual']['positive'].values()))
+            self.assertFalse(any(hmi['immManual']['positive'].values()))
+            self.assertFalse(any(hmi['manual']['cylHome'].values()))
+            cell.publish_manual_frame(panel, code, buttons, 2 * seq)
             cell.scan()
             self.assertTrue(hmi['manualFrameValid'])
             self.assertEqual(hmi['stationManual']['positive'][12], panel == 112)
@@ -568,7 +574,7 @@ class IntegrationTests(unittest.TestCase):
         from plc_station_main import MainCell
         cell = MainCell()
         exported = cell.g['GVL_HMI']
-        doc = (cell.r.root / 'docs/hmi-vijeo-symbols.txt').read_text(encoding='utf-8')
+        doc = (cell.r.root / 'docs/hmi-vijeo-symbols.md').read_text(encoding='utf-8')
         expected = {line.split()[-1] for line in doc.splitlines()
                     if line.startswith(('R ', 'RW ')) and line.split()[-1].startswith('GVL_HMI.')}
 
@@ -593,7 +599,9 @@ class IntegrationTests(unittest.TestCase):
             self.assertFalse(output[key],key)
         self.assertFalse(cell.g['GVL_Station']['Material']['emptyConfirmed'])
         self.assertFalse(cell.g['GVL_Robot']['Drain']['done'])
-        self.assertFalse(cell.g['GVL_Station']['Alarms']['policyReady'])
+        self.assertTrue(cell.g['GVL_Station']['Alarms']['policyReady'])
+        self.assertTrue(cell.g['GVL_Station']['Alarms']['entries'][25]['active'])
+        self.assertFalse(cell.g['GVL_Station']['Io']['valid'])
     def test_leaving_home_during_started_cycle_does_not_revoke_finish_permission(self):
         r=runtime();f=r.instance('FB_OrderManager');c=context(r);c['orderActive']=True
         a=dict(Cmd=r.value('ST_RobotCommands'),Context=c,Drain=r.value('ST_RobotDrain'),
@@ -649,22 +657,24 @@ class IntegrationTests(unittest.TestCase):
         self.assertTrue(f.v['Applied'][1]['work']);self.assertFalse(f.v['Applied'][2]['home'])
         args.update(Manual=False,NewPermit=False);mask[1]=False;f.run(**args)
         self.assertFalse(f.v['Applied'][1]['work'])
-    def test_station_hmi_freezes_payload_waits_for_semantic_result_and_rejects_duplicate(self):
+    def test_station_hmi_waits_for_semantic_result_and_rejects_duplicate(self):
         r=runtime();f=r.instance('FB_RobotHmi');c=context(r);h=r.value('ST_RobotHmiV2')
         args=dict(Hmi=h,Context=c,DataValid=True,GenerationValid=True,Timeout=500)
         h['link']['uiHmiHeartbeat']=1;f.run(**args)
         h['link']['xArmReq']=True;h['link']['uiHmiHeartbeat']=2;f.run(**args)
         h['link']['xArmReq']=False
-        req=h['cmd']['station1ParamApply'];req.update(udiSessionId=h['link']['udiSessionId'],udiRequestId=1,xReq=True)
-        h['stationEdit'][1]['sensorStableMs']=15;f.run(**args)
-        self.assertEqual(f.v['StationKey'],12);self.assertEqual(f.v['StationSnapshot']['sensorStableMs'],15)
-        h['stationEdit'][1]['sensorStableMs']=999;f.run(**args)
-        self.assertEqual(f.v['StationSnapshot']['sensorStableMs'],15);self.assertFalse(h['rsp']['station1ParamApply']['xAck'])
+        req=h['cmd']['station5ParamReload'];req.update(udiSessionId=h['link']['udiSessionId'],udiRequestId=1,xReq=True)
+        f.run(**args)
+        self.assertEqual(f.v['StationKey'],20)
+        f.run(**args)
+        self.assertEqual(f.v['StationKey'],0)
+        self.assertFalse(h['rsp']['station5ParamReload']['xAck'])
         f.run(**args,Complete=True,CompleteReason=50)
-        self.assertEqual(h['rsp']['station1ParamApply']['uiResult'],2)
+        self.assertEqual(h['rsp']['station5ParamReload']['uiResult'],2)
+        self.assertEqual(h['rsp']['station5ParamReload']['uiReason'],50)
         req['xReq']=False;f.run(**args,Complete=False)
         req['xReq']=True;f.run(**args)
-        self.assertEqual(h['rsp']['station1ParamApply']['uiReason'],120);self.assertEqual(f.v['StationKey'],0)
+        self.assertEqual(h['rsp']['station5ParamReload']['uiReason'],120);self.assertEqual(f.v['StationKey'],0)
     def test_coil_goal_cannot_change_while_its_belt_moves(self):
         r=runtime();f=r.instance('FB_StationCoils');cmd={i:r.value('ST_StationCoil') for i in range(1,11)}
         loss=copy.deepcopy(cmd);allowed={i:True for i in range(1,11)}

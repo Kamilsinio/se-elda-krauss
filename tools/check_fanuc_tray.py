@@ -399,6 +399,19 @@ class TrayChecks(unittest.TestCase):
         self.assertEqual(cell.event_count('samplesPlaced'),4)
         self.assertEqual(cell.event_count('rejectsPlaced'),4)
 
+    def test_rejected_batch_completes_with_missing_suction(self):
+        for mode,quantity in ((1,7),(2,8)):
+            with self.subTest(mode=mode):
+                c=Cell(mode=mode)
+                c.start()
+                c.vac_fail.add(1)
+                c.begin(1,count=quantity,reject=True)
+                c.until(lambda:c.get(c.p,'state')==350)
+                self.assertEqual(c.output('r2p.production.loadMask') % 2,0)
+                c.until(lambda:c.total('rejectsPlaced')==quantity)
+                self.assertEqual(c.total('productsPlaced'),0)
+                self.assertFalse(c.get(c.b,'needsRecovery'))
+
     def test_stop_or_order_end_while_waiting_outside_empty_source(self):
         for request in ('stopRequest', 'endOrderRequest'):
             with self.subTest(request=request):

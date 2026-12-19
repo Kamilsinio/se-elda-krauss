@@ -6,7 +6,7 @@ STRUCT
     safetyOK : BOOL;
     processOK : BOOL;
     mappingVerified : BOOL;
-    retentionVerified : BOOL;
+    retentionVerified : BOOL := TRUE; // Uruchamiający potwierdził zachowanie Context po restarcie M241, 19.12.2026.
     contextRestored : BOOL;
     stationCommandComplete : BOOL;
     stationCommandReason : UINT;

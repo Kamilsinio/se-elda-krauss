@@ -1,0 +1,67 @@
+panel;obiekt;opis;grupa;kod
+1;Commutateur01;Manual;7;1
+1;Commutateur04;Reset alarmów PLC;7;2
+3;Commutateur03;Reset alarmów PLC;7;22
+111;Commutateur13;Transporter naprzód;1;1
+111;Commutateur10;M1 V107/V108 WORK;1;4
+111;Commutateur08;M1 V107/V108 HOME;1;8
+111;Commutateur09;M2 V101/V102 WORK;1;16
+111;Commutateur02;M2 V101/V102 HOME;1;32
+111;Commutateur03;M3 V103/V104 WORK;1;64
+111;Commutateur05;M3 V103/V104 HOME;1;128
+111;Commutateur07;M4 V105/V106 WORK;1;256
+111;Commutateur06;M4 V105/V106 HOME;1;512
+111;Commutateur12;M5 V109/V110 WORK;1;1024
+111;Commutateur11;M5 V109/V110 HOME;1;2048
+112;Commutateur11;Taśma windy IN;2;1
+112;Commutateur12;Taśma windy OUT;2;2
+112;Commutateur09;Oś góra;2;4
+112;Commutateur10;Oś dół;2;8
+112;Commutateur03;V201 WORK;2;16
+112;Commutateur02;V201 HOME;2;32
+112;Commutateur06;V202 WORK;2;64
+112;Commutateur05;V202 HOME;2;128
+112;Commutateur08;V203 WORK;2;256
+112;Commutateur07;V203 HOME;2;512
+113;Commutateur12;Taśma na zewnątrz;3;1
+113;Commutateur03;V301/V302 WORK;3;4
+113;Commutateur02;V301/V302 HOME;3;8
+113;Commutateur06;V303/V304 WORK;3;16
+113;Commutateur05;V303/V304 HOME;3;32
+115;Commutateur09;V501 WORK;5;1
+115;Commutateur02;V501 HOME;5;2
+115;Commutateur03;V502 WORK;5;4
+115;Commutateur05;V502 HOME;5;8
+115;Commutateur06;V503 WORK;5;16
+115;Commutateur07;V503 HOME;5;32
+115;Commutateur08;V504 WORK;5;64
+115;Commutateur10;V504 HOME;5;128
+115;Commutateur11;V505 WORK;5;256
+115;Commutateur12;V505 HOME;5;512
+115;Commutateur14;V509 Załącz;5;1024
+115;Commutateur13;V509 Wyłącz;5;2048
+115;Commutateur16;V509 Przedmuch;5;3072
+115;Commutateur18;V510 Załącz;5;4096
+115;Commutateur17;V510 Wyłącz;5;8192
+115;Commutateur19;V510 Przedmuch;5;12288
+115;Commutateur21;V511 Załącz;5;16384
+115;Commutateur20;V511 Wyłącz;5;32768
+115;Commutateur22;V511 Przedmuch;5;49152
+115;Commutateur24;V512 Załącz;5;65536
+115;Commutateur23;V512 Wyłącz;5;131072
+115;Commutateur25;V512 Przedmuch;5;196608
+115;Commutateur27;V513 Załącz;5;262144
+115;Commutateur26;V513 Wyłącz;5;524288
+115;Commutateur28;V513 Przedmuch;5;786432
+201;Commutateur02;KF202 zezwól na zamknięcie formy;6;1
+201;Commutateur01;KF203 zezwól na pełne otwarcie formy;6;4
+201;Commutateur04;KF205 zezwól na wyrzutnik w tył;6;16
+201;Commutateur05;KF206 zezwól na wyrzutnik w przód;6;64
+121;Commutateur09;Wczytaj / Anuluj;7;6
+121;Commutateur02;Zastosuj;7;5
+122;Commutateur09;Wczytaj / Anuluj;7;10
+122;Commutateur02;Zastosuj;7;9
+123;Commutateur09;Wczytaj / Anuluj;7;14
+123;Commutateur02;Zastosuj;7;13
+124;Commutateur09;Wczytaj / Anuluj;7;18
+124;Commutateur02;Zastosuj;7;17

@@ -47,7 +47,7 @@ def combine(tray,box,binding=None):
     tasks={name:{key:flag('native.'+name+'.'+key) for key in ('running','paused')} for name in ('box','tray')}
     ar={};af={}
     for name in ['mask1','mask2','mask3','mask4','mask5','trayMask','cylFold','cylStraight']:ar['active.'+name]=reg('api.active.'+name)
-    for name in ['mask','qty','stackId','cycleId','trayIndex','work','state','resumeState','capacity']:ar['runtime.'+name]=reg('api.runtime.'+name)
+    for name in ['mask','qty','stackId','cycleId','trayIndex','work','state','resumeState','capacity','destination']:ar['runtime.'+name]=reg('api.runtime.'+name)
     for name in ['safe','needsRecovery','armed','batchAssigned','pickupConfirmed','immExited','releasing','cylDone','vacDone','releaseDone','eventDone','deviceDone']:
         af[name]=flag('api.'+name)
     if 'immEntryPermit' in manifests[2]['native']:

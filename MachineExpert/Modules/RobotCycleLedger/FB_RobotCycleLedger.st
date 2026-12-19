@@ -54,7 +54,13 @@ FOR i := 1 TO 10 DO
     Commit[i] := FALSE;
     IF TaskDone[i] THEN Context.tasks[i].pending := FALSE; END_IF;
 END_FOR;
-IF NOT Context.valid OR Context.schema <> 4 THEN Fault := TRUE; END_IF;
+(* Pierwsze uruchomienie bez zlecenia oczekuje na uzgodnienie kontekstu.
+   Bledny kontekst aktywnego zlecenia lub sesji pozostaje usterka. *)
+IF (NOT Context.valid OR Context.schema <> 4) AND
+   (Session OR Context.valid OR Context.schema <> 0 OR Context.orderActive OR Context.withRobot OR
+    Context.ending OR Context.assigned OR Context.cycles[1].occupied OR Context.cycles[2].occupied) THEN
+    Fault := TRUE;
+END_IF;
 IF Context.assigned AND ((Context.assignedSlot < 1) OR (Context.assignedSlot > 2)) THEN Fault := TRUE; END_IF;
 FOR i := 1 TO 2 DO
     delta[i] := 0;

@@ -41,10 +41,10 @@ Przed zmianami zapisz `DIOCFGSV.IO` danej jednostki. Porównaj przypisania w `I/
 | Kanał | Wiązanie i oczekiwane działanie |
 |---|---|
 | SPACE_CLEAR | `Output Signal = 185`, `DO[185]` na `89/1/513` → `EipInWords[32].0` → `GVL_IO_RAW.di.ind_robot_mould_space_clear`. ON oznacza wolną strefę. Brak lub niewiarygodność odbiera KF201/KF202. |
-| SPACE_ENTRY | `Input Signal = 249`, `EipOutWords[36].0` → `DI[249]` na `89/1/577`. PLC wystawia zgodę po odebraniu KF202 co najmniej o skan wcześniej, pełnym otwarciu i potwierdzeniu blokady Krauss. |
-| Blokada zamykania i wynik wtrysku | Potwierdzenia Krauss do `GVL_IO_RAW.di.ind_imm_mould_closing_blocked` i `GVL_IO_RAW.di.ind_imm_reject_result_valid`. DI171 niesie odrębny status komendy PLC. |
-| KF201 / KF202 | KEC11/Q0 (%QX4.0) oraz KEC11/Q1 (%QX4.1) według mapy. Potwierdź przewody, polaryzację i reakcję Krauss. `spaceConfigured`, `spaceValid`, `immOutputsVerified` wymagają weryfikacji i diagnostyki. |
-| KF203–KF210 | Potwierdź faktycznego właściciela, wspólne zasilanie KF204–KF210 przez KF203:14 i warunki podtrzymania do końca rozpoczętego cyklu. |
+| SPACE_ENTRY | `Input Signal = 249`, `EipOutWords[36].0` → `DI[249]` na `89/1/577`. PLC wystawia zgodę po odebraniu KF202 co najmniej o skan wcześniej, pełnym otwarciu KF103 i potwierdzonej reakcji interfejsu. |
+| Blokada zamykania i wynik wtrysku | Brak osobnych DI. Blokada procesowa wynika z KF103 i wycofanego KF202 w poprzednim skanie. Wynik KF101 odczytać po KF103. DI171 niesie status komendy PLC. |
+| KF201 / KF202 | KEC11/Q0 (%QX4.0) oraz KEC11/Q1 (%QX4.1) według mapy. Okablowanie, polaryzację i reakcję Krauss potwierdził uruchamiający w zakresie BOX. `spaceValid` wymaga bieżącego obrazu skanera. |
+| KF203–KF210 | Odebrana mapa niezależnych styków, KF204 HIGH = bez robota. Sekwencja BOX: KF203 do KF103, wyrzutniki po KF103. KF207–KF210 bez zezwoleń. Blistry oczekują na uzgodnienie. |
 
 Przed włączeniem strefy odbierz wymianę obu bitów i potwierdź reakcję przy utracie i powrocie komunikacji, ponieważ powrót DI do ON może zwolnić HOLD Space Function. Przed zdjęciem rezerwacji forma wymaga przebiegu strefy wolna → zajęta → wolna. Po utracie ważności lub niepotwierdzonym wyjeździe uzbrojenie wymaga ważnej wolnej strefy, HOME i świeżego fizycznego Startu. [Lista I/O](lista-io-plc-fanuc.md#forma-i-space-function) · [FANUC B-83284EN/09, §3.14](https://robochallenge.pl/wp-content/uploads/2021/10/R-30iB_Plus_basic_operator_manual_B-83284EN_09_Robo_Challenge.pdf#page=154) · [EUROMAP 67](https://www.euromap.org/media/recommendations/67/2015/EU%2067_Ver_1.11_May2015.pdf).
 

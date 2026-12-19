@@ -29,6 +29,59 @@ VAR
  immIndex : INT;
 END_VAR
 PRG_IO_Read();
+(* Zatwierdzone nastawy uruchomieniowe. Inicjalizacja tylko przy pustej pamięci
+   konfiguracji; zapisane parametry i ich rewizje pozostają w Context. *)
+IF NOT GVL_RobotRetain.Context.valid AND GVL_RobotRetain.Context.schema = 0 AND
+   NOT GVL_RobotRetain.Context.orderActive AND NOT GVL_RobotRetain.Context.ending THEN
+ FOR moduleIndex := 1 TO 4 DO
+  IF GVL_RobotRetain.Context.stationParamRevision[moduleIndex] = 0 AND
+     NOT GVL_RobotRetain.Context.stationParameters[moduleIndex].verified THEN
+   GVL_RobotRetain.Context.stationParameters[moduleIndex].sensorStableMs := 50;
+   GVL_RobotRetain.Context.stationParameters[moduleIndex].stopDelayMs := 2000;
+   GVL_RobotRetain.Context.stationParameters[moduleIndex].moveTimeoutMs := 10000;
+   GVL_RobotRetain.Context.stationParameters[moduleIndex].actuatorTimeoutMs := 3000;
+   IF moduleIndex = 2 THEN
+    GVL_RobotRetain.Context.stationParameters[moduleIndex].slowHz := 5.0;
+    GVL_RobotRetain.Context.stationParameters[moduleIndex].fastHz := 15.0;
+   END_IF;
+   GVL_RobotRetain.Context.stationParameters[moduleIndex].verified := TRUE;
+   GVL_RobotRetain.Context.stationParamRevision[moduleIndex] := 1;
+  END_IF;
+ END_FOR;
+END_IF;
+(* GAP-12: uzgodniona macierz alarmów. Pozycja 13 wycofana, BAT401 jest rezerwą. *)
+GVL_Station.AlarmCfg.policyVerified := TRUE;
+FOR moduleIndex := 1 TO 52 DO
+ GVL_Station.AlarmCfg.configured[moduleIndex] := moduleIndex <> 13;
+ GVL_Station.AlarmCfg.critical[moduleIndex] := moduleIndex = 12 OR
+  (moduleIndex >= 14 AND moduleIndex <= 25) OR moduleIndex = 27 OR moduleIndex = 28 OR
+  (moduleIndex >= 31 AND moduleIndex <= 40);
+ GVL_Station.AlarmCfg.latched[moduleIndex] := moduleIndex <= 11 OR
+  (moduleIndex >= 15 AND moduleIndex <= 24) OR moduleIndex = 27 OR moduleIndex = 28 OR
+  (moduleIndex >= 31 AND moduleIndex <= 40);
+ GVL_Station.AlarmCfg.station[moduleIndex] := 0;
+END_FOR;
+GVL_Station.AlarmCfg.station[14] := 2;
+GVL_Station.AlarmCfg.station[15] := 2;
+GVL_Station.AlarmCfg.station[16] := 1;
+GVL_Station.AlarmCfg.station[17] := 2;
+GVL_Station.AlarmCfg.station[18] := 3;
+GVL_Station.AlarmCfg.station[19] := 1;
+GVL_Station.AlarmCfg.station[20] := 3;
+GVL_Station.AlarmCfg.station[23] := 5;
+GVL_Station.AlarmCfg.station[24] := 5;
+FOR moduleIndex := 31 TO 40 DO
+ GVL_Station.AlarmCfg.station[moduleIndex] := 5;
+END_FOR;
+GVL_Station.AlarmCfg.station[42] := 4;
+FOR moduleIndex := 44 TO 46 DO
+ GVL_Station.AlarmCfg.station[moduleIndex] := 1;
+END_FOR;
+GVL_Station.AlarmCfg.station[47] := 3;
+GVL_Station.AlarmCfg.station[48] := 3;
+GVL_Station.AlarmCfg.station[49] := 2;
+GVL_Station.AlarmCfg.station[50] := 2;
+GVL_Station.AlarmCfg.station[51] := 5;
 cfg.robot_Cfg := GVL_Robot.Cfg;
 cfg.immCloseVerified := GVL_Robot.immOutputsVerified;
 cfg.robot_stationIoBound := GVL_Robot.stationIoBound AND GVL_Station.LocalIoHealthy;
@@ -118,6 +171,11 @@ inp.robot_storageIn.RobotSideOpeningPermission := cfg.robot_stationIoBound AND
 inp.robot_storageIn.OperatorSideOpeningPermission := cfg.robot_stationIoBound AND
  inp.io_di.ind_spacer_storage_operator_side_doors_opening_permission;
 
+(* Ważność stref wynika z ich rzeczywistych źródeł. Gotowość i rezerwacje wyznacza kontroler. *)
+inp.robot_Plant.areas[1].valid := cfg.robot_stationIoBound AND festoValid[3] AND festoValid[5] AND festoValid[6];
+inp.robot_Plant.areas[2].valid := cfg.robot_stationIoBound AND festoValid[9] AND festoValid[10] AND GVL_Station.DriveFrequencyValid;
+inp.robot_Plant.areas[3].valid := cfg.robot_stationIoBound AND inp.robot_storageIn.Left.valid AND inp.robot_storageIn.Right.valid;
+
 (* ST.5: AP16 w BAT400 oraz KEC3. Polityki i dopuszczenia zachowują dotychczasowe źródło. *)
 inp.robot_Plant.cylinders[1].valid := festoValid[11];
 inp.robot_Plant.cylinders[1].atHome := festoValid[11] AND inp.io_di.ind_axis_7_home;
@@ -128,7 +186,7 @@ FOR cylinderIndex := 2 TO 5 DO
  inp.robot_Plant.cylinders[cylinderIndex].atWork := cfg.robot_stationIoBound AND inp.io_di.gripperWork[cylinderIndex];
 END_FOR;
 
-(* AP18–AP22: INT, status i jakość. Polaryzacja, progi i maski wymagają odbioru dla danego VBH. *)
+(* AP18–AP22: INT16 / 100 = kPa, status i jakość procesu. Chwyt przez OUT B uzgodniony dla VBH FW 1.6.13. *)
 FOR vacuumIndex := 1 TO 5 DO
  vacuumCfg := GVL_Festo.VacuumFeedbackCfg[vacuumIndex];
  vacuumByte := 13 + 4 * (vacuumIndex - 1);
@@ -143,10 +201,17 @@ FOR vacuumIndex := 1 TO 5 DO
   GVL_Festo.VacuumModuleHealthy[vacuumIndex] AND
   (GVL_Festo.EipInBytes[vacuumByte + 2] AND vacuumCfg.statusMask) = vacuumCfg.statusExpected AND
   (GVL_Festo.EipInBytes[vacuumByte + 3] AND vacuumCfg.qualityMask) = vacuumCfg.qualityExpected;
- inp.robot_Plant.vacuum[vacuumIndex].ok := inp.robot_Plant.vacuum[vacuumIndex].valid AND
-  ((vacuumCfg.vacuumBelowThreshold AND vacuumValue <= vacuumCfg.holdThreshold) OR
-   (NOT vacuumCfg.vacuumBelowThreshold AND vacuumValue >= vacuumCfg.holdThreshold));
+ IF vacuumCfg.useOutB THEN
+  // Komparator B zapewnia histerezę niezależnie od cyklu Air-Save.
+  inp.robot_Plant.vacuum[vacuumIndex].ok := inp.robot_Plant.vacuum[vacuumIndex].valid AND
+   (GVL_Festo.EipInBytes[vacuumByte + 2] AND 16#02) <> 0;
+ ELSE
+  inp.robot_Plant.vacuum[vacuumIndex].ok := inp.robot_Plant.vacuum[vacuumIndex].valid AND
+   ((vacuumCfg.vacuumBelowThreshold AND vacuumValue <= vacuumCfg.holdThreshold) OR
+    (NOT vacuumCfg.vacuumBelowThreshold AND vacuumValue >= vacuumCfg.holdThreshold));
+ END_IF;
  inp.robot_Plant.vacuum[vacuumIndex].releaseConfirmed := inp.robot_Plant.vacuum[vacuumIndex].valid AND
+  (NOT vacuumCfg.useOutB OR (GVL_Festo.EipInBytes[vacuumByte + 2] AND 16#02) = 0) AND
   ((vacuumCfg.vacuumBelowThreshold AND vacuumValue >= vacuumCfg.releaseThreshold) OR
    (NOT vacuumCfg.vacuumBelowThreshold AND vacuumValue <= vacuumCfg.releaseThreshold));
 END_FOR;

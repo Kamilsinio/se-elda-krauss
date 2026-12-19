@@ -1,0 +1,85 @@
+int p = _CurPanelID.getIntValue();
+int group = 0;
+int base = 0;
+if (p >= 111 && p <= 115) group = p - 110;
+if (p == 201) group = 6;
+if (p == 1) group = 7;
+if (p == 3) { group = 7; base = 20; }
+if (p >= 121 && p <= 124) { group = 7; base = (p - 120) * 4; }
+int pulse = ManualTouch.getIntValue();
+int owner = ManualOwner.getIntValue();
+int seq = (ManualSeq.getIntValue() % 255) + 1;
+int pending = ManualPendingFrame.getIntValue();
+boolean acknowledged = pending == 0 || (_SoM.KEB1.Application.GVL_HMI.diManualFrameAck.isDataQualityGood() && _SoM.KEB1.Application.GVL_HMI.diManualFrameAck.getIntValue() == pending);
+int age = acknowledged ? 0 : ManualPendingTicks.getIntValue() + 1;
+ManualPendingTicks.write(age);
+boolean quality = _SoM.KEB1.Application.GVL_HMI.hmiV2.link.uiContractVersion.isDataQualityGood() && _SoM.KEB1.Application.GVL_HMI.hmiV2.link.uiContractVersion.getIntValue() == 4 &&
+    ComHbAge.getIntValue() > 0 && ComHbAge.getIntValue() < 30 && _SoM.KEB1.Application.GVL_HMI.diManualFrame.isDataQualityGood() && _SoM.KEB1.Application.GVL_HMI.hmiV2.link.uiActivePanel.isDataQualityGood() &&
+    _SoM.KEB1.Application.GVL_Station.ManualFrameReady.isDataQualityGood() && _SoM.KEB1.Application.GVL_HMI.diManualReply.isDataQualityGood() && _SoM.KEB1.Application.GVL_HMI.diManualFrameAck.isDataQualityGood();
+if (p != ManualPanel.getIntValue() || !quality || _SoM.KEB1.Application.GVL_HMI.hmiV2.link.uiActivePanel.getIntValue() != p || group == 0) {
+    if (p != ManualPanel.getIntValue()) {
+        ComConfirmPanel.write(0);
+        ComConfirmTicks.write(0);
+        ManualPanel.write(p);
+        ManualDown.write(0);
+        ManualOwner.write(0);
+    } else if (owner > 0) ManualOwner.write(-1);
+    ManualBarrier.write(1);
+    ManualSeen.write(pulse);
+    ManualWait.write(0);
+    ManualResult.write(-1);
+    ManualPendingFrame.write(0);
+    ManualPendingTicks.write(0);
+    if (_SoM.KEB1.Application.GVL_HMI.diManualFrame.isDataQualityGood() && _SoM.KEB1.Application.GVL_HMI.diManualFrame.getIntValue() != 0) _SoM.KEB1.Application.GVL_HMI.diManualFrame.write(0);
+    if (quality && _SoM.KEB1.Application.GVL_HMI.hmiV2.link.uiActivePanel.getIntValue() != p) _SoM.KEB1.Application.GVL_HMI.hmiV2.link.uiActivePanel.write(p);
+} else if (owner < 0 || (owner > 0 && (owner / 1048576 != group || ManualDown.getIntValue() != 1 ||
+    _SoM.KEB1.Application.GVL_Station.ManualFrameReady.getIntValue() != 1 || p == 114 || age >= 5))) {
+    if (_SoM.KEB1.Application.GVL_HMI.diManualFrame.getIntValue() != 0) _SoM.KEB1.Application.GVL_HMI.diManualFrame.write(0);
+    ManualPendingFrame.write(0);
+    ManualPendingTicks.write(0);
+    ManualOwner.write(-1);
+    ManualSeen.write(pulse);
+    ManualBarrier.write(1);
+    ManualResult.write(-1);
+    ManualWait.write(0);
+    if (ManualDown.getIntValue() == 0) ManualOwner.write(0);
+} else if (owner == 0) {
+    boolean releasing = pending != 0 && pending % 1048576 != base;
+    if (acknowledged && pending != 0 && !releasing) ManualBarrier.write(0);
+    if (acknowledged || releasing) {
+        if (releasing) ManualBarrier.write(1);
+        int next = seq * 8388608 + group * 1048576 + base;
+        ManualSeq.write(seq);
+        ManualPendingFrame.write(next);
+        ManualPendingTicks.write(0);
+        _SoM.KEB1.Application.GVL_HMI.diManualFrame.write(next);
+        ManualSeen.write(pulse);
+    } else if (age >= 5) {
+        ManualBarrier.write(1);
+        ManualPendingTicks.write(0);
+        _SoM.KEB1.Application.GVL_HMI.diManualFrame.write(pending);
+    }
+} else if (acknowledged && pulse != ManualSeen.getIntValue()) {
+    if (ManualSent.getIntValue() == 0 && group == 7) {
+        ManualReplyOld.write(_SoM.KEB1.Application.GVL_HMI.diManualReply.getIntValue());
+        ManualWait.write(seq);
+        ManualAge.write(0);
+    }
+    ManualSeq.write(seq);
+    int next = seq * 8388608 + owner;
+    ManualPendingFrame.write(next);
+    ManualPendingTicks.write(0);
+    _SoM.KEB1.Application.GVL_HMI.diManualFrame.write(next);
+    ManualSent.write(1);
+    ManualSeen.write(pulse);
+}
+if (ManualWait.getIntValue() > 0 && quality) {
+    int reply = _SoM.KEB1.Application.GVL_HMI.diManualReply.getIntValue();
+    if (reply != ManualReplyOld.getIntValue() && (reply / 256) % 256 == ManualWait.getIntValue()) {
+        ManualResult.write(reply % 256);
+        ManualWait.write(0);
+    } else if (ManualAge.getIntValue() >= 30) {
+        ManualResult.write(-1);
+        ManualWait.write(0);
+    } else ManualAge.write(ManualAge.getIntValue() + 1);
+}

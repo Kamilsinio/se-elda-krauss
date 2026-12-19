@@ -9,6 +9,8 @@ VAR
     robotImageTimeout : TON;
     festoDiag : FB_FestoDiagnostics;
     vacuumIndex : INT;
+    manualIndex : INT;
+    devicePermission : BOOL;
 END_VAR
 (**************************)	
 (********* INPUTS *********)	
@@ -137,6 +139,11 @@ GVL_IO.di.ind_button_open_close_robot_cell_doors := GVL_IO_RAW.di.ind_button_ope
 GVL_IO.di.ind_button_samples := GVL_IO_RAW.di.ind_button_samples;
 (* PLCSystem. Bity 0 i 1 są zerowane przy usterce I/O wbudowanego lub TM3. *)
 GVL_Station.LocalIoHealthy := (PLC_GVL.PLC_R.i_lwSystemFault_1 AND 16#3) = 16#3;
+(* Postój procesowy taśm z końcowego wysterowania PLC; sekwencje zachowują zwłoki hamowania. *)
+GVL_Station.Inputs.beltsStopped[1] := GVL_Station.LocalIoHealthy AND NOT GVL_IO_RAW.dout.ctrl_turn_on_top_conveyor;
+GVL_Station.Inputs.beltsStopped[2] := GVL_Station.LocalIoHealthy AND
+    NOT GVL_IO_RAW.dout.ctrl_turn_on_elevator_conveyor_in AND NOT GVL_IO_RAW.dout.ctrl_turn_on_elevator_conveyor_out;
+GVL_Station.Inputs.beltsStopped[3] := GVL_Station.LocalIoHealthy AND NOT GVL_IO_RAW.dout.ctrl_turn_on_bottom_conveyor;
 GVL_Station.PhysicalStopValid := GVL_Station.StopPolarityVerified AND GVL_Station.LocalIoHealthy AND
     GVL_Robot.stationIoBound;
 GVL_IO.di.ind_button_stop_process := GVL_Station.PhysicalStopValid AND
@@ -179,7 +186,8 @@ GVL_IO.di.ind_e67_imm_core_2_in_position_1 := GVL_IO_RAW.di.ind_e67_imm_core_2_i
 GVL_IO.di.ind_e67_imm_core_2_in_position_2 := GVL_IO_RAW.di.ind_e67_imm_core_2_in_position_2;
 
 (* Gotowość MCM pochodzi z fizycznego KEC2/I13. safetyValid potwierdza przypisanie kanału. *)
-GVL_Robot.Plant.safetyValid := GVL_Robot.stationIoBound;
+GVL_Robot.Plant.mappingVerified := GVL_Robot.stationIoBound AND GVL_Station.Inputs.mappingVerified AND GVL_Robot.Cfg.link.configured;
+GVL_Robot.Plant.safetyValid := GVL_Robot.stationIoBound AND GVL_Station.LocalIoHealthy;
 GVL_Robot.Plant.safetyOK := GVL_Robot.Plant.safetyValid AND GVL_IO_RAW.di.ind_mcm_ready;
 GVL_IO.di.doorDeviceStatusValid := GVL_Station.LocalIoHealthy AND
     (GVL_Robot.stationIoBound OR GVL_IO_RAW.di.doorDeviceStatusValid);
@@ -229,3 +237,32 @@ GVL_Robot.ImageFresh := robotHeartbeatPreviouslySeen;
 (* SPACE_CLEAR: assembly 101, W32.0, FANUC DO[185]. *)
 GVL_IO_RAW.di.ind_robot_mould_space_clear := GVL_Robot.ScannerHealthy AND GVL_Robot.ImageFresh AND
     (GVL_Robot.RawIn[64] AND 1) <> 0;
+
+(* Uruchamiający potwierdził brak dodatkowych fizycznych blokad kierunku.
+   Wykonawcy nadal sprawdzają strefy, położenia, ważność kanałów i własność ruchu. *)
+devicePermission := GVL_Robot.Plant.safetyOK AND GVL_Station.PhysicalStopValid;
+FOR manualIndex := 1 TO 16 DO
+    GVL_Station.ManualInterlocks.allowPositive[manualIndex] := devicePermission AND NOT GVL_IO.di.ind_button_stop_process;
+    GVL_Station.ManualInterlocks.allowNegative[manualIndex] := GVL_Station.ManualInterlocks.allowPositive[manualIndex];
+END_FOR;
+FOR vacuumIndex := 1 TO 5 DO
+    GVL_Robot.Plant.cylinders[vacuumIndex].homeAllowed := devicePermission;
+    GVL_Robot.Plant.cylinders[vacuumIndex].workAllowed := devicePermission;
+    GVL_Robot.Plant.vacuum[vacuumIndex].onAllowed := devicePermission;
+    GVL_Robot.Plant.vacuum[vacuumIndex].offAllowed := devicePermission;
+    GVL_Robot.Plant.vacuum[vacuumIndex].blowAllowed := devicePermission;
+END_FOR;
+GVL_Robot.storageIn.Left.homeAllowed := devicePermission;
+GVL_Robot.storageIn.Left.workAllowed := devicePermission;
+GVL_Robot.storageIn.Right.homeAllowed := devicePermission;
+GVL_Robot.storageIn.Right.workAllowed := devicePermission;
+GVL_Robot.Plant.processOK := devicePermission AND GVL_Robot.Plant.mappingVerified AND
+    GVL_Station.Inputs.imageFresh AND GVL_Station.DriveFrequencyValid AND GVL_Robot.ScannerHealthy AND GVL_Robot.ImageFresh;
+(* Wybrany Manual i aktualny postój FANUC są procesowym przekazaniem chwytaka.
+   FB_RobotController sprawdza ponownie postój, rezerwacje i przydział sterowania. *)
+GVL_Robot.Plant.manualGripperHandover := devicePermission AND NOT GVL_IO.di.ind_button_stop_process AND
+    GVL_Robot.Sts.order.manual AND GVL_Robot.Sts.manualStandstill AND NOT GVL_RobotRetain.Context.withRobot AND
+    GVL_Robot.ScannerHealthy AND GVL_Robot.ImageFresh AND GVL_Robot.Rx.production_home AND
+    (NOT GVL_Robot.Rx.production_running OR GVL_Robot.Rx.production_operationsSettled) AND
+    NOT GVL_Robot.Rx.production_fault AND NOT GVL_Robot.Rx.production_estopActive AND
+    NOT GVL_Robot.Rx.production_inputSimulated AND NOT GVL_Robot.Rx.production_outputSimulated;

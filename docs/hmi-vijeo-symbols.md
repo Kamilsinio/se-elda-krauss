@@ -12,6 +12,8 @@ Nie zaznaczaj całych GVL_Robot i GVL_Station. Dla struktur użyj kolumny Member
 ManualFrameReady zaznacz w Symbol Configuration z dostępem Read.
 
 RW GVL_HMI.diManualFrame
+R GVL_HMI.diManualFrameAck
+R GVL_HMI.diManualReply
 R GVL_HMI.sManualReason
 R GVL_HMI.uiSetupResult
 R GVL_Station.ManualFrameReady

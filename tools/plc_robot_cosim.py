@@ -80,9 +80,11 @@ class CoupledCell:
         imm['startConfirmed']=False
         self.scan()
         self.until(lambda:self.plc.v['Sts']['imm']['mouldClose'])
-        imm.update(startConfirmed=True,settled=False,rejectResultValid=False,mouldOpen=False,mouldClosed=True)
+        imm.update(startConfirmed=True,settled=False,rejectResultValid=False,mouldOpen=False,mouldClosed=True,completionFullOpen=True)
         self.scan()
-        imm.update(startConfirmed=False,mouldOpen=True,mouldClosed=False,reject=reject,rejectResultValid=True)
+        imm['startConfirmed']=False
+        self.until(lambda:self.plc.v['Sts']['imm']['mouldFullOpen'])
+        imm.update(completionFullOpen=False,mouldOpen=True,mouldClosed=False,reject=reject,rejectResultValid=True)
 
     def devices(self):
         status=self.plc.v['Sts']

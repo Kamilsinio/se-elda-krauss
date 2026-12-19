@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "verification": "GAP-01 and GAP-02 confirmed and implemented in PLC sources. Working-tree verification: 44 station tests passed; targeted BOX B205, Stop/Pause, next BOX order and drain tests passed. Native compilation and physical trials of the changes pending.",
+  "verification": "2026-12-19: GAP-01, GAP-02 and GAP-03 OUT B source changes checked together. Full offline release check passed (18/18 checks, 285 behavior/readability tests). FANUC BOX sources restored to their pre-deletion manifest hashes. Native compilation, import and physical acceptance of the changed program remain pending. Native build evidence dated 2026-12-18 is recorded in station-integration.md and outputs/plc-gap05-box. GAP-07 Pause/Resume HMI actions regenerated and 22/22 JS action tests passed; native Vijeo Validate/Build pending. GAP-06 process conveyor standstill mapped to final outputs; three targeted IO tests passed. 2026-12-19: local Manual during cold startup without known IMM cycle; targeted station-controller regression passed. Native Generate Code succeeded (0 errors, 1 baseline warning); 220 sources verified after reopen; published symbol types/nodes unchanged. Full offline release passed (18/18 checks, 287 behavior/readability tests). Physical acceptance pending. 2026-12-19: confirmed commissioning defaults, live permissions and GAP-12 alarm matrix. Targeted startup, Manual, per-module warning, local reset and manual coil release tests passed. Native v2 Generate Code: 0 errors, 1 baseline warning; 220 sources verified after reopen; published symbol types/nodes unchanged. Final full offline release passed (18/18 checks, 289 behavior/readability tests). Physical acceptance remains pending. 2026-12-19: Manual frame acknowledgment added after live observation of advance=250. Native Generate Code succeeded (0 errors, 1 baseline warning); 220 sources verified after reopen; one read-only DINT added to 1807 existing symbol fields. Targeted PLC HMI and JavaScript tests passed. Native Vijeo build and physical acceptance pending. Manual_100ms syntax compiled with Jikes against generated Vijeo 6.3 runtime classes from the current panel. Full offline release passed (18/18 checks, 289 behavior/readability tests).",
   "hashNormalization": "UTF-8 source with LF line endings",
   "contextSchema": 4,
   "hmiVersion": 4,
@@ -12,11 +12,11 @@
     },
     {
       "path": "MachineExpert/GVLs/GVL_Festo.st",
-      "sha256": "b66b9ce180dd9d42e180bde10151e7eef2fd09feb80efae82a3c99e11f2400e3"
+      "sha256": "ade4585dabc7d835af455a6456030f6e9d7fa761106fa061117934169bd10b53"
     },
     {
       "path": "MachineExpert/GVLs/GVL_HMI.st",
-      "sha256": "fa62d662006ac916a220cd48e8a0995be9dde8fd561cf531ea06ab139614752e"
+      "sha256": "a24d3171a54a238266c84aa9a7f28f866f8743ec68e67b624fe11ebbcee73e88"
     },
     {
       "path": "MachineExpert/GVLs/GVL_IO.st",
@@ -28,7 +28,7 @@
     },
     {
       "path": "MachineExpert/GVLs/GVL_Robot.st",
-      "sha256": "507e1a547a60aa8162ef3ba450c8644a0c64b46560758a74139c11f6b8d35348"
+      "sha256": "abb487df14ba88cda98ce3efcb6e4433395a86d316edab8ef414b8cfb787409e"
     },
     {
       "path": "MachineExpert/GVLs/GVL_RobotRetain.st",
@@ -236,7 +236,7 @@
     },
     {
       "path": "MachineExpert/Modules/Elevator/DUTs/ST_ElevatorPar.st",
-      "sha256": "a532b2f751c46ec93869f45109756c76f15b8823c2f6fc23765ccf02eece9ad5"
+      "sha256": "9bea072a7c142082ddedb9da5651f6f059bfe4d0cb018a8aa4e9777abd1df9e0"
     },
     {
       "path": "MachineExpert/Modules/Elevator/DUTs/ST_ElevatorStat.st",
@@ -280,11 +280,11 @@
     },
     {
       "path": "MachineExpert/Modules/RobotController/FB_RobotController.st",
-      "sha256": "5154a1e4c5ebc21bcc78342c39890b3fd62232c81bd32b37dc063c22f8da80bd"
+      "sha256": "8e7a506aff1645ff6303900b3d44d1c53a0ba80ccf36583d090dbfd701b9bd07"
     },
     {
       "path": "MachineExpert/Modules/RobotCycleLedger/FB_RobotCycleLedger.st",
-      "sha256": "a198494927bc417381ea45c73327b634b7061985a1d74c32e68e536417328e96"
+      "sha256": "6129f6b34ef91c133a6e656ec1e951e1bead118c9fb44f202e047fb7ee293571"
     },
     {
       "path": "MachineExpert/Modules/RobotEvents/FB_RobotEvents.st",
@@ -292,11 +292,11 @@
     },
     {
       "path": "MachineExpert/Modules/RobotGripper/DUTs/ST_FestoVacuumFeedbackCfg.st",
-      "sha256": "b0db57330bcb904a9f445320217f5fcf3e8fe84adb4389ae76e1ff762ea440f4"
+      "sha256": "6d420b3ddd40923bc8deac1616861c1247b370bf811f6c3dd6a51d539f25c620"
     },
     {
       "path": "MachineExpert/Modules/RobotGripper/FB_RobotGripper.st",
-      "sha256": "3a31c55d3cd910464dd7b7620d220557b68cb09da3fafd6e36ac590c74620c76"
+      "sha256": "15a46674892a268b1782377c8a52f63afc2c86a9bb7f07d9b1e79fe5608384d6"
     },
     {
       "path": "MachineExpert/Modules/RobotHmi/FB_RobotHmi.st",
@@ -332,7 +332,7 @@
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/ST_RobotCylinderIn.st",
-      "sha256": "416bc104998e9818e05069e090ce3c6bc324ca4f821c5823767e52b84ace4803"
+      "sha256": "7be6849f011da002d8b99ba916916f7c9c8bbf629603d01657243b6661ecb528"
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/ST_RobotCylinderOut.st",
@@ -352,7 +352,7 @@
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/ST_RobotGripperCfg.st",
-      "sha256": "2463cf816b3fa34b92e79847bb7eb944855a19388de1acbd3f9707ad779ff8a2"
+      "sha256": "157dcf62e189497bfd271ea16a7cc7c63cb6dc51ac3afd673a3abc3598e5763d"
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/ST_RobotHmiCmd.st",
@@ -416,7 +416,7 @@
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/ST_RobotPlant.st",
-      "sha256": "ea33d25b29ed4d794398e12113aa7f858673ed1722a6158b1f8332f3d1a339d0"
+      "sha256": "7517048a56d7a9e57ae07940585405c9c96a197d78f4d95b133ac616575064c1"
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/ST_RobotRxV2.st",
@@ -436,7 +436,7 @@
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/ST_RobotVacuumIn.st",
-      "sha256": "3f9e4895046ebfa2c657464567c4226c829c4ff3aef51e19454e8f79e9338c0d"
+      "sha256": "ceb7f0c1b4be00151472bc5a334c3d3ea5ebdb5aef2ce32c967df89da69b9f78"
     },
     {
       "path": "MachineExpert/Modules/RobotInterface/DUTs/ST_RobotVacuumOut.st",
@@ -492,7 +492,7 @@
     },
     {
       "path": "MachineExpert/Modules/StationCoils/DUTs/ST_StationActuatorReaction.st",
-      "sha256": "2a6eea2695fea4af1942322d1318dcc6179f44c327232d0811e7cee35ac081be"
+      "sha256": "362aac083898f698994f025fdec98a9881d501870c4227779091500ca70b76e8"
     },
     {
       "path": "MachineExpert/Modules/StationCoils/FB_StationCoils.st",
@@ -528,7 +528,7 @@
     },
     {
       "path": "MachineExpert/Modules/StationController/FB_StationController.st",
-      "sha256": "fef5cebfe3f9b1f9731e29688c63812b850fa5dc259414a0184b06a8410fb6eb"
+      "sha256": "4eba4dee7292ccd170b6bc94a9e4fecde502f72b39df36e790af8ca8a4d5f312"
     },
     {
       "path": "MachineExpert/Modules/StationDrain/DUTs/E_StationDrainState.st",
@@ -572,11 +572,11 @@
     },
     {
       "path": "MachineExpert/Modules/StationIo/DUTs/ST_StationIoCfg.st",
-      "sha256": "b504db898f6b25bab58f016a4c2ed351f88085dba728517eb14728f7e6a87151"
+      "sha256": "e15355e31c1d029ef01b91dac707122df5a758391d7e686653fb6aea64a3f7f1"
     },
     {
       "path": "MachineExpert/Modules/StationIo/DUTs/ST_StationIoIn.st",
-      "sha256": "a3f589aa6b597bab023ddf5ee9d183694c4dbb224d3780359ca5951883101b13"
+      "sha256": "36af34709e1d422ce3612775cb0b10d3ee129d25dc8ed27172e32fe2be05a636"
     },
     {
       "path": "MachineExpert/Modules/StationIo/DUTs/ST_StationIoStatus.st",
@@ -624,7 +624,7 @@
     },
     {
       "path": "MachineExpert/Modules/StationParameters/DUTs/ST_StationParameterCfg.st",
-      "sha256": "31856c1169ba0d2a60f04db9f26be9f695bd8e73f6ec47d859350e7b8a80d8cf"
+      "sha256": "2ed3198d769b9c75991da2bc88a0685698c211a70d956433b70f9c0b73e11611"
     },
     {
       "path": "MachineExpert/Modules/StationParameters/DUTs/ST_StationParameterSet.st",
@@ -876,11 +876,11 @@
     },
     {
       "path": "MachineExpert/Modules/Vijeo/FB_VijeoRead.st",
-      "sha256": "b739fd7a9a02d01908023d982a7cdb60f3cad4e86c5690ce858b49c147c68372"
+      "sha256": "b2246245b0cd7047d8343e852d3c4d9a1cb7bac413027056d6b8ef132068d47e"
     },
     {
       "path": "MachineExpert/Programs/PRG_IO_Read.st",
-      "sha256": "e4268ffe02c5787af7ab479f843339bb4794629e711bb01192e439a971af1a3e"
+      "sha256": "015449a0de01d53f79041ca5928a399cafb6a5d63e16f49a2042e6f50f49de41"
     },
     {
       "path": "MachineExpert/Programs/PRG_IO_Write.st",
@@ -888,7 +888,39 @@
     },
     {
       "path": "MachineExpert/Programs/PRG_Main.st",
-      "sha256": "cf31efcad384f92651d4c7bd35344ced82a907f0dbcf7b2559a4f678cb2b6f3b"
+      "sha256": "5e0071366e07912b9bd8624f298c61288d3387cf04913f52de1820d353fdd01a"
+    },
+    {
+      "path": "docs/commissioning-vijeo.md",
+      "sha256": "dd19c535adf70c24ea132d6f955483032316fcee2b24d187d2f1d50f32858c37"
+    },
+    {
+      "path": "docs/fanuc-konfiguracja-komunikacji.md",
+      "sha256": "9b53111462fa53af098beb78c2beb6136041d3fb08313956800efd8c5789b2c5"
+    },
+    {
+      "path": "docs/hmi-instructions.md",
+      "sha256": "55f2dfc46e3ed713ae24800ed5466a3dd7447c1f6589fafa40b03e1ddbb9202d"
+    },
+    {
+      "path": "docs/hmi-vijeo-symbols.md",
+      "sha256": "b4a0fde9c0341bc21eb53ea862357247965c0253d2abde73e6cd9c4645f2f486"
+    },
+    {
+      "path": "docs/io-mapping-krauss.csv",
+      "sha256": "63ed9731b72d64a1db2511768c662ffa97a3e836ea42bced10837a2071f3c179"
+    },
+    {
+      "path": "docs/lista-io-plc-fanuc.md",
+      "sha256": "bb878fa336f1b94361668cfab9652868b598038a314a6b8dabe7678a3e8606d3"
+    },
+    {
+      "path": "docs/robot-plc-signals.json",
+      "sha256": "b1d1b87ebb8295571fdc5ca024a5c9f35b75cace6e0a4da5f9326866e50ba913"
+    },
+    {
+      "path": "docs/station-integration.md",
+      "sha256": "83ece91567f0b4fbad6545b7aeee65957c244fd1168cd96a9f4d954ad52e747b"
     },
     {
       "path": "fanuc-robot/BG/BG_GUARD.LS",
@@ -920,7 +952,7 @@
     },
     {
       "path": "fanuc-robot/BOX/BX_FULL.LS",
-      "sha256": "6b32aea733e6dc9d617acdc6243e07845c3b4922659e9d4611131c3e250f95ce"
+      "sha256": "a2978a6de01147a79dda0082c3a43e6748896690573cc6c435867d8fd359d21e"
     },
     {
       "path": "fanuc-robot/BOX/BX_GUARD.LS",
@@ -928,7 +960,7 @@
     },
     {
       "path": "fanuc-robot/BOX/BX_IMM.LS",
-      "sha256": "b10b1800d64f45cda783363a59f37e5a56d30eae95875d71bc11d1b2f35e3431"
+      "sha256": "7cab5f40c045189c2064a438bd55b9a82bd82a93accf4c3c3e54203ae4cd3e54"
     },
     {
       "path": "fanuc-robot/BOX/BX_PACK.LS",
@@ -944,7 +976,7 @@
     },
     {
       "path": "fanuc-robot/BOX/BX_STOP.LS",
-      "sha256": "c076d5822490b1adb225f58fc20d8efb9e8e84fbd8d379d8e6b7d136602a2097"
+      "sha256": "a2d1d426c5364e83854f1fd7d343bbac8e9061026e3eb539db61681baf916d08"
     },
     {
       "path": "fanuc-robot/BOX/MAIN_BOX.LS",
@@ -1136,11 +1168,11 @@
     },
     {
       "path": "fanuc-robot/TRAY/TR_IMM.LS",
-      "sha256": "473bfb528cc4168b768c6fe8135a9217618120d7af9a721b9af1918413c3682b"
+      "sha256": "fbda4cd0e3068a81dbcdefea5553875a110311b5f1cf8569bfb956027b9f57bb"
     },
     {
       "path": "fanuc-robot/TRAY/TR_PACK.LS",
-      "sha256": "e8412454b7f5b72c9f32a51cced0b82d703a17e93b8088bb4df29c4121c020ff"
+      "sha256": "3b351f2ec3b45f777f91be2ae0907e6f12ce02bf1825700f4dea6d73ca97d6b5"
     },
     {
       "path": "fanuc-robot/TRAY/TR_READY.LS",
@@ -1152,7 +1184,7 @@
     },
     {
       "path": "fanuc-robot/TRAY/TR_STOP.LS",
-      "sha256": "01096f8403bb968904ab3ddc929167a60da7b77f09a1a523c3a44755c4611087"
+      "sha256": "d25b6a8a18ec3256e18493ce4d1d85dbfc313062e82a48a778e6d7cb43d2dc99"
     },
     {
       "path": "fanuc-robot/TRAY/points.csv",
@@ -1167,16 +1199,36 @@
       "sha256": "2c19bdc4acf21bcbaa04c0577fc7e78b012cdd9c6aaeef6cb03398d5cd13e522"
     },
     {
+      "path": "outputs/vijeo-fix/actions.json",
+      "sha256": "0e588f913dce8defd91379913c62bf430f32c5f0919d7f0e89f74489217a55be"
+    },
+    {
+      "path": "outputs/vijeo-fix/akcje.html",
+      "sha256": "bde1147678accb133f58b4c44184296597d22159762f0efd1496c62699d2add0"
+    },
+    {
+      "path": "outputs/vijeo-fix/wskazania.csv",
+      "sha256": "c1f322e00da7fac87d5028931356cfdb4afed13f69c0f8c73327890e55de84a5"
+    },
+    {
       "path": "tools/build_fanuc_comm.py",
       "sha256": "4a682ccd4721ed2495f1f433bbab8e5012bf10f1501a37dda380db718d7df07d"
     },
     {
       "path": "tools/build_fanuc_tray.py",
-      "sha256": "cbd746081bc26be2af6b4a1d189cabdc2bdf3f2baaa8cc680be31aadc9b58e7d"
+      "sha256": "0c43d887330b9003f21cb18c84840cb6293b2637b900750053017933ee3a01d2"
     },
     {
       "path": "tools/build_plc_robot.py",
       "sha256": "c7abcda0724c15ad93c0390036052531071cb0b83affd6090b1db260188340f6"
+    },
+    {
+      "path": "tools/build_vijeo.py",
+      "sha256": "c1dfd4c1fff8d547035064373c76bec316dcb1d3cc618e0fac11eb07c77e5519"
+    },
+    {
+      "path": "tools/build_vijeo_indicators.py",
+      "sha256": "d955a0f4e0dae5784e23361387e49e760db7fd7629574b1de895f03a57adbf2e"
     },
     {
       "path": "tools/check_fanuc_box.py",
@@ -1192,23 +1244,39 @@
     },
     {
       "path": "tools/check_fanuc_tray.py",
-      "sha256": "c0e45e31f9d10d2d5c65203c93a06340ac7127b988cdc26f835ca24e5d35719b"
+      "sha256": "e74f2e77106d68ae816ac5d2d5220c6416b52f2299e7a3bfad0d279eeeb4a588"
     },
     {
       "path": "tools/check_plc_release.py",
-      "sha256": "c94bd9aebfd14e16621a5de4d6f15f00d39a63b8b83f36b83738fb5d82d49c35"
+      "sha256": "43ee1d7799bf8f9b07e73f71eccad95ec07c7da9101d19124496995c29e1e429"
     },
     {
       "path": "tools/check_plc_review.py",
-      "sha256": "d4e96346a803f7ddf163e28d0f88d6bc1e8cdbd724d764a0ae2a4cf932e54008"
+      "sha256": "f8703a2d403bcef72b63173f5d5c5bdbdf8f0c5b1ac286b221c99cf0d28463d1"
     },
     {
       "path": "tools/check_plc_robot.py",
-      "sha256": "9e40a0471939da86e72fbbd6741c682e947118a04beabcaaf65b075ed52e5031"
+      "sha256": "0c98aa9be7e7fada70e65debf272603418c7d4a2d71b3f24a3ab6d06e1e69daf"
     },
     {
       "path": "tools/check_plc_structure.py",
       "sha256": "a6bf2557b2b377a1831c30b67d7a74e8fecad7afcf34d34e2adbafe8e26156b8"
+    },
+    {
+      "path": "tools/check_review_flow.py",
+      "sha256": "8010f557bfc6e8d7db8d1d99ef712b749d74fd2bc4f7a60a37dd94099a7f03e2"
+    },
+    {
+      "path": "tools/check_review_hmi.py",
+      "sha256": "cefb6bda30651f213354dd7211c7c41af183863e33f2d1f941f2d911d1928337"
+    },
+    {
+      "path": "tools/check_review_station.py",
+      "sha256": "c4b3457ac7d51c62881ddd1313874ec1f4c143de1061c10db60b751cfdb25024"
+    },
+    {
+      "path": "tools/check_review_vijeo.js",
+      "sha256": "12513a167f15252749d684c673ae9cec513eeefb5fe4df15066923d07a3ebd37"
     },
     {
       "path": "tools/check_robot_contract.py",
@@ -1216,11 +1284,19 @@
     },
     {
       "path": "tools/check_station.py",
-      "sha256": "22703f0107bfa212eb98e0a18a2139f99816590025d231796fd202298819e375"
+      "sha256": "1191c8ca15728a90aeb4431d96ce41955991b10cc8c06ed75ae5b0af18012469"
     },
     {
       "path": "tools/check_station_integration.py",
-      "sha256": "170a80a05d0a215da4dc607d9d2c7d8145d4abd3b21f2369818c5f65257cbb39"
+      "sha256": "92ca0e0da8924d02ad7baf46a13161e33f999d8693dbffa87f0ec5706314de11"
+    },
+    {
+      "path": "tools/check_vijeo_java.py",
+      "sha256": "4d2d73901d3be66ca78131541f3767fdc94fe3a96084a2f239b55e282d877eba"
+    },
+    {
+      "path": "tools/check_vijeo_symbols.py",
+      "sha256": "e345dec13529d0ba0ce1f2534579b6dd48d7b90a646c599aabf2ed22c5771bd9"
     },
     {
       "path": "tools/fanuc_bg.py",
@@ -1232,7 +1308,7 @@
     },
     {
       "path": "tools/fanuc_common.py",
-      "sha256": "ce663950dfb7a3bf5b520b665e87310532ce0ce3617cf20df78804fc9c6e05a4"
+      "sha256": "c39c474a6266bdb3990bcd7b80b2fd79ba21f96fe92828559890bd930623148d"
     },
     {
       "path": "tools/fanuc_descriptions.py",
@@ -1256,51 +1332,32 @@
     },
     {
       "path": "tools/plc_robot_cosim.py",
-      "sha256": "139b78c2c491c7ec09555ec8fe9410e049411cf7321e1c8401937915ed7fef15"
+      "sha256": "4ff47dc3fade8f1f01f63948716dfcc4ab28d01a3735b88f0750789da920d4df"
     },
     {
       "path": "tools/plc_st_runtime.py",
-      "sha256": "4cbd1655783107826ee779bd0b705283eae13543097d84c7d1d836f644e66d97"
+      "sha256": "e1d0e9b06e9673d30ca09a242d28fb44cbe675bf09cc6b959a042fa64a14bcac"
     },
     {
       "path": "tools/plc_station_cosim.py",
-      "sha256": "813fbe6f499a86e87ad6ae6f3bb1a41e6a3542e47b1020d5b6c6386addaef700"
+      "sha256": "8cdbc1028e3c407f63b84b117974d8814c723ace05da30aac23b6b4e196e9283"
     },
     {
       "path": "tools/plc_station_main.py",
       "sha256": "f2df8ae219cfdd883ea176a9af2926ec0b1f9c935441c424da64c490844d82c1"
     },
     {
-      "path": "docs/hmi-instructions.md",
-      "sha256": "eb3753ad5240edcdccd86bb67dfa9e0ecccb7207148a25ca9b42593a2e4a386c"
+      "path": "tools/vijeo_actions.html",
+      "sha256": "812db299c73c23f0c4e290f60079d20eae63b3ddc18e66b81137129a6a6c28d9"
     },
     {
-      "path": "docs/io-mapping-krauss.csv",
-      "sha256": "bccb918b870e8f74a7b393c14199b3ec0d1574571d0f12ea5521fcb88ad90f3e"
-    },
-    {
-      "path": "docs/station-integration.md",
-      "sha256": "826fe9c593316e99ce3aa6db503078f2fa0d7bf2cd5f7af35a89c13ac97f69af"
-    },
-    {
-      "path": "outputs/vijeo-fix/akcje.html",
-      "sha256": "b128c803abca69227653cc6e7811429dc112d2fe30686c309577a3542af65857"
-    },
-    {
-      "path": "outputs/vijeo-fix/wskazania.csv",
-      "sha256": "c1f322e00da7fac87d5028931356cfdb4afed13f69c0f8c73327890e55de84a5"
-    },
-    {
-      "path": "tools/build_vijeo_indicators.py",
-      "sha256": "d955a0f4e0dae5784e23361387e49e760db7fd7629574b1de895f03a57adbf2e"
-    },
-    {
-      "path": "tools/check_review_flow.py",
-      "sha256": "8010f557bfc6e8d7db8d1d99ef712b749d74fd2bc4f7a60a37dd94099a7f03e2"
+      "path": "tools/vijeo_controls.csv",
+      "sha256": "fc396f4965c541dd4fcf70f561e12ca8da09c98d7c798c76cd8178d2927c657c"
     }
   ],
-  "checksPassed": 13,
-  "behaviorReadabilityTestsPassed": 226,
-  "nativeCompile": "2026-12-17: Machine Expert V2.3 Generate Code on the baseline and updated project copies: 0 errors and 1 Industrial Ethernet Manager warning each. Published symbol layouts match. Native FANUC import and physical acceptance are open.",
-  "fatSat": "NOT RUN"
+  "checksPassed": 18,
+  "behaviorReadabilityTestsPassed": 281,
+  "nativeCompile": "2026-12-18: Machine Expert V2.3 Generate Code before and after reopening the GAP-05 BOX working copy: 0 errors, 1 Industrial Ethernet Manager warning each. All 220 ST sources matched. See outputs/plc-gap05-box. Native FANUC import pending.",
+  "fatSat": "NOT RUN",
+  "vijeoOffline": "20 action tests passed, 216 scripts compiled with Jikes and simulated Vijeo preprocessing. 1807 exported fields with identical types and rights. Embedded HMI retained from the user's saved copy. Validate and Build Target pending."
 }

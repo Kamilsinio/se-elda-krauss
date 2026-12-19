@@ -53,7 +53,7 @@ def plant(r):
     for a in p['areas'].values():a.update(valid=True,ready=True,recoveryClearConfirmed=True)
     p['imm'].update(configured=True,valid=True,startSignalValid=True,cycleKnown=True,
                     settled=True,processInterlocks=True,sharedSupplyVerified=True,withRobot=True,
-                    mouldClosed=True,ejectorBack=True,spaceConfigured=True,spaceValid=True,spaceClear=True,
+                    mouldClosed=False,mouldOpen=True,ejectorBack=True,spaceConfigured=True,spaceValid=True,spaceClear=True,
                     mouldClosingBlocked=True)
     for c in p['cylinders'].values():
         c.update(configured=True,valid=True,atHome=True,homeAllowed=True,workAllowed=True,lossPolicyVerified=True)
@@ -257,6 +257,21 @@ class Checks(unittest.TestCase):
         a['CylHome'][1]=True;a['CylWork'][1]=True;f.run(**a)
         self.assertEqual(f.v['Cyl'][1]['reason'],40)
 
+    def test_reject_allows_missing_vacuum_but_detects_loss_after_pickup(self):
+        f,p,a=self.gripper()
+        a['VacValid'][1]=True
+        a['VacHold'][1]=True
+        f.run(**a,AllowMissingParts=True)
+        for _ in range(35):
+            f.run(**a,AllowMissingParts=False)
+        self.assertTrue(f.v['Vac'][1]['hold'])
+        self.assertFalse(f.v['Vac'][1]['busy'] or f.v['Fault'])
+        p['vacuum'][1]['ok']=True
+        f.run(**a)
+        p['vacuum'][1]['ok']=False
+        f.run(**a)
+        self.assertTrue(f.v['Fault'])
+
     def test_gripper_hold_survives_missing_command_and_loss(self):
         f,p,a=self.gripper();a['VacValid'][1]=True;a['VacHold'][1]=True
         p['vacuum'][1]['ok']=True;f.run(**a);self.assertTrue(f.v['Vac'][1]['hold'])
@@ -354,24 +369,39 @@ class Checks(unittest.TestCase):
         cmd['program_']=1;f.run(**args)
         self.assertTrue(c['orderActive'])
 
-    def test_imm_standalone_and_stop_shared_supply(self):
+    def test_imm_standalone_and_stop_cycle_sequence(self):
         f=self.r.instance('FB_ImmInterface');p=plant(self.r)['imm']
         f.run(Inp=p,HomeValid=True,Session=True,WithRobot=False)
         self.assertFalse(f.v['Outp']['mouldClose'])
         f.run(Inp=p,HomeValid=True,Session=True,WithRobot=False,PhysicalStart=True)
         self.assertTrue(f.v['Outp']['mouldClose'])
-        p.update(completionFullOpen=True,completionEjectorBack=True)
-        f.run(Inp=p,Session=True,WithRobot=True,FinishPermit=True,Unsettled=1,ReqClose=True)
-        self.assertFalse(f.v['Outp']['newCyclePermit']);self.assertFalse(f.v['Outp']['mouldClose'])
-        self.assertTrue(f.v['Outp']['ejectorBack'])
-        p['completionFullOpen']=False
-        f.run(Inp=p,Session=True,WithRobot=True,FinishPermit=True,Unsettled=1)
+        self.assertTrue(f.v['Outp']['standaloneAllowed'])
+        a=dict(Inp=p,Session=True,WithRobot=True,NewPermit=True,FinishPermit=True,FreeSlot=True,HomeValid=True)
+        f.run(**a,ReqClose=True,PhysicalStart=False)
+        self.assertTrue(f.v['Outp']['mouldClose'])
+        p.update(mouldOpen=False,mouldClosed=False)
+        f.run(**{**a,'NewPermit':False},PhysicalStop=True)
+        self.assertTrue(f.v['Outp']['mouldClose'])
+        p.update(mouldClosed=True,completionFullOpen=True)
+        a.update(NewPermit=False,Unsettled=1)
+        f.run(**a,PhysicalStop=True)
+        self.assertFalse(f.v['Outp']['mouldClose'])
+        self.assertTrue(f.v['Outp']['mouldFullOpen'])
         self.assertFalse(f.v['Outp']['ejectorBack'])
+        p.update(mouldOpen=True,mouldClosed=False,completionFullOpen=False,mouldClosingBlocked=True)
+        f.run(**a,ReqOpen=True)
+        f.run(**a,ReqOpen=True)
+        p['spaceClear']=False
+        f.run(**a,ReqOpen=True,ReqForward=True)
+        self.assertTrue(f.v['Outp']['ejectorForward'])
+        self.assertFalse(f.v['Outp']['mouldFullOpen'])
+        f.run(**a,ReqOpen=True,ReqBack=True,ReqForward=True)
+        self.assertFalse(f.v['Outp']['ejectorBack'] or f.v['Outp']['ejectorForward'])
 
     def test_imm_reservation_blocks_every_close_path_until_observed_exit(self):
         f=self.r.instance('FB_ImmInterface');p=plant(self.r)['imm']
-        p.update(completionMouldClose=True,mouldClosingBlocked=False)
-        args=dict(Inp=p,Session=True,WithRobot=True,FinishPermit=True,Unsettled=1,HomeValid=True)
+        p.update(mouldClosingBlocked=False)
+        args=dict(Inp=p,Session=True,WithRobot=True,NewPermit=True,FinishPermit=True,FreeSlot=True,ReqClose=True,Unsettled=1,HomeValid=True)
         f.run(**args,PhysicalStart=True)
         self.assertTrue(f.v['Outp']['mouldClose'])
         f.run(**args,ReqOpen=True)

@@ -9,6 +9,7 @@ VAR_INPUT
     AppliedHold : ARRAY[1..5] OF BOOL;
     CancelBlow : BOOL;
     Reset : BOOL;
+    ManualCylinderRequest : BOOL; // Cewki z gestu HMI pozostają aktywne tylko podczas gestu.
     CylHome : ARRAY[1..5] OF BOOL;
     CylWork : ARRAY[1..5] OF BOOL;
     VacValid : ARRAY[1..5] OF BOOL;
@@ -29,6 +30,7 @@ VAR
     i : INT;
     target : ARRAY[1..5] OF UINT;
     previousTarget : ARRAY[1..5] OF UINT;
+    manualTarget : ARRAY[1..5] OF BOOL;
     directionBlocked : ARRAY[1..5] OF BOOL;
     wasVacuum : ARRAY[1..5] OF BOOL;
     optionalPickup : ARRAY[1..5] OF BOOL;
@@ -63,11 +65,17 @@ IF TogglePartsVacuum THEN
 END_IF;
 FOR i := 1 TO 5 DO
     IF Reset THEN
-        Cyl[i].fault := FALSE; Cyl[i].faultCode := 0;
-        Vac[i].fault := FALSE; Vac[i].faultCode := 0;
+        IF CylIn[i].valid THEN Cyl[i].fault := FALSE; Cyl[i].faultCode := 0; END_IF;
+        IF VacIn[i].valid THEN Vac[i].fault := FALSE; Vac[i].faultCode := 0; END_IF;
     END_IF;
-    IF CylIn[i].configured AND NOT CylIn[i].valid THEN Cyl[i].fault := TRUE; Cyl[i].faultCode := 50; END_IF;
-    IF VacIn[i].configured AND NOT VacIn[i].valid THEN Vac[i].fault := TRUE; Vac[i].faultCode := 50; END_IF;
+    (* Brak obrazu bez żądania oznacza niedostępny kanał. Utrata feedbacku
+       podczas polecenia, ruchu lub podtrzymania ładunku jest usterką urządzenia. *)
+    IF CylIn[i].configured AND NOT CylIn[i].valid AND (CylHome[i] OR CylWork[i] OR Cyl[i].busy) THEN
+        Cyl[i].fault := TRUE; Cyl[i].faultCode := 50;
+    END_IF;
+    IF VacIn[i].configured AND NOT VacIn[i].valid AND (VacValid[i] OR BlowReq[i] OR Vac[i].hold OR Vac[i].busy) THEN
+        Vac[i].fault := TRUE; Vac[i].faultCode := 50;
+    END_IF;
     IF CylIn[i].lossPolicyVerified AND CylIn[i].lossHome AND CylIn[i].lossWork THEN
         Cyl[i].fault := TRUE; Cyl[i].faultCode := 50;
     END_IF;
@@ -84,6 +92,12 @@ FOR i := 1 TO 5 DO
     Cyl[i].acceptedWork := FALSE;
     Cyl[i].reason := 0;
     previousTarget[i] := target[i];
+    IF manualTarget[i] AND NOT (CylHome[i] XOR CylWork[i]) THEN
+        target[i] := 0;
+        manualTarget[i] := FALSE;
+        Cyl[i].home := FALSE;
+        Cyl[i].work := FALSE;
+    END_IF;
     IF NOT CylHome[i] AND NOT CylWork[i] THEN directionBlocked[i] := FALSE; END_IF;
     IF ((target[i] = 1 OR CylHome[i]) AND NOT CylIn[i].homeAllowed) OR
        ((target[i] = 2 OR CylWork[i]) AND NOT CylIn[i].workAllowed) THEN directionBlocked[i] := TRUE; END_IF;
@@ -95,11 +109,11 @@ FOR i := 1 TO 5 DO
     ELSIF CylHome[i] AND CylWork[i] THEN Cyl[i].reason := 40;
     ELSIF CylHome[i] THEN
         IF CylIn[i].homeAllowed THEN
-            target[i] := 1; Cyl[i].acceptedHome := TRUE;
+            target[i] := 1; manualTarget[i] := ManualCylinderRequest; Cyl[i].acceptedHome := TRUE;
         ELSE Cyl[i].reason := 30; END_IF;
     ELSIF CylWork[i] THEN
         IF CylIn[i].workAllowed THEN
-            target[i] := 2; Cyl[i].acceptedWork := TRUE;
+            target[i] := 2; manualTarget[i] := ManualCylinderRequest; Cyl[i].acceptedWork := TRUE;
         ELSE Cyl[i].reason := 30; END_IF;
     END_IF;
     IF CylIn[i].atHome AND CylIn[i].atWork THEN
@@ -118,6 +132,7 @@ FOR i := 1 TO 5 DO
     ELSIF NOT active THEN
         Cyl[i].acceptedHome := FALSE; Cyl[i].acceptedWork := FALSE;
         target[i] := 0;
+        manualTarget[i] := FALSE;
         IF CylIn[i].lossPolicyVerified AND NOT (CylIn[i].lossHome AND CylIn[i].lossWork) THEN
             Cyl[i].home := CylIn[i].lossHome;
             Cyl[i].work := CylIn[i].lossWork;

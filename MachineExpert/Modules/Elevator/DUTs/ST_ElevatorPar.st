@@ -1,14 +1,14 @@
 TYPE ST_ElevatorPar :
 STRUCT
-  rMaxSpeed_Hz       : REAL; // clamp (np. 50.0)
-  tMoveTimeout       : TIME; // timeout standard (np. T#25s)
-  tClearPos4Timeout  : TIME; // timeout dla POS4_OFF (np. T#5s)
-  tVfdResetPulse     : TIME; // impuls resetu falownika (np. T#200ms)
+  rMaxSpeed_Hz       : REAL := 15.0; // Nastawy odczytane online na Krauss, 19.12.2026.
+  tMoveTimeout       : TIME := T#10s; // Timeout ruchu.
+  tClearPos4Timeout  : TIME := T#2s; // Timeout dla POS4_OFF.
+  tVfdResetPulse     : TIME := T#100ms; // Impuls resetu falownika.
 
   // Mapowanie kierunku:
   // TRUE  -> FWD = GÓRA, REV = DÓŁ
   // FALSE -> FWD = DÓŁ, REV = GÓRA
-  xFwdIsUp           : BOOL;
+  xFwdIsUp           : BOOL := TRUE;
 
   // Maski ETA (rejestr 3201) — ATV320 standardowe bity:
   // bit 0 = Ready to Switch On, bit 1 = Switched On, bit 2 = Operation Enabled
@@ -19,8 +19,8 @@ STRUCT
   wStsMask_Remote    : WORD;   // np. 16#0200 (bit 9)
 
   // Wyhamowanie: próg prędkości i timeout bezpieczny STOPPING
-  rStopSpeedThreshold_Hz : REAL;  // [Hz] próg "zatrzymany" np. 1.5
-  tStopTimeout           : TIME;  // bezpieczny timeout STOPPING np. T#5s
+  rStopSpeedThreshold_Hz : REAL := 0.1;  // [Hz] próg zatrzymania.
+  tStopTimeout           : TIME := T#2s; // Timeout STOPPING.
     requireDriveFeedback : BOOL;
     tStandstillStable : TIME;
 END_STRUCT

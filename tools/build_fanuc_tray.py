@@ -322,11 +322,14 @@ def template(mode="TRAY"):
                       iff(f"{w} AND (!{rx[f'p2r.cyl.V{v}.acceptedWork']} OR !{rx[f'p2r.cyl.V{v}.atWork']} OR {rx[f'p2r.cyl.V{v}.atHome']})",no(b['cylDone']))]
         ls(name,lines)
     lines=[yes(b['vacDone'])]
+    reject_pick = f"({p['destination']}=2) AND ({p['state']}>=320) AND ({p['state']}<370)"
+    lines.append(put(b['safe'],reject_pick))
     for i in range(5):
         selected=bit(p['mask'],i)
         lines += [iff(selected,yes(app[f'r2p.vac.{i+1}.cmdValid'])),
                   iff(selected,yes(app[f'r2p.vac.{i+1}.hold'])),
-                  iff(f"({selected}) AND (!{rx[f'p2r.vac.{i+1}.valid']} OR !{rx[f'p2r.vac.{i+1}.accepted']} OR !{rx[f'p2r.vac.{i+1}.holdApplied']} OR !{rx[f'p2r.vac.{i+1}.ok']})",no(b['vacDone']))]
+                  iff(f"({selected}) AND (!{rx[f'p2r.vac.{i+1}.valid']} OR !{rx[f'p2r.vac.{i+1}.accepted']} OR !{rx[f'p2r.vac.{i+1}.holdApplied']})",no(b['vacDone'])),
+                  iff(f"({selected}) AND !{b['safe']} AND !{rx[f'p2r.vac.{i+1}.ok']}",no(b['vacDone']))]
     ls('RG_VACON',lines)
     lines=[yes(b['releasing'])]
     for i in range(5):
@@ -421,7 +424,10 @@ def template(mode="TRAY"):
         lines += [iff(cond,put(p['sum'],p['sum']+'+'+active[f'qty{i}'])),
                   iff(cond,put(p['mask'],p['mask']+'+'+active[f'mask{i}']))]
     checked(lines,f"!{b['pickupConfirmed']} OR ({p['remaining']}={p['sum']})",1402)
-    checked(lines,f"!{b['pickupConfirmed']} OR ({app['r2p.production.loadMask']}={p['mask']})",1403)
+    checked(lines,f"!{b['pickupConfirmed']} OR ({p['destination']}=2) OR ({app['r2p.production.loadMask']}={p['mask']})",1403)
+    lines.append(put(b['safe'],f"{b['pickupConfirmed']} AND ({p['destination']}=2)"))
+    for i in range(5):
+        checked(lines,f"!{b['safe']} OR !({bit(app['r2p.production.loadMask'],i)}) OR ({bit(p['mask'],i)})",1403)
     checked(lines,f"!{b['pickupConfirmed']} OR !{rx['p2r.imm.pickupPending']}",1404)
     checked(lines,f"{b['pickupConfirmed']} OR !{b['batchAssigned']} OR ({rx['p2r.imm.cycleId']}={p['cycleId']})",1405)
     checked(lines,f"{b['pickupConfirmed']} OR ({app['r2p.production.loadMask']}=0)",1406)
@@ -517,10 +523,17 @@ def template(mode="TRAY"):
     state(320,'Wejscie i proznia detali',imm_checks+lines+['CALL RG_VACON',no(b['immExited'])]+moved('RM_PICK',330))
     state(330,'Zadanie wyrzutnika',[
         no(app['r2p.imm.req.ejectorBack']),yes(app['r2p.imm.req.ejectorForward']),goto(340)])
-    state(340,'Potwierdzenie detali i wyrzutnika',[
-        wait(50),'CALL RG_VACON',
-        iff(f"!{b['vacDone']} OR !{rx['p2r.imm.ejectorForward']} OR {rx['p2r.imm.ejectorBack']}",'JMP LBL[999]'),
-        put(app['r2p.production.loadMask'],p['mask']),yes(app['r2p.production.loadKnown'])]+moved('RM_RETRACT',350))
+    pickup=[wait(50),'CALL RG_VACON',iff('!'+b['vacDone'],'JMP LBL[999]'),
+            iff(f"!{rx['p2r.imm.ejectorForward']} OR {rx['p2r.imm.ejectorBack']}",'JMP LBL[999]')]
+    # Przy odrzucie maska ladunku obejmuje wylacznie faktycznie potwierdzone detale.
+    # Zdarzenia odrzutu nadal rozliczaja cala partie z wtrysku.
+    pickup += [put(app['r2p.production.loadMask'],p['mask']),
+               iff(f"{p['destination']}=2",put(app['r2p.production.loadMask'],0))]
+    for i in range(5):
+        cond=f"({p['destination']}=2) AND ({bit(p['mask'],i)}) AND {rx[f'p2r.vac.{i+1}.ok']}"
+        pickup.append(iff(cond,put(app['r2p.production.loadMask'],app['r2p.production.loadMask']+f'+{1<<i}')))
+    pickup += [yes(app['r2p.production.loadKnown'])]
+    state(340,'Potwierdzenie detali i wyrzutnika',pickup+moved('RM_RETRACT',350))
     state(350,'Powrot wyrzutnika',[
         no(app['r2p.imm.req.ejectorForward']),yes(app['r2p.imm.req.ejectorBack']),goto(360)])
     state(360,'Wyjazd z formy',[

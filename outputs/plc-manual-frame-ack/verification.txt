@@ -1,0 +1,5 @@
+Machine Expert V2.3: 0 errors, 1 baseline Industrial Ethernet Manager warning. Verified 220 ST sources after reopening.
+Symbol export: 1807 existing fields unchanged; one new read-only DINT.
+Full offline release: 18/18 checks, 289 behavior/readability tests.
+Vijeo JavaScript: 25/25 tests. Jikes with current Vijeo runtime classes: success.
+Pending: full Vijeo Validate/Build and physical communication/Manual acceptance.

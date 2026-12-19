@@ -140,6 +140,7 @@ VAR
     setupLoaded : UINT;
     initialSetup : BOOL;
     axisGuardReady : BOOL;
+    manualAxisGuardReady : BOOL;
     immManualBlocked : BOOL;
     immManualLatch : ARRAY[1..4] OF BOOL;
     immManualPrevious : ARRAY[1..4] OF BOOL;
@@ -228,7 +229,8 @@ resetAtStandstill := physicalIdle AND transferResetReady AND NOT robot.Sts.order
 (* Do wykonania wcześniejszego Resetu wymagane są też aktualne dane robota.
    Wyjście impulsu ponownie sprawdzamy po aktualizacji robot.Sts w tym skanie. *)
 resetAtStandstill := resetAtStandstill AND Inp.robot_ScannerHealthy AND Inp.robot_ImageFresh AND
- Inp.robot_Rx.production_home AND Inp.robot_Rx.production_loadKnown AND
+ Inp.robot_Rx.production_home AND (Inp.robot_Rx.production_loadKnown OR
+  (NOT Context.orderActive AND Inp.robot_Plant.robotContextConfirmed AND Inp.robot_Plant.loadsConfirmed)) AND
  (NOT Inp.robot_Rx.production_running OR Inp.robot_Rx.production_operationsSettled) AND
  robot.Sts.manualStandstill AND Hmi.manualFrameValid AND NOT fbStorage.Sts.Busy;
 fbSafetyDoor.Enable := Cfg.robot_stationIoBound AND Inp.io_di.doorDeviceStatusValid AND Inp.io_di.doorLockStatusValid;
@@ -461,6 +463,7 @@ manualBeltReady[2] := Cfg.robot_stationIoBound AND Context.stationParameters[2].
  elevatorStopped AND NOT elevStat.xBusy AND NOT robot.Sts.areas[2].reserved;
 manualBeltReady[3] := Cfg.robot_stationIoBound AND Context.stationParameters[3].verified;
 axisGuardReady := Inp.io_di.doorLockStatusValid AND fbSafetyDoor.Sts.ReadyToRun;
+manualAxisGuardReady := xSafetyOK AND (Cfg.station_McmStatusCoversGuardLock OR axisGuardReady);
 manualElevatorReady := Cfg.station_ElevatorCfgVerified AND Context.stationParameters[2].verified AND
  Inp.drive.valid AND Inp.drive.commHealthy AND Inp.station_Inputs.beltsStopped[2] AND NOT robot.Sts.areas[2].reserved;
 manualStorageReady := Context.stationParameters[4].verified AND Inp.robot_storageIn.Left.valid AND
@@ -648,7 +651,8 @@ elevIn.xInPos3 := Inp.io_di.ind_elevator_in_intermediate_bottom_pos;
 elevIn.xInPos4 := Inp.io_di.ind_elevator_in_bottom_pos;
 elevIn.xContainerInPos4 := io.Sts.occupied[4];
 elevIn.xSafetyOk := xSafetyOK;
-elevIn.xDoorClosed := fbSafetyDoor.Sts.DoorClosed;
+elevIn.xDoorClosed := Inp.io_di.ind_robot_cell_doors_closed AND
+ (Cfg.station_McmStatusCoversGuardLock OR fbSafetyDoor.Sts.DoorClosed);
 elevIn.drive := Inp.drive;
 elevIn.xCommOk := Inp.robot_vfdCommHealthy;
 elevIn.stVfdRx.uiOutFreq_0p1Hz_3202 := WORD_TO_UINT(Inp.io_di.ATV320_currentFreq);
@@ -931,7 +935,7 @@ FOR i := 1 TO 3 DO
  manualIn.allowPositive[i] := manualIn.allowPositive[i] AND manualBeltReady[i];
  manualIn.allowNegative[i] := manualIn.allowNegative[i] AND manualBeltReady[i] AND i = 2;
 END_FOR;
-manualElevatorReady := manualElevatorReady AND axisGuardReady AND Inp.robot_vfdCommHealthy AND NOT elevStat.xFault;
+manualElevatorReady := manualElevatorReady AND manualAxisGuardReady AND Inp.robot_vfdCommHealthy AND NOT elevStat.xFault;
 manualIn.allowPositive[4] := manualIn.allowPositive[4] AND manualElevatorReady AND NOT elevIn.xInPos1 AND NOT elevIn.xLS_Top;
 manualIn.allowNegative[4] := manualIn.allowNegative[4] AND manualElevatorReady AND NOT elevIn.xInPos4 AND NOT elevIn.xLS_Bottom;
 FOR i := 15 TO 16 DO
@@ -960,7 +964,8 @@ ELSIF NOT xHmiManualMode THEN Hmi.manualReason := 'Wybierz Manual na postoju.';
 ELSIF NOT xSafetyOK THEN Hmi.manualReason := plantNow.stationInterlockReason;
 ELSIF NOT Inp.physicalStopValid OR Inp.robot_Plant.physicalStop THEN Hmi.manualReason := 'Sprawdz Stop S4 i lokalne IO.';
 ELSIF immManualBlocked THEN Hmi.manualReason := 'EUROMAP: sprawdz Manual, HOME, postoj, strefe i polozenie formy.';
-ELSIF Hmi.link.uiActivePanel = 112 AND NOT axisGuardReady AND
+ELSIF Hmi.link.uiActivePanel = 112 AND
+ (NOT manualAxisGuardReady OR (Hmi.link.xElevatorServiceArmed AND NOT axisGuardReady)) AND
  (Hmi.stationManual.positive[4] OR Hmi.stationManual.negative[4] OR robot.Panel.StationKey = 29) THEN
  Hmi.manualReason := 'Os windy: sprawdz OL, rygiel i zamkniecie drzwi.';
 ELSIF manualIn.elevatorService THEN
@@ -1642,7 +1647,11 @@ alarmIn.active[16] := fbConvTop.Diag.Fault; alarmIn.active[17] := fbConvElev.Dia
 alarmIn.active[18] := fbConvBottom.Diag.Fault; alarmIn.active[19] := fbTopFlow.Diag.Fault;
 alarmIn.active[20] := fbBottom567.Diag.Fault; alarmIn.active[21] := fbTraySeq.Diag.Fault;
 alarmIn.active[22] := fbBoxSeq.Diag.Fault; alarmIn.active[23] := robot.Sts.diagnosticValid AND Inp.robot_Rx.production_fault;
-alarmIn.active[24] := robot.Sts.diag.fault; alarmIn.active[25] := NOT io.Sts.valid;
+alarmIn.active[24] := robot.Sts.diag.fault;
+(* Utrata całego obrazu to alarm krytyczny. Poszczególny moduł AP ma osobne ostrzeżenie i własne blokady. *)
+alarmIn.active[25] := NOT Cfg.station_IoCfg.configured OR NOT Inp.station_Inputs.mappingVerified OR
+ NOT Inp.station_Inputs.gatewayHealthy OR NOT Inp.station_Inputs.imageFresh OR
+ NOT Cfg.robot_stationIoBound OR Cfg.station_IoCfg.stable <= T#0ms;
 alarmIn.active[26] := NOT material.Sts.known; alarmIn.active[27] := transport.Sts.fault;
 alarmIn.active[28] := (outputPolicy.Fault AND NOT xHmiManualMode) OR stationCommandFault;
 alarmIn.active[29] := NOT Hmi.link.xArmed;
@@ -1652,13 +1661,13 @@ FOR i := 1 TO 5 DO
  alarmIn.active[i + 35] := robot.Sts.vacuum[i].fault;
 END_FOR;
 FOR i := 1 TO 12 DO
- alarmIn.active[i + 40] := Cfg.station_IoCfg.required[i] AND NOT io.Sts.moduleValid[i];
+ alarmIn.active[i + 40] := i <= 11 AND NOT io.Sts.moduleValid[i];
 END_FOR;
 alarms(Cfg := Cfg.station_AlarmCfg, Inp := alarmIn);
 Outp.station_Alarms := alarms.Sts;
 
 currentCritical := plantNow.critical OR alarms.Sts.critical OR robot.Tx.production_criticalBlock OR
- NOT xSafetyOK OR NOT io.Sts.valid;
+ NOT xSafetyOK OR (NOT io.Sts.valid AND (NOT xHmiManualMode OR alarmIn.active[25]));
 manualStop := NOT manualSafe OR NOT Hmi.manualFrameValid OR NOT manualIn.idle OR alarms.Sts.critical;
 stationCoils(NewPermit := (NOT xHmiManualMode AND outputPermit) OR (xHmiManualMode AND NOT manualStop),
     RestartPulse := robot.Sts.order.physicalStartAccepted,

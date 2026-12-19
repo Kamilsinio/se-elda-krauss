@@ -20,7 +20,7 @@ VAR_GLOBAL
     FanucConnectionId : UINT := 258; // FANUC 10.0.1.21, numer z zakładki Connections.
     ScannerHealthy : BOOL;
     ImageFresh : BOOL;
-    stationIoBound : BOOL;
+    stationIoBound : BOOL := TRUE; // Odbiór lokalnych I/O KEC1/KEC2 przez uruchamiającego, 19.12.2026.
     immOutputsVerified : BOOL := TRUE; // Odbior KF201-KF206 i Space Function potwierdzony przez uruchamiajacego.
     immTraySequenceVerified : BOOL; // FALSE do odbioru sekwencji EUROMAP dla blistrow.
 

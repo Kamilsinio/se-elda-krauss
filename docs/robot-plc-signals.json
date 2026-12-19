@@ -2504,9 +2504,9 @@
     }
   ],
   "extensions": {
-    "imm.cores": "OTWARTE GAP-05: ustalić używane rdzenie, sygnały i polaryzacje przed dodaniem kanałów.",
+    "imm.cores": "BOX: rdzenie bez zezwoleń. Sekwencję Blistry i ewentualne rdzenie ustalić przed odbiorem.",
     "imm.mouldAreaFree": "Poza ramką v2. Potwierdzenie procesowe pochodzi ze Space Function, a funkcje bezpieczeństwa podlegają osobnemu odbiorowi GAP-05/09.",
     "imm.freeOperationMode": "PLC jest właścicielem trybu współpracy i samodzielnych pozwoleń Krauss.",
-    "KF211_KF403": "OTWARTE GAP-05/09: brak potwierdzonego znaczenia."
+    "KF211_KF403": "Potwierdzono niewykorzystanie KF211 i KF403."
   }
 }
