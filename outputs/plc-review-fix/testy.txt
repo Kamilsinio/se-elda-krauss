@@ -1,0 +1,61 @@
+python -B tools/check_plc_release.py
+PASS build_plc_robot.py
+PASS check_robot_contract.py
+PASS build_fanuc_comm.py
+PASS build_fanuc_tray.py
+PASS check_plc_structure.py
+PASS check_station.py (41 tests)
+PASS check_plc_review.py (28 tests)
+PASS check_review_hmi.py (9 tests)
+PASS check_review_flow.py (7 tests)
+PASS build_vijeo.py
+PASS check_vijeo_symbols.py
+PASS check_fanuc_comm.py (16 tests)
+PASS check_fanuc_tray.py (37 tests)
+PASS check_review_station.py (8 tests)
+PASS check_fanuc_readability.py (8 tests)
+PASS check_fanuc_box.py (24 tests)
+PASS check_plc_robot.py (49 tests)
+PASS check_station_integration.py (49 tests)
+18/18 checks; 276 behavior/readability tests
+NOT RUN: Machine Expert compile, native FANUC import, physical EIP/Festo/IMM and FAT/SAT
+
+python -B outputs/review-vijeo-20261218/proby_proces.py
+Próby ST offline. Sygnały i mechanika są symulowane. Brak połączenia z urządzeniami.
+[OK] BOX / Stop S4
+  P3/P4 w modelu (0, 1), HMI (0, 1), dane ważne=1, postój rozliczony=1, Start=1, krok=10, ID przyjęte/zakończone=1/1.
+  Oczekiwano rozliczenia transferu i zgodności P3/P4 przed zgłoszeniem postoju.
+[OK] BOX / Pauza HMI
+  P3/P4 w modelu (0, 1), HMI (0, 1), dane ważne=1, postój rozliczony=1, Start=1, krok=10, ID przyjęte/zakończone=1/1.
+  Oczekiwano rozliczenia transferu i zgodności P3/P4 przed zgłoszeniem postoju.
+[OK] 112 / V203, alarm 14 niekrytyczny
+  Łączność ATV320 [0, 0, 1, 1, 1], komenda AP14 WORK [0, 0, 0, 0, 0].
+  Oczekiwano braku WORK od pierwszego skanu zaniku do ponownego naciśnięcia.
+[OK] 3 / Reset przy zgłaszanym ruchu FANUC
+  Postój robota=0, Reset PLC=0, impuls resetu klamki w kolejnym skanie=0.
+  Oczekiwano odmowy globalnego resetu przy braku postoju robota (kryterium przeglądu).
+[OK] 112 / serwis, ważność OL=1
+  KF601=1, zgoda na jazdę w górę=1, GIATV.i_xFwd=1, sManualReason=''.
+  Oczekiwano zgodności zgody HMI z komendą napędu przy trzymanym kierunku. Tekst podano pomocniczo.
+[OK] 112 / serwis, ważność OL=0
+  KF601=0, zgoda na jazdę w górę=0, GIATV.i_xFwd=0, sManualReason='Os windy: sprawdz OL, rygiel i zamkniecie drzwi.'.
+  Oczekiwano zgodności zgody HMI z komendą napędu przy trzymanym kierunku. Tekst podano pomocniczo.
+[OK] 201 / pojedyncze gesty EUROMAP, tylko logika ST
+  KF202/203/205/206, komendy logiczne [0, 0, 0, 0], kody odmowy [30, 30, 30, 30].
+  Oczekiwano jednoznacznej odmowy, gdy blokada uniemożliwia wykonanie żądania.
+Liczba rozbieżności w 7 próbach wynosi 0.
+
+python -B tools/check_vijeo_java.py
+Jikes, 204 akcji, 26 zmiennych lokalnych, wynik 0, klasy 204
+
+node tools/check_review_vijeo.js
+20/20 PASS
+
+Próby resetu stanu z StationCell i rzeczywistym ST
+ST.1: reset przyjęty, wymagane uzgodnienie, zajętość zachowana
+ST.2: reset przyjęty, wymagane uzgodnienie, zajętość zachowana
+ST.3: reset przyjęty, wymagane uzgodnienie, zajętość zachowana
+ST.4: reset przyjęty, wymagane uzgodnienie, zajętość zachowana
+ST.5: reset przyjęty, wymagane uzgodnienie, zajętość zachowana
+
+Wspólny reset na HOME (panel 1): przyjęty, wymagane uzgodnienie, zajętość zachowana.

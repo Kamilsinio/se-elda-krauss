@@ -1,0 +1,57 @@
+Updated ['FB_StationController']
+DTM Compatibility: Information: [ATV320] An updated version of the library has been installed in this computer, which is compatible with the current project.
+------ Build started: Application: KEB1.Application -------
+Typify code...
+Build: Warning: If the Industrial Ethernet Manager is used, the post configuration of the Ethernet port is ignored (even if set by the Controller Assistant).
+Build: Information: Number of published variables...
+Build: Information: - total: 23
+Build: Information: - with read access: 23
+Build: Information: - with write access: 3
+Build: Information: - with execute right: 0
+Build: Information: Number of published types...
+Build: Information: - types: 63
+Build: Information: - members: 518
+Build: Information: Number of published symbols: 2053
+Build: Information: Generated XML file: C:\Users\KamilPelczar\SkyLogic\SkyLogic - Dokumenty\SkyLogic\00_projects\krauss\krauss-code-repo\se-elda-krauss\tmp\gap05-plc\plc_krauss_gap05.KEB1.Application.xml
+Generate code...
+Generate global initializations...
+Generate code initialization...
+Generate relocations...
+Build: Information: Memory usage on device, not used for licensing purposes:
+Build: Information: Memory area 0 contains  Memory: size: 120000 bytes, highest used address: 120000, largest contiguous memory gap: 0 bytes (0 %)
+Build: Information: Memory area 1 contains  Input: size: 4096 bytes, highest used address: 4096, largest contiguous memory gap: 0 bytes (0 %)
+Build: Information: Memory area 2 contains  Output: size: 4096 bytes, highest used address: 4096, largest contiguous memory gap: 0 bytes (0 %)
+Build: Information: Memory area 3 contains  Retain data: size: 32768 bytes, highest used address: 4, largest contiguous memory gap: 32764 bytes (99 %)
+Build: Information: Memory area 4 contains  Data, Code and Nonsafe data: size: 10436608 bytes, highest used address: 1496392, largest contiguous memory gap: 8940216 bytes (85 %)
+Build: Information: Memory area 5 contains  Persistent data: size: 32768 bytes, highest used address: 516, largest contiguous memory gap: 32252 bytes (98 %)
+Additional code checks ...
+Additional code checks complete -- 0 errors
+Build complete -- 0 errors, 1 warnings : Ready for download
+------ Build started: Application: KEB1.Application -------
+Typify code...
+Build: Warning: If the Industrial Ethernet Manager is used, the post configuration of the Ethernet port is ignored (even if set by the Controller Assistant).
+Build: Information: Number of published variables...
+Build: Information: - total: 23
+Build: Information: - with read access: 23
+Build: Information: - with write access: 3
+Build: Information: - with execute right: 0
+Build: Information: Number of published types...
+Build: Information: - types: 63
+Build: Information: - members: 518
+Build: Information: Number of published symbols: 2053
+Build: Information: Generated XML file: C:\Users\KamilPelczar\SkyLogic\SkyLogic - Dokumenty\SkyLogic\00_projects\krauss\krauss-code-repo\se-elda-krauss\tmp\gap05-plc\plc_krauss_gap05.KEB1.Application.xml
+Generate code...
+Generate global initializations...
+Generate code initialization...
+Generate relocations...
+Build: Information: Memory usage on device, not used for licensing purposes:
+Build: Information: Memory area 0 contains  Memory: size: 120000 bytes, highest used address: 120000, largest contiguous memory gap: 0 bytes (0 %)
+Build: Information: Memory area 1 contains  Input: size: 4096 bytes, highest used address: 4096, largest contiguous memory gap: 0 bytes (0 %)
+Build: Information: Memory area 2 contains  Output: size: 4096 bytes, highest used address: 4096, largest contiguous memory gap: 0 bytes (0 %)
+Build: Information: Memory area 3 contains  Retain data: size: 32768 bytes, highest used address: 4, largest contiguous memory gap: 32764 bytes (99 %)
+Build: Information: Memory area 4 contains  Data, Code and Nonsafe data: size: 10436608 bytes, highest used address: 1496392, largest contiguous memory gap: 8940216 bytes (85 %)
+Build: Information: Memory area 5 contains  Persistent data: size: 32768 bytes, highest used address: 516, largest contiguous memory gap: 32252 bytes (98 %)
+Additional code checks ...
+Additional code checks complete -- 0 errors
+Build complete -- 0 errors, 1 warnings : Ready for download
+Verified all 220 sources after reopen
