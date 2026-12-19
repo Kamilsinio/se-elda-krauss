@@ -68,8 +68,6 @@ VAR
     xElevatorLoadPresent       : BOOL;       // zatrzaśnięta informacja o ładunku na windzie
 
     (* --- Własność i odzyskanie transferu P4->P5 --- *)
-    xBottomStepTakeoverActive  : BOOL;
-    xBottomRecoveryRequired    : BOOL;
     xBottomTransferOwnerTray   : BOOL;
     xBottomTransferOwnerBox    : BOOL;
     xBottomDonePendingTray     : BOOL;
@@ -94,7 +92,7 @@ VAR
     xSafetyOK      : BOOL;          // Gotowość zewnętrzna oraz ważne potwierdzenie drzwi i rygla.
     xGlobalEnable  : BOOL;
     xResetAll      : BOOL;          // globalny reset błędów (tylko HMI Reset)
-    xAutoActive    : BOOL;          // TRUE gdy którykolwiek sekwencer jest aktywny
+    doorResetPermitted : BOOL;
 
     robot : FB_RobotController;
     plantNow : ST_RobotPlant;
@@ -104,6 +102,9 @@ VAR
     i : INT;
     stackAdvancePending : BOOL;
     topTransferActive : BOOL;
+    transferPending : BOOL;
+    transferResetReady : BOOL;
+    transferInterrupted : BOOL;
     outputPermit : BOOL;
     stationCoils : FB_StationCoils;
     stationCmd : ARRAY[1..10] OF ST_StationCoil;
@@ -136,6 +137,14 @@ VAR
     elevatorStopped : BOOL;
     manualStop : BOOL;
     resetAtStandstill : BOOL;
+    setupLoaded : UINT;
+    initialSetup : BOOL;
+    axisGuardReady : BOOL;
+    immManualBlocked : BOOL;
+    immManualLatch : ARRAY[1..4] OF BOOL;
+    immManualPrevious : ARRAY[1..4] OF BOOL;
+    immManualReady : BOOL;
+    immFullyOpen : BOOL;
 
     productionPermit : BOOL;
     actionPermit : BOOL;
@@ -183,12 +192,10 @@ VAR
   currentCritical : BOOL;
   appliedVacuumHold : ARRAY[1..5] OF BOOL;
   boxLoadAtFillPosition : BOOL;
-  localRestart : R_TRIG;
 END_VAR
 
 io(Cfg := Cfg.station_IoCfg, Inp := Inp.station_Inputs);
 Outp.station_Io := io.Sts;
-localRestart(CLK := Inp.io_di.ind_button_start_process AND Cfg.robot_stationIoBound AND io.Sts.valid);
 outputPolicy(Cfg := Cfg, Plant := Inp.robot_Plant, Storage := Inp.robot_storageIn);
 stationParametersReady := TRUE;
 FOR i := 1 TO 4 DO
@@ -200,14 +207,30 @@ stationIdle := Inp.drive.valid AND Inp.drive.commHealthy AND
 
 plantNow := Inp.robot_Plant;
 physicalIdle := Inp.station_Inputs.beltsStopped[1] AND Inp.station_Inputs.beltsStopped[2] AND
- Inp.station_Inputs.beltsStopped[3] AND Inp.drive.valid AND
+ Inp.station_Inputs.beltsStopped[3] AND Inp.drive.valid AND Inp.drive.commHealthy AND Inp.robot_vfdCommHealthy AND
  ABS(Inp.drive.actualHz) < Cfg.station_ElevatorCfg.rStopSpeedThreshold_Hz;
 plantNow.physicalIdle := physicalIdle;
 topTransferActive := fbTopFlow.Sts.State <> E_TopFlowState.IDLE AND fbTopFlow.Sts.State <> E_TopFlowState.INIT;
-plantNow.transferBusy := plantNow.transferBusy OR (topTransferActive AND NOT physicalIdle) OR (elevStat.xBusy AND NOT physicalIdle) OR
-    (fbBottom567.Sts.Busy AND NOT physicalIdle);
-resetAtStandstill := physicalIdle AND NOT plantNow.transferBusy AND NOT robot.Sts.order.running AND
- NOT robot.Sts.order.starting AND NOT Drain.runPermit AND transport.Sts.owner = E_StationOwner.NONE;
+(* Postój taśm w WAIT_STOP poprzedza potwierdzenie stoperów i zapis zdarzenia materiałowego. *)
+transferPending := Inp.robot_Plant.transferBusy OR topTransferActive OR fbBottom567.Sts.Busy OR
+    ((transport.Sts.owner = E_StationOwner.DRAIN OR transport.Sts.owner = E_StationOwner.LOCAL) AND NOT fbBottom567.Sts.WaitingPickup);
+plantNow.transferBusy := transferPending OR elevStat.xBusy;
+(* Po Stop/Pauza ostrzeżenie stopera może uniemożliwić dokończenie kroku.
+   Przerwij tylko na postoju, gdy każdy aktywny tor jest zablokowany. Reset wymaga później uzgodnienia. *)
+transferInterrupted := robot.Sts.order.stopping AND physicalIdle AND robot.Sts.manualStandstill AND NOT Drain.runPermit AND
+    NOT Inp.robot_Plant.transferBusy AND NOT elevStat.xBusy AND (topTransferActive OR fbBottom567.Sts.Busy) AND
+    (NOT topTransferActive OR fbTopFlow.Inp.DeviceWarning) AND (NOT fbBottom567.Sts.Busy OR fbBottom567.Inp.StopWarning);
+transferResetReady := transferInterrupted OR (NOT Inp.robot_Plant.transferBusy AND
+    (NOT topTransferActive OR fbTopFlow.Diag.Fault) AND (NOT fbBottom567.Sts.Busy OR fbBottom567.Diag.Fault) AND
+    (NOT elevStat.xBusy OR elevStat.xFault) AND (transport.Sts.owner = E_StationOwner.NONE OR transport.Sts.fault));
+resetAtStandstill := physicalIdle AND transferResetReady AND NOT robot.Sts.order.running AND
+ NOT robot.Sts.order.starting AND NOT Drain.runPermit;
+(* Do wykonania wcześniejszego Resetu wymagane są też aktualne dane robota.
+   Wyjście impulsu ponownie sprawdzamy po aktualizacji robot.Sts w tym skanie. *)
+resetAtStandstill := resetAtStandstill AND Inp.robot_ScannerHealthy AND Inp.robot_ImageFresh AND
+ Inp.robot_Rx.production_home AND Inp.robot_Rx.production_loadKnown AND
+ (NOT Inp.robot_Rx.production_running OR Inp.robot_Rx.production_operationsSettled) AND
+ robot.Sts.manualStandstill AND Hmi.manualFrameValid AND NOT fbStorage.Sts.Busy;
 fbSafetyDoor.Enable := Cfg.robot_stationIoBound AND Inp.io_di.doorDeviceStatusValid AND Inp.io_di.doorLockStatusValid;
 (* Klamka wylicza gotowość przed robot(). Zastosuj zaakceptowany impuls Reset z poprzedniego skanu,
    ponownie sprawdzając postój i brak fizycznego Startu. *)
@@ -229,7 +252,7 @@ END_IF;
 xGlobalEnable := outputPolicy.Ready AND io.Sts.valid AND Inp.drive.valid AND Inp.drive.commHealthy AND Cfg.station_ElevatorCfgVerified AND Cfg.robot_stationIoBound AND xSafetyOK;
 Outp.io_dout.ctrl_open_robot_cell_doors_lock := fbSafetyDoor.Outp.Q_Unlock;
 Outp.io_dout.ctrl_robot_cell_doors_LED_open_close := fbSafetyDoor.Outp.Q_LEDOpenClose;
-Outp.io_dout.ctrl_reset_robot_cell_doors := fbSafetyDoor.Outp.Q_DeviceReset;
+
 plantNow.stationInterlockReason := '';
 IF Inp.io_di.doorDeviceStatusValid AND NOT Inp.io_di.doorDeviceOk THEN
  plantNow.stationInterlockReason := 'Klamka Euchner: aktywny sygnal bledu OI.';
@@ -254,7 +277,7 @@ plantNow.stationCommandText := stationCommandText;
 plantNow.physicalStart := Inp.io_di.ind_button_start_process AND Cfg.robot_stationIoBound;
 (* S4 trafia do logiki procesu po normalizacji i ocenie ważności w PRG_IO_Read. *)
 plantNow.sampleButton := Inp.io_di.ind_button_samples AND Cfg.robot_stationIoBound;
-plantNow.processOK := plantNow.processOK AND xGlobalEnable AND alarms.Sts.policyReady AND stationParametersReady;
+plantNow.processOK := plantNow.processOK AND xGlobalEnable AND alarms.Sts.policyReady AND stationParametersReady AND NOT transferInterrupted;
 stationIdle := stationIdle AND io.Sts.valid AND
  (fbPosM1.Sts.IsUp OR fbPosM1.Sts.IsDown) AND (fbStopM2.Sts.IsUp OR fbStopM2.Sts.IsDown) AND
  (fbStopM3.Sts.IsUp OR fbStopM3.Sts.IsDown) AND (fbStopM4.Sts.IsUp OR fbStopM4.Sts.IsDown) AND
@@ -270,7 +293,8 @@ FOR i := 1 TO 16 DO
 END_FOR;
 plantNow.stationIdleConfirmed := stationIdle;
 stationRecoveryInvalidated := NOT io.Sts.valid OR NOT Inp.drive.valid OR NOT Inp.drive.commHealthy OR
- manual.Sts.active OR reconcileRequired OR transport.Sts.fault;
+ manual.Sts.active OR reconcileRequired OR transport.Sts.fault OR
+ (Context.withRobot AND NOT Inp.robot_Plant.imm.cycleKnown);
 plantNow.stationRecoveryRequired := Context.valid AND (stationRecovery.Required OR stationRecoveryInvalidated);
 plantNow.stationRecoveryBlocked := NOT io.Sts.valid OR NOT Inp.drive.valid OR NOT Inp.drive.commHealthy OR
  manual.Sts.active OR NOT xSafetyOK OR plantNow.critical;
@@ -301,17 +325,48 @@ plantNow.areas[2].blocked := plantNow.areas[2].blocked OR (fbV201.Diag.Fault OR 
 plantNow.areas[3].blocked := plantNow.areas[3].blocked OR fbStorage.Diag.Fault;
 immManualIn.panel := Hmi.link.uiActivePanel;
 immManualIn.panelOverride := 201; immManualIn.manual := robot.Sts.order.manual;
-immManualIn.idle := physicalIdle; immManualIn.safe := io.Sts.valid AND xSafetyOK AND
- robot.Sts.session AND Inp.robot_Rx.production_home AND NOT Context.withRobot AND NOT Inp.robot_Plant.physicalStop;
+immManualIn.idle := physicalIdle;
+immManualIn.safe := Cfg.immCloseVerified AND io.Sts.valid AND xSafetyOK AND
+ robot.Sts.session AND Inp.robot_ScannerHealthy AND Inp.robot_ImageFresh AND
+ Inp.robot_Rx.production_home AND Inp.robot_Rx.production_loadKnown AND
+ (NOT Inp.robot_Rx.production_running OR Inp.robot_Rx.production_operationsSettled) AND
+ NOT Context.withRobot AND NOT Inp.robot_Plant.physicalStop AND NOT plantNow.critical;
 immManualIn.frameValid := Hmi.manualFrameValid;
+immFullyOpen := plantNow.imm.mouldOpen AND NOT plantNow.imm.mouldClosed AND NOT plantNow.imm.mouldIntermediate;
+immManualReady := immManualIn.manual AND immManualIn.idle AND immManualIn.safe AND immManualIn.frameValid AND
+ Hmi.link.uiActivePanel = 201 AND plantNow.imm.configured AND plantNow.imm.valid AND
+ plantNow.imm.processInterlocks AND plantNow.imm.spaceValid AND plantNow.imm.spaceClear AND
+ robot.Sts.imm.mouldAreaFree;
 FOR i := 1 TO 4 DO
- immManualIn.allowPositive[i] := plantNow.imm.configured AND plantNow.imm.valid AND plantNow.imm.processInterlocks;
+ immManualIn.allowPositive[i] := immManualReady;
 END_FOR;
+immManualIn.allowPositive[1] := immManualReady AND
+ plantNow.imm.ejectorBack AND NOT plantNow.imm.ejectorForward;
+immManualIn.allowPositive[3] := immManualReady AND immFullyOpen;
+immManualIn.allowPositive[4] := immManualReady AND immFullyOpen;
 immManual(Cmd := Hmi.immManual, Inp := immManualIn);
-plantNow.imm.manualMouldClose := immManual.Sts.positive[1] AND NOT immManual.Sts.positive[2];
-plantNow.imm.manualFullOpen := immManual.Sts.positive[2] AND NOT immManual.Sts.positive[1];
-plantNow.imm.manualEjectorBack := immManual.Sts.positive[3] AND NOT immManual.Sts.positive[4];
-plantNow.imm.manualEjectorForward := immManual.Sts.positive[4] AND NOT immManual.Sts.positive[3];
+(* Kazdy nowy nacisk przelacza zgode. Zwolnienie pozostawia zgode, utrata
+   warunkow lub opuszczenie 201 kasuje ja. Przeciwne kierunki sa rozlaczne. *)
+immManualBlocked := FALSE;
+FOR i := 1 TO 4 DO
+ IF NOT immManualIn.allowPositive[i] THEN immManualLatch[i] := FALSE; END_IF;
+ IF immManual.Sts.positive[i] AND NOT immManualPrevious[i] THEN
+  immManualLatch[i] := NOT immManualLatch[i];
+  IF immManualLatch[i] THEN
+   IF (i MOD 2) = 1 THEN immManualLatch[i+1] := FALSE; ELSE immManualLatch[i-1] := FALSE; END_IF;
+   IF i = 1 THEN
+    immManualLatch[3] := FALSE; immManualLatch[4] := FALSE;
+   ELSIF i >= 3 THEN immManualLatch[1] := FALSE;
+   END_IF;
+  END_IF;
+ END_IF;
+ immManualPrevious[i] := immManual.Sts.positive[i];
+ immManualBlocked := immManualBlocked OR (Hmi.immManual.positive[i] AND NOT immManualIn.allowPositive[i]);
+END_FOR;
+plantNow.imm.manualMouldClose := immManualLatch[1];
+plantNow.imm.manualFullOpen := immManualLatch[2];
+plantNow.imm.manualEjectorBack := immManualLatch[3];
+plantNow.imm.manualEjectorForward := immManualLatch[4];
 robot(Cfg := Cfg.robot_Cfg, ScannerHealthy := Inp.robot_ScannerHealthy, ImageFresh := Inp.robot_ImageFresh,
     Rx := Inp.robot_Rx, Plant := plantNow, PreviousOutputBlocked := currentCritical,
     AppliedVacuumHold := appliedVacuumHold, Context := Context, Proposal := Proposal,
@@ -319,6 +374,9 @@ robot(Cfg := Cfg.robot_Cfg, ScannerHealthy := Inp.robot_ScannerHealthy, ImageFre
 stationRecovery(Invalidate := stationRecoveryInvalidated, Committed := robot.Recovery.Approved);
 reconciledNow := robot.Recovery.Approved;
 Outp.robot_Sts := robot.Sts;
+IF immManualBlocked AND robot.Sts.order.manual THEN
+ Outp.robot_Sts.imm.reason := 30;
+END_IF;
 Outp.robot_Tx := robot.Tx;
 IF reconciledNow THEN
     productionTopId := 0; productionDischargeId := 0; productionAdvanceId := 0; productionElevatorId := 0;
@@ -339,11 +397,22 @@ IF reconciledNow THEN
     xBottomTransferOwnerBox := FALSE;
 END_IF;
 FOR i := 1 TO 10 DO taskDoneNext[i] := FALSE; END_FOR;
-resetAtStandstill := physicalIdle AND NOT plantNow.transferBusy AND NOT robot.Sts.order.running AND
- NOT robot.Sts.order.starting AND NOT Drain.runPermit AND transport.Sts.owner = E_StationOwner.NONE;
+resetAtStandstill := physicalIdle AND transferResetReady AND NOT robot.Sts.order.running AND
+ NOT robot.Sts.order.starting AND NOT Drain.runPermit;
+resetAtStandstill := resetAtStandstill AND robot.Sts.manualStandstill AND NOT fbStorage.Sts.Busy AND
+ NOT Inp.io_di.ind_button_start_process AND Inp.physicalStopValid;
+FOR i := 1 TO 5 DO
+ resetAtStandstill := resetAtStandstill AND NOT robot.Sts.cylinders[i].busy AND
+  NOT robot.Sts.vacuum[i].busy AND NOT robot.Sts.vacuum[i].blow;
+END_FOR;
 Hmi.permit.resetFaults.xAllowed := Hmi.manualFrameValid AND resetAtStandstill AND
  (Hmi.link.uiActivePanel = 1 OR Hmi.link.uiActivePanel = 3);
 xResetAll := Hmi.manualReset AND Hmi.permit.resetFaults.xAllowed;
+(* TP klamki może nadal odmierzać czas po utracie postoju.
+   Przerwany impuls wymaga nowego Resetu nawet po powrocie zgody. *)
+doorResetPermitted := (fbSafetyDoor.ResetFault OR doorResetPermitted) AND
+ fbSafetyDoor.Outp.Q_DeviceReset AND Hmi.permit.resetFaults.xAllowed;
+Outp.io_dout.ctrl_reset_robot_cell_doors := doorResetPermitted;
 Hmi.permit.resetFaults.sReason := '';
 IF NOT Hmi.permit.resetFaults.xAllowed THEN Hmi.permit.resetFaults.sReason := 'Wymagany aktualny ekran HOME lub Alarmy i potwierdzony postoj.'; END_IF;
 xModeTray := Context.program_ = 2;
@@ -352,13 +421,16 @@ xHmiManualMode := robot.Sts.order.manual;
 xEmptyRunning := Drain.request;
 xGlobalEnable := xGlobalEnable AND NOT plantNow.critical AND
  (NOT robot.Sts.recoveryRequired OR (robot.Sts.order.manual AND NOT robot.Recovery.Required AND NOT reconcileRequired));
-IF xResetAll AND (fbTopFlow.Diag.Fault OR fbBottom567.Diag.Fault) THEN reconcileRequired := TRUE; END_IF;
+IF xResetAll AND (fbTopFlow.Diag.Fault OR fbBottom567.Diag.Fault OR transferInterrupted) THEN reconcileRequired := TRUE; END_IF;
 productionPermit := robot.Sts.order.newPermit OR robot.Sts.order.finishPermit;
-outputPermit := NOT xHmiManualMode AND robot.Sts.session AND xGlobalEnable AND
+outputPermit := NOT xHmiManualMode AND robot.Sts.session AND xGlobalEnable AND NOT transferInterrupted AND
  (productionPermit OR Drain.runPermit OR transport.Sts.owner = E_StationOwner.DRAIN OR transport.Sts.owner = E_StationOwner.LOCAL);
 
 manualSafe := xSafetyOK AND NOT Inp.robot_Plant.physicalStop AND NOT Inp.robot_Plant.critical AND
- NOT alarms.Sts.critical AND NOT xResetAll AND robot.Sts.manualStandstill AND NOT plantNow.transferBusy;
+ NOT alarms.Sts.critical AND NOT xResetAll AND robot.Sts.manualStandstill AND NOT transferPending AND
+ (* Własny jog nie odbiera sobie zgody, ale blokuje przejście w Auto aż do postoju. *)
+ (NOT elevStat.xBusy OR (xHmiManualMode AND (elevStat.eState = E_ElevatorState.MANUAL_UP OR
+  elevStat.eState = E_ElevatorState.MANUAL_DOWN OR elevStat.eState = E_ElevatorState.STOPPING)));
 actuatorReady[1] := io.Sts.moduleValid[3] AND io.Sts.moduleValid[5];
 actuatorReady[2] := io.Sts.moduleValid[3] AND io.Sts.moduleValid[4];
 actuatorReady[3] := actuatorReady[2];
@@ -388,6 +460,7 @@ manualBeltReady[1] := Cfg.robot_stationIoBound AND Context.stationParameters[1].
 manualBeltReady[2] := Cfg.robot_stationIoBound AND Context.stationParameters[2].verified AND
  elevatorStopped AND NOT elevStat.xBusy AND NOT robot.Sts.areas[2].reserved;
 manualBeltReady[3] := Cfg.robot_stationIoBound AND Context.stationParameters[3].verified;
+axisGuardReady := Inp.io_di.doorLockStatusValid AND fbSafetyDoor.Sts.ReadyToRun;
 manualElevatorReady := Cfg.station_ElevatorCfgVerified AND Context.stationParameters[2].verified AND
  Inp.drive.valid AND Inp.drive.commHealthy AND Inp.station_Inputs.beltsStopped[2] AND NOT robot.Sts.areas[2].reserved;
 manualStorageReady := Context.stationParameters[4].verified AND Inp.robot_storageIn.Left.valid AND
@@ -859,14 +932,16 @@ FOR i := 1 TO 3 DO
  manualIn.allowPositive[i] := manualIn.allowPositive[i] AND manualBeltReady[i];
  manualIn.allowNegative[i] := manualIn.allowNegative[i] AND manualBeltReady[i] AND i = 2;
 END_FOR;
-manualIn.allowPositive[4] := manualIn.allowPositive[4] AND manualElevatorReady;
-manualIn.allowNegative[4] := manualIn.allowNegative[4] AND manualElevatorReady;
+manualElevatorReady := manualElevatorReady AND axisGuardReady AND Inp.robot_vfdCommHealthy AND NOT elevStat.xFault;
+manualIn.allowPositive[4] := manualIn.allowPositive[4] AND manualElevatorReady AND NOT elevIn.xInPos1 AND NOT elevIn.xLS_Top;
+manualIn.allowNegative[4] := manualIn.allowNegative[4] AND manualElevatorReady AND NOT elevIn.xInPos4 AND NOT elevIn.xLS_Bottom;
 FOR i := 15 TO 16 DO
  manualIn.allowPositive[i] := manualIn.allowPositive[i] AND manualStorageReady;
  manualIn.allowNegative[i] := manualIn.allowNegative[i] AND manualStorageReady;
 END_FOR;
-elevatorMaintenanceHold := xHmiManualMode AND Hmi.link.xElevatorServiceArmed AND Cfg.robot_stationIoBound;
-elevatorServiceReady := elevatorMaintenanceHold AND Inp.elevatorServiceMotionPermitted AND
+elevatorMaintenanceHold := xHmiManualMode AND Hmi.link.xElevatorServiceArmed AND
+ Hmi.link.uiActivePanel = 112 AND Cfg.robot_stationIoBound AND axisGuardReady;
+elevatorServiceReady := elevatorMaintenanceHold AND Hmi.manualFrameValid AND Inp.elevatorServiceMotionPermitted AND
  xSafetyOK AND NOT Inp.robot_Plant.physicalStop AND Cfg.station_ElevatorCfgVerified AND
  Inp.drive.valid AND Inp.drive.commHealthy AND Inp.robot_vfdCommHealthy AND
  NOT elevStat.xFault AND NOT fbConvElev.Sts.Running AND
@@ -885,6 +960,12 @@ IF NOT Hmi.manualFrameValid THEN Hmi.manualReason := 'Brak aktualnego obrazu prz
 ELSIF NOT xHmiManualMode THEN Hmi.manualReason := 'Wybierz Manual na postoju.';
 ELSIF NOT xSafetyOK THEN Hmi.manualReason := plantNow.stationInterlockReason;
 ELSIF NOT Inp.physicalStopValid OR Inp.robot_Plant.physicalStop THEN Hmi.manualReason := 'Sprawdz Stop S4 i lokalne IO.';
+ELSIF immManualBlocked THEN Hmi.manualReason := 'EUROMAP: sprawdz Manual, HOME, postoj, strefe i polozenie formy.';
+ELSIF Hmi.link.uiActivePanel = 112 AND NOT axisGuardReady AND
+ (Hmi.stationManual.positive[4] OR Hmi.stationManual.negative[4] OR robot.Panel.StationKey = 29) THEN
+ Hmi.manualReason := 'Os windy: sprawdz OL, rygiel i zamkniecie drzwi.';
+ELSIF manualIn.elevatorService THEN
+ IF NOT elevatorServiceReady THEN Hmi.manualReason := 'Serwis: sprawdz zgode ruchu, tasme, ATV320 i nastawy.'; END_IF;
 ELSIF NOT manualIn.idle THEN Hmi.manualReason := 'Zakoncz transfer lub oproznianie.';
 ELSIF NOT manualSafe THEN Hmi.manualReason := 'Sprawdz postoj robota i aktywne alarmy.';
 ELSIF manual.Sts.reason = 40 THEN Hmi.manualReason := 'Sprzeczne zadania ruchu. Zwolnij przyciski.';
@@ -892,14 +973,23 @@ END_IF;
 FOR i := 1 TO 16 DO
  Hmi.manualAllowedPositive[i] := manualIn.allowPositive[i] AND manualIn.manual AND manualIn.frameValid AND manualIn.idle AND manualIn.safe;
  Hmi.manualAllowedNegative[i] := manualIn.allowNegative[i] AND manualIn.manual AND manualIn.frameValid AND manualIn.idle AND manualIn.safe;
+ IF i = 4 AND manualIn.elevatorService THEN
+  Hmi.manualAllowedPositive[i] := manualIn.allowPositive[i];
+  Hmi.manualAllowedNegative[i] := manualIn.allowNegative[i];
+ END_IF;
+ IF Hmi.stationManual.positive[i] THEN Hmi.manualAllowedPositive[i] := manual.Sts.positive[i]; END_IF;
+ IF Hmi.stationManual.negative[i] THEN Hmi.manualAllowedNegative[i] := manual.Sts.negative[i]; END_IF;
  IF Hmi.manualReason = '' AND ((Hmi.stationManual.positive[i] AND NOT Hmi.manualAllowedPositive[i]) OR
     (Hmi.stationManual.negative[i] AND NOT Hmi.manualAllowedNegative[i])) THEN
   Hmi.manualReason := 'Brak zgody kierunku: sprawdz IO, postoj, strefe i profil urzadzenia.';
  END_IF;
 END_FOR;
+(* S7 jest próbkowany także przy Stopie. Odrzucone zbocze nie może się odtworzyć po zwolnieniu S4. *)
 localUnload(CLK := Inp.io_di.ind_button_start_emptying_process);
-Outp.robot_singleUnloadReady := fbBottom567.Sts.SingleUnloadReady AND xGlobalEnable AND
- Context.orderActive AND Context.withRobot AND NOT xHmiManualMode AND
+transportIn.localAllowed := Context.orderActive AND Context.withRobot AND NOT xHmiManualMode AND
+ Inp.physicalStopValid AND NOT Inp.robot_Plant.physicalStop AND NOT Drain.runPermit AND NOT transferInterrupted;
+Outp.robot_singleUnloadReady := transportIn.localAllowed AND fbBottom567.Sts.SingleUnloadReady AND xGlobalEnable AND
+ robot.Sts.session AND NOT transport.Sts.fault AND fbBottom567.Inp.Valid AND fbBottom567.Inp.BeltsStopped AND NOT fbBottom567.Inp.StopWarning AND
  NOT robot.Sts.recoveryRequired AND NOT plantNow.critical AND alarms.Sts.policyReady AND stationParametersReady;
 Outp.robot_singleUnloadRequest := localUnload.Q AND Outp.robot_singleUnloadReady;
 drainIn.enable := xGlobalEnable AND robot.Sts.session AND NOT xHmiManualMode;
@@ -935,7 +1025,6 @@ transportIn.drainAction := fbStationDrain.Sts.action_;
 transportIn.drainPermit := Drain.runPermit;
 transportIn.localRequest := Outp.robot_singleUnloadRequest;
 transportIn.localReady := Outp.robot_singleUnloadReady;
-transportIn.localAllowed := Context.orderActive AND NOT xHmiManualMode;
 transportIn.manual := xHmiManualMode;
 transportIn.manualActive := manual.Sts.active;
 transportIn.reconcile := reconciledNow;
@@ -980,7 +1069,7 @@ IF NOT transport.Sts.productionElevatorAllowed THEN fbTopFlow.Inp.Elev_RequestFe
 IF NOT transport.Sts.productionBottomAllowed THEN fbBottom567.Cmd.EnableAuto := FALSE; fbBottom567.Cmd.DischargeReq := FALSE; END_IF;
 IF NOT transport.Sts.productionAxisAllowed THEN elevCmd.xAutoGo := FALSE; END_IF;
 
-actionPermit := xGlobalEnable AND robot.Sts.session AND NOT transport.Sts.fault;
+actionPermit := xGlobalEnable AND robot.Sts.session AND NOT transport.Sts.fault AND NOT transferInterrupted;
 IF transport.Sts.owner = E_StationOwner.DRAIN OR transport.Sts.owner = E_StationOwner.LOCAL THEN
  IF transport.Sts.action_ <> E_StationAction.UNLOAD AND transport.Sts.action_ <> E_StationAction.ADVANCE THEN
   fbV201.CmdExtend := FALSE; fbV202.CmdExtend := FALSE; fbPosM7.HoldUp := FALSE;
@@ -1100,12 +1189,6 @@ IF fbBottom567.Outp.DischargeDonePulse THEN
     END_IF;
 END_IF;
 
-IF fbBottom567.Sts.State = E_Bottom567State.IDLE THEN
-    IF NOT xEmptyRunning THEN
-        xBottomRecoveryRequired := FALSE;
-    END_IF;
-    xBottomStepTakeoverActive := FALSE;
-END_IF;
 
 IF NOT xHmiManualMode THEN
     fbConvTop.Cmd.RunFwd := fbTopFlow.Outp.TopConveyor_Run AND
@@ -1207,13 +1290,7 @@ fbConvBottom();
 Outp.io_dout.ctrl_turn_on_bottom_conveyor := fbConvBottom.Outp.Q_Fwd;
 Outp.io_dout.ctrl_turn_on_bottom_conveyor_in := fbConvBottom.Outp.Q_Bwd;
 
-xAutoActive := robot.Sts.order.running OR robot.Sts.order.stopping;
-Outp.io_dout.ctrl_turn_on_light_red := plantNow.critical OR robot.Sts.diag.fault;
-Outp.io_dout.ctrl_turn_on_light_yellow := plantNow.warning OR robot.Sts.order.stopping;
-Outp.io_dout.ctrl_turn_on_light_green := robot.Sts.order.running AND NOT Outp.io_dout.ctrl_turn_on_light_red;
-Outp.io_dout.ctrl_turn_on_buzzer := Outp.io_dout.ctrl_turn_on_light_red;
 Outp.io_dout.ctrl_LED_button_samples := Hmi.permit.samples.xAllowed;
-Outp.io_dout.ctrl_LED_button_start_emptying_process := FALSE;
 (* Odpowiedz granted moze zostac tylko odebrana po zmianie gotowosci urzadzen. *)
 Outp.robot_Tx.area_elevator_granted := Outp.robot_Tx.area_elevator_granted AND NOT stackAdvancePending;
 Outp.robot_Tx.area_storage_granted := Outp.robot_Tx.area_storage_granted AND fbStorage.Sts.RobotAccessGranted;
@@ -1306,17 +1383,7 @@ Context.pickupSeen := fbBottom567.Sts.PickupSeen;
 // 16) HMI STATUS — aktualizacja statusu stacji dla wizualizacji
 // ================================================================
 
-// Winda
-Outp.hmi_hmiStatus.uiElevState   := uiElevState;
-Outp.hmi_hmiStatus.xElevBusy     := elevStat.xBusy;
-Outp.hmi_hmiStatus.xElevFault    := elevStat.xFault;
-Outp.hmi_hmiStatus.rElevFreq_Hz  := elevStat.rVfdOutHz;
-Outp.hmi_hmiStatus.sElevDiagText := elevStat.sDiagText;
-
 // Transportery
-Outp.hmi_hmiStatus.xConvTopRunning    := fbConvTop.Sts.Running;
-Outp.hmi_hmiStatus.xConvElevRunning   := fbConvElev.Sts.Running;
-Outp.hmi_hmiStatus.xConvBottomRunning := fbConvBottom.Sts.Running;
 Outp.hmi_hmiStatus.iConvTopDirection   := fbConvTop.Sts.Direction;
 Outp.hmi_hmiStatus.iConvElevDirection  := fbConvElev.Sts.Direction;
 Outp.hmi_hmiStatus.iConvBottomDirection := fbConvBottom.Sts.Direction;
@@ -1381,19 +1448,24 @@ Outp.hmi_hmiStatus.uiTraysDone  := fbTraySeq.Sts.TrayCount;
 Outp.hmi_hmiStatus.uiStacksDone := fbTraySeq.Sts.StackCount;
 Outp.hmi_hmiStatus.uiBoxesDone  := fbBoxSeq.Sts.BoxCount;
 
-(* Rozszerzenie HMI: 12..15 Apply ST1..4, 16..20 Reload ST1..5, 21..25 ResetState ST1..5. *)
+(* Wczytaj obowiązuje tylko do zmiany ekranu, przerwy w danych lub zapisu.
+   Pierwsza konfiguracja na postoju wymaga zatwierdzonego zestawu bazowego z PLC. *)
+IF NOT Hmi.manualFrameValid OR Hmi.link.uiActivePanel <> 120 + setupLoaded THEN setupLoaded := 0; END_IF;
 parameterIn.apply := Hmi.setupApply; parameterIn.reload := Hmi.setupReload;
-parameterIn.idle := resetAtStandstill AND robot.Sts.manualStandstill AND NOT manual.Sts.active AND NOT fbStorage.Sts.Busy;
-FOR i := 1 TO 5 DO
- parameterIn.idle := parameterIn.idle AND NOT robot.Sts.cylinders[i].busy AND
-  NOT robot.Sts.vacuum[i].busy AND NOT robot.Sts.vacuum[i].blow;
-END_FOR;
-parameterIn.recovery := FALSE;
+IF parameterIn.reload > 4 OR NOT Hmi.manualFrameValid OR Hmi.link.uiActivePanel <> 120 + parameterIn.reload THEN
+ parameterIn.reload := 0;
+END_IF;
+parameterIn.idle := resetAtStandstill AND NOT manual.Sts.active AND NOT plantNow.transferBusy;
+initialSetup := NOT Context.orderActive AND NOT Inp.robot_Plant.retentionVerified AND
+ NOT Inp.robot_Plant.critical AND NOT Inp.robot_Plant.physicalStop AND NOT Drain.runPermit;
+parameterIn.recovery := robot.Sts.recoveryRequired AND NOT initialSetup;
 stationReset := 0; stationCommandReason := 0;
 IF parameterIn.apply >= 1 AND parameterIn.apply <= 4 THEN
  setupSnapshot := Hmi.stationEdit[parameterIn.apply];
- setupSnapshot.verified := TRUE;
  parameterIn.expectedRevision := Hmi.stationEditRevision[parameterIn.apply];
+ IF setupLoaded <> parameterIn.apply OR (robot.Sts.recoveryRequired AND parameterIn.expectedRevision <> 0) THEN
+  parameterIn.idle := FALSE;
+ END_IF;
 END_IF;
 IF robot.Panel.StationKey = 20 THEN
  Hmi.edit.uiBatchCount := Context.batchCount;
@@ -1404,20 +1476,34 @@ parameters(Cfg := Cfg.station_ParameterCfg, Inp := parameterIn, Snapshot := setu
  Edit := Hmi.stationEdit, EditRevision := Hmi.stationEditRevision, Active := Context.stationParameters,
  Revision := Context.stationParamRevision);
 stationCommandReason := parameters.Sts.reason;
-IF parameterIn.apply > 0 OR parameterIn.reload > 0 THEN
+IF parameters.Sts.applied THEN setupLoaded := 0; END_IF;
+IF Hmi.setupReload > 0 AND parameterIn.reload = 0 THEN
+ Hmi.setupResult := 30;
+ELSIF parameterIn.apply > 0 OR parameterIn.reload > 0 THEN
  Hmi.setupResult := stationCommandReason;
  IF Hmi.setupResult = 0 THEN Hmi.setupResult := 1; END_IF;
+END_IF;
+Hmi.manualResult := 0;
+IF Hmi.setupApply <> 0 OR Hmi.setupReload <> 0 THEN
+ Hmi.manualResult := Hmi.setupResult;
+ELSIF Hmi.manualReset OR Hmi.manualSelect THEN
+ Hmi.manualResult := 30;
+ IF xResetAll OR (Hmi.manualSelect AND xHmiManualMode) THEN Hmi.manualResult := 1; END_IF;
 END_IF;
 stationCommandText := '';
 FOR i := 1 TO 4 DO
  parameterBlockText[i] := '';
- IF parameters.Sts.applyReason[i] = 30 THEN parameterBlockText[i] := 'Wymagany potwierdzony postoj i skonfigurowane limity.';
+ IF setupLoaded <> TO_UINT(i) THEN parameterBlockText[i] := 'Wczytaj aktywne nastawy przed edycja.';
+ ELSIF robot.Sts.recoveryRequired AND Hmi.stationEditRevision[i] <> 0 THEN
+  parameterBlockText[i] := 'Najpierw uzgodnij stan stanowiska.';
+ ELSIF parameters.Sts.applyReason[i] = 30 THEN parameterBlockText[i] := 'Wymagany potwierdzony postoj i skonfigurowane limity.';
  ELSIF parameters.Sts.applyReason[i] = 50 THEN parameterBlockText[i] := 'Sprawdz rewizje i zakres nastaw.'; END_IF;
 END_FOR;
-IF parameterIn.apply > 0 THEN stationCommandText := parameterBlockText[parameterIn.apply]; END_IF;
+IF parameterIn.apply > 0 AND parameterIn.apply <= 4 AND stationCommandReason <> 0 THEN stationCommandText := parameterBlockText[parameterIn.apply]; END_IF;
 Outp.hmi_reloadedStation := parameterIn.reload;
 IF robot.Panel.StationKey = 20 THEN Outp.hmi_reloadedStation := 5; END_IF;
 IF parameterIn.reload > 0 THEN
+ setupLoaded := parameterIn.reload;
  Hmi.stationEditRevision[parameterIn.reload] := parameters.Sts.revision[parameterIn.reload];
 END_IF;
 Hmi.stationActual := parameters.Sts.actual;
@@ -1432,7 +1518,7 @@ IF stationReset > 0 THEN
  END_IF;
 END_IF;
 IF reconciledNow THEN reconcileRequired := FALSE; END_IF;
-IF robot.Panel.StationKey >= 12 AND robot.Panel.StationKey <= 19 THEN stationCommandReason := 30; END_IF;
+
 stationCommandComplete := robot.Panel.StationKey > 0;
 stationCommandResult := stationCommandReason;
 
@@ -1492,7 +1578,7 @@ IF autoGoRequest.Q AND transport.Sts.owner <> E_StationOwner.DRAIN THEN
 END_IF;
 elevCmd.OperationId := productionElevatorId;
 IF transport.Sts.owner = E_StationOwner.DRAIN AND (transport.Sts.action_ = E_StationAction.ELEV_TOP OR transport.Sts.action_ = E_StationAction.ELEV_BOTTOM) THEN elevCmd.OperationId := transport.Sts.operationId; END_IF;
-elevatorMaintenanceCanEnter := elevatorMaintenanceHold AND Hmi.link.uiActivePanel = 112 AND
+elevatorMaintenanceCanEnter := elevatorServiceReady AND Hmi.link.uiActivePanel = 112 AND
  xSafetyOK AND NOT Inp.robot_Plant.physicalStop AND Cfg.station_ElevatorCfgVerified AND
  Inp.drive.valid AND Inp.drive.commHealthy AND elevStat.xStandstill AND NOT elevStat.xBusy AND
  ABS(Inp.drive.actualHz) < elevPar.rStopSpeedThreshold_Hz AND
@@ -1533,10 +1619,10 @@ IF NOT Hmi.permit.elevatorMaintenanceToggle.xAllowed THEN
 END_IF;
 Outp.hmi_hmiStatus.xElevatorServiceUpAllowed := elevOut.xMaintenanceMode AND
  Hmi.link.uiActivePanel = 112 AND elevatorServiceReady AND NOT elevStat.xFault AND
- NOT elevIn.xLS_Top AND NOT elevIn.xInPos1;
+ NOT elevIn.xLS_Top AND NOT elevIn.xInPos1 AND (NOT Hmi.stationManual.positive[4] OR elevOut.Drive.forward OR elevOut.Drive.reverse);
 Outp.hmi_hmiStatus.xElevatorServiceDownAllowed := elevOut.xMaintenanceMode AND
  Hmi.link.uiActivePanel = 112 AND elevatorServiceReady AND NOT elevStat.xFault AND
- NOT elevIn.xLS_Bottom AND NOT elevIn.xInPos4;
+ NOT elevIn.xLS_Bottom AND NOT elevIn.xInPos4 AND (NOT Hmi.stationManual.negative[4] OR elevOut.Drive.forward OR elevOut.Drive.reverse);
 
 (* Agregacja biezacych diagnoz dopiero po wszystkich wykonawcach, bez drugiego skanu FB. *)
 plantNow.critical := plantNow.critical OR outputPolicy.Fault OR stationCommandFault OR elevStat.xFault OR
@@ -1600,10 +1686,7 @@ Outp.station_LowerStopOut[1] := stationCoils.Applied[9]; Outp.station_LowerStopO
 Outp.io_dout.ctrl_move_M7_actuator_forward := stationCoils.Applied[7].work;
 Outp.io_dout.ctrl_move_M7_actuator_backward := stationCoils.Applied[7].home;
 
-Outp.io_dout.ctrl_turn_on_light_red := alarms.Sts.critical OR plantNow.critical;
 Outp.io_dout.ctrl_turn_on_light_yellow := alarms.Sts.warning OR robot.Sts.order.stopping;
-Outp.io_dout.ctrl_turn_on_light_green := robot.Sts.order.running AND NOT Outp.io_dout.ctrl_turn_on_light_red;
-Outp.io_dout.ctrl_turn_on_buzzer := Outp.io_dout.ctrl_turn_on_light_red;
 Outp.io_dout.ctrl_LED_button_start_emptying_process := Outp.robot_singleUnloadReady;
 panelIn.io := io.Sts; panelIn.material := material.Sts; panelIn.drain := fbStationDrain.Sts;
 panelIn.transport := transport.Sts; panelIn.localReady := Outp.robot_singleUnloadReady;
@@ -1619,24 +1702,24 @@ Outp.hmi_hmiIo.barrierValid := io.Sts.barrierValid;
 Outp.hmi_hmiIo.barrierBlocked := io.Sts.barrierBlocked;
 Outp.hmi_hmiIo.appliedCoils := stationCoils.Applied;
 Outp.hmi_hmiIo.alarms := alarms.Sts;
-Hmi.permit.station1ParamApply.xAllowed := parameterIn.idle AND Cfg.station_ParameterCfg.limitsVerified;
+Hmi.permit.station1ParamApply.xAllowed := parameters.Sts.canApply[1] AND parameterBlockText[1] = '';
 Hmi.permit.station1ParamApply.sReason := parameterBlockText[1];
-Hmi.permit.station2ParamApply.xAllowed := Hmi.permit.station1ParamApply.xAllowed;
+Hmi.permit.station2ParamApply.xAllowed := parameters.Sts.canApply[2] AND parameterBlockText[2] = '';
 Hmi.permit.station2ParamApply.sReason := parameterBlockText[2];
-Hmi.permit.station3ParamApply.xAllowed := Hmi.permit.station1ParamApply.xAllowed;
+Hmi.permit.station3ParamApply.xAllowed := parameters.Sts.canApply[3] AND parameterBlockText[3] = '';
 Hmi.permit.station3ParamApply.sReason := parameterBlockText[3];
-Hmi.permit.station4ParamApply.xAllowed := Hmi.permit.station1ParamApply.xAllowed;
+Hmi.permit.station4ParamApply.xAllowed := parameters.Sts.canApply[4] AND parameterBlockText[4] = '';
 Hmi.permit.station4ParamApply.sReason := parameterBlockText[4];
-Hmi.permit.station1ParamReload.xAllowed := Hmi.manualFrameValid;
+Hmi.permit.station1ParamReload.xAllowed := Hmi.manualFrameValid AND Hmi.link.uiActivePanel = 121;
 Hmi.permit.station1ResetState.xAllowed := Hmi.link.xArmed AND stationResetAllowed;
 Hmi.permit.station1ResetState.sReason := 'Manual i postoj; po resecie wymagane uzgodnienie ladunkow.';
-Hmi.permit.station2ParamReload.xAllowed := Hmi.manualFrameValid;
+Hmi.permit.station2ParamReload.xAllowed := Hmi.manualFrameValid AND Hmi.link.uiActivePanel = 122;
 Hmi.permit.station2ResetState.xAllowed := Hmi.link.xArmed AND stationResetAllowed;
 Hmi.permit.station2ResetState.sReason := 'Manual i postoj; po resecie wymagane uzgodnienie ladunkow.';
-Hmi.permit.station3ParamReload.xAllowed := Hmi.manualFrameValid;
+Hmi.permit.station3ParamReload.xAllowed := Hmi.manualFrameValid AND Hmi.link.uiActivePanel = 123;
 Hmi.permit.station3ResetState.xAllowed := Hmi.link.xArmed AND stationResetAllowed;
 Hmi.permit.station3ResetState.sReason := 'Manual i postoj; po resecie wymagane uzgodnienie ladunkow.';
-Hmi.permit.station4ParamReload.xAllowed := Hmi.manualFrameValid;
+Hmi.permit.station4ParamReload.xAllowed := Hmi.manualFrameValid AND Hmi.link.uiActivePanel = 124;
 Hmi.permit.station4ResetState.xAllowed := Hmi.link.xArmed AND stationResetAllowed;
 Hmi.permit.station4ResetState.sReason := 'Manual i postoj; po resecie wymagane uzgodnienie ladunkow.';
 Hmi.permit.station5ParamReload.xAllowed := Hmi.link.xArmed;
@@ -1664,6 +1747,8 @@ IF currentCritical THEN
  Outp.robot_Sts.imm.mouldAreaFree := FALSE; Outp.robot_Sts.imm.mouldEntryPermit := FALSE;
  Outp.robot_Sts.imm.ejectorBack := FALSE; Outp.robot_Sts.imm.ejectorForward := FALSE;
  Outp.robot_Sts.imm.newCyclePermit := FALSE;
+ Outp.robot_Sts.imm.standaloneAllowed := FALSE;
+ FOR i := 1 TO 4 DO immManualLatch[i] := FALSE; END_FOR;
  Outp.robot_Tx.imm_applied_mouldClose := FALSE; Outp.robot_Tx.imm_applied_mouldFullOpen := FALSE;
  Outp.robot_Tx.imm_applied_ejectorBack := FALSE; Outp.robot_Tx.imm_applied_ejectorForward := FALSE;
  Outp.drive.forward := FALSE; Outp.drive.reverse := FALSE; Outp.drive.reference_ := 0;
@@ -1751,221 +1836,45 @@ Outp.io_dout.ctrl_turn_on_light_red := currentCritical;
 Outp.io_dout.ctrl_turn_on_light_green := robot.Sts.order.running AND NOT currentCritical;
 Outp.io_dout.ctrl_turn_on_buzzer := currentCritical;
 
-(* Wejscia diagnostyczne z adaptera: wartosc i waznosc oddzielnie. *)
-Outp.hmi_hmiIo.value.ind_loading_elevator_1_left_in_home_position := Inp.station_DiagnosticValue.ind_loading_elevator_1_left_in_home_position;
-Outp.hmi_hmiIo.valid.ind_loading_elevator_1_left_in_home_position := Inp.station_DiagnosticValid.ind_loading_elevator_1_left_in_home_position;
-Outp.hmi_hmiIo.value.ind_loading_elevator_1_left_in_work_position := Inp.station_DiagnosticValue.ind_loading_elevator_1_left_in_work_position;
-Outp.hmi_hmiIo.valid.ind_loading_elevator_1_left_in_work_position := Inp.station_DiagnosticValid.ind_loading_elevator_1_left_in_work_position;
-Outp.hmi_hmiIo.value.ind_loading_elevator_1_right_in_home_position := Inp.station_DiagnosticValue.ind_loading_elevator_1_right_in_home_position;
-Outp.hmi_hmiIo.valid.ind_loading_elevator_1_right_in_home_position := Inp.station_DiagnosticValid.ind_loading_elevator_1_right_in_home_position;
-Outp.hmi_hmiIo.value.ind_loading_elevator_1_right_in_work_position := Inp.station_DiagnosticValue.ind_loading_elevator_1_right_in_work_position;
-Outp.hmi_hmiIo.valid.ind_loading_elevator_1_right_in_work_position := Inp.station_DiagnosticValid.ind_loading_elevator_1_right_in_work_position;
-Outp.hmi_hmiIo.value.ind_loading_elevator_2_left_in_home_position := Inp.station_DiagnosticValue.ind_loading_elevator_2_left_in_home_position;
-Outp.hmi_hmiIo.valid.ind_loading_elevator_2_left_in_home_position := Inp.station_DiagnosticValid.ind_loading_elevator_2_left_in_home_position;
-Outp.hmi_hmiIo.value.ind_loading_elevator_2_left_in_work_position := Inp.station_DiagnosticValue.ind_loading_elevator_2_left_in_work_position;
-Outp.hmi_hmiIo.valid.ind_loading_elevator_2_left_in_work_position := Inp.station_DiagnosticValid.ind_loading_elevator_2_left_in_work_position;
-Outp.hmi_hmiIo.value.ind_loading_elevator_2_right_in_home_position := Inp.station_DiagnosticValue.ind_loading_elevator_2_right_in_home_position;
-Outp.hmi_hmiIo.valid.ind_loading_elevator_2_right_in_home_position := Inp.station_DiagnosticValid.ind_loading_elevator_2_right_in_home_position;
-Outp.hmi_hmiIo.value.ind_loading_elevator_2_right_in_work_position := Inp.station_DiagnosticValue.ind_loading_elevator_2_right_in_work_position;
-Outp.hmi_hmiIo.valid.ind_loading_elevator_2_right_in_work_position := Inp.station_DiagnosticValid.ind_loading_elevator_2_right_in_work_position;
-Outp.hmi_hmiIo.value.ind_loading_elevator_3_left_in_home_position := Inp.station_DiagnosticValue.ind_loading_elevator_3_left_in_home_position;
-Outp.hmi_hmiIo.valid.ind_loading_elevator_3_left_in_home_position := Inp.station_DiagnosticValid.ind_loading_elevator_3_left_in_home_position;
-Outp.hmi_hmiIo.value.ind_loading_elevator_3_left_in_work_position := Inp.station_DiagnosticValue.ind_loading_elevator_3_left_in_work_position;
-Outp.hmi_hmiIo.valid.ind_loading_elevator_3_left_in_work_position := Inp.station_DiagnosticValid.ind_loading_elevator_3_left_in_work_position;
-Outp.hmi_hmiIo.value.ind_loading_elevator_3_right_in_home_position := Inp.station_DiagnosticValue.ind_loading_elevator_3_right_in_home_position;
-Outp.hmi_hmiIo.valid.ind_loading_elevator_3_right_in_home_position := Inp.station_DiagnosticValid.ind_loading_elevator_3_right_in_home_position;
-Outp.hmi_hmiIo.value.ind_loading_elevator_3_right_in_work_position := Inp.station_DiagnosticValue.ind_loading_elevator_3_right_in_work_position;
-Outp.hmi_hmiIo.valid.ind_loading_elevator_3_right_in_work_position := Inp.station_DiagnosticValid.ind_loading_elevator_3_right_in_work_position;
-Outp.hmi_hmiIo.value.ind_loading_stopper_1_left_in_home_position := Inp.station_DiagnosticValue.ind_loading_stopper_1_left_in_home_position;
-Outp.hmi_hmiIo.valid.ind_loading_stopper_1_left_in_home_position := Inp.station_DiagnosticValid.ind_loading_stopper_1_left_in_home_position;
-Outp.hmi_hmiIo.value.ind_loading_stopper_1_left_in_work_position := Inp.station_DiagnosticValue.ind_loading_stopper_1_left_in_work_position;
-Outp.hmi_hmiIo.valid.ind_loading_stopper_1_left_in_work_position := Inp.station_DiagnosticValid.ind_loading_stopper_1_left_in_work_position;
-Outp.hmi_hmiIo.value.ind_loading_stopper_1_right_in_home_position := Inp.station_DiagnosticValue.ind_loading_stopper_1_right_in_home_position;
-Outp.hmi_hmiIo.valid.ind_loading_stopper_1_right_in_home_position := Inp.station_DiagnosticValid.ind_loading_stopper_1_right_in_home_position;
-Outp.hmi_hmiIo.value.ind_loading_stopper_1_right_in_work_position := Inp.station_DiagnosticValue.ind_loading_stopper_1_right_in_work_position;
-Outp.hmi_hmiIo.valid.ind_loading_stopper_1_right_in_work_position := Inp.station_DiagnosticValid.ind_loading_stopper_1_right_in_work_position;
-Outp.hmi_hmiIo.value.ind_loading_stopper_2_left_in_home_position := Inp.station_DiagnosticValue.ind_loading_stopper_2_left_in_home_position;
-Outp.hmi_hmiIo.valid.ind_loading_stopper_2_left_in_home_position := Inp.station_DiagnosticValid.ind_loading_stopper_2_left_in_home_position;
-Outp.hmi_hmiIo.value.ind_loading_stopper_2_left_in_work_position := Inp.station_DiagnosticValue.ind_loading_stopper_2_left_in_work_position;
-Outp.hmi_hmiIo.valid.ind_loading_stopper_2_left_in_work_position := Inp.station_DiagnosticValid.ind_loading_stopper_2_left_in_work_position;
-Outp.hmi_hmiIo.value.ind_loading_stopper_2_right_in_home_position := Inp.station_DiagnosticValue.ind_loading_stopper_2_right_in_home_position;
-Outp.hmi_hmiIo.valid.ind_loading_stopper_2_right_in_home_position := Inp.station_DiagnosticValid.ind_loading_stopper_2_right_in_home_position;
-Outp.hmi_hmiIo.value.ind_loading_stopper_2_right_in_work_position := Inp.station_DiagnosticValue.ind_loading_stopper_2_right_in_work_position;
-Outp.hmi_hmiIo.valid.ind_loading_stopper_2_right_in_work_position := Inp.station_DiagnosticValid.ind_loading_stopper_2_right_in_work_position;
-Outp.hmi_hmiIo.value.ind_container_in_loading_position_1 := Inp.station_DiagnosticValue.ind_container_in_loading_position_1;
-Outp.hmi_hmiIo.valid.ind_container_in_loading_position_1 := Inp.station_DiagnosticValid.ind_container_in_loading_position_1;
-Outp.hmi_hmiIo.value.ind_container_in_loading_position_2 := Inp.station_DiagnosticValue.ind_container_in_loading_position_2;
-Outp.hmi_hmiIo.valid.ind_container_in_loading_position_2 := Inp.station_DiagnosticValid.ind_container_in_loading_position_2;
-Outp.hmi_hmiIo.value.ind_container_in_loading_position_3 := Inp.station_DiagnosticValue.ind_container_in_loading_position_3;
-Outp.hmi_hmiIo.valid.ind_container_in_loading_position_3 := Inp.station_DiagnosticValid.ind_container_in_loading_position_3;
-Outp.hmi_hmiIo.value.ind_blister_positioner_left_in_home_position := Inp.station_DiagnosticValue.ind_blister_positioner_left_in_home_position;
-Outp.hmi_hmiIo.valid.ind_blister_positioner_left_in_home_position := Inp.station_DiagnosticValid.ind_blister_positioner_left_in_home_position;
-Outp.hmi_hmiIo.value.ind_blister_positioner_left_in_work_position := Inp.station_DiagnosticValue.ind_blister_positioner_left_in_work_position;
-Outp.hmi_hmiIo.valid.ind_blister_positioner_left_in_work_position := Inp.station_DiagnosticValid.ind_blister_positioner_left_in_work_position;
-Outp.hmi_hmiIo.value.ind_blister_positioner_right_in_home_position := Inp.station_DiagnosticValue.ind_blister_positioner_right_in_home_position;
-Outp.hmi_hmiIo.valid.ind_blister_positioner_right_in_home_position := Inp.station_DiagnosticValid.ind_blister_positioner_right_in_home_position;
-Outp.hmi_hmiIo.value.ind_blister_positioner_right_in_work_position := Inp.station_DiagnosticValue.ind_blister_positioner_right_in_work_position;
-Outp.hmi_hmiIo.valid.ind_blister_positioner_right_in_work_position := Inp.station_DiagnosticValid.ind_blister_positioner_right_in_work_position;
-Outp.hmi_hmiIo.value.ind_blue_box_positioner_left_in_home_position := Inp.station_DiagnosticValue.ind_blue_box_positioner_left_in_home_position;
-Outp.hmi_hmiIo.valid.ind_blue_box_positioner_left_in_home_position := Inp.station_DiagnosticValid.ind_blue_box_positioner_left_in_home_position;
-Outp.hmi_hmiIo.value.ind_blue_box_positioner_left_in_work_position := Inp.station_DiagnosticValue.ind_blue_box_positioner_left_in_work_position;
-Outp.hmi_hmiIo.valid.ind_blue_box_positioner_left_in_work_position := Inp.station_DiagnosticValid.ind_blue_box_positioner_left_in_work_position;
-Outp.hmi_hmiIo.value.ind_elevator_in_top_position := Inp.station_DiagnosticValue.ind_elevator_in_top_position;
-Outp.hmi_hmiIo.valid.ind_elevator_in_top_position := Inp.station_DiagnosticValid.ind_elevator_in_top_position;
-Outp.hmi_hmiIo.value.ind_elevator_in_intermediate_top_position := Inp.station_DiagnosticValue.ind_elevator_in_intermediate_top_position;
-Outp.hmi_hmiIo.valid.ind_elevator_in_intermediate_top_position := Inp.station_DiagnosticValid.ind_elevator_in_intermediate_top_position;
-Outp.hmi_hmiIo.value.ind_elevator_in_intermediate_bottom_position := Inp.station_DiagnosticValue.ind_elevator_in_intermediate_bottom_position;
-Outp.hmi_hmiIo.valid.ind_elevator_in_intermediate_bottom_position := Inp.station_DiagnosticValid.ind_elevator_in_intermediate_bottom_position;
-Outp.hmi_hmiIo.value.ind_elevator_in_bottom_position := Inp.station_DiagnosticValue.ind_elevator_in_bottom_position;
-Outp.hmi_hmiIo.valid.ind_elevator_in_bottom_position := Inp.station_DiagnosticValid.ind_elevator_in_bottom_position;
-Outp.hmi_hmiIo.value.ind_container_in_elevator_position := Inp.station_DiagnosticValue.ind_container_in_elevator_position;
-Outp.hmi_hmiIo.valid.ind_container_in_elevator_position := Inp.station_DiagnosticValid.ind_container_in_elevator_position;
-Outp.hmi_hmiIo.value.ind_unloading_stopper_1_left_in_home_position := Inp.station_DiagnosticValue.ind_unloading_stopper_1_left_in_home_position;
-Outp.hmi_hmiIo.valid.ind_unloading_stopper_1_left_in_home_position := Inp.station_DiagnosticValid.ind_unloading_stopper_1_left_in_home_position;
-Outp.hmi_hmiIo.value.ind_unloading_stopper_1_left_in_work_position := Inp.station_DiagnosticValue.ind_unloading_stopper_1_left_in_work_position;
-Outp.hmi_hmiIo.valid.ind_unloading_stopper_1_left_in_work_position := Inp.station_DiagnosticValid.ind_unloading_stopper_1_left_in_work_position;
-Outp.hmi_hmiIo.value.ind_unloading_stopper_1_right_in_home_position := Inp.station_DiagnosticValue.ind_unloading_stopper_1_right_in_home_position;
-Outp.hmi_hmiIo.valid.ind_unloading_stopper_1_right_in_home_position := Inp.station_DiagnosticValid.ind_unloading_stopper_1_right_in_home_position;
-Outp.hmi_hmiIo.value.ind_unloading_stopper_1_right_in_work_position := Inp.station_DiagnosticValue.ind_unloading_stopper_1_right_in_work_position;
-Outp.hmi_hmiIo.valid.ind_unloading_stopper_1_right_in_work_position := Inp.station_DiagnosticValid.ind_unloading_stopper_1_right_in_work_position;
-Outp.hmi_hmiIo.value.ind_unloading_stopper_2_left_in_home_position := Inp.station_DiagnosticValue.ind_unloading_stopper_2_left_in_home_position;
-Outp.hmi_hmiIo.valid.ind_unloading_stopper_2_left_in_home_position := Inp.station_DiagnosticValid.ind_unloading_stopper_2_left_in_home_position;
-Outp.hmi_hmiIo.value.ind_unloading_stopper_2_left_in_work_position := Inp.station_DiagnosticValue.ind_unloading_stopper_2_left_in_work_position;
-Outp.hmi_hmiIo.valid.ind_unloading_stopper_2_left_in_work_position := Inp.station_DiagnosticValid.ind_unloading_stopper_2_left_in_work_position;
-Outp.hmi_hmiIo.value.ind_unloading_stopper_2_right_in_home_position := Inp.station_DiagnosticValue.ind_unloading_stopper_2_right_in_home_position;
-Outp.hmi_hmiIo.valid.ind_unloading_stopper_2_right_in_home_position := Inp.station_DiagnosticValid.ind_unloading_stopper_2_right_in_home_position;
-Outp.hmi_hmiIo.value.ind_unloading_stopper_2_right_in_work_position := Inp.station_DiagnosticValue.ind_unloading_stopper_2_right_in_work_position;
-Outp.hmi_hmiIo.valid.ind_unloading_stopper_2_right_in_work_position := Inp.station_DiagnosticValid.ind_unloading_stopper_2_right_in_work_position;
-Outp.hmi_hmiIo.value.ind_elevator_unloading_area_empty := Inp.station_DiagnosticValue.ind_elevator_unloading_area_empty;
-Outp.hmi_hmiIo.valid.ind_elevator_unloading_area_empty := Inp.station_DiagnosticValid.ind_elevator_unloading_area_empty;
-Outp.hmi_hmiIo.value.ind_container_in_unloading_position_1 := Inp.station_DiagnosticValue.ind_container_in_unloading_position_1;
-Outp.hmi_hmiIo.valid.ind_container_in_unloading_position_1 := Inp.station_DiagnosticValid.ind_container_in_unloading_position_1;
-Outp.hmi_hmiIo.value.ind_container_in_unloading_position_2 := Inp.station_DiagnosticValue.ind_container_in_unloading_position_2;
-Outp.hmi_hmiIo.valid.ind_container_in_unloading_position_2 := Inp.station_DiagnosticValid.ind_container_in_unloading_position_2;
-Outp.hmi_hmiIo.value.ind_container_in_unloading_position_3 := Inp.station_DiagnosticValue.ind_container_in_unloading_position_3;
-Outp.hmi_hmiIo.valid.ind_container_in_unloading_position_3 := Inp.station_DiagnosticValid.ind_container_in_unloading_position_3;
-Outp.hmi_hmiIo.value.ind_spacer_barrier_left_in_home_position := Inp.station_DiagnosticValue.ind_spacer_barrier_left_in_home_position;
-Outp.hmi_hmiIo.valid.ind_spacer_barrier_left_in_home_position := Inp.station_DiagnosticValid.ind_spacer_barrier_left_in_home_position;
-Outp.hmi_hmiIo.value.ind_spacer_barrier_left_in_work_position := Inp.station_DiagnosticValue.ind_spacer_barrier_left_in_work_position;
-Outp.hmi_hmiIo.valid.ind_spacer_barrier_left_in_work_position := Inp.station_DiagnosticValid.ind_spacer_barrier_left_in_work_position;
-Outp.hmi_hmiIo.value.ind_spacer_barrier_right_in_home_position := Inp.station_DiagnosticValue.ind_spacer_barrier_right_in_home_position;
-Outp.hmi_hmiIo.valid.ind_spacer_barrier_right_in_home_position := Inp.station_DiagnosticValid.ind_spacer_barrier_right_in_home_position;
-Outp.hmi_hmiIo.value.ind_spacer_barrier_right_in_work_position := Inp.station_DiagnosticValue.ind_spacer_barrier_right_in_work_position;
-Outp.hmi_hmiIo.valid.ind_spacer_barrier_right_in_work_position := Inp.station_DiagnosticValid.ind_spacer_barrier_right_in_work_position;
-Outp.hmi_hmiIo.value.ind_low_level_of_spacers := Inp.station_DiagnosticValue.ind_low_level_of_spacers;
-Outp.hmi_hmiIo.valid.ind_low_level_of_spacers := Inp.station_DiagnosticValid.ind_low_level_of_spacers;
-Outp.hmi_hmiIo.value.ind_spacer_storage_empty := Inp.station_DiagnosticValue.ind_spacer_storage_empty;
-Outp.hmi_hmiIo.valid.ind_spacer_storage_empty := Inp.station_DiagnosticValid.ind_spacer_storage_empty;
-Outp.hmi_hmiIo.value.ind_robot_axis_7_in_home_position := Inp.station_DiagnosticValue.ind_robot_axis_7_in_home_position;
-Outp.hmi_hmiIo.valid.ind_robot_axis_7_in_home_position := Inp.station_DiagnosticValid.ind_robot_axis_7_in_home_position;
-Outp.hmi_hmiIo.value.ind_robot_axis_7_in_work_position := Inp.station_DiagnosticValue.ind_robot_axis_7_in_work_position;
-Outp.hmi_hmiIo.valid.ind_robot_axis_7_in_work_position := Inp.station_DiagnosticValid.ind_robot_axis_7_in_work_position;
-Outp.hmi_hmiIo.value.ind_robot_gripper_1_in_home_position := Inp.station_DiagnosticValue.ind_robot_gripper_1_in_home_position;
-Outp.hmi_hmiIo.valid.ind_robot_gripper_1_in_home_position := Inp.station_DiagnosticValid.ind_robot_gripper_1_in_home_position;
-Outp.hmi_hmiIo.value.ind_robot_gripper_1_in_work_position := Inp.station_DiagnosticValue.ind_robot_gripper_1_in_work_position;
-Outp.hmi_hmiIo.valid.ind_robot_gripper_1_in_work_position := Inp.station_DiagnosticValid.ind_robot_gripper_1_in_work_position;
-Outp.hmi_hmiIo.value.ind_robot_gripper_2_in_home_position := Inp.station_DiagnosticValue.ind_robot_gripper_2_in_home_position;
-Outp.hmi_hmiIo.valid.ind_robot_gripper_2_in_home_position := Inp.station_DiagnosticValid.ind_robot_gripper_2_in_home_position;
-Outp.hmi_hmiIo.value.ind_robot_gripper_2_in_work_position := Inp.station_DiagnosticValue.ind_robot_gripper_2_in_work_position;
-Outp.hmi_hmiIo.valid.ind_robot_gripper_2_in_work_position := Inp.station_DiagnosticValid.ind_robot_gripper_2_in_work_position;
-Outp.hmi_hmiIo.value.ind_robot_gripper_3_in_home_position := Inp.station_DiagnosticValue.ind_robot_gripper_3_in_home_position;
-Outp.hmi_hmiIo.valid.ind_robot_gripper_3_in_home_position := Inp.station_DiagnosticValid.ind_robot_gripper_3_in_home_position;
-Outp.hmi_hmiIo.value.ind_robot_gripper_3_in_work_position := Inp.station_DiagnosticValue.ind_robot_gripper_3_in_work_position;
-Outp.hmi_hmiIo.valid.ind_robot_gripper_3_in_work_position := Inp.station_DiagnosticValid.ind_robot_gripper_3_in_work_position;
-Outp.hmi_hmiIo.value.ind_robot_gripper_4_in_home_position := Inp.station_DiagnosticValue.ind_robot_gripper_4_in_home_position;
-Outp.hmi_hmiIo.valid.ind_robot_gripper_4_in_home_position := Inp.station_DiagnosticValid.ind_robot_gripper_4_in_home_position;
-Outp.hmi_hmiIo.value.ind_robot_gripper_4_in_work_position := Inp.station_DiagnosticValue.ind_robot_gripper_4_in_work_position;
-Outp.hmi_hmiIo.valid.ind_robot_gripper_4_in_work_position := Inp.station_DiagnosticValid.ind_robot_gripper_4_in_work_position;
-Outp.hmi_hmiIo.value.ind_e67_imm_reject := Inp.station_DiagnosticValue.ind_e67_imm_reject;
-Outp.hmi_hmiIo.valid.ind_e67_imm_reject := Inp.station_DiagnosticValid.ind_e67_imm_reject;
-Outp.hmi_hmiIo.value.ind_e67_imm_mould_closed := Inp.station_DiagnosticValue.ind_e67_imm_mould_closed;
-Outp.hmi_hmiIo.valid.ind_e67_imm_mould_closed := Inp.station_DiagnosticValid.ind_e67_imm_mould_closed;
-Outp.hmi_hmiIo.value.ind_e67_imm_mould_open := Inp.station_DiagnosticValue.ind_e67_imm_mould_open;
-Outp.hmi_hmiIo.valid.ind_e67_imm_mould_open := Inp.station_DiagnosticValid.ind_e67_imm_mould_open;
-Outp.hmi_hmiIo.value.ind_e67_imm_mould_in_intermediate_position := Inp.station_DiagnosticValue.ind_e67_imm_mould_in_intermediate_position;
-Outp.hmi_hmiIo.valid.ind_e67_imm_mould_in_intermediate_position := Inp.station_DiagnosticValid.ind_e67_imm_mould_in_intermediate_position;
-Outp.hmi_hmiIo.value.ind_e67_imm_operation_with_robot_enabled := Inp.station_DiagnosticValue.ind_e67_imm_operation_with_robot_enabled;
-Outp.hmi_hmiIo.valid.ind_e67_imm_operation_with_robot_enabled := Inp.station_DiagnosticValid.ind_e67_imm_operation_with_robot_enabled;
-Outp.hmi_hmiIo.value.ind_e67_imm_ejector_in_back_position := Inp.station_DiagnosticValue.ind_e67_imm_ejector_in_back_position;
-Outp.hmi_hmiIo.valid.ind_e67_imm_ejector_in_back_position := Inp.station_DiagnosticValid.ind_e67_imm_ejector_in_back_position;
-Outp.hmi_hmiIo.value.ind_e67_imm_ejector_in_forward_position := Inp.station_DiagnosticValue.ind_e67_imm_ejector_in_forward_position;
-Outp.hmi_hmiIo.valid.ind_e67_imm_ejector_in_forward_position := Inp.station_DiagnosticValid.ind_e67_imm_ejector_in_forward_position;
-Outp.hmi_hmiIo.value.ind_e67_imm_core_1_in_position_1 := Inp.station_DiagnosticValue.ind_e67_imm_core_1_in_position_1;
-Outp.hmi_hmiIo.valid.ind_e67_imm_core_1_in_position_1 := Inp.station_DiagnosticValid.ind_e67_imm_core_1_in_position_1;
-Outp.hmi_hmiIo.value.ind_e67_imm_core_1_in_position_2 := Inp.station_DiagnosticValue.ind_e67_imm_core_1_in_position_2;
-Outp.hmi_hmiIo.valid.ind_e67_imm_core_1_in_position_2 := Inp.station_DiagnosticValid.ind_e67_imm_core_1_in_position_2;
-Outp.hmi_hmiIo.value.ind_e67_imm_core_2_in_position_1 := Inp.station_DiagnosticValue.ind_e67_imm_core_2_in_position_1;
-Outp.hmi_hmiIo.valid.ind_e67_imm_core_2_in_position_1 := Inp.station_DiagnosticValid.ind_e67_imm_core_2_in_position_1;
-Outp.hmi_hmiIo.value.ind_e67_imm_core_2_in_position_2 := Inp.station_DiagnosticValue.ind_e67_imm_core_2_in_position_2;
-Outp.hmi_hmiIo.valid.ind_e67_imm_core_2_in_position_2 := Inp.station_DiagnosticValid.ind_e67_imm_core_2_in_position_2;
-Outp.hmi_hmiIo.value.ind_robot_mould_closed := Inp.station_DiagnosticValue.ind_robot_mould_closed;
+(* Obie struktury mają identyczne typy. Poniżej pozostają tylko wyjątki
+   ważności i komendy końcowe po arbitrażu. *)
+Outp.hmi_hmiIo.value := Inp.station_DiagnosticValue;
+Outp.hmi_hmiIo.valid := Inp.station_DiagnosticValid;
 Outp.hmi_hmiIo.valid.ind_robot_mould_closed := io.Sts.valid AND Inp.station_DiagnosticValid.ind_robot_mould_closed;
-Outp.hmi_hmiIo.value.ind_robot_mould_open := Inp.station_DiagnosticValue.ind_robot_mould_open;
 Outp.hmi_hmiIo.valid.ind_robot_mould_open := io.Sts.valid AND Inp.station_DiagnosticValid.ind_robot_mould_open;
-Outp.hmi_hmiIo.value.ind_robot_operation_with_imm_enabled := Inp.station_DiagnosticValue.ind_robot_operation_with_imm_enabled;
 Outp.hmi_hmiIo.valid.ind_robot_operation_with_imm_enabled := io.Sts.valid AND Inp.station_DiagnosticValid.ind_robot_operation_with_imm_enabled;
-Outp.hmi_hmiIo.value.ind_robot_mould_area_free := Inp.station_DiagnosticValue.ind_robot_mould_area_free;
 Outp.hmi_hmiIo.valid.ind_robot_mould_area_free := io.Sts.valid AND Inp.station_DiagnosticValid.ind_robot_mould_area_free;
-Outp.hmi_hmiIo.value.ind_robot_enable_mould_closure := Inp.station_DiagnosticValue.ind_robot_enable_mould_closure;
 Outp.hmi_hmiIo.valid.ind_robot_enable_mould_closure := io.Sts.valid AND Inp.station_DiagnosticValid.ind_robot_enable_mould_closure;
-Outp.hmi_hmiIo.value.ind_robot_kf403_tbd := Inp.station_DiagnosticValue.ind_robot_kf403_tbd;
 Outp.hmi_hmiIo.valid.ind_robot_kf403_tbd := io.Sts.valid AND Inp.station_DiagnosticValid.ind_robot_kf403_tbd;
-Outp.hmi_hmiIo.value.ind_robot_reserved_output_1 := Inp.station_DiagnosticValue.ind_robot_reserved_output_1;
 Outp.hmi_hmiIo.valid.ind_robot_reserved_output_1 := io.Sts.valid AND Inp.station_DiagnosticValid.ind_robot_reserved_output_1;
-Outp.hmi_hmiIo.value.ind_robot_reserved_output_2 := Inp.station_DiagnosticValue.ind_robot_reserved_output_2;
 Outp.hmi_hmiIo.valid.ind_robot_reserved_output_2 := io.Sts.valid AND Inp.station_DiagnosticValid.ind_robot_reserved_output_2;
-Outp.hmi_hmiIo.value.ind_robot_reserved_output_3 := Inp.station_DiagnosticValue.ind_robot_reserved_output_3;
 Outp.hmi_hmiIo.valid.ind_robot_reserved_output_3 := io.Sts.valid AND Inp.station_DiagnosticValid.ind_robot_reserved_output_3;
-Outp.hmi_hmiIo.value.ind_robot_reserved_output_4 := Inp.station_DiagnosticValue.ind_robot_reserved_output_4;
 Outp.hmi_hmiIo.valid.ind_robot_reserved_output_4 := io.Sts.valid AND Inp.station_DiagnosticValid.ind_robot_reserved_output_4;
-Outp.hmi_hmiIo.value.ind_robot_reserved_output_5 := Inp.station_DiagnosticValue.ind_robot_reserved_output_5;
 Outp.hmi_hmiIo.valid.ind_robot_reserved_output_5 := io.Sts.valid AND Inp.station_DiagnosticValid.ind_robot_reserved_output_5;
-Outp.hmi_hmiIo.value.ind_button_open_close_spacer_storage := Inp.station_DiagnosticValue.ind_button_open_close_spacer_storage;
-Outp.hmi_hmiIo.valid.ind_button_open_close_spacer_storage := Inp.station_DiagnosticValid.ind_button_open_close_spacer_storage;
-Outp.hmi_hmiIo.value.ind_button_samples := Inp.station_DiagnosticValue.ind_button_samples;
-Outp.hmi_hmiIo.valid.ind_button_samples := Inp.station_DiagnosticValid.ind_button_samples;
-Outp.hmi_hmiIo.value.ind_button_stop_process := Inp.station_DiagnosticValue.ind_button_stop_process;
-Outp.hmi_hmiIo.valid.ind_button_stop_process := Inp.station_DiagnosticValid.ind_button_stop_process;
-Outp.hmi_hmiIo.value.ind_button_start_process := Inp.station_DiagnosticValue.ind_button_start_process;
-Outp.hmi_hmiIo.valid.ind_button_start_process := Inp.station_DiagnosticValid.ind_button_start_process;
-Outp.hmi_hmiIo.value.ind_button_container_ready := Inp.station_DiagnosticValue.ind_button_container_ready;
-Outp.hmi_hmiIo.valid.ind_button_container_ready := Inp.station_DiagnosticValid.ind_button_container_ready;
-Outp.hmi_hmiIo.value.ind_button_start_emptying_process := Inp.station_DiagnosticValue.ind_button_start_emptying_process;
-Outp.hmi_hmiIo.valid.ind_button_start_emptying_process := Inp.station_DiagnosticValid.ind_button_start_emptying_process;
-Outp.hmi_hmiIo.value.ind_button_open_close_robot_cell_doors := Inp.station_DiagnosticValue.ind_button_open_close_robot_cell_doors;
-Outp.hmi_hmiIo.valid.ind_button_open_close_robot_cell_doors := Inp.station_DiagnosticValid.ind_button_open_close_robot_cell_doors;
-Outp.hmi_hmiIo.value.ind_robot_cell_doors_closed := Inp.station_DiagnosticValue.ind_robot_cell_doors_closed;
-Outp.hmi_hmiIo.valid.ind_robot_cell_doors_closed := Inp.station_DiagnosticValid.ind_robot_cell_doors_closed;
-Outp.hmi_hmiIo.value.ind_robot_cell_doors_locked := Inp.station_DiagnosticValue.ind_robot_cell_doors_locked;
-Outp.hmi_hmiIo.valid.ind_robot_cell_doors_locked := Inp.station_DiagnosticValid.ind_robot_cell_doors_locked;
-Outp.hmi_hmiIo.value.ind_spacer_storage_robot_side_doors_opening_permission := Inp.station_DiagnosticValue.ind_spacer_storage_robot_side_doors_opening_permission;
-Outp.hmi_hmiIo.valid.ind_spacer_storage_robot_side_doors_opening_permission := Inp.station_DiagnosticValid.ind_spacer_storage_robot_side_doors_opening_permission;
-Outp.hmi_hmiIo.value.ind_spacer_storage_operator_side_doors_opening_permission := Inp.station_DiagnosticValue.ind_spacer_storage_operator_side_doors_opening_permission;
-Outp.hmi_hmiIo.valid.ind_spacer_storage_operator_side_doors_opening_permission := Inp.station_DiagnosticValid.ind_spacer_storage_operator_side_doors_opening_permission;
 Outp.hmi_hmiIo.value.ctrl_move_loading_elevator_1_to_work_position := stationCoils.Applied[2].work;
-Outp.hmi_hmiIo.valid.ctrl_move_loading_elevator_1_to_work_position := io.Sts.valid AND Cfg.robot_stationIoBound;
+Outp.hmi_hmiIo.valid.ctrl_move_loading_elevator_1_to_work_position := Inp.station_Inputs.mappingVerified AND io.Sts.moduleValid[3];
 Outp.hmi_hmiIo.value.ctrl_move_loading_elevator_2_to_work_position := stationCoils.Applied[3].work;
-Outp.hmi_hmiIo.valid.ctrl_move_loading_elevator_2_to_work_position := io.Sts.valid AND Cfg.robot_stationIoBound;
+Outp.hmi_hmiIo.valid.ctrl_move_loading_elevator_2_to_work_position := Inp.station_Inputs.mappingVerified AND io.Sts.moduleValid[3];
 Outp.hmi_hmiIo.value.ctrl_move_loading_elevator_3_to_work_position := stationCoils.Applied[4].work;
-Outp.hmi_hmiIo.valid.ctrl_move_loading_elevator_3_to_work_position := io.Sts.valid AND Cfg.robot_stationIoBound;
+Outp.hmi_hmiIo.valid.ctrl_move_loading_elevator_3_to_work_position := Inp.station_Inputs.mappingVerified AND io.Sts.moduleValid[3];
 Outp.hmi_hmiIo.value.ctrl_move_loading_stopper_1_to_work_position := stationCoils.Applied[1].work;
-Outp.hmi_hmiIo.valid.ctrl_move_loading_stopper_1_to_work_position := io.Sts.valid AND Cfg.robot_stationIoBound;
+Outp.hmi_hmiIo.valid.ctrl_move_loading_stopper_1_to_work_position := Inp.station_Inputs.mappingVerified AND io.Sts.moduleValid[3];
 Outp.hmi_hmiIo.value.ctrl_move_loading_stopper_2_to_work_position := stationCoils.Applied[5].work;
-Outp.hmi_hmiIo.valid.ctrl_move_loading_stopper_2_to_work_position := io.Sts.valid AND Cfg.robot_stationIoBound;
+Outp.hmi_hmiIo.valid.ctrl_move_loading_stopper_2_to_work_position := Inp.station_Inputs.mappingVerified AND io.Sts.moduleValid[3];
 Outp.hmi_hmiIo.value.ctrl_move_blister_positioner_left_to_work_position := stationCoils.Applied[6].work;
-Outp.hmi_hmiIo.valid.ctrl_move_blister_positioner_left_to_work_position := io.Sts.valid AND Cfg.robot_stationIoBound;
+Outp.hmi_hmiIo.valid.ctrl_move_blister_positioner_left_to_work_position := Inp.station_Inputs.mappingVerified AND io.Sts.moduleValid[9];
 Outp.hmi_hmiIo.value.ctrl_move_blister_positioner_right_to_work_position := stationCoils.Applied[8].work;
-Outp.hmi_hmiIo.valid.ctrl_move_blister_positioner_right_to_work_position := io.Sts.valid AND Cfg.robot_stationIoBound;
+Outp.hmi_hmiIo.valid.ctrl_move_blister_positioner_right_to_work_position := Inp.station_Inputs.mappingVerified AND io.Sts.moduleValid[9];
 Outp.hmi_hmiIo.value.ctrl_move_blue_box_positioner_left_to_work_position := stationCoils.Applied[7].work;
-Outp.hmi_hmiIo.valid.ctrl_move_blue_box_positioner_left_to_work_position := io.Sts.valid AND Cfg.robot_stationIoBound;
+Outp.hmi_hmiIo.valid.ctrl_move_blue_box_positioner_left_to_work_position := Inp.station_Inputs.mappingVerified AND io.Sts.moduleValid[9];
 Outp.hmi_hmiIo.value.ctrl_move_unloading_stopper_1_to_work_position := stationCoils.Applied[9].work;
-Outp.hmi_hmiIo.valid.ctrl_move_unloading_stopper_1_to_work_position := io.Sts.valid AND Cfg.robot_stationIoBound;
+Outp.hmi_hmiIo.valid.ctrl_move_unloading_stopper_1_to_work_position := Inp.station_Inputs.mappingVerified AND io.Sts.moduleValid[3];
 Outp.hmi_hmiIo.value.ctrl_move_unloading_stopper_2_to_work_position := stationCoils.Applied[10].work;
-Outp.hmi_hmiIo.valid.ctrl_move_unloading_stopper_2_to_work_position := io.Sts.valid AND Cfg.robot_stationIoBound;
+Outp.hmi_hmiIo.valid.ctrl_move_unloading_stopper_2_to_work_position := Inp.station_Inputs.mappingVerified AND io.Sts.moduleValid[3];
 Outp.hmi_hmiIo.value.ctrl_move_spacer_barrier_left_to_work_position := Outp.robot_storageOut.Q_V401Work;
-Outp.hmi_hmiIo.valid.ctrl_move_spacer_barrier_left_to_work_position := io.Sts.valid AND Cfg.robot_stationIoBound;
+Outp.hmi_hmiIo.valid.ctrl_move_spacer_barrier_left_to_work_position := Inp.robot_storageIn.Left.valid;
 Outp.hmi_hmiIo.value.ctrl_move_spacer_barrier_right_to_work_position := Outp.robot_storageOut.Q_V402Work;
-Outp.hmi_hmiIo.valid.ctrl_move_spacer_barrier_right_to_work_position := io.Sts.valid AND Cfg.robot_stationIoBound;
+Outp.hmi_hmiIo.valid.ctrl_move_spacer_barrier_right_to_work_position := Inp.robot_storageIn.Right.valid;
 Outp.hmi_hmiIo.value.ctrl_move_robot_axis_7_to_work_position := Outp.robot_Sts.cylinders[1].work;
 Outp.hmi_hmiIo.valid.ctrl_move_robot_axis_7_to_work_position := io.Sts.valid AND Cfg.robot_stationIoBound;
 Outp.hmi_hmiIo.value.ctrl_move_robot_gripper_1_to_work_position := Outp.robot_Sts.cylinders[2].work;
@@ -1992,18 +1901,18 @@ Outp.hmi_hmiIo.value.ctrl_turn_on_robot_gripper_vacuum_4 := Outp.robot_Sts.vacuu
 Outp.hmi_hmiIo.valid.ctrl_turn_on_robot_gripper_vacuum_4 := io.Sts.valid AND Cfg.robot_stationIoBound;
 Outp.hmi_hmiIo.value.ctrl_turn_on_robot_gripper_vacuum_5 := Outp.robot_Sts.vacuum[5].hold;
 Outp.hmi_hmiIo.valid.ctrl_turn_on_robot_gripper_vacuum_5 := io.Sts.valid AND Cfg.robot_stationIoBound;
-Outp.hmi_hmiIo.value.ctrl_e67_imm_mould_area_free := Outp.robot_Sts.imm.mouldAreaFree;
-Outp.hmi_hmiIo.valid.ctrl_e67_imm_mould_area_free := Cfg.robot_stationIoBound AND Inp.robot_Plant.imm.spaceConfigured;
-Outp.hmi_hmiIo.value.ctrl_e67_imm_enable_mould_closure := Outp.robot_Sts.imm.mouldClose;
-Outp.hmi_hmiIo.valid.ctrl_e67_imm_enable_mould_closure := Cfg.robot_stationIoBound AND Inp.robot_Plant.imm.spaceConfigured;
-Outp.hmi_hmiIo.value.ctrl_e67_imm_enable_full_mould_opening := FALSE;
-Outp.hmi_hmiIo.valid.ctrl_e67_imm_enable_full_mould_opening := FALSE;
-Outp.hmi_hmiIo.value.ctrl_e67_imm_robot_operation_mode := FALSE;
-Outp.hmi_hmiIo.valid.ctrl_e67_imm_robot_operation_mode := FALSE;
-Outp.hmi_hmiIo.value.ctrl_e67_imm_enable_ejector_back := FALSE;
-Outp.hmi_hmiIo.valid.ctrl_e67_imm_enable_ejector_back := FALSE;
-Outp.hmi_hmiIo.value.ctrl_e67_imm_enable_ejector_forward := FALSE;
-Outp.hmi_hmiIo.valid.ctrl_e67_imm_enable_ejector_forward := FALSE;
+Outp.hmi_hmiIo.value.ctrl_e67_imm_mould_area_free := Cfg.immCloseVerified AND Outp.robot_Sts.imm.mouldAreaFree;
+Outp.hmi_hmiIo.valid.ctrl_e67_imm_mould_area_free := Cfg.immCloseVerified AND Cfg.robot_stationIoBound AND Outp.robot_Sts.imm.valid;
+Outp.hmi_hmiIo.value.ctrl_e67_imm_enable_mould_closure := Cfg.immCloseVerified AND Outp.robot_Sts.imm.mouldClose;
+Outp.hmi_hmiIo.valid.ctrl_e67_imm_enable_mould_closure := Cfg.immCloseVerified AND Cfg.robot_stationIoBound AND Outp.robot_Sts.imm.valid;
+Outp.hmi_hmiIo.value.ctrl_e67_imm_enable_full_mould_opening := Cfg.immCloseVerified AND Outp.robot_Sts.imm.mouldFullOpen;
+Outp.hmi_hmiIo.valid.ctrl_e67_imm_enable_full_mould_opening := Cfg.immCloseVerified AND Cfg.robot_stationIoBound AND Outp.robot_Sts.imm.valid;
+Outp.hmi_hmiIo.value.ctrl_e67_imm_robot_operation_mode := Cfg.immCloseVerified AND Outp.robot_Sts.imm.standaloneAllowed;
+Outp.hmi_hmiIo.valid.ctrl_e67_imm_robot_operation_mode := Cfg.immCloseVerified AND Cfg.robot_stationIoBound AND Outp.robot_Sts.imm.valid;
+Outp.hmi_hmiIo.value.ctrl_e67_imm_enable_ejector_back := Cfg.immCloseVerified AND Outp.robot_Sts.imm.ejectorBack;
+Outp.hmi_hmiIo.valid.ctrl_e67_imm_enable_ejector_back := Cfg.immCloseVerified AND Cfg.robot_stationIoBound AND Outp.robot_Sts.imm.valid;
+Outp.hmi_hmiIo.value.ctrl_e67_imm_enable_ejector_forward := Cfg.immCloseVerified AND Outp.robot_Sts.imm.ejectorForward;
+Outp.hmi_hmiIo.valid.ctrl_e67_imm_enable_ejector_forward := Cfg.immCloseVerified AND Cfg.robot_stationIoBound AND Outp.robot_Sts.imm.valid;
 Outp.hmi_hmiIo.value.ctrl_e67_imm_enable_core_1_position_1 := FALSE;
 Outp.hmi_hmiIo.valid.ctrl_e67_imm_enable_core_1_position_1 := FALSE;
 Outp.hmi_hmiIo.value.ctrl_e67_imm_enable_core_1_position_2 := FALSE;
@@ -2069,7 +1978,6 @@ Outp.hmi_hmiIo.value.ctrl_turn_on_elevator_conveyor_out := Outp.io_dout.ctrl_tur
 Outp.hmi_hmiIo.valid.ctrl_turn_on_elevator_conveyor_out := io.Sts.valid AND Cfg.robot_stationIoBound;
 Outp.hmi_hmiIo.value.ctrl_turn_on_elevator_conveyor_in := Outp.io_dout.ctrl_turn_on_elevator_conveyor_in;
 Outp.hmi_hmiIo.valid.ctrl_turn_on_elevator_conveyor_in := io.Sts.valid AND Cfg.robot_stationIoBound;
-Outp.hmi_hmiIo.value.ctrl_run_elevator := elevOut.xRunUp OR elevOut.xRunDown;
 Outp.hmi_hmiIo.valid.ctrl_run_elevator := io.Sts.valid AND Cfg.robot_stationIoBound;
 Outp.hmi_hmiIo.value.ctrl_open_spacer_storage_robot_side_lock := Outp.io_dout.ctrl_open_spacer_storage_robot_side_lock;
 Outp.hmi_hmiIo.valid.ctrl_open_spacer_storage_robot_side_lock := io.Sts.valid AND Cfg.robot_stationIoBound;

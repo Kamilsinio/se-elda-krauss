@@ -38,10 +38,19 @@ GVL_IO_RAW.dout.ctrl_turn_on_light_green := GVL_IO.dout.ctrl_turn_on_light_green
 GVL_IO_RAW.dout.ctrl_turn_on_light_yellow := GVL_IO.dout.ctrl_turn_on_light_yellow;
 GVL_IO_RAW.dout.ctrl_turn_on_light_red := GVL_IO.dout.ctrl_turn_on_light_red;
 
-(* Jedyny zapis KF201/KF202 i zgody na wjazd po koncowym arbitrazu. *)
+(* Jedyny zapis wyjsc EUROMAP i zgody na wjazd po koncowym arbitrazu. *)
 immWriteEnabled := GVL_Robot.immOutputsVerified AND GVL_Station.LocalIoHealthy;
 GVL_IO_RAW.dout.ctrl_e67_imm_mould_area_free := immWriteEnabled AND GVL_Robot.Sts.imm.mouldAreaFree;
 GVL_IO_RAW.dout.ctrl_e67_imm_enable_mould_closure := immWriteEnabled AND GVL_Robot.Sts.imm.mouldClose;
+GVL_IO_RAW.dout.ctrl_e67_imm_enable_full_mould_opening := immWriteEnabled AND GVL_Robot.Sts.imm.mouldFullOpen;
+GVL_IO_RAW.dout.ctrl_e67_imm_robot_operation_mode := immWriteEnabled AND GVL_Robot.Sts.imm.standaloneAllowed;
+GVL_IO_RAW.dout.ctrl_e67_imm_enable_ejector_back := immWriteEnabled AND GVL_Robot.Sts.imm.ejectorBack;
+GVL_IO_RAW.dout.ctrl_e67_imm_enable_ejector_forward := immWriteEnabled AND GVL_Robot.Sts.imm.ejectorForward;
+(* Rdzenie pozostaja bez zezwolenia do odbioru ich sekwencji. *)
+GVL_IO_RAW.dout.ctrl_e67_imm_enable_core_1_position_1 := FALSE;
+GVL_IO_RAW.dout.ctrl_e67_imm_enable_core_1_position_2 := FALSE;
+GVL_IO_RAW.dout.ctrl_e67_imm_enable_core_2_position_1 := FALSE;
+GVL_IO_RAW.dout.ctrl_e67_imm_enable_core_2_position_2 := FALSE;
 GVL_IO_RAW.dout.ctrl_robot_mould_entry_permit := immWriteEnabled AND GVL_Robot.Sts.imm.mouldEntryPermit AND
     GVL_Robot.ScannerHealthy AND GVL_Robot.ImageFresh AND GVL_Robot.Sts.session;
 

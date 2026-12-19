@@ -319,6 +319,8 @@ Gripper(Cfg := Cfg.gripper, Session := Link.Session AND NOT Recovery.Required AN
     CancelBlow := Order.Sts.startupInterrupted AND NOT Order.Sts.manual,
     VacValid := vacValid, VacHold := vacHold, BlowReq := blowReq,
     TogglePartsVacuum := macroVacuum,
+    AllowMissingParts := Ledger.PickupPending AND Ledger.BatchReject AND NOT Order.Sts.manual AND
+        Rx.production_step >= 310 AND Rx.production_step < 370,
     CylIn := Plant.cylinders, VacIn := Plant.vacuum);
 IF macroAxis AND (Gripper.Cyl[1].acceptedHome OR Gripper.Cyl[1].acceptedWork) THEN macroReply := 611; END_IF;
 IF macroVacuum AND Gripper.Vac[1].accepted AND Gripper.Vac[2].accepted AND
@@ -333,9 +335,10 @@ Imm(Inp := Plant.imm, Session := Link.Session, HomeValid := homeValid,
     NewPermit := Order.Sts.newPermit AND NOT protocolFault,
     FinishPermit := Order.Sts.finishPermit AND NOT protocolFault,
     Critical := criticalNow OR Recovery.Required OR protocolFault,
-    FreeSlot := Ledger.FreeSlot, Unsettled := Ledger.Unsettled,
+    FreeSlot := Ledger.FreeSlot, PickupPending := Ledger.PickupPending, Unsettled := Ledger.Unsettled,
     ReqClose := Rx.imm_req_mouldClose, ReqOpen := Rx.imm_req_mouldFullOpen,
-    ReqBack := Rx.imm_req_ejectorBack, ReqForward := Rx.imm_req_ejectorForward);
+    ReqBack := Rx.imm_req_ejectorBack, ReqForward := Rx.imm_req_ejectorForward,
+    UseEjector := TRUE); // BOX odebrany; TRAY oczekuje na osobny odbior sekwencji.
 Sts.allMotionIdle := quantityIdle;
 Sts.session := Link.Session AND NOT Recovery.Required AND NOT protocolFault AND NOT criticalNow;
 Sts.diagnosticValid := Link.HeaderValid;

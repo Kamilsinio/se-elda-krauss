@@ -11,6 +11,7 @@ VAR
     i : INT;
     reloadedIndex : INT;
     alarmCode : INT;
+    replyCounter : DINT;
     alarmRow : ST_VijeoActiveAlarmRow;
     emptyAlarmRow : ST_VijeoActiveAlarmRow;
 END_VAR
@@ -130,6 +131,11 @@ FOR i := 1 TO 16 DO
 END_FOR;
 GVL_HMI.sManualReason := Hmi.manualReason;
 GVL_HMI.uiSetupResult := Hmi.setupResult;
+(* Jedna odpowiedź na zbocze. Licznik odróżnia ponowne użycie tego samego numeru próbki. *)
+IF Hmi.manualResult <> 0 THEN
+    replyCounter := (replyCounter MOD 32767) + 1;
+    GVL_HMI.diManualReply := replyCounter * 65536 + TO_DINT(Hmi.manualSequence) * 256 + TO_DINT(Hmi.manualResult);
+END_IF;
 GVL_HMI.vijeo.hmiTimeoutMs := TO_UDINT(GVL_Robot.Cfg.hmiTimeout);
 FOR i := 1 TO 3 DO
     GVL_HMI.vijeo.beltsStopped[i - 1] := GVL_Station.Inputs.beltsStopped[i];

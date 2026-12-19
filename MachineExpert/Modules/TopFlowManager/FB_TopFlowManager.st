@@ -53,6 +53,7 @@ IF Inp.Reconcile AND Inp.Valid AND Inp.BeltsStopped THEN
     Sts.OccP2 := Inp.Restored[2];
     Sts.OccP3 := Inp.Restored[3];
     Sts.State := E_TopFlowState.IDLE;
+    Sts.Busy := FALSE; // Także gdy ostrzeżenie stopera wstrzyma dalszą część skanu.
 END_IF;
 
 // --- 1) Permisywy ---
@@ -275,7 +276,7 @@ CASE Sts.State OF
         // Zatrzymaj taśmę i odczekaj przed ruchem stoperów
         Outp.TopConveyor_Run := FALSE;
 
-        tStopDelay(IN := TRUE, PT := motionCfg.tMotorStopDelay);
+        tStopDelay(IN := Inp.BeltsStopped, PT := motionCfg.tMotorStopDelay);
 
         IF tStopDelay.Q THEN
             tStopDelay(IN := FALSE);
@@ -407,7 +408,7 @@ CASE Sts.State OF
             Outp.M5_Extend := TRUE;
         END_IF;
 
-        tStopDelay(IN := TRUE, PT := motionCfg.tMotorStopDelay);
+        tStopDelay(IN := Inp.BeltsStopped, PT := motionCfg.tMotorStopDelay);
 
         IF tStopDelay.Q THEN
             tStopDelay(IN := FALSE);

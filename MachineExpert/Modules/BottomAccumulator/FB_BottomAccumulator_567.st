@@ -12,9 +12,6 @@ VAR_OUTPUT
  Diag : ST_Bottom567Diag;
 END_VAR
 VAR
- requestEdge : R_TRIG;
- unloadEdge : R_TRIG;
- advanceEdge : R_TRIG;
  dischargeAccepted : BOOL;
  unloadAccepted : BOOL;
  advanceAccepted : BOOL;
@@ -43,9 +40,6 @@ END_VAR
 IF NOT Cmd.DischargeReq THEN dischargeAccepted := FALSE; END_IF;
 IF NOT Cmd.SingleUnloadReq THEN unloadAccepted := FALSE; END_IF;
 IF NOT Cmd.AdvanceReq THEN advanceAccepted := FALSE; END_IF;
-requestEdge(CLK := Cmd.DischargeReq);
-unloadEdge(CLK := Cmd.SingleUnloadReq);
-advanceEdge(CLK := Cmd.AdvanceReq);
 Outp.SingleUnloadIssuedPulse := FALSE; Outp.MaterialMovedPulse := FALSE;
 Outp.StepDonePulse := FALSE; Outp.DischargeDonePulse := FALSE;
 Outp.SingleUnloadDonePulse := FALSE; Outp.AcceptedPulse := FALSE;

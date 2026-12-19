@@ -17,8 +17,6 @@ VAR_OUTPUT
     Pending : BOOL;
     Key : INT;
     StationKey : INT;
-    StationSnapshot : ST_StationParameterSet;
-    StationRevision : UINT;
 END_VAR
 VAR
     emptyCmd : ST_RobotCommands;
@@ -38,7 +36,6 @@ VAR
     neutral : BOOL;
     i : INT;
     newCount : INT;
-    selected : INT;
 END_VAR
 Cmd := emptyCmd;
 Cmd.program_ := Hmi.edit.uiProgram;
@@ -109,7 +106,7 @@ lastHeartbeat := Hmi.link.uiHmiHeartbeat;
 IF changed THEN seen := TRUE; END_IF;
 watchdog(IN := NOT changed, PT := Timeout);
 armEdge(CLK := Hmi.link.xArmReq);
-neutral := TRUE;
+neutral := NOT Hmi.manualSelect AND NOT Hmi.manualReset AND Hmi.setupApply = 0 AND Hmi.setupReload = 0;
 FOR i := 1 TO 29 DO
     neutral := neutral AND NOT req[i].xReq AND NOT rsp[i].xAck;
 END_FOR;
@@ -154,11 +151,11 @@ IF Pending AND Complete THEN
     IF CompleteReason <> 0 AND CompleteText <> '' THEN rsp[Key].sReason := CompleteText; END_IF;
     Pending := FALSE;
 END_IF;
-newCount := 0; selected := 0;
+newCount := 0;
 FOR i := 1 TO 29 DO
     IF NOT req[i].xReq THEN rsp[i].xAck := FALSE; END_IF;
     IF req[i].xReq AND NOT rsp[i].xAck AND NOT Pending THEN
-        newCount := newCount + 1; selected := i;
+        newCount := newCount + 1;
     END_IF;
 END_FOR;
 IF newCount > 0 AND NOT Pending THEN
@@ -168,7 +165,9 @@ IF newCount > 0 AND NOT Pending THEN
             rsp[i].udiRequestId := req[i].udiRequestId;
             rsp[i].uiReason := 0;
             authorized := (i = 29 AND elevatorServiceActive) OR (i <> 29 AND active);
-            IF NOT authorized OR req[i].udiSessionId <> Hmi.link.udiSessionId THEN rsp[i].uiReason := 10;
+            (* Wycofane klucze pozostają w kontrakcie wyłącznie do jawnej odmowy. *)
+            IF i = 3 OR i = 7 OR (i >= 12 AND i <= 19) THEN rsp[i].uiReason := 130;
+            ELSIF NOT authorized OR req[i].udiSessionId <> Hmi.link.udiSessionId THEN rsp[i].uiReason := 10;
             ELSIF req[i].udiRequestId = 0 OR req[i].udiRequestId <= lastId[i] THEN rsp[i].uiReason := 120;
             ELSIF newCount <> 1 THEN rsp[i].uiReason := 40;
             END_IF;
@@ -177,7 +176,11 @@ IF newCount > 0 AND NOT Pending THEN
                     lastId[i] := req[i].udiRequestId;
                 END_IF;
                 rsp[i].xAck := TRUE; rsp[i].uiResult := 2;
-                rsp[i].sReason := 'Nieaktualna, powtorzona lub sprzeczna transakcja.';
+                IF rsp[i].uiReason = 130 THEN
+                    rsp[i].sReason := 'Wycofana komenda HMI. Uzyj diManualFrame.';
+                ELSE
+                    rsp[i].sReason := 'Nieaktualna, powtorzona lub sprzeczna transakcja.';
+                END_IF;
             ELSE
                 lastId[i] := req[i].udiRequestId;
                 Key := i; Pending := TRUE;
@@ -188,11 +191,9 @@ IF newCount > 0 AND NOT Pending THEN
         CASE Key OF
             1: Cmd.openOrder := TRUE;
             2: Cmd.endOrder := TRUE;
-            3: Cmd.manual := TRUE;
             4: Cmd.automatic := TRUE;
             5: Cmd.robotEnable := TRUE;
             6: Cmd.robotDisable := TRUE;
-            7: Cmd.reset := TRUE;
             8: Cmd.recover := TRUE;
             9: Cmd.newEmptyContext := TRUE;
             10: Cmd.applyQuantity := TRUE;
@@ -201,10 +202,6 @@ IF newCount > 0 AND NOT Pending THEN
             28: Cmd.resume := TRUE;
             ELSE
                 StationKey := Key;
-                IF Key >= 12 AND Key <= 15 THEN
-                    StationSnapshot := Hmi.stationEdit[Key - 11];
-                    StationRevision := Hmi.stationEditRevision[Key - 11];
-                END_IF;
         END_CASE;
     END_IF;
 END_IF;

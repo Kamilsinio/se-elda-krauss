@@ -27,6 +27,7 @@ festoDiag(LinkHealthy := GVL_Station.Inputs.gatewayHealthy);
 
 // Indeksy BAT w aplikacji nie są numerami AP.
 GVL_Station.Inputs.moduleHealthy[1] := festoDiag.GatewayOk;
+GVL_Festo.StorageOutputsHealthy := festoDiag.ModuleHealthy[3];
 GVL_Station.Inputs.moduleHealthy[2] := festoDiag.ModuleHealthy[2];
 GVL_Station.Inputs.moduleHealthy[3] := festoDiag.ModuleHealthy[10] AND festoDiag.ModuleHealthy[11];
 GVL_Station.Inputs.moduleHealthy[4] := festoDiag.ModuleHealthy[5];

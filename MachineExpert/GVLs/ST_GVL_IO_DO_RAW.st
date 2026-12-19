@@ -28,6 +28,14 @@ STRUCT
     // KEC11: zapis zezwolen po odbiorze mapowania i polaryzacji w GAP-05.
     ctrl_e67_imm_mould_area_free AT %QX4.0 : BOOL; // KF201
     ctrl_e67_imm_enable_mould_closure AT %QX4.1 : BOOL; // KF202
+    ctrl_e67_imm_enable_full_mould_opening AT %QX4.2 : BOOL; // KF203
+    ctrl_e67_imm_robot_operation_mode AT %QX4.3 : BOOL; // KF204: HIGH bez robota.
+    ctrl_e67_imm_enable_ejector_back AT %QX4.4 : BOOL; // KF205
+    ctrl_e67_imm_enable_ejector_forward AT %QX4.5 : BOOL; // KF206
+    ctrl_e67_imm_enable_core_1_position_1 AT %QX4.6 : BOOL; // KF207, brak sekwencji BOX.
+    ctrl_e67_imm_enable_core_1_position_2 AT %QX4.7 : BOOL; // KF208
+    ctrl_e67_imm_enable_core_2_position_1 AT %QX5.0 : BOOL; // KF209
+    ctrl_e67_imm_enable_core_2_position_2 AT %QX5.1 : BOOL; // KF210
     ctrl_robot_mould_entry_permit : BOOL; // EtherNet/IP 151 W36.0, FANUC DI[249] Space Function.
 END_STRUCT
 END_TYPE

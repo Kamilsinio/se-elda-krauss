@@ -20,6 +20,8 @@ link : ST_RobotHmiLink;
     manualFrameValid : BOOL;
     manualSelect : BOOL;
     manualReset : BOOL;
+    manualSequence : UINT;
+    manualResult : UINT;
     setupApply : UINT;
     setupReload : UINT;
     setupResult : UINT;

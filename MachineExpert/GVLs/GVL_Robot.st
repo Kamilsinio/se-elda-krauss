@@ -21,7 +21,8 @@ VAR_GLOBAL
     ScannerHealthy : BOOL;
     ImageFresh : BOOL;
     stationIoBound : BOOL;
-    immOutputsVerified : BOOL; // Odbior mapowania KF201/KF202 i zezwolenia na wjazd robota.
+    immOutputsVerified : BOOL := TRUE; // Odbior KF201-KF206 i Space Function potwierdzony przez uruchamiajacego.
+    immTraySequenceVerified : BOOL; // FALSE do odbioru sekwencji EUROMAP dla blistrow.
 
     vfdCommHealthy : BOOL;
     elevatorFast_Hz : REAL; // Zatwierdzone nastawy; bez edycji starym hmiCmd.

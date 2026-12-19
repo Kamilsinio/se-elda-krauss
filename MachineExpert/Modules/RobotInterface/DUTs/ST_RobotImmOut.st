@@ -8,6 +8,7 @@ mouldClose : BOOL;
     ejectorBack : BOOL;
     ejectorForward : BOOL;
     withRobot : BOOL;
+    standaloneAllowed : BOOL; // KF204, zezwolenie pracy bez robota.
     newCyclePermit : BOOL;
     valid : BOOL;
     reason : UINT;

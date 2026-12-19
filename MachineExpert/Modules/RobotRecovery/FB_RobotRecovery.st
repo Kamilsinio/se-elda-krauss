@@ -25,6 +25,8 @@ VAR
     empty : ST_RobotContext;
     generation : UDINT;
     stationBefore : ST_StationContext;
+    parametersBefore : ARRAY[1..4] OF ST_StationParameterSet;
+    revisionBefore : ARRAY[1..4] OF UINT;
     i : INT;
     validProposal : BOOL;
     outstandingCycles : BOOL;
@@ -97,7 +99,12 @@ IF Cmd.newEmptyContext AND EmptyAllowed THEN
 ELSIF Cmd.recover AND RecoverAllowed THEN
         generation := Context.hmiGeneration;
         stationBefore := Context.station;
+        (* Uzgodnienie materiału nie wycofuje zatwierdzonych nastaw i rewizji. *)
+        parametersBefore := Context.stationParameters;
+        revisionBefore := Context.stationParamRevision;
         Context := Proposal;
+        Context.stationParameters := parametersBefore;
+        Context.stationParamRevision := revisionBefore;
         Context.station := stationBefore;
         Context.hmiGeneration := generation;
         FOR i := 1 TO 3 DO

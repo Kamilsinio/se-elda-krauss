@@ -4,6 +4,7 @@
    Przypisania czujnikow/cewek i reakcje na utrate danych wymagaja potwierdzenia GAP-03/08. *)
 {attribute 'qualified_only'}
 VAR_GLOBAL
+    StorageOutputsHealthy : BOOL; // Diagnostyka AP3, zawory V401/V402.
     ConnectionId : UINT := 260; // CPX-AP-A-EP 10.0.1.41, profil Exact I/O size.
     // Festo -> PLC: kolejne bajty obrazu wejsciowego.
     EipInBytes : ARRAY[0..32] OF BYTE;

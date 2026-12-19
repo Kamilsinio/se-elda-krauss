@@ -8,6 +8,7 @@ VAR
  cfg : ST_StationCfg;
  inp : ST_StationInputs;
  festoImageValid : BOOL;
+ festoDiagStorageReady : BOOL;
  festoValid : ARRAY[1..12] OF BOOL;
  moduleIndex : INT;
  cylinderIndex : INT;
@@ -17,9 +18,19 @@ VAR
  vacuumValue : INT;
  vacuumThresholdsValid : BOOL;
  startInputArmed : BOOL;
+ immObserved : BOOL;
+ immLastClosed : BOOL;
+ immLastOpen : BOOL;
+ immAutoWithRobot : BOOL;
+ immCycleActive : BOOL;
+ immKnown : BOOL;
+ immRejectKnown : BOOL;
+ immUnpicked : BOOL;
+ immIndex : INT;
 END_VAR
 PRG_IO_Read();
 cfg.robot_Cfg := GVL_Robot.Cfg;
+cfg.immCloseVerified := GVL_Robot.immOutputsVerified;
 cfg.robot_stationIoBound := GVL_Robot.stationIoBound AND GVL_Station.LocalIoHealthy;
 cfg.station_McmStatusCoversGuardLock := TRUE; // P0001, SoSafe D786H, odbiór KEC2/I13.
 cfg.station_IoCfg := GVL_Station.IoCfg;
@@ -54,7 +65,7 @@ FOR moduleIndex := 1 TO 12 DO
  festoValid[moduleIndex] := festoImageValid AND inp.station_Inputs.moduleHealthy[moduleIndex];
 END_FOR;
 // BAT201–BAT205 i BAT301 zasilają automat transportu.
-FOR moduleIndex := 4 TO 8 DO
+FOR moduleIndex := 3 TO 9 DO
  cfg.station_IoCfg.required[moduleIndex] := TRUE;
 END_FOR;
 cfg.station_IoCfg.required[10] := TRUE;
@@ -92,10 +103,11 @@ inp.io_di.ind_elevator_emptied := inp.station_Inputs.b301Valid AND
  (inp.io_di.ind_B301_raw = GVL_Station.B301HighWhenOccupied);
 
 (* ST.4: BAT101 i zezwolenia z KEB1. Parametry i polityki pochodzą z GVL_Robot.storageIn. *)
-inp.robot_storageIn.Left.valid := inp.robot_storageIn.Left.configured AND festoValid[2];
+festoDiagStorageReady := GVL_Festo.StorageOutputsHealthy;
+inp.robot_storageIn.Left.valid := inp.robot_storageIn.Left.configured AND festoValid[2] AND festoDiagStorageReady;
 inp.robot_storageIn.Left.atHome := festoValid[2] AND inp.io_di.ind_V401_home;
 inp.robot_storageIn.Left.atWork := festoValid[2] AND inp.io_di.ind_V401_work;
-inp.robot_storageIn.Right.valid := inp.robot_storageIn.Right.configured AND festoValid[2];
+inp.robot_storageIn.Right.valid := inp.robot_storageIn.Right.configured AND festoValid[2] AND festoDiagStorageReady;
 inp.robot_storageIn.Right.atHome := festoValid[2] AND inp.io_di.ind_V402_home;
 inp.robot_storageIn.Right.atWork := festoValid[2] AND inp.io_di.ind_V402_work;
 inp.robot_storageIn.LowLevel := festoValid[2] AND inp.io_di.ind_low_level_of_spacers;
@@ -139,21 +151,89 @@ FOR vacuumIndex := 1 TO 5 DO
    (NOT vacuumCfg.vacuumBelowThreshold AND vacuumValue <= vacuumCfg.releaseThreshold));
 END_FOR;
 
-(* EUROMAP 67: potwierdzenia fizyczne. GAP-05 nadal ocenia ważność cyklu i zezwoleń. *)
-inp.robot_Plant.imm.valid := inp.robot_Plant.imm.valid AND cfg.robot_stationIoBound;
-inp.robot_Plant.imm.reject := cfg.robot_stationIoBound AND inp.io_di.ind_e67_imm_reject;
-inp.robot_Plant.imm.rejectResultValid := cfg.robot_stationIoBound AND GVL_IO_RAW.di.ind_imm_reject_result_valid;
+(* EUROMAP 67. Odbior potwierdzil: KF202 - KF102 - KF203 - KF103.
+   Lokalna diagnostyka TM3 nie mierzy zasilania interfejsu po stronie IMM. *)
+inp.robot_Plant.imm.configured := GVL_Robot.immOutputsVerified;
+inp.robot_Plant.imm.sharedSupplyVerified := GVL_Robot.immOutputsVerified;
 inp.robot_Plant.imm.mouldClosed := cfg.robot_stationIoBound AND inp.io_di.ind_e67_imm_mould_closed;
 inp.robot_Plant.imm.mouldOpen := cfg.robot_stationIoBound AND inp.io_di.ind_e67_imm_mould_open;
 inp.robot_Plant.imm.mouldIntermediate := cfg.robot_stationIoBound AND inp.io_di.ind_e67_imm_mould_in_intermediate_position;
-inp.robot_Plant.imm.mouldClosingBlocked := cfg.robot_stationIoBound AND GVL_IO_RAW.di.ind_imm_mould_closing_blocked;
-inp.robot_Plant.imm.spaceConfigured := inp.robot_Plant.imm.spaceConfigured AND GVL_Robot.immOutputsVerified;
-inp.robot_Plant.imm.spaceValid := inp.robot_Plant.imm.spaceValid AND cfg.robot_stationIoBound AND
-    inp.robot_ScannerHealthy AND inp.robot_ImageFresh;
+inp.robot_Plant.imm.valid := GVL_Robot.immOutputsVerified AND cfg.robot_stationIoBound AND
+ NOT (inp.robot_Plant.imm.mouldClosed AND inp.robot_Plant.imm.mouldOpen) AND NOT inp.robot_Plant.imm.mouldIntermediate;
+inp.robot_Plant.imm.spaceConfigured := GVL_Robot.immOutputsVerified;
+inp.robot_Plant.imm.spaceValid := inp.robot_Plant.imm.spaceConfigured AND cfg.robot_stationIoBound AND
+ inp.robot_ScannerHealthy AND inp.robot_ImageFresh;
 inp.robot_Plant.imm.spaceClear := inp.robot_Plant.imm.spaceValid AND GVL_IO_RAW.di.ind_robot_mould_space_clear;
+(* Brak odrebnego DI blokady. Potwierdzono reakcje KF201/KF202.
+   Poprzedni fizyczny obraz wyjsc potwierdza wycofanie zgody przez co najmniej skan. *)
+inp.robot_Plant.imm.mouldClosingBlocked := inp.robot_Plant.imm.valid AND
+ inp.robot_Plant.imm.mouldOpen AND NOT GVL_IO_RAW.dout.ctrl_e67_imm_enable_mould_closure;
 inp.robot_Plant.imm.withRobot := cfg.robot_stationIoBound AND inp.io_di.ind_e67_imm_operation_with_robot_enabled;
 inp.robot_Plant.imm.ejectorBack := cfg.robot_stationIoBound AND inp.io_di.ind_e67_imm_ejector_in_back_position;
 inp.robot_Plant.imm.ejectorForward := cfg.robot_stationIoBound AND inp.io_di.ind_e67_imm_ejector_in_forward_position;
+inp.robot_Plant.imm.processInterlocks := inp.robot_Plant.safetyValid AND inp.robot_Plant.safetyOK;
+immAutoWithRobot := GVL_RobotRetain.Context.withRobot AND NOT GVL_Robot.Sts.order.manual;
+inp.robot_Plant.imm.startConfirmed := FALSE;
+immUnpicked := FALSE;
+FOR immIndex := 1 TO 2 DO
+ immUnpicked := immUnpicked OR (GVL_RobotRetain.Context.cycles[immIndex].occupied AND
+  NOT GVL_RobotRetain.Context.cycles[immIndex].picked) OR
+  (GVL_Robot.Sts.recoveryRequired AND GVL_Robot.Proposal.cycles[immIndex].occupied AND
+   NOT GVL_Robot.Proposal.cycles[immIndex].picked);
+END_FOR;
+IF NOT inp.robot_Plant.imm.valid THEN
+ immObserved := FALSE;
+ immKnown := FALSE;
+ immCycleActive := FALSE;
+ immRejectKnown := FALSE;
+ELSE
+ (* Uzgodnienie na postoju ustala stan poczatkowy. Zastane KF102 nie jest zboczem cyklu. *)
+ IF NOT immKnown AND inp.robot_Plant.cyclesConfirmed AND
+  (inp.robot_Plant.imm.mouldOpen OR inp.robot_Plant.imm.mouldClosed) THEN
+  immKnown := TRUE;
+  immCycleActive := immAutoWithRobot AND immUnpicked AND inp.robot_Plant.imm.mouldClosed;
+  immRejectKnown := immAutoWithRobot AND immUnpicked AND inp.robot_Plant.imm.mouldOpen;
+  immObserved := FALSE;
+ END_IF;
+ IF NOT immAutoWithRobot THEN
+  immCycleActive := FALSE;
+  immRejectKnown := FALSE;
+ ELSIF immObserved AND immKnown THEN
+  IF inp.robot_Plant.imm.mouldClosed AND NOT immLastClosed THEN
+   inp.robot_Plant.imm.startConfirmed := TRUE;
+   IF immCycleActive OR NOT GVL_IO_RAW.dout.ctrl_e67_imm_enable_mould_closure THEN
+    immKnown := FALSE; // Zamkniecie poza przyjetym cyklem wymaga uzgodnienia.
+   ELSE
+    immCycleActive := TRUE;
+   END_IF;
+   immRejectKnown := FALSE;
+  END_IF;
+  IF inp.robot_Plant.imm.mouldOpen AND NOT immLastOpen AND immCycleActive THEN
+   immCycleActive := FALSE;
+   IF GVL_IO_RAW.dout.ctrl_e67_imm_enable_full_mould_opening THEN
+    immRejectKnown := TRUE;
+   ELSE
+    immKnown := FALSE; // Otwarcie poza potwierdzona sekwencja wymaga uzgodnienia.
+    immRejectKnown := FALSE;
+   END_IF;
+  END_IF;
+ END_IF;
+ immObserved := TRUE;
+END_IF;
+immLastClosed := inp.robot_Plant.imm.mouldClosed;
+immLastOpen := inp.robot_Plant.imm.mouldOpen;
+inp.robot_Plant.imm.startSignalValid := inp.robot_Plant.imm.valid AND immKnown AND
+ (NOT immAutoWithRobot OR GVL_RobotRetain.Context.program_ <> 2 OR GVL_Robot.immTraySequenceVerified);
+inp.robot_Plant.imm.cycleKnown := inp.robot_Plant.imm.valid AND immKnown;
+inp.robot_Plant.imm.settled := inp.robot_Plant.imm.cycleKnown AND NOT immCycleActive AND
+ (NOT immAutoWithRobot OR NOT GVL_IO_RAW.dout.ctrl_e67_imm_enable_mould_closure) AND
+ (inp.robot_Plant.imm.mouldOpen OR (immAutoWithRobot AND inp.robot_Plant.imm.mouldClosed));
+inp.robot_Plant.imm.rejectResultValid := inp.robot_Plant.imm.cycleKnown AND immRejectKnown AND inp.robot_Plant.imm.mouldOpen;
+inp.robot_Plant.imm.reject := inp.robot_Plant.imm.rejectResultValid AND inp.io_di.ind_e67_imm_reject;
+inp.robot_Plant.imm.completionMouldClose := FALSE;
+inp.robot_Plant.imm.completionFullOpen := immCycleActive AND immKnown;
+inp.robot_Plant.imm.completionEjectorBack := FALSE;
+inp.robot_Plant.imm.completionEjectorForward := FALSE;
 
 (* Diagnostyka HMI z tej samej próbki wejść. *)
 inp.station_DiagnosticValue.ind_loading_elevator_1_left_in_home_position := inp.io_di.ind_M2_1_bwd;
@@ -282,7 +362,7 @@ inp.station_DiagnosticValid.ind_robot_gripper_4_in_home_position := cfg.robot_st
 inp.station_DiagnosticValue.ind_robot_gripper_4_in_work_position := inp.io_di.gripperWork[5];
 inp.station_DiagnosticValid.ind_robot_gripper_4_in_work_position := cfg.robot_stationIoBound;
 inp.station_DiagnosticValue.ind_e67_imm_reject := inp.io_di.ind_e67_imm_reject;
-inp.station_DiagnosticValid.ind_e67_imm_reject := cfg.robot_stationIoBound;
+inp.station_DiagnosticValid.ind_e67_imm_reject := inp.robot_Plant.imm.valid AND inp.robot_Plant.imm.mouldOpen;
 inp.station_DiagnosticValue.ind_e67_imm_mould_closed := inp.io_di.ind_e67_imm_mould_closed;
 inp.station_DiagnosticValid.ind_e67_imm_mould_closed := cfg.robot_stationIoBound;
 inp.station_DiagnosticValue.ind_e67_imm_mould_open := inp.io_di.ind_e67_imm_mould_open;
@@ -334,7 +414,12 @@ ELSIF NOT inp.io_di.ind_button_start_process THEN
 END_IF;
 inp.io_di.ind_button_start_process := startInputArmed AND inp.io_di.ind_button_start_process;
 
+(* Status GIATV pochodzi z poprzedniego wywołania. Bieżące dane skanera
+   odbierają ważność już przed arbitrażem wyjść, również dla V201–V203. *)
 inp.drive := driveAdapter.Feedback;
+inp.drive.commHealthy := inp.drive.commHealthy AND GVL_Robot.vfdCommHealthy;
+inp.drive.valid := inp.drive.valid AND inp.drive.commHealthy AND GVL_Station.DriveFrequencyValid;
+inp.drive.actualHz := INT_TO_REAL(WORD_TO_INT(GVL_IO.di.ATV320_currentFreq)) / 10.0;
 vijeoRead(Hmi := hmiRuntime);
 station(Cfg := cfg, Inp := inp, Context := GVL_RobotRetain.Context,
  Proposal := GVL_Robot.Proposal, Hmi := hmiRuntime);
@@ -359,7 +444,7 @@ GVL_Robot.Drain := station.Outp.drain;
 GVL_Station.ReconcileRequired := station.Outp.reconcileRequired;
 driveAdapter(Cmd := station.Outp.drive, MappingVerified := GVL_Station.ElevatorCfgVerified,
  CommHealthy := GVL_Robot.vfdCommHealthy, FrequencyValid := GVL_Station.DriveFrequencyValid,
- ActualHz := INT_TO_REAL(WORD_TO_INT(GVL_IO.di.ATV320_currentFreq)) / 10.0);
+ ActualHz := inp.drive.actualHz);
 vijeoPublish(
     Hmi := hmiRuntime,
     Io := station.Outp.hmi_hmiIo,

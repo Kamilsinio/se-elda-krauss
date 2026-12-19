@@ -7,6 +7,7 @@ VAR_GLOBAL
     hmiStatus : ST_HmiStationStatus;
 
     diManualFrame : DINT; // Zapis całej próbki przycisków przez aktywny panel.
+    diManualReply : DINT; // Numer odpowiedzi, sekwencja próbki i wynik gestu grupy 7.
     sManualReason : STRING[80];
     uiSetupResult : UINT; // 0 = brak polecenia, 1 = wykonano, 30/50 = odmowa.
 END_VAR

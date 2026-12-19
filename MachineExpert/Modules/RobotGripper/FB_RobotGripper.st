@@ -15,6 +15,7 @@ VAR_INPUT
     VacHold : ARRAY[1..5] OF BOOL;
     BlowReq : ARRAY[1..5] OF BOOL;
     TogglePartsVacuum : BOOL;
+    AllowMissingParts : BOOL; // Przy odrzucie nie wymagamy pobrania wszystkich detali.
     CylIn : ARRAY[1..5] OF ST_RobotCylinderIn;
     VacIn : ARRAY[1..5] OF ST_RobotVacuumIn;
 END_VAR
@@ -30,6 +31,7 @@ VAR
     previousTarget : ARRAY[1..5] OF UINT;
     directionBlocked : ARRAY[1..5] OF BOOL;
     wasVacuum : ARRAY[1..5] OF BOOL;
+    optionalPickup : ARRAY[1..5] OF BOOL;
     previouslyDetected : ARRAY[1..5] OF BOOL;
     blowState : ARRAY[1..5] OF UINT;
     blowNeutral : ARRAY[1..5] OF BOOL;
@@ -162,6 +164,7 @@ FOR i := 1 TO 5 DO
         END_IF;
         IF vacCommand THEN
             IF holdCommand AND VacIn[i].onAllowed AND blowState[i] <> 10 THEN
+                IF NOT Vac[i].hold THEN optionalPickup[i] := AllowMissingParts; END_IF;
                 Vac[i].hold := TRUE; Vac[i].accepted := TRUE;
             ELSIF NOT holdCommand AND VacIn[i].offAllowed THEN
                 Vac[i].hold := FALSE; Vac[i].accepted := TRUE;
@@ -202,13 +205,14 @@ FOR i := 1 TO 5 DO
         END_IF;
     END_IF;
     Vac[i].blowAck := Session AND NOT Critical AND blowState[i] = 20;
-    vacTimer[i](IN := active AND Vac[i].hold AND NOT VacIn[i].ok, PT := Cfg.vacuumTimeout);
+    IF NOT Vac[i].hold OR NOT active THEN optionalPickup[i] := FALSE; END_IF;
+    vacTimer[i](IN := active AND Vac[i].hold AND NOT VacIn[i].ok AND NOT optionalPickup[i], PT := Cfg.vacuumTimeout);
     IF active AND Vac[i].hold AND VacIn[i].ok THEN wasVacuum[i] := TRUE; END_IF;
     IF NOT Vac[i].hold THEN wasVacuum[i] := FALSE; END_IF;
     IF active AND ((wasVacuum[i] AND NOT VacIn[i].ok) OR vacTimer[i].Q) THEN
         Fault := TRUE; Vac[i].reason := 90; Vac[i].fault := TRUE; Vac[i].faultCode := 90;
     END_IF;
-    Vac[i].busy := active AND ((blowState[i] = 10) OR (Vac[i].hold AND NOT VacIn[i].ok));
+    Vac[i].busy := active AND ((blowState[i] = 10) OR (Vac[i].hold AND NOT VacIn[i].ok AND NOT optionalPickup[i]));
     IF Cyl[i].fault THEN Cyl[i].reason := Cyl[i].faultCode; END_IF;
     IF Vac[i].fault THEN Vac[i].reason := Vac[i].faultCode; END_IF;
     Neutral := Neutral AND NOT BlowReq[i] AND NOT Vac[i].blowAck AND blowState[i] = 0;

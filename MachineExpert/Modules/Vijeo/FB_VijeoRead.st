@@ -6,25 +6,30 @@ END_VAR
 VAR
     i : INT;
     frame : DWORD;
-    sequence : BYTE;
-    lastSequence : BYTE;
+    sequence : UINT;
+    lastSequence : UINT;
+    advance : UINT;
     lastFrame : DWORD;
-
     frameChanged : BOOL;
+    freshSequence : BOOL;
+    validCode : BOOL;
     frameConsistent : BOOL;
     frameWatchdog : TON;
     framePanel : UINT;
+    lastPanel : UINT;
     panelCode : UINT;
     buttons : DWORD;
+    heldButtons : DWORD;
+    newPress : BOOL;
     firstChannel : INT;
     channelCount : INT;
+    slot : INT;
+    pairCode : DWORD;
     direction : DWORD;
     heartbeatChanged : BOOL;
     lastHeartbeat : UINT;
     heartbeatSeen : BOOL;
     heartbeatWatchdog : TON;
-    actionReleased : BOOL;
-    actionPanel : UINT;
     setupStation : UINT;
 END_VAR
 Hmi.link.uiHmiHeartbeat := GVL_HMI.hmiV2.link.uiHmiHeartbeat;
@@ -40,21 +45,13 @@ lastHeartbeat := Hmi.link.uiHmiHeartbeat;
 heartbeatSeen := heartbeatSeen OR heartbeatChanged;
 heartbeatWatchdog(IN := NOT heartbeatChanged, PT := GVL_Robot.Cfg.hmiTimeout);
 frame := TO_DWORD(GVL_HMI.diManualFrame);
-sequence := TO_BYTE(SHR(frame, 23));
+sequence := TO_UINT(SHR(frame, 23));
+Hmi.manualSequence := sequence;
 Hmi.manualFrameValid := FALSE;
 Hmi.manualSelect := FALSE;
 Hmi.manualReset := FALSE;
 Hmi.setupApply := 0;
 Hmi.setupReload := 0;
-frameChanged := sequence <> lastSequence AND sequence <> 0;
-IF frameChanged THEN
-    lastSequence := sequence;
-    lastFrame := frame;
-    frameConsistent := TRUE;
-ELSIF frame <> lastFrame THEN
-    frameConsistent := FALSE;
-END_IF;
-frameWatchdog(IN := NOT frameChanged, PT := GVL_Robot.Cfg.manualHoldTimeout);
 panelCode := TO_UINT(SHR(frame, 20) AND 16#7);
 buttons := frame AND 16#FFFFF;
 framePanel := 0;
@@ -65,7 +62,7 @@ CASE panelCode OF
     1: framePanel := 111; channelCount := 6;
     2: framePanel := 112; channelCount := 5;
     3: framePanel := 113; channelCount := 3;
-    4: framePanel := 114; channelCount := 2;
+    4: framePanel := 114; (* Podgląd, tylko próbka neutralna. *)
     5: framePanel := 115; channelCount := 10;
     6: framePanel := 201; channelCount := 4;
     7:
@@ -79,33 +76,65 @@ CASE panelCode OF
         buttons := buttons AND 3;
         channelCount := 1;
 END_CASE;
-Hmi.manualFrameValid := frameConsistent AND GVL_HMI.diManualFrame > 0 AND
-    framePanel <> 0 AND Hmi.link.uiActivePanel = framePanel AND SHR(buttons, channelCount * 2) = 0 AND
-    heartbeatSeen AND NOT heartbeatWatchdog.Q AND GVL_Robot.Cfg.hmiTimeout > T#0ms AND
-    NOT frameWatchdog.Q AND GVL_Robot.Cfg.manualHoldTimeout > T#0ms;
-IF ((panelCode = 1 OR panelCode = 3) AND (buttons AND 2) <> 0) OR
-   (panelCode = 7 AND buttons = 3) THEN Hmi.manualFrameValid := FALSE; END_IF;
-IF NOT Hmi.manualFrameValid OR panelCode <> 7 OR actionPanel <> framePanel THEN actionReleased := FALSE; END_IF;
-actionPanel := framePanel;
-IF Hmi.manualFrameValid AND panelCode = 7 THEN
-    IF buttons = 0 THEN
-        actionReleased := TRUE;
-    ELSIF actionReleased THEN
-        IF setupStation = 0 THEN
-            Hmi.manualSelect := framePanel = 1 AND buttons = 1;
-            Hmi.manualReset := buttons = 2;
-        ELSIF buttons = 1 THEN
-            Hmi.setupApply := setupStation;
-        ELSE
-            Hmi.setupReload := setupStation;
+(* Dopuszczalny jest jeden kanał. Kod 11 oznacza wyłącznie przedmuch V509–V513.
+   Taśmy ST.1, ST.3 i sygnały IMM mają tylko kierunek dodatni. *)
+validCode := sequence >= 1 AND sequence <= 255 AND framePanel <> 0 AND
+    Hmi.link.uiActivePanel = framePanel AND SHR(buttons, channelCount * 2) = 0;
+slot := 0;
+direction := 0;
+FOR i := 1 TO channelCount DO
+    pairCode := SHR(buttons, (i - 1) * 2) AND 16#3;
+    IF pairCode <> 0 THEN
+        IF slot <> 0 OR (pairCode = 3 AND NOT (panelCode = 5 AND i > 5)) OR
+           (pairCode <> 1 AND (panelCode = 6 OR (i = 1 AND (panelCode = 1 OR panelCode = 3)))) THEN
+            validCode := FALSE;
         END_IF;
-        actionReleased := FALSE;
+        slot := i;
+        direction := pairCode;
+    END_IF;
+END_FOR;
+
+(* Licznik 1..255. Ruch wymaga kolejnej próbki. Neutralna może pominąć
+   utracone numery w przód do połowy cyklu. Po wygaśnięciu nadzoru
+   synchronizację rozpoczyna wyłącznie nowa neutralna próbka. *)
+frameChanged := frame <> lastFrame;
+advance := (sequence + 255 - lastSequence) MOD 255;
+freshSequence := frameChanged AND sequence >= 1 AND sequence <= 255 AND
+    sequence <> TO_UINT(SHR(lastFrame, 23)) AND
+    (lastSequence = 0 OR (advance >= 1 AND advance <= 127));
+newPress := FALSE;
+IF NOT validCode OR NOT heartbeatSeen OR heartbeatWatchdog.Q OR
+   GVL_Robot.Cfg.hmiTimeout <= T#0ms OR GVL_Robot.Cfg.manualHoldTimeout <= T#0ms OR
+   (frameChanged AND NOT freshSequence) THEN
+    frameConsistent := FALSE;
+ELSIF freshSequence THEN
+    IF buttons = 0 THEN
+        frameConsistent := TRUE;
+    ELSE
+        frameConsistent := frameConsistent AND advance = 1 AND lastPanel = framePanel AND
+            (heldButtons = 0 OR heldButtons = buttons);
+        newPress := frameConsistent AND heldButtons = 0;
+    END_IF;
+    IF frameConsistent THEN
+        lastPanel := framePanel;
+        heldButtons := buttons;
     END_IF;
 END_IF;
+(* Także odrzucony nacisk zużywa numer. Spóźniona neutralna próbka nie
+   może uzbroić jego kopii. Nadzór odświeża tylko zaakceptowana ramka. *)
+IF freshSequence THEN lastSequence := sequence; END_IF;
+frameWatchdog(IN := NOT (frameChanged AND frameConsistent), PT := GVL_Robot.Cfg.manualHoldTimeout);
+lastFrame := frame;
+IF frameWatchdog.Q THEN
+    frameConsistent := FALSE;
+    lastSequence := 0;
+END_IF;
+Hmi.manualFrameValid := frameConsistent;
 FOR i := 1 TO 16 DO
     Hmi.stationManual.positive[i] := FALSE;
     Hmi.stationManual.negative[i] := FALSE;
     Hmi.immManual.positive[i] := FALSE;
+    Hmi.immManual.negative[i] := FALSE;
 END_FOR;
 FOR i := 1 TO 5 DO
     Hmi.manual.cylHome[i] := FALSE;
@@ -114,33 +143,35 @@ FOR i := 1 TO 5 DO
     Hmi.manual.vacHold[i] := FALSE;
     Hmi.manual.blowReq[i] := FALSE;
 END_FOR;
-IF Hmi.manualFrameValid THEN
-    IF panelCode <= 4 THEN
-            FOR i := 0 TO channelCount - 1 DO
-                direction := SHR(buttons, i * 2) AND 16#3;
-                CASE panelCode OF
-                    1: firstChannel := 1; IF i > 0 THEN firstChannel := i + 4; END_IF;
-                    2: firstChannel := 2; IF i = 1 THEN firstChannel := 4; ELSIF i > 1 THEN firstChannel := i + 8; END_IF;
-                    3: firstChannel := 3; IF i > 0 THEN firstChannel := i + 12; END_IF;
-                    4: firstChannel := i + 15;
-                END_CASE;
-                Hmi.stationManual.positive[firstChannel] := (direction AND 1) <> 0;
-                Hmi.stationManual.negative[firstChannel] := firstChannel <> 1 AND (direction AND 2) <> 0;
-            END_FOR;
-    ELSIF panelCode = 5 THEN
-            FOR i := 1 TO 5 DO
-                direction := SHR(buttons, (i - 1) * 2) AND 16#3;
-                Hmi.manual.cylWork[i] := direction = 1;
-                Hmi.manual.cylHome[i] := direction = 2;
-                direction := SHR(buttons, (i + 4) * 2) AND 16#3;
-                Hmi.manual.vacValid[i] := direction <> 0;
-                Hmi.manual.vacHold[i] := direction = 1;
-                Hmi.manual.blowReq[i] := direction = 3;
-            END_FOR;
-    ELSIF panelCode = 6 THEN
-            FOR i := 1 TO 4 DO
-                Hmi.immManual.positive[i] := (SHR(buttons, (i - 1) * 2) AND 16#3) = 1;
-            END_FOR;
+IF Hmi.manualFrameValid AND slot > 0 THEN
+    CASE panelCode OF
+        1: IF slot = 1 THEN firstChannel := 1; ELSE firstChannel := slot + 3; END_IF;
+        2: IF slot = 1 THEN firstChannel := 2; ELSIF slot = 2 THEN firstChannel := 4;
+           ELSE firstChannel := slot + 7; END_IF;
+        3: IF slot = 1 THEN firstChannel := 3; ELSE firstChannel := slot + 11; END_IF;
+        5: IF slot <= 5 THEN
+               Hmi.manual.cylWork[slot] := direction = 1;
+               Hmi.manual.cylHome[slot] := direction = 2;
+           ELSE
+               Hmi.manual.vacValid[slot - 5] := TRUE;
+               Hmi.manual.vacHold[slot - 5] := direction = 1;
+               Hmi.manual.blowReq[slot - 5] := direction = 3;
+           END_IF;
+        6: Hmi.immManual.positive[slot] := TRUE;
+        7: IF newPress THEN
+               IF setupStation = 0 THEN
+                   Hmi.manualSelect := framePanel = 1 AND buttons = 1;
+                   Hmi.manualReset := buttons = 2;
+               ELSIF buttons = 1 THEN
+                   Hmi.setupApply := setupStation;
+               ELSE
+                   Hmi.setupReload := setupStation;
+               END_IF;
+           END_IF;
+    END_CASE;
+    IF firstChannel > 0 THEN
+        Hmi.stationManual.positive[firstChannel] := direction = 1;
+        Hmi.stationManual.negative[firstChannel] := direction = 2;
     END_IF;
 END_IF;
 GVL_Station.ManualFrameReady := Hmi.manualFrameValid;
