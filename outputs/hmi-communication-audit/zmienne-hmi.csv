@@ -1,0 +1,1799 @@
+﻿Zmienna;Grupa aktualna;Zastosowanie;Odwołania w wygenerowanym projekcie
+_SoM.KEB1.Application.Constants.CompilerVersion.uiMajor;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.Constants.CompilerVersion.uiMinor;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.Constants.CompilerVersion.uiPatch;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.Constants.CompilerVersion.uiServicePack;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.Constants.RuntimeVersion.uiMajor;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.Constants.RuntimeVersion.uiMinor;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.Constants.RuntimeVersion.uiPatch;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.Constants.RuntimeVersion.uiServicePack;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.diManualFrame;0;SZYBKA (50-100 ms);ActionScript2.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.diManualFrameAck;0;SZYBKA (50-100 ms);ActionScript2.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.diManualReply;0;SZYBKA (50-100 ms);ActionScript2.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiIo.barrierBlocked;0;UŻYWANA;Panel101.java
+_SoM.KEB1.Application.GVL_HMI.hmiIo.barrierValid;0;UŻYWANA;Panel101.java, Panel101XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.hmiIo.dataValid;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.iConvBottomDirection;0;UŻYWANA;Panel103.java, Panel113.java, Panel201.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.iConvElevDirection;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.iConvTopDirection;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.rElevFreq_Hz;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.sBottomDiagText;0;UŻYWANA;Panel103.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.sConvBottomDiagText;0;UŻYWANA;Panel103.java, Panel113.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.sConvElevDiagText;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.sConvTopDiagText;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.sElevDiagText;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.sM1DiagText;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.sM2DiagText;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.sM3DiagText;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.sM4DiagText;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.sM5DiagText;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.sStorageDiagText;0;UŻYWANA;Panel104.java, Panel114.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.sTopFlowDiagText;0;UŻYWANA;Panel101.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.uiBottomState;0;UŻYWANA;Panel103.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.uiBoxesDone;0;UŻYWANA;Panel105.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.uiElevState;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.uiStacksDone;0;UŻYWANA;Panel105.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.uiStorageState;0;UŻYWANA;Panel104.java, Panel114.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.uiTopFlowState;0;UŻYWANA;Panel101.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.uiTraysDone;0;UŻYWANA;Panel102.java, Panel105.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xConvBottomRunning;0;UŻYWANA;Panel103.java, Panel113.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xConvElevRunning;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xConvTopRunning;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xElevBusy;0;UŻYWANA;Panel102.java, Panel112.java, Panel112XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xElevFault;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xElevatorMaintenanceActive;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xElevatorServiceDownAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xElevatorServiceUpAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xM1_Busy;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xM2_Busy;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xM3_Busy;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xM4_Busy;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xM5_Busy;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xM6_Busy;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xRobotAutoMode;0;UŻYWANA;Panel105.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xRobotFault;0;UŻYWANA;Panel105.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xRobotHome;0;UŻYWANA;Panel1.java, Panel105.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xRobotReady;0;UŻYWANA;Panel105.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xRobotRunning;0;UŻYWANA;Panel105.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xStorageBusy;0;UŻYWANA;Panel104.java, Panel114.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xStorageOperatorAccessActive;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xStorageOperatorPermission;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xStorageOperatorRequest;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xStorageRobotAccessActive;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xStorageRobotPermission;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xStorageRobotSideClosed;0;UŻYWANA;Panel104.java, Panel114.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xStorageRobotSideOpen;0;UŻYWANA;Panel104.java, Panel114.java
+_SoM.KEB1.Application.GVL_HMI.hmiStatus.xVfdCommOk;0;UŻYWANA;Panel1.java, Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.actual.uiBatchCount;0;UŻYWANA;Panel125.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.actual.uiProgram;0;UŻYWANA;Panel105.java, Panel2.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.alarmAckAll.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.alarmAckAll.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.alarmAckAll.xReq;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.elevatorMaintenanceToggle.udiRequestId;0;UŻYWANA;ActionScript5.java, Panel112.java, Panel112XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.elevatorMaintenanceToggle.udiSessionId;0;UŻYWANA;ActionScript5.java, Panel112.java, Panel112XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.elevatorMaintenanceToggle.xReq;0;UŻYWANA;ActionScript3.java, ActionScript5.java, Panel112.java, Panel112XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.modeAuto.udiRequestId;0;UŻYWANA;ActionScript6.java, Panel1.java, Panel1XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.modeAuto.udiSessionId;0;UŻYWANA;ActionScript6.java, Panel1.java, Panel1XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.modeAuto.xReq;0;UŻYWANA;ActionScript3.java, ActionScript6.java, Panel1.java, Panel1XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.modeManual.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.modeManual.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.modeManual.xReq;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.newEmptyContext.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.newEmptyContext.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.newEmptyContext.xReq;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.orderEnd.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.orderEnd.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.orderEnd.xReq;0;UŻYWANA;Panel2.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.orderOpen.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.orderOpen.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.orderOpen.xReq;0;UŻYWANA;Panel2.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.pause.udiRequestId;0;UŻYWANA;ActionScript10.java, Panel2.java, Panel2XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.pause.udiSessionId;0;UŻYWANA;ActionScript10.java, Panel2.java, Panel2XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.pause.xReq;0;UŻYWANA;ActionScript10.java, ActionScript3.java, Panel2.java, Panel2XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.recoveryConfirm.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.recoveryConfirm.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.recoveryConfirm.xReq;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.resetFaults.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.resetFaults.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.resetFaults.xReq;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.resume.udiRequestId;0;UŻYWANA;ActionScript11.java, Panel2.java, Panel2XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.resume.udiSessionId;0;UŻYWANA;ActionScript11.java, Panel2.java, Panel2XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.resume.xReq;0;UŻYWANA;ActionScript11.java, ActionScript3.java, Panel2.java, Panel2XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.robotDisable.udiRequestId;0;UŻYWANA;ActionScript4.java, Panel1.java, Panel1XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.robotDisable.udiSessionId;0;UŻYWANA;ActionScript4.java, Panel1.java, Panel1XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.robotDisable.xReq;0;UŻYWANA;ActionScript3.java, ActionScript4.java, Panel1.java, Panel1XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.robotEnable.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.robotEnable.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.robotEnable.xReq;0;UŻYWANA;Panel1.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.samples.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.samples.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.samples.xReq;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station1ParamApply.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station1ParamApply.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station1ParamApply.xReq;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station1ParamReload.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station1ParamReload.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station1ParamReload.xReq;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station1ResetState.udiRequestId;0;UŻYWANA;ActionScript9.java, Panel1.java, Panel1XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station1ResetState.udiSessionId;0;UŻYWANA;ActionScript9.java, Panel1.java, Panel1XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station1ResetState.xReq;0;UŻYWANA;ActionScript3.java, ActionScript9.java, Panel1.java, Panel1XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station2ParamApply.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station2ParamApply.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station2ParamApply.xReq;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station2ParamReload.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station2ParamReload.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station2ParamReload.xReq;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station2ResetState.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station2ResetState.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station2ResetState.xReq;0;UŻYWANA;ActionScript3.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station3ParamApply.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station3ParamApply.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station3ParamApply.xReq;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station3ParamReload.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station3ParamReload.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station3ParamReload.xReq;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station3ResetState.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station3ResetState.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station3ResetState.xReq;0;UŻYWANA;ActionScript3.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station4ParamApply.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station4ParamApply.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station4ParamApply.xReq;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station4ParamReload.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station4ParamReload.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station4ParamReload.xReq;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station4ResetState.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station4ResetState.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station4ResetState.xReq;0;UŻYWANA;ActionScript3.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station5ParamApply.udiRequestId;0;UŻYWANA;ActionScript8.java, Panel125.java, Panel125XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station5ParamApply.udiSessionId;0;UŻYWANA;ActionScript8.java, Panel125.java, Panel125XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station5ParamApply.xReq;0;UŻYWANA;ActionScript3.java, ActionScript8.java, Panel125.java, Panel125XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station5ParamReload.udiRequestId;0;UŻYWANA;ActionScript7.java, Panel125.java, Panel125XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station5ParamReload.udiSessionId;0;UŻYWANA;ActionScript7.java, Panel125.java, Panel125XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station5ParamReload.xReq;0;UŻYWANA;ActionScript3.java, ActionScript7.java, Panel125.java, Panel125XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station5ResetState.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station5ResetState.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.cmd.station5ResetState.xReq;0;UŻYWANA;ActionScript3.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.edit.uiBatchCount;0;UŻYWANA;Panel125.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.edit.uiProgram;0;UŻYWANA;Panel2.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.link.sDiag;0;UŻYWANA;Panel1000001.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.link.udiSessionId;0;SZYBKA (50-100 ms);ActionScript10.java, ActionScript11.java, ActionScript3.java, ActionScript4.java, ActionScript5.java, ActionScript6.java, ActionScript7.java, ActionScript8.java, ActionScript9.java, Panel1.java, Panel112.java, Panel112XprSrv.java, Panel125.java, Panel125XprSrv.java, Panel1XprSrv.java, Panel2.java, Panel2XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.link.uiActivePanel;0;SZYBKA (50-100 ms);ActionScript10.java, ActionScript11.java, ActionScript2.java, ActionScript4.java, ActionScript5.java, ActionScript6.java, ActionScript7.java, ActionScript8.java, ActionScript9.java, Panel1.java, Panel112.java, Panel112XprSrv.java, Panel125.java, Panel125XprSrv.java, Panel1XprSrv.java, Panel2.java, Panel2XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.link.uiContractVersion;0;SZYBKA (50-100 ms);ActionScript2.java, ActionScript3.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.link.uiHmiHeartbeat;0;SZYBKA (50-100 ms);ActionScript1.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.link.uiPlcHeartbeat;0;SZYBKA (50-100 ms);ActionScript3.java, Panel1.java, Panel1000001.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.link.uiSessionState;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.link.xArmReq;0;SZYBKA (50-100 ms);ActionScript3.java, Panel1.java, Panel1XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.link.xArmed;0;SZYBKA (50-100 ms);ActionScript10.java, ActionScript11.java, ActionScript3.java, ActionScript4.java, ActionScript6.java, ActionScript7.java, ActionScript8.java, ActionScript9.java, Panel1.java, Panel125.java, Panel125XprSrv.java, Panel1XprSrv.java, Panel2.java, Panel2XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.link.xDataValid;0;SZYBKA (50-100 ms);ActionScript10.java, ActionScript11.java, ActionScript4.java, ActionScript6.java, ActionScript7.java, ActionScript8.java, ActionScript9.java, Panel1.java, Panel1000001.java, Panel125.java, Panel125XprSrv.java, Panel1XprSrv.java, Panel2.java, Panel2XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.link.xElevatorServiceArmed;0;SZYBKA (50-100 ms);ActionScript3.java, ActionScript5.java, Panel112.java, Panel112XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.alarmAckAll.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.alarmAckAll.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.elevatorMaintenanceToggle.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.elevatorMaintenanceToggle.xAllowed;0;UŻYWANA;ActionScript5.java, Panel112.java, Panel112XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.modeAuto.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.modeAuto.xAllowed;0;UŻYWANA;ActionScript6.java, Panel1.java, Panel1XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.modeManual.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.modeManual.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.newEmptyContext.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.newEmptyContext.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.orderEnd.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.orderEnd.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.orderOpen.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.orderOpen.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.pause.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.pause.xAllowed;0;UŻYWANA;ActionScript10.java, Panel2.java, Panel2XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.recoveryConfirm.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.recoveryConfirm.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.resetFaults.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.resetFaults.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.resume.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.resume.xAllowed;0;UŻYWANA;ActionScript11.java, Panel2.java, Panel2XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.robotDisable.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.robotDisable.xAllowed;0;UŻYWANA;ActionScript4.java, Panel1.java, Panel1XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.robotEnable.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.robotEnable.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.samples.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.samples.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station1ParamApply.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station1ParamApply.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station1ParamReload.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station1ParamReload.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station1ResetState.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station1ResetState.xAllowed;0;UŻYWANA;ActionScript9.java, Panel1.java, Panel1XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station2ParamApply.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station2ParamApply.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station2ParamReload.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station2ParamReload.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station2ResetState.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station2ResetState.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station3ParamApply.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station3ParamApply.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station3ParamReload.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station3ParamReload.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station3ResetState.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station3ResetState.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station4ParamApply.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station4ParamApply.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station4ParamReload.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station4ParamReload.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station4ResetState.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station4ResetState.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station5ParamApply.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station5ParamApply.xAllowed;0;UŻYWANA;ActionScript8.java, Panel125.java, Panel125XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station5ParamReload.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station5ParamReload.xAllowed;0;UŻYWANA;ActionScript7.java, Panel125.java, Panel125XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station5ResetState.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.permit.station5ResetState.xAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.alarmAckAll.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.alarmAckAll.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.alarmAckAll.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.alarmAckAll.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.alarmAckAll.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.alarmAckAll.xAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.elevatorMaintenanceToggle.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.elevatorMaintenanceToggle.udiRequestId;0;UŻYWANA;ActionScript5.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.elevatorMaintenanceToggle.udiSessionId;0;UŻYWANA;ActionScript5.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.elevatorMaintenanceToggle.uiReason;0;UŻYWANA;ActionScript5.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.elevatorMaintenanceToggle.uiResult;0;UŻYWANA;ActionScript5.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.elevatorMaintenanceToggle.xAck;0;UŻYWANA;ActionScript3.java, ActionScript5.java, Panel112.java, Panel112XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.modeAuto.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.modeAuto.udiRequestId;0;UŻYWANA;ActionScript6.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.modeAuto.udiSessionId;0;UŻYWANA;ActionScript6.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.modeAuto.uiReason;0;UŻYWANA;ActionScript6.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.modeAuto.uiResult;0;UŻYWANA;ActionScript6.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.modeAuto.xAck;0;UŻYWANA;ActionScript3.java, ActionScript6.java, Panel1.java, Panel1XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.modeManual.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.modeManual.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.modeManual.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.modeManual.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.modeManual.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.modeManual.xAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.newEmptyContext.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.newEmptyContext.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.newEmptyContext.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.newEmptyContext.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.newEmptyContext.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.newEmptyContext.xAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.orderEnd.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.orderEnd.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.orderEnd.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.orderEnd.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.orderEnd.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.orderEnd.xAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.orderOpen.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.orderOpen.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.orderOpen.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.orderOpen.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.orderOpen.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.orderOpen.xAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.pause.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.pause.udiRequestId;0;UŻYWANA;ActionScript10.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.pause.udiSessionId;0;UŻYWANA;ActionScript10.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.pause.uiReason;0;UŻYWANA;ActionScript10.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.pause.uiResult;0;UŻYWANA;ActionScript10.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.pause.xAck;0;UŻYWANA;ActionScript10.java, ActionScript3.java, Panel2.java, Panel2XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.recoveryConfirm.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.recoveryConfirm.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.recoveryConfirm.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.recoveryConfirm.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.recoveryConfirm.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.recoveryConfirm.xAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.resetFaults.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.resetFaults.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.resetFaults.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.resetFaults.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.resetFaults.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.resetFaults.xAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.resume.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.resume.udiRequestId;0;UŻYWANA;ActionScript11.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.resume.udiSessionId;0;UŻYWANA;ActionScript11.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.resume.uiReason;0;UŻYWANA;ActionScript11.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.resume.uiResult;0;UŻYWANA;ActionScript11.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.resume.xAck;0;UŻYWANA;ActionScript11.java, ActionScript3.java, Panel2.java, Panel2XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.robotDisable.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.robotDisable.udiRequestId;0;UŻYWANA;ActionScript4.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.robotDisable.udiSessionId;0;UŻYWANA;ActionScript4.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.robotDisable.uiReason;0;UŻYWANA;ActionScript4.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.robotDisable.uiResult;0;UŻYWANA;ActionScript4.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.robotDisable.xAck;0;UŻYWANA;ActionScript3.java, ActionScript4.java, Panel1.java, Panel1XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.robotEnable.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.robotEnable.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.robotEnable.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.robotEnable.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.robotEnable.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.robotEnable.xAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.samples.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.samples.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.samples.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.samples.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.samples.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.samples.xAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ParamApply.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ParamApply.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ParamApply.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ParamApply.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ParamApply.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ParamApply.xAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ParamReload.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ParamReload.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ParamReload.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ParamReload.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ParamReload.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ParamReload.xAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ResetState.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ResetState.udiRequestId;0;UŻYWANA;ActionScript9.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ResetState.udiSessionId;0;UŻYWANA;ActionScript9.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ResetState.uiReason;0;UŻYWANA;ActionScript9.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ResetState.uiResult;0;UŻYWANA;ActionScript9.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station1ResetState.xAck;0;UŻYWANA;ActionScript3.java, ActionScript9.java, Panel1.java, Panel1XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ParamApply.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ParamApply.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ParamApply.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ParamApply.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ParamApply.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ParamApply.xAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ParamReload.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ParamReload.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ParamReload.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ParamReload.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ParamReload.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ParamReload.xAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ResetState.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ResetState.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ResetState.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ResetState.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ResetState.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station2ResetState.xAck;0;UŻYWANA;ActionScript3.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ParamApply.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ParamApply.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ParamApply.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ParamApply.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ParamApply.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ParamApply.xAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ParamReload.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ParamReload.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ParamReload.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ParamReload.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ParamReload.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ParamReload.xAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ResetState.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ResetState.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ResetState.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ResetState.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ResetState.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station3ResetState.xAck;0;UŻYWANA;ActionScript3.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ParamApply.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ParamApply.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ParamApply.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ParamApply.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ParamApply.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ParamApply.xAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ParamReload.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ParamReload.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ParamReload.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ParamReload.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ParamReload.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ParamReload.xAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ResetState.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ResetState.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ResetState.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ResetState.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ResetState.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station4ResetState.xAck;0;UŻYWANA;ActionScript3.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ParamApply.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ParamApply.udiRequestId;0;UŻYWANA;ActionScript8.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ParamApply.udiSessionId;0;UŻYWANA;ActionScript8.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ParamApply.uiReason;0;UŻYWANA;ActionScript8.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ParamApply.uiResult;0;UŻYWANA;ActionScript8.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ParamApply.xAck;0;UŻYWANA;ActionScript3.java, ActionScript8.java, Panel125.java, Panel125XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ParamReload.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ParamReload.udiRequestId;0;UŻYWANA;ActionScript7.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ParamReload.udiSessionId;0;UŻYWANA;ActionScript7.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ParamReload.uiReason;0;UŻYWANA;ActionScript7.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ParamReload.uiResult;0;UŻYWANA;ActionScript7.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ParamReload.xAck;0;UŻYWANA;ActionScript3.java, ActionScript7.java, Panel125.java, Panel125XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ResetState.sReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ResetState.udiRequestId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ResetState.udiSessionId;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ResetState.uiReason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ResetState.uiResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.rsp.station5ResetState.xAck;0;UŻYWANA;ActionScript3.java, Startup.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.sStartBlockReason;0;UŻYWANA;Panel1.java, Panel2.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.udiGood;0;UŻYWANA;Panel105.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.udiRejects;0;UŻYWANA;Panel105.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.udiSamples;0;UŻYWANA;Panel105.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.uiExecutionState;0;UŻYWANA;Panel1.java, Panel2.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.uiMode;0;UŻYWANA;Panel1000001.java, Panel115.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.uiOrderState;0;UŻYWANA;Panel1.java, Panel2.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.uiProduction;0;UŻYWANA;Panel1.java, Panel102.java, Panel102XprSrv.java, Panel2.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.uiRobotFaultCode;0;UŻYWANA;Panel105.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.uiRobotPhase;0;UŻYWANA;Panel105.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.uiRobotStep;0;UŻYWANA;Panel105.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.uiRobotWaitCode;0;UŻYWANA;Panel105.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.uiUnsettled;0;UŻYWANA;Panel105.java, Panel2.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.xCanPhysicalStart;0;UŻYWANA;Panel1.java, Panel2.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.xHmiPausePending;0;UŻYWANA;Panel2.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.xHmiPaused;0;UŻYWANA;Panel2.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.xOpsSettled;0;UŻYWANA;Panel2.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.xRecoveryRequired;0;UŻYWANA;Panel1.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.xRobotDataValid;0;UŻYWANA;Panel1.java, Panel105.java, Panel201.java, Panel201XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.xRobotHomeValid;0;UŻYWANA;Panel115.java, Panel201.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.state.xWorkWithRobot;0;UŻYWANA;Panel1.java, Panel115.java, Panel201.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.station.action_;0;UŻYWANA;Panel101.java, Panel113.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.station.dataValid;0;UŻYWANA;Panel2.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.station.drainStep;0;UŻYWANA;Panel103.java, Panel2.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.station.draining;0;UŻYWANA;Panel103.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.station.emptyConfirmed;0;UŻYWANA;Panel2.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.station.localReady;0;UŻYWANA;Panel103.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.station.materialKnown;0;UŻYWANA;Panel2.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.station.owner;0;UŻYWANA;Panel101.java, Panel111.java, Panel113.java
+_SoM.KEB1.Application.GVL_HMI.hmiV2.station.paused;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.station.reason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.hmiV2.station.waitingPickup;0;UŻYWANA;Panel1.java, Panel103.java, Panel2.java
+_SoM.KEB1.Application.GVL_HMI.sManualReason;0;UŻYWANA;Panel111.java
+_SoM.KEB1.Application.GVL_HMI.uiSetupResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeCount;0;UŻYWANA;Panel1000001.java, Panel1000001XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[0].code;0;UŻYWANA;Panel1000001.java, Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[0].level;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[0].station;0;UŻYWANA;Panel1000001.java, Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[0].text;0;UŻYWANA;Panel1000001.java, Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[0].valid;0;UŻYWANA;Panel1000001.java, Panel1000001XprSrv.java, Panel3.java, Panel3XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[10].code;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[10].level;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[10].station;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[10].text;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[10].valid;0;UŻYWANA;Panel3.java, Panel3XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[11].code;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[11].level;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[11].station;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[11].text;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[11].valid;0;UŻYWANA;Panel3.java, Panel3XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[1].code;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[1].level;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[1].station;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[1].text;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[1].valid;0;UŻYWANA;Panel3.java, Panel3XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[2].code;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[2].level;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[2].station;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[2].text;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[2].valid;0;UŻYWANA;Panel3.java, Panel3XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[3].code;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[3].level;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[3].station;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[3].text;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[3].valid;0;UŻYWANA;Panel3.java, Panel3XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[4].code;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[4].level;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[4].station;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[4].text;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[4].valid;0;UŻYWANA;Panel3.java, Panel3XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[5].code;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[5].level;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[5].station;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[5].text;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[5].valid;0;UŻYWANA;Panel3.java, Panel3XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[6].code;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[6].level;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[6].station;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[6].text;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[6].valid;0;UŻYWANA;Panel3.java, Panel3XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[7].code;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[7].level;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[7].station;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[7].text;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[7].valid;0;UŻYWANA;Panel3.java, Panel3XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[8].code;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[8].level;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[8].station;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[8].text;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[8].valid;0;UŻYWANA;Panel3.java, Panel3XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[9].code;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[9].level;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[9].station;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[9].text;0;UŻYWANA;Panel3.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.activeRows[9].valid;0;UŻYWANA;Panel3.java, Panel3XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.count;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[0].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[0].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[0].active;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[0].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[0].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[0].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[0].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[0].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[0].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[0].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[0].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[10].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[10].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[10].active;0;UŻYWANA;Panel104.java, Panel114.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[10].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[10].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[10].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[10].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[10].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[10].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[10].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[10].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[11].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[11].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[11].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[11].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[11].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[11].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[11].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[11].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[11].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[11].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[11].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[12].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[12].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[12].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[12].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[12].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[12].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[12].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[12].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[12].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[12].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[12].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[13].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[13].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[13].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[13].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[13].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[13].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[13].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[13].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[13].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[13].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[13].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[14].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[14].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[14].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[14].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[14].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[14].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[14].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[14].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[14].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[14].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[14].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[15].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[15].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[15].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[15].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[15].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[15].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[15].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[15].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[15].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[15].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[15].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[16].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[16].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[16].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[16].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[16].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[16].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[16].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[16].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[16].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[16].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[16].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[17].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[17].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[17].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[17].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[17].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[17].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[17].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[17].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[17].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[17].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[17].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[18].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[18].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[18].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[18].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[18].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[18].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[18].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[18].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[18].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[18].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[18].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[19].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[19].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[19].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[19].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[19].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[19].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[19].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[19].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[19].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[19].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[19].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[1].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[1].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[1].active;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[1].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[1].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[1].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[1].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[1].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[1].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[1].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[1].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[20].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[20].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[20].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[20].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[20].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[20].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[20].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[20].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[20].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[20].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[20].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[21].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[21].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[21].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[21].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[21].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[21].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[21].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[21].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[21].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[21].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[21].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[22].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[22].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[22].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[22].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[22].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[22].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[22].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[22].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[22].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[22].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[22].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[23].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[23].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[23].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[23].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[23].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[23].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[23].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[23].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[23].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[23].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[23].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[24].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[24].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[24].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[24].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[24].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[24].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[24].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[24].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[24].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[24].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[24].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[25].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[25].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[25].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[25].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[25].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[25].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[25].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[25].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[25].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[25].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[25].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[26].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[26].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[26].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[26].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[26].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[26].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[26].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[26].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[26].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[26].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[26].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[27].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[27].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[27].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[27].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[27].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[27].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[27].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[27].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[27].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[27].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[27].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[28].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[28].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[28].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[28].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[28].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[28].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[28].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[28].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[28].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[28].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[28].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[29].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[29].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[29].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[29].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[29].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[29].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[29].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[29].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[29].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[29].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[29].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[2].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[2].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[2].active;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[2].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[2].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[2].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[2].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[2].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[2].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[2].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[2].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[30].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[30].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[30].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[30].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[30].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[30].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[30].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[30].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[30].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[30].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[30].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[31].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[31].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[31].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[31].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[31].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[31].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[31].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[31].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[31].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[31].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[31].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[32].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[32].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[32].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[32].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[32].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[32].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[32].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[32].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[32].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[32].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[32].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[33].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[33].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[33].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[33].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[33].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[33].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[33].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[33].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[33].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[33].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[33].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[34].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[34].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[34].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[34].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[34].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[34].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[34].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[34].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[34].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[34].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[34].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[35].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[35].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[35].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[35].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[35].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[35].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[35].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[35].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[35].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[35].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[35].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[36].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[36].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[36].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[36].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[36].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[36].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[36].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[36].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[36].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[36].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[36].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[37].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[37].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[37].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[37].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[37].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[37].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[37].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[37].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[37].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[37].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[37].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[38].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[38].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[38].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[38].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[38].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[38].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[38].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[38].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[38].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[38].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[38].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[39].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[39].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[39].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[39].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[39].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[39].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[39].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[39].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[39].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[39].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[39].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[3].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[3].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[3].active;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[3].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[3].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[3].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[3].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[3].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[3].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[3].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[3].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[40].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[40].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[40].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[40].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[40].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[40].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[40].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[40].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[40].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[40].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[40].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[41].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[41].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[41].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[41].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[41].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[41].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[41].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[41].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[41].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[41].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[41].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[42].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[42].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[42].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[42].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[42].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[42].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[42].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[42].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[42].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[42].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[42].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[43].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[43].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[43].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[43].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[43].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[43].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[43].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[43].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[43].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[43].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[43].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[44].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[44].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[44].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[44].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[44].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[44].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[44].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[44].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[44].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[44].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[44].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[45].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[45].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[45].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[45].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[45].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[45].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[45].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[45].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[45].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[45].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[45].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[46].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[46].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[46].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[46].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[46].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[46].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[46].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[46].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[46].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[46].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[46].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[47].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[47].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[47].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[47].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[47].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[47].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[47].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[47].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[47].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[47].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[47].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[48].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[48].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[48].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[48].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[48].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[48].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[48].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[48].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[48].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[48].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[48].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[49].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[49].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[49].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[49].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[49].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[49].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[49].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[49].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[49].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[49].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[49].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[4].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[4].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[4].active;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[4].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[4].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[4].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[4].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[4].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[4].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[4].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[4].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[50].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[50].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[50].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[50].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[50].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[50].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[50].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[50].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[50].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[50].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[50].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[51].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[51].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[51].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[51].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[51].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[51].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[51].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[51].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[51].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[51].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[51].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[52].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[52].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[52].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[52].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[52].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[52].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[52].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[52].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[52].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[52].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[52].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[53].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[53].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[53].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[53].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[53].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[53].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[53].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[53].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[53].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[53].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[53].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[54].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[54].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[54].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[54].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[54].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[54].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[54].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[54].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[54].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[54].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[54].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[55].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[55].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[55].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[55].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[55].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[55].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[55].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[55].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[55].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[55].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[55].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[56].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[56].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[56].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[56].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[56].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[56].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[56].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[56].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[56].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[56].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[56].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[57].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[57].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[57].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[57].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[57].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[57].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[57].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[57].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[57].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[57].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[57].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[58].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[58].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[58].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[58].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[58].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[58].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[58].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[58].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[58].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[58].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[58].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[59].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[59].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[59].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[59].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[59].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[59].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[59].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[59].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[59].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[59].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[59].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[5].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[5].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[5].active;0;UŻYWANA;Panel102.java, Panel104.java, Panel112.java, Panel114.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[5].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[5].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[5].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[5].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[5].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[5].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[5].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[5].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[60].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[60].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[60].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[60].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[60].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[60].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[60].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[60].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[60].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[60].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[60].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[61].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[61].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[61].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[61].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[61].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[61].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[61].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[61].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[61].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[61].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[61].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[62].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[62].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[62].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[62].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[62].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[62].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[62].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[62].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[62].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[62].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[62].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[63].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[63].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[63].active;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[63].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[63].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[63].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[63].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[63].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[63].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[63].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[63].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[6].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[6].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[6].active;0;UŻYWANA;Panel102.java, Panel104.java, Panel112.java, Panel114.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[6].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[6].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[6].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[6].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[6].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[6].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[6].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[6].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[7].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[7].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[7].active;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[7].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[7].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[7].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[7].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[7].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[7].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[7].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[7].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[8].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[8].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[8].active;0;UŻYWANA;Panel103.java, Panel113.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[8].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[8].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[8].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[8].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[8].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[8].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[8].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[8].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[9].acknowledged;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[9].actionText;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[9].active;0;UŻYWANA;Panel103.java, Panel113.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[9].canReset;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[9].code;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[9].configured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[9].critical;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[9].latched;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[9].returned;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[9].station;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.entries[9].text;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.policyReady;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.alarms.warning;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualNegative[0];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualNegative[10];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualNegative[11];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualNegative[12];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualNegative[13];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualNegative[14];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualNegative[15];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualNegative[1];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualNegative[2];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualNegative[3];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualNegative[4];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualNegative[5];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualNegative[6];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualNegative[7];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualNegative[8];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualNegative[9];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualPositive[0];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualPositive[10];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualPositive[11];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualPositive[12];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualPositive[13];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualPositive[14];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualPositive[15];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualPositive[1];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualPositive[2];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualPositive[3];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualPositive[4];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualPositive[5];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualPositive[6];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualPositive[7];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualPositive[8];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.allowManualPositive[9];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.beltsStopped[0];0;UŻYWANA;Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.beltsStopped[1];0;UŻYWANA;Panel112.java, Panel112XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.beltsStopped[2];0;UŻYWANA;Panel113.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[0].acceptedHome;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[0].acceptedWork;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[0].atHome;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[0].atWork;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[0].busy;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[0].fault;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[0].faultCode;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[0].reason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[0].valid;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[1].acceptedHome;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[1].acceptedWork;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[1].atHome;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[1].atWork;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[1].busy;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[1].fault;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[1].faultCode;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[1].reason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[1].valid;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[2].acceptedHome;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[2].acceptedWork;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[2].atHome;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[2].atWork;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[2].busy;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[2].fault;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[2].faultCode;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[2].reason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[2].valid;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[3].acceptedHome;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[3].acceptedWork;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[3].atHome;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[3].atWork;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[3].busy;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[3].fault;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[3].faultCode;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[3].reason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[3].valid;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[4].acceptedHome;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[4].acceptedWork;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[4].atHome;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[4].atWork;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[4].busy;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[4].fault;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[4].faultCode;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[4].reason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.cylinders[4].valid;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.elevatorAreaReserved;0;UŻYWANA;Panel112.java, Panel112XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.elevatorSpeedActual.fastHz;0;UŻYWANA;Panel122.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.elevatorSpeedActual.slowHz;0;UŻYWANA;Panel122.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.elevatorSpeedEdit.fastHz;0;UŻYWANA;Panel122.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.elevatorSpeedEdit.slowHz;0;UŻYWANA;Panel122.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.gripperBlowMs;0;UŻYWANA;Panel125.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.gripperMotionTimeoutMs;0;UŻYWANA;Panel125.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.gripperReleaseTimeoutMs;0;UŻYWANA;Panel125.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.gripperStableMs;0;UŻYWANA;Panel125.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.gripperVacuumTimeoutMs;0;UŻYWANA;Panel125.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.hmiTimeoutMs;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.localRestartRequired[0];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.localRestartRequired[1];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.localRestartRequired[2];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.localRestartRequired[3];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.localRestartRequired[4];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.localRestartRequired[5];0;UŻYWANA;Panel112.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.localRestartRequired[6];0;UŻYWANA;Panel112.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.localRestartRequired[7];0;UŻYWANA;Panel112.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.localRestartRequired[8];0;UŻYWANA;Panel113.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.localRestartRequired[9];0;UŻYWANA;Panel113.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.modules[0];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.modules[10];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.modules[11];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.modules[1];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.modules[2];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.modules[3];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.modules[4];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.modules[5];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.modules[6];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.modules[7];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.modules[8];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.modules[9];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.occupied[0];0;UŻYWANA;Panel101.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.occupied[1];0;UŻYWANA;Panel101.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.occupied[2];0;UŻYWANA;Panel101.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.occupied[3];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.occupied[4];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.occupied[5];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.occupied[6];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.positionsValid[0];0;UŻYWANA;Panel101.java, Panel101XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.positionsValid[1];0;UŻYWANA;Panel101.java, Panel101XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.positionsValid[2];0;UŻYWANA;Panel101.java, Panel101XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.positionsValid[3];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.positionsValid[4];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.positionsValid[5];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.positionsValid[6];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.sourceArea.ready;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.sourceArea.reserved;0;UŻYWANA;Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.sourceArea.valid;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationActual[0].actuatorTimeoutMs;0;UŻYWANA;Panel121.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationActual[0].moveTimeoutMs;0;UŻYWANA;Panel121.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationActual[0].sensorStableMs;0;UŻYWANA;Panel121.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationActual[0].stopDelayMs;0;UŻYWANA;Panel121.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationActual[0].verified;0;UŻYWANA;Panel121.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationActual[1].actuatorTimeoutMs;0;UŻYWANA;Panel122.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationActual[1].moveTimeoutMs;0;UŻYWANA;Panel122.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationActual[1].sensorStableMs;0;UŻYWANA;Panel122.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationActual[1].stopDelayMs;0;UŻYWANA;Panel122.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationActual[1].verified;0;UŻYWANA;Panel122.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationActual[2].actuatorTimeoutMs;0;UŻYWANA;Panel123.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationActual[2].moveTimeoutMs;0;UŻYWANA;Panel123.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationActual[2].sensorStableMs;0;UŻYWANA;Panel123.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationActual[2].stopDelayMs;0;UŻYWANA;Panel123.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationActual[2].verified;0;UŻYWANA;Panel123.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEditRevision[0];0;UŻYWANA;Panel121.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEditRevision[1];0;UŻYWANA;Panel122.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEditRevision[2];0;UŻYWANA;Panel123.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEditRevision[3];0;UŻYWANA;Panel124.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEdit[0].actuatorTimeoutMs;0;UŻYWANA;Panel121.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEdit[0].moveTimeoutMs;0;UŻYWANA;Panel121.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEdit[0].sensorStableMs;0;UŻYWANA;Panel121.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEdit[0].stopDelayMs;0;UŻYWANA;Panel121.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEdit[0].verified;0;UŻYWANA;Panel121.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEdit[1].actuatorTimeoutMs;0;UŻYWANA;Panel122.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEdit[1].moveTimeoutMs;0;UŻYWANA;Panel122.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEdit[1].sensorStableMs;0;UŻYWANA;Panel122.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEdit[1].stopDelayMs;0;UŻYWANA;Panel122.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEdit[1].verified;0;UŻYWANA;Panel122.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEdit[2].actuatorTimeoutMs;0;UŻYWANA;Panel123.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEdit[2].moveTimeoutMs;0;UŻYWANA;Panel123.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEdit[2].sensorStableMs;0;UŻYWANA;Panel123.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEdit[2].stopDelayMs;0;UŻYWANA;Panel123.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationEdit[2].verified;0;UŻYWANA;Panel123.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationOccupied[0];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationOccupied[1];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationOccupied[2];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationOccupied[3];0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationOccupied[4];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationOccupied[5];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationOccupied[6];0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationRevision[0];0;UŻYWANA;Panel121.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationRevision[1];0;UŻYWANA;Panel122.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationRevision[2];0;UŻYWANA;Panel123.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.stationRevision[3];0;UŻYWANA;Panel124.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.storageActual.actuatorTimeoutMs;0;UŻYWANA;Panel124.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.storageActual.sensorStableMs;0;UŻYWANA;Panel124.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.storageActual.verified;0;UŻYWANA;Panel124.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.storageEdit.actuatorTimeoutMs;0;UŻYWANA;Panel124.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.storageEdit.sensorStableMs;0;UŻYWANA;Panel124.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.storageEdit.verified;0;UŻYWANA;Panel124.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.unloadCoils[0].home;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.unloadCoils[0].work;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.unloadCoils[1].home;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.unloadCoils[1].work;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[0].blowAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[0].blowConfigured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[0].offAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[0].onAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[1].blowAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[1].blowConfigured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[1].offAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[1].onAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[2].blowAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[2].blowConfigured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[2].offAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[2].onAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[3].blowAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[3].blowConfigured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[3].offAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[3].onAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[4].blowAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[4].blowConfigured;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[4].offAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuumInput[4].onAllowed;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[0].accepted;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[0].blow;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[0].blowAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[0].blowResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[0].fault;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[0].faultCode;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[0].hold;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[0].ok;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[0].reason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[0].valid;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[1].accepted;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[1].blow;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[1].blowAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[1].blowResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[1].fault;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[1].faultCode;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[1].hold;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[1].ok;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[1].reason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[1].valid;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[2].accepted;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[2].blow;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[2].blowAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[2].blowResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[2].fault;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[2].faultCode;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[2].hold;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[2].ok;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[2].reason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[2].valid;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[3].accepted;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[3].blow;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[3].blowAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[3].blowResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[3].fault;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[3].faultCode;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[3].hold;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[3].ok;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[3].reason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[3].valid;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[4].accepted;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[4].blow;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[4].blowAck;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[4].blowResult;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[4].fault;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[4].faultCode;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[4].hold;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[4].ok;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[4].reason;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.vacuum[4].valid;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_H1;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_H3;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_H4;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_H5;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KEC12_Q0;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KEC12_Q1;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KEC12_Q2;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KEC12_Q3;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KEC12_Q5;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KEC12_Q8;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF201;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF202;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF203;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF204;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF205;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF206;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF207;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF208;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF209;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF210;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF211;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF30;0;UŻYWANA;Panel101.java, Panel101XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF304;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF305;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF306;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF307;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF308;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF31;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF33;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF34;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF35;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_KF501;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_P6;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_P7;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_PFA10_4;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_PFA10_5;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_PFA10_G;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_PFA10_O;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_PFA10_R;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V101_V102;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V103_V104;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V105_V106;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V107_V108;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V109_V110;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V201;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V202;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V203;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V301_V302;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V303_V304;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V401;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V402;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V501;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V502;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V503;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V504;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V505;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V506;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V507;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V508;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V509;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V510;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V511;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V512;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ctrl_V513;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_B101;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_B102;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_B103;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_B201;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_B202;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_B203;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_B204;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_B205;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_B301;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_B302;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_B303;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_B304;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_B401;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_B402;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF101;0;UŻYWANA;Panel201.java, Panel201XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF102;0;UŻYWANA;Panel201.java, Panel201XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF103;0;UŻYWANA;Panel201.java, Panel201XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF104;0;UŻYWANA;Panel201.java, Panel201XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF105;0;UŻYWANA;Panel201.java, Panel201XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF106;0;UŻYWANA;Panel201.java, Panel201XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF107;0;UŻYWANA;Panel201.java, Panel201XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF108;0;UŻYWANA;Panel201.java, Panel201XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF109;0;UŻYWANA;Panel201.java, Panel201XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF110;0;UŻYWANA;Panel201.java, Panel201XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF111;0;UŻYWANA;Panel201.java, Panel201XprSrv.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF11_KF12;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF301;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF302;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF303;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF401;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF402;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF403;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF404;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF405;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF406;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF407;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF408;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_KF9_KF10;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_LCK1_X2_7;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_LCK1_X5_1;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_LCK1_X5_4;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_S1;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_S3;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_S4;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_S5;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_S6;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_S7;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V101_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V101_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V102_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V102_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V103_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V103_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V104_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V104_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V105_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V105_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V106_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V106_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V107_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V107_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V108_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V108_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V109_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V109_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V110_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V110_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V201_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V201_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V202_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V202_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V203_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V203_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V301_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V301_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V302_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V302_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V303_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V303_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V304_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V304_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V401_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V401_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V402_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V402_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V501_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V501_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V502_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V502_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V503_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V503_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V504_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V504_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V505_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.valid.ind_V505_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_H1;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_H3;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_H4;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_H5;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KEC12_Q0;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KEC12_Q1;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KEC12_Q2;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KEC12_Q3;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KEC12_Q5;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KEC12_Q8;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF201;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF202;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF203;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF204;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF205;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF206;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF207;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF208;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF209;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF210;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF211;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF30;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF304;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF305;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF306;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF307;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF308;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF31;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF33;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF34;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF35;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_KF501;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_P6;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_P7;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_PFA10_4;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_PFA10_5;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_PFA10_G;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_PFA10_O;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_PFA10_R;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V101_V102;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V103_V104;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V105_V106;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V107_V108;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V109_V110;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V201;0;UŻYWANA;Panel102.java, Panel104.java, Panel112.java, Panel114.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V202;0;UŻYWANA;Panel102.java, Panel104.java, Panel112.java, Panel114.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V203;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V301_V302;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V303_V304;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V401;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V402;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V501;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V502;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V503;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V504;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V505;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V506;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V507;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V508;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V509;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V510;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V511;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V512;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ctrl_V513;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_B101;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_B102;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_B103;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_B201;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_B202;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_B203;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_B204;0;UŻYWANA;Panel102.java, Panel104.java, Panel112.java, Panel114.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_B205;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_B301;0;UŻYWANA;Panel103.java, Panel113.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_B302;0;UŻYWANA;Panel103.java, Panel113.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_B303;0;UŻYWANA;Panel103.java, Panel113.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_B304;0;UŻYWANA;Panel103.java, Panel113.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_B401;0;UŻYWANA;Panel104.java, Panel114.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_B402;0;UŻYWANA;Panel104.java, Panel114.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF101;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF102;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF103;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF104;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF105;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF106;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF107;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF108;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF109;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF110;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF111;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF11_KF12;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF301;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF302;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF303;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF401;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF402;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF403;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF404;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF405;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF406;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF407;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF408;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_KF9_KF10;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_LCK1_X2_7;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_LCK1_X5_1;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_LCK1_X5_4;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_S1;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_S3;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_S4;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_S5;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_S6;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_S7;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V101_HP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V101_WP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V102_HP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V102_WP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V103_HP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V103_WP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V104_HP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V104_WP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V105_HP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V105_WP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V106_HP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V106_WP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V107_HP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V107_WP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V108_HP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V108_WP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V109_HP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V109_WP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V110_HP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V110_WP;0;UŻYWANA;Panel101.java, Panel111.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V201_HP;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V201_WP;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V202_HP;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V202_WP;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V203_HP;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V203_WP;0;UŻYWANA;Panel102.java, Panel112.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V301_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V301_WP;0;UŻYWANA;Panel103.java, Panel113.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V302_HP;0;UŻYWANA;Panel103.java, Panel113.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V302_WP;0;UŻYWANA;Panel103.java, Panel113.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V303_HP;0;UŻYWANA;Panel103.java, Panel113.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V303_WP;0;UŻYWANA;Panel103.java, Panel113.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V304_HP;0;UŻYWANA;Panel103.java, Panel113.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V304_WP;0;UŻYWANA;Panel103.java, Panel113.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V401_HP;0;UŻYWANA;Panel104.java, Panel114.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V401_WP;0;UŻYWANA;Panel104.java, Panel114.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V402_HP;0;UŻYWANA;Panel104.java, Panel114.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V402_WP;0;UŻYWANA;Panel104.java, Panel114.java
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V501_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V501_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V502_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V502_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V503_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V503_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V504_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V504_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V505_HP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_HMI.vijeo.value.ind_V505_WP;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_Robot.ImageFresh;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_Robot.Plant.manualGripperHandover;0;UŻYWANA;Panel115.java
+_SoM.KEB1.Application.GVL_Robot.Rx.imm_req_ejectorBack;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_Robot.Rx.imm_req_ejectorForward;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_Robot.Rx.imm_req_mouldClose;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_Robot.Rx.imm_req_mouldFullOpen;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_Robot.Rx.production_program;0;UŻYWANA;Panel105.java
+_SoM.KEB1.Application.GVL_Robot.ScannerHealthy;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_Robot.Sts.diagnosticValid;0;UŻYWANA;Panel105.java
+_SoM.KEB1.Application.GVL_Robot.Sts.imm.ejectorBack;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_Robot.Sts.imm.ejectorForward;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_Robot.Sts.imm.mouldClose;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_Robot.Sts.imm.mouldFullOpen;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_Robot.Sts.imm.newCyclePermit;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_Robot.Sts.imm.valid;0;UŻYWANA;Panel201.java, Panel201XprSrv.java
+_SoM.KEB1.Application.GVL_Robot.Sts.order.stopping;0;UŻYWANA;Panel105.java
+_SoM.KEB1.Application.GVL_Robot.Tx.imm_cycleId;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_Robot.Tx.imm_cycleKnown;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_Robot.Tx.imm_settled;0;UŻYWANA;Panel201.java
+_SoM.KEB1.Application.GVL_Station.DriveFrequencyValid;0;SPRAWDŹ Unreferenced Variables;
+_SoM.KEB1.Application.GVL_Station.Inputs.gatewayHealthy;0;UŻYWANA;Panel1.java
+_SoM.KEB1.Application.GVL_Station.ManualFrameReady;0;SZYBKA (50-100 ms);ActionScript2.java, Panel1.java, Panel111.java, Panel111XprSrv.java, Panel112.java, Panel112XprSrv.java, Panel113.java, Panel113XprSrv.java, Panel115.java, Panel115XprSrv.java, Panel121.java, Panel121XprSrv.java, Panel122.java, Panel122XprSrv.java, Panel123.java, Panel123XprSrv.java, Panel124.java, Panel124XprSrv.java, Panel1XprSrv.java, Panel201.java, Panel201XprSrv.java, Panel3.java, Panel3XprSrv.java, Startup.java
+_SoM.KEB1.Application.GVL_Station.Transport.busy;0;UŻYWANA;Panel103.java, Panel2.java

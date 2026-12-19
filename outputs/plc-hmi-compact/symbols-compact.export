@@ -1,0 +1,2397 @@
+<ExportFile>
+  <StructuredView Guid="{d9b2b2cc-ea99-4c3b-aa42-1e5c49e65b84}">
+<Single Method="IArchivable" Type="{3daac5e4-660e-42e4-9cea-3711b98bfb63}" xml:space="preserve">
+  <Null Name="Profile" />
+  <List2 Name="EntryList">
+    <Single Method="IArchivable" Type="{6198ad31-4b98-445c-927f-3258a0e82fe3}">
+      <Single Name="IsRoot" Type="bool">True</Single>
+      <Single Method="IArchivable" Name="MetaObject" Type="{81297157-7ec9-45ce-845e-84cab2b88ade}">
+        <Single Name="Guid" Type="System.Guid">b9f7a0f2-73a5-4c93-b826-7989e2e141a8</Single>
+        <Single Name="ParentGuid" Type="System.Guid">6781c620-e396-4c41-a598-d091644bf39b</Single>
+        <Single Name="Name" Type="string">Symbols</Single>
+        <Dictionary Name="Properties" Type="{2c41fa04-1834-41c1-816e-303c7aa2c05b}" />
+        <Single Name="TypeGuid" Type="System.Guid">21d4fe94-4123-4e23-9091-ead220afbd1f</Single>
+        <Null Name="EmbeddedTypeGuids" />
+        <Single Name="Timestamp" Type="long">639331994594242391</Single>
+      </Single>
+      <Single Method="IArchivable" Name="Object" Type="{21d4fe94-4123-4e23-9091-ead220afbd1f}">
+        <Single Name="GVLGuid" Type="System.Guid">5074d9ac-2dc4-4af4-9758-ec0d45e36394</Single>
+        <Single Name="POUGuid" Type="System.Guid">8f821bc6-cbcd-4c1a-8cfb-9d8d40421d9a</Single>
+        <List2 Name="SelectionSigns">
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">Constants</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">1</Single>
+                <Single Name="MaxVarAccess" Type="int">1</Single>
+                <Single Name="VarType" Type="string">VERSION</Single>
+                <Single Name="VarName" Type="string">RuntimeVersion</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">1</Single>
+                <Single Name="MaxVarAccess" Type="int">1</Single>
+                <Single Name="VarType" Type="string">VERSION</Single>
+                <Single Name="VarName" Type="string">CompilerVersion</Single>
+              </Single>
+            </List2>
+            <Single Name="SignGuid" Type="System.Guid">c912f995-f4b5-48bd-9416-f36b0846c0e1</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">GVL_Robot</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">1</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotRxV2</Single>
+                <Single Name="VarName" Type="string">Rx</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">1</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotTxV2</Single>
+                <Single Name="VarName" Type="string">Tx</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">1</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotPlant</Single>
+                <Single Name="VarName" Type="string">Plant</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">1</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotStatus</Single>
+                <Single Name="VarName" Type="string">Sts</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">1</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_StorageOut</Single>
+                <Single Name="VarName" Type="string">storageOut</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">e145e803-2b6a-4f38-a55e-d8e6fb7acc6e</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">GVL_Station</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">1</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_StationIoIn</Single>
+                <Single Name="VarName" Type="string">Inputs</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">1</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_StationTransportStatus</Single>
+                <Single Name="VarName" Type="string">Transport</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">1</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ManualFrameReady</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">a123b4c7-d4d7-4fde-ae22-46c2df2b3c48</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">GVL_HMI</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_VijeoExchange</Single>
+                <Single Name="VarName" Type="string">vijeo</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">1</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_VijeoIoStatus</Single>
+                <Single Name="VarName" Type="string">hmiIo</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_VijeoHmiV2</Single>
+                <Single Name="VarName" Type="string">hmiV2</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">1</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_HmiStationStatus</Single>
+                <Single Name="VarName" Type="string">hmiStatus</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">DINT</Single>
+                <Single Name="VarName" Type="string">diManualFrame</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">1</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">STRING(80)</Single>
+                <Single Name="VarName" Type="string">sManualReason</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">1</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">DINT</Single>
+                <Single Name="VarName" Type="string">diManualReply</Single>
+              </Single>
+            </List2>
+            <Single Name="SignGuid" Type="System.Guid">b50f76b2-7a86-4366-b66b-98c079be135f</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+        </List2>
+        <List2 Name="SelectionTypeSigns">
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_StationParameterCfg</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">limitsVerified</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">minTimeMs</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">maxTimeMs</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">REAL</Single>
+                <Single Name="VarName" Type="string">maxHz</Single>
+              </Single>
+            </List2>
+            <Single Name="SignGuid" Type="System.Guid">6e862213-f2a8-400a-b708-91ba49a7f0ab</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_RobotPlant</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">manualGripperHandover</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">d781c313-ef26-44d1-bc38-e6ecbb9976bf</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_RobotRxV2</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">imm_req_ejectorBack</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">imm_req_ejectorForward</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">imm_req_mouldClose</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">imm_req_mouldFullOpen</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">production_program</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">cdcbc527-13c1-4812-924d-32df2284e54d</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_StationIoIn</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">gatewayHealthy</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">eb9eef7d-9a36-4afd-b4b3-9bb0d23fc124</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_RobotOrderStatus</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">stopping</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">bcacfa73-0651-4919-afdd-c8add4f1ba46</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_RobotImmOut</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ejectorBack</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ejectorForward</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">mouldClose</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">mouldFullOpen</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">newCyclePermit</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">valid</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">0f245108-74ed-400f-981d-b8189622aba9</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_RobotStatus</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">diagnosticValid</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotImmOut</Single>
+                <Single Name="VarName" Type="string">imm</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotOrderStatus</Single>
+                <Single Name="VarName" Type="string">order</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">3396f0e2-5ef6-4066-8070-89d0728315e5</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_RobotTxV2</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">imm_cycleId</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">imm_cycleKnown</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">imm_settled</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">a723042a-8ee3-4bba-94bd-955f7f23ed93</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_StorageOut</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">Q_V401Home</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">Q_V402Home</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">32c67fdc-e261-4f79-b7fa-e96e5e32928a</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_StationIoStatus</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">reason</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">0</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">valid</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">0</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ARRAY [1..7] OF BOOL</Single>
+                <Single Name="VarName" Type="string">occupied</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">0</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ARRAY [1..7] OF BOOL</Single>
+                <Single Name="VarName" Type="string">positionValid</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">0</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ARRAY [1..12] OF BOOL</Single>
+                <Single Name="VarName" Type="string">moduleValid</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">0</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">barrierBlocked</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">0</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">barrierValid</Single>
+              </Single>
+            </List2>
+            <Single Name="SignGuid" Type="System.Guid">7f52efed-8479-41c2-b51c-6fc0daf69058</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_StationTransportStatus</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">busy</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">8a9ebc3f-e261-4439-ae47-c60177db5956</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_RobotHmiRequest</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">udiRequestId</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">udiSessionId</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xReq</Single>
+              </Single>
+            </List2>
+            <Single Name="SignGuid" Type="System.Guid">7c9c5bb0-c81f-4529-b659-3b5ac03cc34c</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_RobotHmiCmd</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiRequest</Single>
+                <Single Name="VarName" Type="string">elevatorMaintenanceToggle</Single>
+              </Single>
+            <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiRequest</Single>
+                <Single Name="VarName" Type="string">modeAuto</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiRequest</Single>
+                <Single Name="VarName" Type="string">orderEnd</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiRequest</Single>
+                <Single Name="VarName" Type="string">orderOpen</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiRequest</Single>
+                <Single Name="VarName" Type="string">pause</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiRequest</Single>
+                <Single Name="VarName" Type="string">resetFaults</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiRequest</Single>
+                <Single Name="VarName" Type="string">resume</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiRequest</Single>
+                <Single Name="VarName" Type="string">robotDisable</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiRequest</Single>
+                <Single Name="VarName" Type="string">robotEnable</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiRequest</Single>
+                <Single Name="VarName" Type="string">station1ResetState</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiRequest</Single>
+                <Single Name="VarName" Type="string">station2ResetState</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiRequest</Single>
+                <Single Name="VarName" Type="string">station3ResetState</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiRequest</Single>
+                <Single Name="VarName" Type="string">station4ResetState</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiRequest</Single>
+                <Single Name="VarName" Type="string">station5ParamApply</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiRequest</Single>
+                <Single Name="VarName" Type="string">station5ParamReload</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiRequest</Single>
+                <Single Name="VarName" Type="string">station5ResetState</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">d62c4738-5842-47e5-8d01-cf6c3331a900</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_VijeoIoStatus</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">barrierBlocked</Single>
+              </Single>
+            <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">barrierValid</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">1c3499fa-c7c4-400f-8b77-16830f1c3e63</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_RobotDiag</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">0</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">fault</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">code</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">STRING(80)</Single>
+                <Single Name="VarName" Type="string">text</Single>
+              </Single>
+            </List2>
+            <Single Name="SignGuid" Type="System.Guid">4bf9947c-4b26-4f14-b378-9f2924a5ae60</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+        <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_HmiStationStatus</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">INT</Single>
+                <Single Name="VarName" Type="string">iConvBottomDirection</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">INT</Single>
+                <Single Name="VarName" Type="string">iConvElevDirection</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">INT</Single>
+                <Single Name="VarName" Type="string">iConvTopDirection</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">REAL</Single>
+                <Single Name="VarName" Type="string">rElevFreq_Hz</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">STRING(80)</Single>
+                <Single Name="VarName" Type="string">sBottomDiagText</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">STRING(80)</Single>
+                <Single Name="VarName" Type="string">sConvBottomDiagText</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">STRING(80)</Single>
+                <Single Name="VarName" Type="string">sConvElevDiagText</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">STRING(80)</Single>
+                <Single Name="VarName" Type="string">sConvTopDiagText</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">STRING(80)</Single>
+                <Single Name="VarName" Type="string">sElevDiagText</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">STRING(80)</Single>
+                <Single Name="VarName" Type="string">sM1DiagText</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">STRING(80)</Single>
+                <Single Name="VarName" Type="string">sM2DiagText</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">STRING(80)</Single>
+                <Single Name="VarName" Type="string">sM3DiagText</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">STRING(80)</Single>
+                <Single Name="VarName" Type="string">sM4DiagText</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">STRING(80)</Single>
+                <Single Name="VarName" Type="string">sM5DiagText</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">STRING(80)</Single>
+                <Single Name="VarName" Type="string">sStorageDiagText</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">STRING(80)</Single>
+                <Single Name="VarName" Type="string">sTopFlowDiagText</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiBottomState</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiBoxesDone</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiElevState</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiStacksDone</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiStorageState</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiTopFlowState</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiTraysDone</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xConvBottomRunning</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xConvElevRunning</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xConvTopRunning</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xElevBusy</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xElevFault</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xM1_Busy</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xM2_Busy</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xM3_Busy</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xM4_Busy</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xM5_Busy</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xRobotAutoMode</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xRobotFault</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xRobotHome</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xRobotReady</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xRobotRunning</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xStorageBusy</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xStorageOperatorAccessActive</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xStorageOperatorPermission</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xStorageOperatorRequest</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xStorageRobotAccessActive</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xStorageRobotPermission</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xStorageRobotSideClosed</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xStorageRobotSideOpen</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xVfdCommOk</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">c5905e52-1b90-45e2-9610-f4e452699b2a</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_RobotHmiLink</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">STRING(80)</Single>
+                <Single Name="VarName" Type="string">sDiag</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">udiSessionId</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiActivePanel</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiContractVersion</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiHmiHeartbeat</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiPlcHeartbeat</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xArmReq</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xArmed</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xDataValid</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xElevatorServiceArmed</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">67a8ec7b-c128-4b59-9c72-0663d94630cd</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_RobotHmiParameters</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiBatchCount</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiProgram</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">961f96ce-09a8-4976-808f-f89ea7fb4aec</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_RobotHmiPermit</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xAllowed</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">438159e6-ce8a-4f36-95ac-8db154f4743b</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_RobotHmiPermits</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiPermit</Single>
+                <Single Name="VarName" Type="string">elevatorMaintenanceToggle</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiPermit</Single>
+                <Single Name="VarName" Type="string">modeAuto</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiPermit</Single>
+                <Single Name="VarName" Type="string">pause</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiPermit</Single>
+                <Single Name="VarName" Type="string">resume</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiPermit</Single>
+                <Single Name="VarName" Type="string">robotDisable</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiPermit</Single>
+                <Single Name="VarName" Type="string">station1ResetState</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiPermit</Single>
+                <Single Name="VarName" Type="string">station5ParamApply</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiPermit</Single>
+                <Single Name="VarName" Type="string">station5ParamReload</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">7f127bbe-7ed9-4e5b-85e4-cf97437e3267</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_RobotHmiResponse</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">udiRequestId</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">udiSessionId</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiReason</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiResult</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xAck</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">7631b51b-134f-434b-8e82-9ffb6d818ba0</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_RobotHmiRsp</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiResponse</Single>
+                <Single Name="VarName" Type="string">elevatorMaintenanceToggle</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiResponse</Single>
+                <Single Name="VarName" Type="string">modeAuto</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiResponse</Single>
+                <Single Name="VarName" Type="string">pause</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiResponse</Single>
+                <Single Name="VarName" Type="string">resume</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiResponse</Single>
+                <Single Name="VarName" Type="string">robotDisable</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiResponse</Single>
+                <Single Name="VarName" Type="string">station1ResetState</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiResponse</Single>
+                <Single Name="VarName" Type="string">station2ResetState</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiResponse</Single>
+                <Single Name="VarName" Type="string">station3ResetState</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiResponse</Single>
+                <Single Name="VarName" Type="string">station4ResetState</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiResponse</Single>
+                <Single Name="VarName" Type="string">station5ParamApply</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiResponse</Single>
+                <Single Name="VarName" Type="string">station5ParamReload</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiResponse</Single>
+                <Single Name="VarName" Type="string">station5ResetState</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">6f516ffa-938a-46ff-afaa-6248316488c9</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_RobotHmiState</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">STRING(80)</Single>
+                <Single Name="VarName" Type="string">sStartBlockReason</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">udiGood</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">udiRejects</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">udiSamples</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiExecutionState</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiMode</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiOrderState</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiProduction</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiRobotFaultCode</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiRobotPhase</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiRobotStep</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiRobotWaitCode</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">uiUnsettled</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xCanPhysicalStart</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xHmiPausePending</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xHmiPaused</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xOpsSettled</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xRecoveryRequired</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xRobotDataValid</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xRobotHomeValid</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">xWorkWithRobot</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">c9c1fafe-539b-4a16-9bab-cc08c49da1b7</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_StationAlarmEntry</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">active</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">1c902fde-b189-450a-a895-e4d07ba9694c</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_StationCoil</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">home</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">work</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">96d480b1-5ba0-4cae-a2b8-1c3766d12638</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_VijeoActiveAlarmRow</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">code</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">station</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">STRING(80)</Single>
+                <Single Name="VarName" Type="string">text</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">valid</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">1060af87-3111-4ebe-9207-dc59c901a634</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_VijeoAlarmStatus</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">activeCount</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ARRAY [0..11] OF ST_VijeoActiveAlarmRow</Single>
+                <Single Name="VarName" Type="string">activeRows</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ARRAY [0..63] OF ST_StationAlarmEntry</Single>
+                <Single Name="VarName" Type="string">entries</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">policyReady</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">665aef47-d466-4d0e-a501-75309c250001</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_VijeoArea</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">reserved</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">a6f2561f-78ef-43d6-b0ec-b51afc371ec4</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_VijeoCylinder</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">atHome</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">atWork</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">busy</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">fault</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">faultCode</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">47f5bad0-87d3-43b9-91c5-b62d5b78660d</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_VijeoElevatorSpeed</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">REAL</Single>
+                <Single Name="VarName" Type="string">fastHz</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">REAL</Single>
+                <Single Name="VarName" Type="string">slowHz</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">ea20c10a-db4a-425a-b615-75db66b6dea5</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_VijeoExchange</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_VijeoAlarmStatus</Single>
+                <Single Name="VarName" Type="string">alarms</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ARRAY [0..2] OF BOOL</Single>
+                <Single Name="VarName" Type="string">beltsStopped</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ARRAY [0..4] OF ST_VijeoCylinder</Single>
+                <Single Name="VarName" Type="string">cylinders</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">elevatorAreaReserved</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_VijeoElevatorSpeed</Single>
+                <Single Name="VarName" Type="string">elevatorSpeedActual</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_VijeoElevatorSpeed</Single>
+                <Single Name="VarName" Type="string">elevatorSpeedEdit</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">gripperBlowMs</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">gripperMotionTimeoutMs</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">gripperReleaseTimeoutMs</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">gripperStableMs</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">gripperVacuumTimeoutMs</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ARRAY [0..9] OF BOOL</Single>
+                <Single Name="VarName" Type="string">localRestartRequired</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ARRAY [0..6] OF BOOL</Single>
+                <Single Name="VarName" Type="string">occupied</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ARRAY [0..6] OF BOOL</Single>
+                <Single Name="VarName" Type="string">positionsValid</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_VijeoArea</Single>
+                <Single Name="VarName" Type="string">sourceArea</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ARRAY [0..2] OF ST_VijeoStationParams</Single>
+                <Single Name="VarName" Type="string">stationActual</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ARRAY [0..2] OF ST_VijeoStationParams</Single>
+                <Single Name="VarName" Type="string">stationEdit</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ARRAY [0..3] OF UINT</Single>
+                <Single Name="VarName" Type="string">stationEditRevision</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ARRAY [0..6] OF BOOL</Single>
+                <Single Name="VarName" Type="string">stationOccupied</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ARRAY [0..3] OF UINT</Single>
+                <Single Name="VarName" Type="string">stationRevision</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_VijeoStorageParams</Single>
+                <Single Name="VarName" Type="string">storageActual</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_VijeoStorageParams</Single>
+                <Single Name="VarName" Type="string">storageEdit</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ARRAY [0..1] OF ST_StationCoil</Single>
+                <Single Name="VarName" Type="string">unloadCoils</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ARRAY [0..4] OF ST_VijeoVacuum</Single>
+                <Single Name="VarName" Type="string">vacuum</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_VijeoIoBits</Single>
+                <Single Name="VarName" Type="string">valid</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_VijeoIoBits</Single>
+                <Single Name="VarName" Type="string">value</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">accb3697-e646-425a-81f6-6ffc486b7601</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_VijeoHmiV2</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiParameters</Single>
+                <Single Name="VarName" Type="string">actual</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiCmd</Single>
+                <Single Name="VarName" Type="string">cmd</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiParameters</Single>
+                <Single Name="VarName" Type="string">edit</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiLink</Single>
+                <Single Name="VarName" Type="string">link</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiPermits</Single>
+                <Single Name="VarName" Type="string">permit</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiRsp</Single>
+                <Single Name="VarName" Type="string">rsp</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_RobotHmiState</Single>
+                <Single Name="VarName" Type="string">state</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">ST_VijeoStationStatus</Single>
+                <Single Name="VarName" Type="string">station</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">105d302f-4531-48c0-8bfe-24044763ae30</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_VijeoIoBits</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ctrl_KEC12_Q0</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ctrl_KEC12_Q1</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ctrl_KF202</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ctrl_KF203</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ctrl_KF205</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ctrl_KF206</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ctrl_KF30</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ctrl_V201</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ctrl_V202</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ctrl_V203</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ctrl_V301_V302</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ctrl_V303_V304</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ctrl_V401</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ctrl_V402</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_B201</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_B202</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_B203</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_B204</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_B205</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_B301</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_B302</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_B303</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_B304</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_B401</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_B402</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_KF101</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_KF102</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_KF103</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_KF104</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_KF105</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_KF106</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_KF107</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_KF108</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_KF109</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_KF110</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_KF111</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_KF11_KF12</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_KF9_KF10</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_S1</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V101_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V101_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V102_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V102_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V103_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V103_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V104_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V104_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V105_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V105_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V106_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V106_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V107_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V107_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V108_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V108_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V109_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V109_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V110_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V110_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V201_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V201_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V202_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V202_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V203_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V203_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V301_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V301_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V302_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V302_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V303_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V303_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V304_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V304_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V401_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V401_WP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V402_HP</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ind_V402_WP</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">2107bfa0-22c4-4e3c-8542-7a3930640b37</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_VijeoStationParams</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">actuatorTimeoutMs</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">moveTimeoutMs</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">sensorStableMs</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">stopDelayMs</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">verified</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">61012cf7-55de-408c-8cea-e5313b6534bb</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_VijeoStationStatus</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">E_StationAction</Single>
+                <Single Name="VarName" Type="string">action_</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">dataValid</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">E_StationDrainState</Single>
+                <Single Name="VarName" Type="string">drainStep</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">draining</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">emptyConfirmed</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">localReady</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">materialKnown</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">E_StationOwner</Single>
+                <Single Name="VarName" Type="string">owner</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">waitingPickup</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">d1f004f1-c51c-40da-8f62-660bb6b12750</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_VijeoStorageParams</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">actuatorTimeoutMs</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UDINT</Single>
+                <Single Name="VarName" Type="string">sensorStableMs</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">verified</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">596180c4-5147-4549-bef7-c9f4081663ce</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          <Single Method="IArchivable" Type="{a7616865-54da-4628-9587-695c8e270109}">
+            <Single Name="SignName" Type="string">ST_VijeoVacuum</Single>
+            <Single Name="SignLibIdIndex" Type="int">-1</Single>
+            <List2 Name="SignVariables">
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">blow</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">blowAck</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">blowResult</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">fault</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">UINT</Single>
+                <Single Name="VarName" Type="string">faultCode</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">hold</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">ok</Single>
+              </Single>
+              <Single Method="IArchivable" Type="{d8f96a30-175d-4274-9fd9-f7db39255531}">
+                <Single Name="VarAccess" Type="int">3</Single>
+                <Single Name="MaxVarAccess" Type="int">3</Single>
+                <Single Name="VarType" Type="string">BOOL</Single>
+                <Single Name="VarName" Type="string">valid</Single>
+              </Single>
+              </List2>
+            <Single Name="SignGuid" Type="System.Guid">0b72b276-ee90-4a30-af2c-119e54dfe1b9</Single>
+            <Null Name="SymbolSetName" />
+          </Single>
+          </List2>
+        <Single Method="IArchivable" Name="LibraryIds" Type="{475e2d23-d370-486a-bf04-61cd7f272d63}">
+          <Dictionary2 Name="Table" />
+        </Single>
+        <Single Name="ChangePouGuid" Type="System.Guid">84402f3e-b81d-46a3-b100-ef63dff005ca</Single>
+        <Single Name="ExportSymbolComments" Type="bool">False</Single>
+        <Single Name="SupportOPCUA" Type="bool">False</Single>
+        <Single Name="UseEmptyNamespaceByDefault" Type="bool">False</Single>
+        <Single Name="ContentFeatureFlagsPartial" Type="{e4a5ef04-a758-4433-87ed-33f95f57640a}">None</Single>
+        <Single Name="SymbolAttributeFilterType" Type="{920738ca-88e7-4433-88f7-4a50c373436a}">None</Single>
+        <Null Name="SymbolAttributeFilterData" />
+        <Single Name="SymbolCommentFilterType" Type="{b2765d18-2203-42fd-a97c-fd0297101580}">None</Single>
+        <Single Name="EnableDirectIoAccess" Type="bool">False</Single>
+        <Single Name="PreoareOnlineChangePouGuid" Type="System.Guid">1c720b6a-10ce-49ea-9ba6-e75be68b56e9</Single>
+        <Single Name="ClientSideLayoutCalculator" Type="System.Guid">0141eb75-141b-4ea1-9a8c-75f952b22a6c</Single>
+        <List2 Name="SelectionSignaturesConfig" />
+        <List2 Name="SelectionTypeSignaturesConfig" />
+        <List2 Name="SymbolSetNames" />
+      </Single>
+      <Single Name="ParentSVNodeGuid" Type="System.Guid">6781c620-e396-4c41-a598-d091644bf39b</Single>
+      <Array Name="Path" Type="string">
+        <Single Type="string">KEB1</Single>
+        <Single Type="string">PLC Logic</Single>
+        <Single Type="string">Application</Single>
+      </Array>
+      <Single Name="Index" Type="int">-1</Single>
+    </Single>
+  </List2>
+  <Null Name="ProfileName" />
+</Single>  </StructuredView>
+</ExportFile>

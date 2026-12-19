@@ -1,0 +1,480 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Symbolconfiguration xmlns="http://www.3s-software.com/schemas/Symbolconfiguration.xsd">
+  <Header>
+    <Version>3.5.14.0</Version>
+    <SymbolConfigObject version="4.5.2.0" runtimeid="3.5.20.30" libversion="4.5.0.0" compiler="3.5.20.30" lmm="3.5.20.30" profile="V23.0.22.0" settings="LayoutCalculator=OptimizedClientSideLayoutCalculator" />
+    <ProjectInfo name="plc_krauss_compact_hmi" devicename="KEB1" appname="Application" />
+  </Header>
+  <TypeList>
+    <TypeSimple name="T_BOOL" size="1" swapsize="0" typeclass="Bool" iecname="BOOL" />
+    <TypeSimple name="T_DINT" size="4" swapsize="4" typeclass="DInt" iecname="DINT" />
+    <TypeSimple name="T_INT" size="2" swapsize="2" typeclass="Int" iecname="INT" />
+    <TypeSimple name="T_REAL" size="4" swapsize="4" typeclass="Real" iecname="REAL" />
+    <TypeSimple name="T_STRING_80_" size="81" swapsize="0" typeclass="String" iecname="STRING(80)" />
+    <TypeSimple name="T_UDINT" size="4" swapsize="4" typeclass="UDInt" iecname="UDINT" />
+    <TypeSimple name="T_UINT" size="2" swapsize="2" typeclass="UInt" iecname="UINT" />
+    <TypeArray name="T_ARRAY__0__2__OF_BOOL" size="3" nativesize="3" typeclass="Array" iecname="ARRAY [0..2] OF BOOL" basetype="T_BOOL">
+      <ArrayDim minrange="0" maxrange="2" />
+    </TypeArray>
+    <TypeArray name="T_ARRAY__0__3__OF_UINT" size="8" nativesize="8" typeclass="Array" iecname="ARRAY [0..3] OF UINT" basetype="T_UINT">
+      <ArrayDim minrange="0" maxrange="3" />
+    </TypeArray>
+    <TypeArray name="T_ARRAY__0__6__OF_BOOL" size="7" nativesize="7" typeclass="Array" iecname="ARRAY [0..6] OF BOOL" basetype="T_BOOL">
+      <ArrayDim minrange="0" maxrange="6" />
+    </TypeArray>
+    <TypeArray name="T_ARRAY__0__9__OF_BOOL" size="10" nativesize="10" typeclass="Array" iecname="ARRAY [0..9] OF BOOL" basetype="T_BOOL">
+      <ArrayDim minrange="0" maxrange="9" />
+    </TypeArray>
+    <TypeUserDef name="T_E_StationAction" size="2" nativesize="2" swapsize="2" typeclass="Enum" iecname="E_StationAction" basetype="T_INT">
+      <UserDefElement type="T_E_StationAction" iecname="NONE" enumvalue="0" />
+      <UserDefElement type="T_E_StationAction" iecname="ELEV_TOP" enumvalue="10" />
+      <UserDefElement type="T_E_StationAction" iecname="ELEV_BOTTOM" enumvalue="20" />
+      <UserDefElement type="T_E_StationAction" iecname="FEED" enumvalue="30" />
+      <UserDefElement type="T_E_StationAction" iecname="DISCHARGE" enumvalue="40" />
+      <UserDefElement type="T_E_StationAction" iecname="ADVANCE" enumvalue="50" />
+      <UserDefElement type="T_E_StationAction" iecname="UNLOAD" enumvalue="60" />
+    </TypeUserDef>
+    <TypeUserDef name="T_E_StationDrainState" size="2" nativesize="2" swapsize="2" typeclass="Enum" iecname="E_StationDrainState" basetype="T_INT">
+      <UserDefElement type="T_E_StationDrainState" iecname="IDLE" enumvalue="0" />
+      <UserDefElement type="T_E_StationDrainState" iecname="SELECT_ACTION" enumvalue="10" />
+      <UserDefElement type="T_E_StationDrainState" iecname="WAIT_ACTION" enumvalue="20" />
+      <UserDefElement type="T_E_StationDrainState" iecname="PAUSED" enumvalue="40" />
+      <UserDefElement type="T_E_StationDrainState" iecname="COMPLETE" enumvalue="100" />
+      <UserDefElement type="T_E_StationDrainState" iecname="FAULT" enumvalue="900" />
+    </TypeUserDef>
+    <TypeUserDef name="T_E_StationOwner" size="2" nativesize="2" swapsize="2" typeclass="Enum" iecname="E_StationOwner" basetype="T_INT">
+      <UserDefElement type="T_E_StationOwner" iecname="NONE" enumvalue="0" />
+      <UserDefElement type="T_E_StationOwner" iecname="PRODUCTION" enumvalue="10" />
+      <UserDefElement type="T_E_StationOwner" iecname="DRAIN" enumvalue="20" />
+      <UserDefElement type="T_E_StationOwner" iecname="LOCAL" enumvalue="30" />
+      <UserDefElement type="T_E_StationOwner" iecname="MANUAL" enumvalue="40" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_HmiStationStatus" size="1022" nativesize="1024" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_HmiStationStatus">
+      <UserDefElement iecname="uiElevState" type="T_UINT" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xElevBusy" type="T_BOOL" byteoffset="2" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xElevFault" type="T_BOOL" byteoffset="3" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="rElevFreq_Hz" type="T_REAL" byteoffset="4" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="sElevDiagText" type="T_STRING_80_" byteoffset="8" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xConvTopRunning" type="T_BOOL" byteoffset="89" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xConvElevRunning" type="T_BOOL" byteoffset="90" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xConvBottomRunning" type="T_BOOL" byteoffset="91" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="iConvTopDirection" type="T_INT" byteoffset="92" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="iConvElevDirection" type="T_INT" byteoffset="94" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="iConvBottomDirection" type="T_INT" byteoffset="96" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="sConvTopDiagText" type="T_STRING_80_" byteoffset="98" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="sConvElevDiagText" type="T_STRING_80_" byteoffset="179" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="sConvBottomDiagText" type="T_STRING_80_" byteoffset="260" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xM1_Busy" type="T_BOOL" byteoffset="341" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xM2_Busy" type="T_BOOL" byteoffset="342" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xM3_Busy" type="T_BOOL" byteoffset="343" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xM4_Busy" type="T_BOOL" byteoffset="344" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xM5_Busy" type="T_BOOL" byteoffset="345" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="sM1DiagText" type="T_STRING_80_" byteoffset="346" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="sM2DiagText" type="T_STRING_80_" byteoffset="427" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="sM3DiagText" type="T_STRING_80_" byteoffset="508" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="sM4DiagText" type="T_STRING_80_" byteoffset="589" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="sM5DiagText" type="T_STRING_80_" byteoffset="670" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiStorageState" type="T_UINT" byteoffset="752" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xStorageRobotSideOpen" type="T_BOOL" byteoffset="754" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xStorageRobotSideClosed" type="T_BOOL" byteoffset="755" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xStorageRobotAccessActive" type="T_BOOL" byteoffset="756" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xStorageOperatorAccessActive" type="T_BOOL" byteoffset="757" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xStorageOperatorRequest" type="T_BOOL" byteoffset="758" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xStorageRobotPermission" type="T_BOOL" byteoffset="759" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xStorageOperatorPermission" type="T_BOOL" byteoffset="760" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xStorageBusy" type="T_BOOL" byteoffset="761" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="sStorageDiagText" type="T_STRING_80_" byteoffset="762" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xRobotAutoMode" type="T_BOOL" byteoffset="843" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xRobotReady" type="T_BOOL" byteoffset="844" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xRobotRunning" type="T_BOOL" byteoffset="845" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xRobotFault" type="T_BOOL" byteoffset="846" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xRobotHome" type="T_BOOL" byteoffset="847" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xVfdCommOk" type="T_BOOL" byteoffset="848" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiTopFlowState" type="T_UINT" byteoffset="850" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiBottomState" type="T_UINT" byteoffset="852" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="sTopFlowDiagText" type="T_STRING_80_" byteoffset="854" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="sBottomDiagText" type="T_STRING_80_" byteoffset="935" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiTraysDone" type="T_UINT" byteoffset="1016" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiStacksDone" type="T_UINT" byteoffset="1018" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiBoxesDone" type="T_UINT" byteoffset="1020" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_RobotHmiLink" size="100" nativesize="104" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_RobotHmiLink">
+      <UserDefElement iecname="uiContractVersion" type="T_UINT" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiPlcHeartbeat" type="T_UINT" byteoffset="2" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiHmiHeartbeat" type="T_UINT" byteoffset="4" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiActivePanel" type="T_UINT" byteoffset="6" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xArmReq" type="T_BOOL" byteoffset="8" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="udiSessionId" type="T_UDINT" byteoffset="12" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xArmed" type="T_BOOL" byteoffset="16" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xDataValid" type="T_BOOL" byteoffset="17" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="sDiag" type="T_STRING_80_" byteoffset="18" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xElevatorServiceArmed" type="T_BOOL" byteoffset="99" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_RobotHmiParameters" size="4" nativesize="4" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_RobotHmiParameters">
+      <UserDefElement iecname="uiProgram" type="T_UINT" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiBatchCount" type="T_UINT" byteoffset="2" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_RobotHmiPermit" size="1" nativesize="82" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_RobotHmiPermit">
+      <UserDefElement iecname="xAllowed" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_RobotHmiRequest" size="9" nativesize="12" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_RobotHmiRequest">
+      <UserDefElement iecname="udiSessionId" type="T_UDINT" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="udiRequestId" type="T_UDINT" byteoffset="4" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xReq" type="T_BOOL" byteoffset="8" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_RobotHmiResponse" size="14" nativesize="96" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_RobotHmiResponse">
+      <UserDefElement iecname="udiSessionId" type="T_UDINT" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="udiRequestId" type="T_UDINT" byteoffset="4" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xAck" type="T_BOOL" byteoffset="8" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiResult" type="T_UINT" byteoffset="10" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiReason" type="T_UINT" byteoffset="12" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_RobotHmiState" size="122" nativesize="124" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_RobotHmiState">
+      <UserDefElement iecname="uiMode" type="T_UINT" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiProduction" type="T_UINT" byteoffset="2" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiOrderState" type="T_UINT" byteoffset="4" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiExecutionState" type="T_UINT" byteoffset="6" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xWorkWithRobot" type="T_BOOL" byteoffset="8" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xRobotHomeValid" type="T_BOOL" byteoffset="9" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xCanPhysicalStart" type="T_BOOL" byteoffset="10" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="sStartBlockReason" type="T_STRING_80_" byteoffset="11" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xOpsSettled" type="T_BOOL" byteoffset="92" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiRobotStep" type="T_UINT" byteoffset="94" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiRobotPhase" type="T_UINT" byteoffset="96" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiRobotWaitCode" type="T_UINT" byteoffset="98" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiRobotFaultCode" type="T_UINT" byteoffset="100" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xRobotDataValid" type="T_BOOL" byteoffset="102" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xRecoveryRequired" type="T_BOOL" byteoffset="103" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiUnsettled" type="T_UINT" byteoffset="104" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="udiGood" type="T_UDINT" byteoffset="108" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="udiSamples" type="T_UDINT" byteoffset="112" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="udiRejects" type="T_UDINT" byteoffset="116" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xHmiPausePending" type="T_BOOL" byteoffset="120" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xHmiPaused" type="T_BOOL" byteoffset="121" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_RobotImmOut" size="6" nativesize="12" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_RobotImmOut">
+      <UserDefElement iecname="mouldClose" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="mouldFullOpen" type="T_BOOL" byteoffset="1" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ejectorBack" type="T_BOOL" byteoffset="2" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ejectorForward" type="T_BOOL" byteoffset="3" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="newCyclePermit" type="T_BOOL" byteoffset="4" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="valid" type="T_BOOL" byteoffset="5" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_RobotOrderStatus" size="1" nativesize="22" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_RobotOrderStatus">
+      <UserDefElement iecname="stopping" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_RobotPlant" size="1" nativesize="336" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_RobotPlant">
+      <UserDefElement iecname="manualGripperHandover" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_RobotRxV2" size="6" nativesize="122" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_RobotRxV2">
+      <UserDefElement iecname="imm_req_ejectorBack" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="imm_req_ejectorForward" type="T_BOOL" byteoffset="1" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="imm_req_mouldClose" type="T_BOOL" byteoffset="2" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="imm_req_mouldFullOpen" type="T_BOOL" byteoffset="3" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="production_program" type="T_UINT" byteoffset="4" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_RobotTxV2" size="4" nativesize="164" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_RobotTxV2">
+      <UserDefElement iecname="imm_cycleKnown" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="imm_settled" type="T_BOOL" byteoffset="1" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="imm_cycleId" type="T_UINT" byteoffset="2" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_StationAlarmEntry" size="1" nativesize="174" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_StationAlarmEntry">
+      <UserDefElement iecname="active" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_StationCoil" size="2" nativesize="2" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_StationCoil">
+      <UserDefElement iecname="home" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="work" type="T_BOOL" byteoffset="1" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_StationIoIn" size="1" nativesize="56" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_StationIoIn">
+      <UserDefElement iecname="gatewayHealthy" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_StationTransportStatus" size="1" nativesize="92" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_StationTransportStatus">
+      <UserDefElement iecname="busy" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_StorageOut" size="2" nativesize="7" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_StorageOut">
+      <UserDefElement iecname="Q_V401Home" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="Q_V402Home" type="T_BOOL" byteoffset="1" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_VijeoActiveAlarmRow" size="87" nativesize="112" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_VijeoActiveAlarmRow">
+      <UserDefElement iecname="valid" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="code" type="T_UINT" byteoffset="2" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station" type="T_UINT" byteoffset="4" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="text" type="T_STRING_80_" byteoffset="6" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_VijeoArea" size="1" nativesize="3" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_VijeoArea">
+      <UserDefElement iecname="reserved" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_VijeoCylinder" size="6" nativesize="12" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_VijeoCylinder">
+      <UserDefElement iecname="atHome" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="atWork" type="T_BOOL" byteoffset="1" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="busy" type="T_BOOL" byteoffset="2" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="fault" type="T_BOOL" byteoffset="3" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="faultCode" type="T_UINT" byteoffset="4" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_VijeoElevatorSpeed" size="8" nativesize="8" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_VijeoElevatorSpeed">
+      <UserDefElement iecname="slowHz" type="T_REAL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="fastHz" type="T_REAL" byteoffset="4" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_VijeoIoBits" size="77" nativesize="159" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_VijeoIoBits">
+      <UserDefElement iecname="ind_V101_HP" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V101_WP" type="T_BOOL" byteoffset="1" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V102_HP" type="T_BOOL" byteoffset="2" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V102_WP" type="T_BOOL" byteoffset="3" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V103_HP" type="T_BOOL" byteoffset="4" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V103_WP" type="T_BOOL" byteoffset="5" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V104_HP" type="T_BOOL" byteoffset="6" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V104_WP" type="T_BOOL" byteoffset="7" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V105_HP" type="T_BOOL" byteoffset="8" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V105_WP" type="T_BOOL" byteoffset="9" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V106_HP" type="T_BOOL" byteoffset="10" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V106_WP" type="T_BOOL" byteoffset="11" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V107_HP" type="T_BOOL" byteoffset="12" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V107_WP" type="T_BOOL" byteoffset="13" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V108_HP" type="T_BOOL" byteoffset="14" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V108_WP" type="T_BOOL" byteoffset="15" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V109_HP" type="T_BOOL" byteoffset="16" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V109_WP" type="T_BOOL" byteoffset="17" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V110_HP" type="T_BOOL" byteoffset="18" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V110_WP" type="T_BOOL" byteoffset="19" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ctrl_V201" type="T_BOOL" byteoffset="20" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V201_HP" type="T_BOOL" byteoffset="21" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V201_WP" type="T_BOOL" byteoffset="22" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ctrl_V202" type="T_BOOL" byteoffset="23" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V202_HP" type="T_BOOL" byteoffset="24" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V202_WP" type="T_BOOL" byteoffset="25" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ctrl_V203" type="T_BOOL" byteoffset="26" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V203_HP" type="T_BOOL" byteoffset="27" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V203_WP" type="T_BOOL" byteoffset="28" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_B201" type="T_BOOL" byteoffset="29" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_B202" type="T_BOOL" byteoffset="30" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_B203" type="T_BOOL" byteoffset="31" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_B204" type="T_BOOL" byteoffset="32" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_B205" type="T_BOOL" byteoffset="33" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ctrl_V301_V302" type="T_BOOL" byteoffset="34" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V301_HP" type="T_BOOL" byteoffset="35" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V301_WP" type="T_BOOL" byteoffset="36" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V302_HP" type="T_BOOL" byteoffset="37" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V302_WP" type="T_BOOL" byteoffset="38" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ctrl_V303_V304" type="T_BOOL" byteoffset="39" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V303_HP" type="T_BOOL" byteoffset="40" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V303_WP" type="T_BOOL" byteoffset="41" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V304_HP" type="T_BOOL" byteoffset="42" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V304_WP" type="T_BOOL" byteoffset="43" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_B301" type="T_BOOL" byteoffset="44" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_B302" type="T_BOOL" byteoffset="45" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_B303" type="T_BOOL" byteoffset="46" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_B304" type="T_BOOL" byteoffset="47" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ctrl_V401" type="T_BOOL" byteoffset="48" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V401_HP" type="T_BOOL" byteoffset="49" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V401_WP" type="T_BOOL" byteoffset="50" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ctrl_V402" type="T_BOOL" byteoffset="51" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V402_HP" type="T_BOOL" byteoffset="52" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_V402_WP" type="T_BOOL" byteoffset="53" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_B401" type="T_BOOL" byteoffset="54" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_B402" type="T_BOOL" byteoffset="55" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_KF101" type="T_BOOL" byteoffset="56" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_KF102" type="T_BOOL" byteoffset="57" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_KF103" type="T_BOOL" byteoffset="58" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_KF104" type="T_BOOL" byteoffset="59" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_KF105" type="T_BOOL" byteoffset="60" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_KF106" type="T_BOOL" byteoffset="61" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_KF107" type="T_BOOL" byteoffset="62" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_KF108" type="T_BOOL" byteoffset="63" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_KF109" type="T_BOOL" byteoffset="64" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_KF110" type="T_BOOL" byteoffset="65" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_KF111" type="T_BOOL" byteoffset="66" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ctrl_KF202" type="T_BOOL" byteoffset="67" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ctrl_KF203" type="T_BOOL" byteoffset="68" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ctrl_KF205" type="T_BOOL" byteoffset="69" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ctrl_KF206" type="T_BOOL" byteoffset="70" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_S1" type="T_BOOL" byteoffset="71" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_KF9_KF10" type="T_BOOL" byteoffset="72" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ind_KF11_KF12" type="T_BOOL" byteoffset="73" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ctrl_KF30" type="T_BOOL" byteoffset="74" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ctrl_KEC12_Q0" type="T_BOOL" byteoffset="75" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ctrl_KEC12_Q1" type="T_BOOL" byteoffset="76" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_VijeoIoStatus" size="2" nativesize="3" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_VijeoIoStatus">
+      <UserDefElement iecname="barrierValid" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="barrierBlocked" type="T_BOOL" byteoffset="1" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_VijeoStationParams" size="20" nativesize="20" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_VijeoStationParams">
+      <UserDefElement iecname="verified" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="sensorStableMs" type="T_UDINT" byteoffset="4" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="stopDelayMs" type="T_UDINT" byteoffset="8" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="moveTimeoutMs" type="T_UDINT" byteoffset="12" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="actuatorTimeoutMs" type="T_UDINT" byteoffset="16" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_VijeoStorageParams" size="12" nativesize="12" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_VijeoStorageParams">
+      <UserDefElement iecname="verified" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="sensorStableMs" type="T_UDINT" byteoffset="4" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="actuatorTimeoutMs" type="T_UDINT" byteoffset="8" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_VijeoVacuum" size="12" nativesize="14" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_VijeoVacuum">
+      <UserDefElement iecname="hold" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="blow" type="T_BOOL" byteoffset="1" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="valid" type="T_BOOL" byteoffset="2" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="ok" type="T_BOOL" byteoffset="3" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="blowAck" type="T_BOOL" byteoffset="4" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="blowResult" type="T_UINT" byteoffset="6" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="fault" type="T_BOOL" byteoffset="8" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="faultCode" type="T_UINT" byteoffset="10" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_VERSION" size="8" nativesize="8" typeclass="Userdef" pouclass="STRUCTURE" iecname="VERSION">
+      <UserDefElement iecname="uiMajor" type="T_UINT" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiMinor" type="T_UINT" byteoffset="2" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiServicePack" type="T_UINT" byteoffset="4" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="uiPatch" type="T_UINT" byteoffset="6" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeArray name="T_ARRAY__0__11__OF_ST_VijeoActiveAlarmRow" size="1056" nativesize="1344" typeclass="Array" iecname="ARRAY [0..11] OF ST_VijeoActiveAlarmRow" basetype="T_ST_VijeoActiveAlarmRow">
+      <ArrayDim minrange="0" maxrange="11" />
+    </TypeArray>
+    <TypeArray name="T_ARRAY__0__1__OF_ST_StationCoil" size="4" nativesize="4" typeclass="Array" iecname="ARRAY [0..1] OF ST_StationCoil" basetype="T_ST_StationCoil">
+      <ArrayDim minrange="0" maxrange="1" />
+    </TypeArray>
+    <TypeArray name="T_ARRAY__0__2__OF_ST_VijeoStationParams" size="60" nativesize="60" typeclass="Array" iecname="ARRAY [0..2] OF ST_VijeoStationParams" basetype="T_ST_VijeoStationParams">
+      <ArrayDim minrange="0" maxrange="2" />
+    </TypeArray>
+    <TypeArray name="T_ARRAY__0__4__OF_ST_VijeoCylinder" size="30" nativesize="60" typeclass="Array" iecname="ARRAY [0..4] OF ST_VijeoCylinder" basetype="T_ST_VijeoCylinder">
+      <ArrayDim minrange="0" maxrange="4" />
+    </TypeArray>
+    <TypeArray name="T_ARRAY__0__4__OF_ST_VijeoVacuum" size="60" nativesize="70" typeclass="Array" iecname="ARRAY [0..4] OF ST_VijeoVacuum" basetype="T_ST_VijeoVacuum">
+      <ArrayDim minrange="0" maxrange="4" />
+    </TypeArray>
+    <TypeArray name="T_ARRAY__0__63__OF_ST_StationAlarmEntry" size="64" nativesize="11136" typeclass="Array" iecname="ARRAY [0..63] OF ST_StationAlarmEntry" basetype="T_ST_StationAlarmEntry">
+      <ArrayDim minrange="0" maxrange="63" />
+    </TypeArray>
+    <TypeUserDef name="T_ST_RobotHmiCmd" size="189" nativesize="348" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_RobotHmiCmd">
+      <UserDefElement iecname="orderOpen" type="T_ST_RobotHmiRequest" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="orderEnd" type="T_ST_RobotHmiRequest" byteoffset="12" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="modeAuto" type="T_ST_RobotHmiRequest" byteoffset="24" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="robotEnable" type="T_ST_RobotHmiRequest" byteoffset="36" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="robotDisable" type="T_ST_RobotHmiRequest" byteoffset="48" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="resetFaults" type="T_ST_RobotHmiRequest" byteoffset="60" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station5ParamApply" type="T_ST_RobotHmiRequest" byteoffset="72" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station5ParamReload" type="T_ST_RobotHmiRequest" byteoffset="84" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station1ResetState" type="T_ST_RobotHmiRequest" byteoffset="96" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station2ResetState" type="T_ST_RobotHmiRequest" byteoffset="108" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station3ResetState" type="T_ST_RobotHmiRequest" byteoffset="120" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station4ResetState" type="T_ST_RobotHmiRequest" byteoffset="132" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station5ResetState" type="T_ST_RobotHmiRequest" byteoffset="144" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="pause" type="T_ST_RobotHmiRequest" byteoffset="156" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="resume" type="T_ST_RobotHmiRequest" byteoffset="168" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="elevatorMaintenanceToggle" type="T_ST_RobotHmiRequest" byteoffset="180" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_RobotHmiPermits" size="8" nativesize="2378" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_RobotHmiPermits">
+      <UserDefElement iecname="modeAuto" type="T_ST_RobotHmiPermit" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="robotDisable" type="T_ST_RobotHmiPermit" byteoffset="1" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station5ParamApply" type="T_ST_RobotHmiPermit" byteoffset="2" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station5ParamReload" type="T_ST_RobotHmiPermit" byteoffset="3" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station1ResetState" type="T_ST_RobotHmiPermit" byteoffset="4" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="pause" type="T_ST_RobotHmiPermit" byteoffset="5" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="resume" type="T_ST_RobotHmiPermit" byteoffset="6" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="elevatorMaintenanceToggle" type="T_ST_RobotHmiPermit" byteoffset="7" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_RobotHmiRsp" size="190" nativesize="2784" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_RobotHmiRsp">
+      <UserDefElement iecname="modeAuto" type="T_ST_RobotHmiResponse" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="robotDisable" type="T_ST_RobotHmiResponse" byteoffset="16" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station5ParamApply" type="T_ST_RobotHmiResponse" byteoffset="32" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station5ParamReload" type="T_ST_RobotHmiResponse" byteoffset="48" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station1ResetState" type="T_ST_RobotHmiResponse" byteoffset="64" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station2ResetState" type="T_ST_RobotHmiResponse" byteoffset="80" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station3ResetState" type="T_ST_RobotHmiResponse" byteoffset="96" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station4ResetState" type="T_ST_RobotHmiResponse" byteoffset="112" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station5ResetState" type="T_ST_RobotHmiResponse" byteoffset="128" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="pause" type="T_ST_RobotHmiResponse" byteoffset="144" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="resume" type="T_ST_RobotHmiResponse" byteoffset="160" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="elevatorMaintenanceToggle" type="T_ST_RobotHmiResponse" byteoffset="176" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_RobotStatus" size="8" nativesize="296" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_RobotStatus">
+      <UserDefElement iecname="diagnosticValid" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="order" type="T_ST_RobotOrderStatus" byteoffset="1" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="imm" type="T_ST_RobotImmOut" byteoffset="2" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_VijeoStationStatus" size="12" nativesize="16" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_VijeoStationStatus">
+      <UserDefElement iecname="dataValid" type="T_BOOL" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="materialKnown" type="T_BOOL" byteoffset="1" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="emptyConfirmed" type="T_BOOL" byteoffset="2" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="draining" type="T_BOOL" byteoffset="3" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="waitingPickup" type="T_BOOL" byteoffset="4" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="localReady" type="T_BOOL" byteoffset="5" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="drainStep" type="T_E_StationDrainState" byteoffset="6" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="owner" type="T_E_StationOwner" byteoffset="8" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="action_" type="T_E_StationAction" byteoffset="10" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_VijeoAlarmStatus" size="1124" nativesize="12488" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_VijeoAlarmStatus">
+      <UserDefElement iecname="entries" type="T_ARRAY__0__63__OF_ST_StationAlarmEntry" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="policyReady" type="T_BOOL" byteoffset="64" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="activeCount" type="T_UINT" byteoffset="66" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="activeRows" type="T_ARRAY__0__11__OF_ST_VijeoActiveAlarmRow" byteoffset="68" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_VijeoHmiV2" size="634" nativesize="5764" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_VijeoHmiV2">
+      <UserDefElement iecname="link" type="T_ST_RobotHmiLink" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="cmd" type="T_ST_RobotHmiCmd" byteoffset="100" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="rsp" type="T_ST_RobotHmiRsp" byteoffset="292" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="permit" type="T_ST_RobotHmiPermits" byteoffset="482" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="state" type="T_ST_RobotHmiState" byteoffset="492" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="edit" type="T_ST_RobotHmiParameters" byteoffset="614" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="actual" type="T_ST_RobotHmiParameters" byteoffset="618" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="station" type="T_ST_VijeoStationStatus" byteoffset="622" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeUserDef name="T_ST_VijeoExchange" size="1604" nativesize="13244" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_VijeoExchange">
+      <UserDefElement iecname="value" type="T_ST_VijeoIoBits" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="valid" type="T_ST_VijeoIoBits" byteoffset="77" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="positionsValid" type="T_ARRAY__0__6__OF_BOOL" byteoffset="154" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="occupied" type="T_ARRAY__0__6__OF_BOOL" byteoffset="161" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="unloadCoils" type="T_ARRAY__0__1__OF_ST_StationCoil" byteoffset="168" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="alarms" type="T_ST_VijeoAlarmStatus" byteoffset="172" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="stationEdit" type="T_ARRAY__0__2__OF_ST_VijeoStationParams" byteoffset="1296" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="storageEdit" type="T_ST_VijeoStorageParams" byteoffset="1356" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="elevatorSpeedEdit" type="T_ST_VijeoElevatorSpeed" byteoffset="1368" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="stationActual" type="T_ARRAY__0__2__OF_ST_VijeoStationParams" byteoffset="1376" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="storageActual" type="T_ST_VijeoStorageParams" byteoffset="1436" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="elevatorSpeedActual" type="T_ST_VijeoElevatorSpeed" byteoffset="1448" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="stationRevision" type="T_ARRAY__0__3__OF_UINT" byteoffset="1456" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="stationEditRevision" type="T_ARRAY__0__3__OF_UINT" byteoffset="1464" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="stationOccupied" type="T_ARRAY__0__6__OF_BOOL" byteoffset="1472" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="beltsStopped" type="T_ARRAY__0__2__OF_BOOL" byteoffset="1479" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="localRestartRequired" type="T_ARRAY__0__9__OF_BOOL" byteoffset="1482" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="sourceArea" type="T_ST_VijeoArea" byteoffset="1492" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="elevatorAreaReserved" type="T_BOOL" byteoffset="1493" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="cylinders" type="T_ARRAY__0__4__OF_ST_VijeoCylinder" byteoffset="1494" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="vacuum" type="T_ARRAY__0__4__OF_ST_VijeoVacuum" byteoffset="1524" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="gripperStableMs" type="T_UDINT" byteoffset="1584" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="gripperMotionTimeoutMs" type="T_UDINT" byteoffset="1588" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="gripperVacuumTimeoutMs" type="T_UDINT" byteoffset="1592" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="gripperBlowMs" type="T_UDINT" byteoffset="1596" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="gripperReleaseTimeoutMs" type="T_UDINT" byteoffset="1600" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+  </TypeList>
+  <NodeList>
+    <Node name="Application">
+      <Node name="Constants">
+        <Node name="CompilerVersion" type="T_VERSION" access="Read" />
+        <Node name="RuntimeVersion" type="T_VERSION" access="Read" />
+      </Node>
+      <Node name="GVL_HMI">
+        <Node name="diManualFrame" type="T_DINT" access="ReadWrite" />
+        <Node name="diManualFrameAck" type="T_DINT" access="Read" />
+        <Node name="diManualReply" type="T_DINT" access="Read" />
+        <Node name="hmiIo" type="T_ST_VijeoIoStatus" access="Read" />
+        <Node name="hmiStatus" type="T_ST_HmiStationStatus" access="Read" />
+        <Node name="hmiV2" type="T_ST_VijeoHmiV2" access="ReadWrite" />
+        <Node name="sManualReason" type="T_STRING_80_" access="Read" />
+        <Node name="vijeo" type="T_ST_VijeoExchange" access="ReadWrite" />
+      </Node>
+      <Node name="GVL_Robot">
+        <Node name="Plant" type="T_ST_RobotPlant" access="Read" />
+        <Node name="Rx" type="T_ST_RobotRxV2" access="Read" />
+        <Node name="storageOut" type="T_ST_StorageOut" access="Read" />
+        <Node name="Sts" type="T_ST_RobotStatus" access="Read" />
+        <Node name="Tx" type="T_ST_RobotTxV2" access="Read" />
+      </Node>
+      <Node name="GVL_Station">
+        <Node name="Inputs" type="T_ST_StationIoIn" access="Read" />
+        <Node name="ManualFrameReady" type="T_BOOL" access="Read" />
+        <Node name="Transport" type="T_ST_StationTransportStatus" access="Read" />
+      </Node>
+    </Node>
+  </NodeList>
+</Symbolconfiguration>
