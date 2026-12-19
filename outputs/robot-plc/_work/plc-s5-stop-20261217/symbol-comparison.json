@@ -1,7 +1,0 @@
-{
-  "public_symbols_match": true,
-  "excluded": [
-    "project name",
-    "native sizes of three PLC structs"
-  ]
-}

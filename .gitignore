@@ -1,0 +1,20 @@
+# Katalogi robocze i zależności narzędzi
+/tmp/
+/outputs/**/_work/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Lokalne pliki edytora Machine Expert, cache i blokady projektu.
+/outputs/**/*.opt
+/outputs/**/*.precompilecache
+/outputs/**/*.bootinfo
+/outputs/**/*.bootinfo_guids
+/outputs/**/*.compileinfo
+/outputs/**/*.project.Application.map
+/outputs/**/Archive.prj
+/outputs/**/*.~u
+
+# Log lokalnego narzędzia kompilacji FANUC
+/fanuc-robot/scripts/Kompiluj-LS.log

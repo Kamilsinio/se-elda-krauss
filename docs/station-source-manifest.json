@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "verification": "2026-12-19: GAP-01, GAP-02 and GAP-03 OUT B source changes checked together. Full offline release check passed (18/18 checks, 285 behavior/readability tests). FANUC BOX sources restored to their pre-deletion manifest hashes. Native compilation, import and physical acceptance of the changed program remain pending. Native build evidence dated 2026-12-18 is recorded in station-integration.md and outputs/plc-gap05-box. GAP-07 Pause/Resume HMI actions regenerated and 22/22 JS action tests passed; native Vijeo Validate/Build pending. GAP-06 process conveyor standstill mapped to final outputs; three targeted IO tests passed. 2026-12-19: local Manual during cold startup without known IMM cycle; targeted station-controller regression passed. Native Generate Code succeeded (0 errors, 1 baseline warning); 220 sources verified after reopen; published symbol types/nodes unchanged. Full offline release passed (18/18 checks, 287 behavior/readability tests). Physical acceptance pending. 2026-12-19: confirmed commissioning defaults, live permissions and GAP-12 alarm matrix. Targeted startup, Manual, per-module warning, local reset and manual coil release tests passed. Native v2 Generate Code: 0 errors, 1 baseline warning; 220 sources verified after reopen; published symbol types/nodes unchanged. Final full offline release passed (18/18 checks, 289 behavior/readability tests). Physical acceptance remains pending. 2026-12-19: Manual frame acknowledgment added after live observation of advance=250. Native Generate Code succeeded (0 errors, 1 baseline warning); 220 sources verified after reopen; one read-only DINT added to 1807 existing symbol fields. Targeted PLC HMI and JavaScript tests passed. Native Vijeo build and physical acceptance pending. Manual_100ms syntax compiled with Jikes against generated Vijeo 6.3 runtime classes from the current panel. Full offline release passed (18/18 checks, 289 behavior/readability tests).",
+  "verification": "2026-12-19: GAP-01, GAP-02 and GAP-03 OUT B source changes checked together. Full offline release check passed (18/18 checks, 285 behavior/readability tests). FANUC BOX sources restored to their pre-deletion manifest hashes. Native compilation, import and physical acceptance of the changed program remain pending. Native build evidence dated 2026-12-18 is recorded in station-integration.md and outputs/plc-gap05-box. GAP-07 Pause/Resume HMI actions regenerated and 22/22 JS action tests passed; native Vijeo Validate/Build pending. GAP-06 process conveyor standstill mapped to final outputs; three targeted IO tests passed. 2026-12-19: local Manual during cold startup without known IMM cycle; targeted station-controller regression passed. Native Generate Code succeeded (0 errors, 1 baseline warning); 220 sources verified after reopen; published symbol types/nodes unchanged. Full offline release passed (18/18 checks, 287 behavior/readability tests). Physical acceptance pending. 2026-12-19: confirmed commissioning defaults, live permissions and GAP-12 alarm matrix. Targeted startup, Manual, per-module warning, local reset and manual coil release tests passed. Native v2 Generate Code: 0 errors, 1 baseline warning; 220 sources verified after reopen; published symbol types/nodes unchanged. Final full offline release passed (18/18 checks, 289 behavior/readability tests). Physical acceptance remains pending. 2026-12-19: Manual frame acknowledgment added after live observation of advance=250. Native Generate Code succeeded (0 errors, 1 baseline warning); 220 sources verified after reopen; one read-only DINT added to 1807 existing symbol fields. Targeted PLC HMI and JavaScript tests passed. Native Vijeo build and physical acceptance pending. Manual_100ms syntax compiled with Jikes against generated Vijeo 6.3 runtime classes from the current panel. Full offline release passed (18/18 checks, 289 behavior/readability tests). Compact HMI symbol configuration from the 14:16 saved native PLC project generated and compiled with 0 errors, 1 baseline warning; every required field present and retained field types/access unchanged (661 GVL fields plus 8 Constants fields); native HMI refresh and physical trial pending. Archived old release files and build caches in Git history, kept current source and reproducible compact-export tools.",
   "hashNormalization": "UTF-8 source with LF line endings",
   "contextSchema": 4,
   "hmiVersion": 4,
@@ -892,7 +892,7 @@
     },
     {
       "path": "docs/commissioning-vijeo.md",
-      "sha256": "dd19c535adf70c24ea132d6f955483032316fcee2b24d187d2f1d50f32858c37"
+      "sha256": "8228ea1020085f73d97a40082f09f6cf5ee3b9b0030430adf16c6f5e411b209c"
     },
     {
       "path": "docs/fanuc-konfiguracja-komunikacji.md",
@@ -920,7 +920,7 @@
     },
     {
       "path": "docs/station-integration.md",
-      "sha256": "83ece91567f0b4fbad6545b7aeee65957c244fd1168cd96a9f4d954ad52e747b"
+      "sha256": "c3695e56188b910b58bad0073950e0fbf2522f7c20a264202c4abf8cb6bec63f"
     },
     {
       "path": "fanuc-robot/BG/BG_GUARD.LS",
@@ -1329,6 +1329,22 @@
     {
       "path": "tools/fixtures/NativeEip.st",
       "sha256": "2180b9f86a939928f93b6ee2d12ddabe699beb93c5f42513e914b37e1a8ba037"
+    },
+    {
+      "path": "tools/hmi_compact/audit.py",
+      "sha256": "64e549dde7f82e13e66656675f4efd30b5143719070af5d032ef367c903f030a"
+    },
+    {
+      "path": "tools/hmi_compact/compact.py",
+      "sha256": "ffba9615a2aed74eb4648d374db3cea2aa318bde822987889f734d5bae4b84f7"
+    },
+    {
+      "path": "tools/hmi_compact/plan.py",
+      "sha256": "71e98bd2b3cf19acbc7bbdec576a53b11cf699007aaa4ae207694677f3985913"
+    },
+    {
+      "path": "tools/hmi_compact/verify.py",
+      "sha256": "b17906d86f2f8df64ab6c8e558ccfe30d7bc2e9411e3ebb6973d82e3b52a6635"
     },
     {
       "path": "tools/plc_robot_cosim.py",

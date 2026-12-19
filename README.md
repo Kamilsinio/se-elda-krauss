@@ -6,9 +6,9 @@ PLC Schneider Electric M241 steruje transportem, windą ATV320 i pneumatyką chw
 
 ## Stan uruchomienia
 
-- **PLC i Vijeo.** [Kopia po uzgodnieniu GAP-05 dla BOX z 18.12.2026](outputs/plc-gap05-box/README.md) przeszła Generate Code w Machine Expert V2.3 z wynikiem 0 błędów i 1 ostrzeżenie. [Akcje i wiązania panelu](docs/commissioning-vijeo.md) wymagają zastosowania w Vijeo. [Zakres prób](docs/station-integration.md)
+- **PLC i Vijeo.** [Wersja z ograniczoną konfiguracją symboli HMI](outputs/plc-hmi-compact/INSTRUKCJA.md) przeszła Generate Code w Machine Expert V2.3 z wynikiem 0 błędów i 1 ostrzeżenie. [Wersja z pełnym eksportem symboli i potwierdzaniem ramek Manual](outputs/plc-manual-frame-ack/INSTRUKCJA-HMI.md) jest dostępna do diagnostyki i jako kopia odniesienia. Odświeżenie importu kompaktowego w Vijeo i próby fizyczne pozostają do odbioru. [Zakres prób](docs/station-integration.md)
 - **Festo.** Wymianę cykliczną i topologię potwierdzono na stanowisku 23 listopada 2026. Weryfikacji wymagają m.in. diagnostyka modułów i zachowanie pneumatyki przy utracie danych. [Festo](festo-remote-io/README.md)
-- **FANUC.** Fizyczny backup `bcp-rob-20261216-1732` potwierdza V9.40P/80, mapę EtherNet/IP i przypisania rack 34. Odbiór fizyczny obejmuje przejścia statusów, nauczone punkty i współpracę z PLC oraz wtryskarką. [Konfiguracja FANUC–PLC](docs/fanuc-konfiguracja-komunikacji.md)
+- **FANUC.** Fizyczny backup `bcp-rob-20261217-1025` potwierdza V9.40P/80, mapę EtherNet/IP i przypisania rack 34. Odbiór fizyczny obejmuje przejścia statusów, nauczone punkty i współpracę z PLC oraz wtryskarką. [Konfiguracja FANUC–PLC](docs/fanuc-konfiguracja-komunikacji.md)
 - **Stanowisko.** Otwarte są powiązania sprzętowe i próby odbiorcze, w tym strefa formy, Stop, recovery i HMI. [Proces i odbiór](docs/station-integration.md)
 
 ## Mapa repozytorium
@@ -22,6 +22,8 @@ PLC Schneider Electric M241 steruje transportem, windą ATV320 i pneumatyką chw
 | [`docs/`](docs/) | [Integracja i odbiór](docs/station-integration.md), [mapa I/O](docs/io-mapping-krauss.csv), [kontrakt FANUC](docs/robot-plc-signals.json), [HMI Vijeo](docs/hmi-instructions.md) i instrukcje uruchomienia. |
 | [`info-from-client/`](info-from-client/) i [`photos/`](photos/) | Materiały klienta i zdjęcia stanowiska. Pochodzenie materiałów opisuje [katalog źródeł](docs/sources/README.md). |
 | [`tools/`](tools/), [`outputs/`](outputs/) i `.github/` | Generatory, kontrole offline, zapisane wyniki i artefakty oraz automatyzacja kontroli. |
+
+W `outputs/` są aktualne wersje rozruchowe PLC i HMI, instrukcje oraz dowody kompilacji. Wcześniejsze wersje, w tym GAP-05 BOX, serwis windy i próby Manual, można odtworzyć z historii Git do commita `3aa3bf2`. Pliki generowane przez edytor, katalogi robocze i zależności pozostają poza repozytorium.
 
 ## Adresacja IP stanowiska
 

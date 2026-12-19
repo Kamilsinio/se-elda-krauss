@@ -17,7 +17,7 @@ Rzeczywista liczba odczytów zależy od filtrowania drivera i aktywnego ekranu. 
 
 1. Na postoju w kopii obecnego projektu otwórz **IO Manager → SoMachine → SOM_KEB1**. Ustaw `ScanRate = Medium` (250 ms). W używanym edytorze User Defined umożliwia ustawienia w formacie mm:ss. Obecne 50 ms dotyczy całej grupy, a grupa 250 ms należy do HMIG2U_HMIDT351 bez zmiennych PLC.
 2. Wykonaj Validate. W edytorze **Variables** użyj filtra **Unreferenced Variables**. Usuń z kopii pełne zmienne potwierdzone przez Vijeo jako nieużywane. Indywidualne elementy aktywnych tablic i struktur mogą pozostać. Wykaz CSV pozwala porównać wynik filtra z wygenerowanymi ekranami. Zachowaj działające mapowania symboli, alarmy i funkcje operatora. [Schneider Electric — Unreferenced Variables](https://www.se.com/uk/en/faqs/FA301372/)
-3. Jeżeli driver umożliwia osobną grupę skanowania tego samego PLC i przypisanie importowanych pól, ustaw tylko trzynaście pól oznaczonych `SZYBKA` w wykazie CSV w grupie 50–100 ms. Pozostałe wskazania przypisz do 250–500 ms.
+3. Jeżeli driver umożliwia osobną grupę skanowania tego samego PLC i przypisanie importowanych pól, ustaw tylko trzynaście pól oznaczonych `SZYBKA` w wykazie CSV w grupie Fast (50 ms). Pozostałe wskazania przypisz do Medium (250 ms).
 4. Wykonaj Validate i Build Target. Uruchom Runtime i przez minimum 60 s kontroluj `PRG_Main.vijeoRead.frameWatchdog.Q`, `heartbeatWatchdog.Q`, `frameConsistent`, `GVL_Station.ManualFrameReady` na HOME. Jeżeli nadal występują zaniki, odczytaj wartości ET obu timerów oraz statystyki drivera. W tej próbie układ pozostaje w postoju.
 
 ## Uzasadnienie
