@@ -10,8 +10,6 @@ END_VAR
 VAR
  onTimer : ARRAY[1..7] OF TON;
  offTimer : ARRAY[1..7] OF TON;
- barrierOn : TON;
- barrierOff : TON;
  i : INT;
 END_VAR
 Sts.valid := Cfg.configured AND Inp.mappingVerified AND Inp.gatewayHealthy AND Inp.imageFresh AND Cfg.stable > T#0ms;
@@ -29,10 +27,8 @@ FOR i := 1 TO 7 DO
  IF onTimer[i].Q THEN Sts.occupied[i] := TRUE; END_IF;
  IF offTimer[i].Q THEN Sts.occupied[i] := FALSE; END_IF;
 END_FOR;
-Sts.barrierValid := Sts.valid AND Inp.barrierValid;
-barrierOn(IN := Sts.barrierValid AND Inp.barrierBlocked, PT := Cfg.stable);
-barrierOff(IN := Sts.barrierValid AND NOT Inp.barrierBlocked, PT := Cfg.stable);
-IF barrierOn.Q THEN Sts.barrierBlocked := TRUE; END_IF;
-IF barrierOff.Q THEN Sts.barrierBlocked := FALSE; END_IF;
+// GAP-01: osobna bariera ST.1 fizycznie nie występuje. Zachowane pola są nieaktywne.
+Sts.barrierValid := FALSE;
+Sts.barrierBlocked := FALSE;
 Sts.reason := 0;
 IF NOT Sts.valid THEN Sts.reason := 10; END_IF;

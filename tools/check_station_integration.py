@@ -425,19 +425,19 @@ class FullStationTests(unittest.TestCase):
         c.command('orderEnd')
         c.start()
         lower_moves = []
-        passed_barrier = False
+        reached_b102 = False
         for _ in range(700):
             c.scan()
             top = c.controller.v['fbTopFlow'].v
             if top['Sts']['SrcPos'] == 1 and top['Cmd']['EmptyingMode']:
-                passed_barrier |= top['Inp']['LoadBarrierBlocked']
+                reached_b102 |= top['Inp']['sPos2_raw']
                 self.assertFalse(top['Sts']['P1ReleasedForLoad'])
             bottom = c.controller.v['fbBottom567'].v['Outp']
             if bottom['MaterialMovedPulse']:
                 lower_moves.append((bottom['MaterialSource'], bottom['MaterialTarget'], bottom['AcceptedId']))
             if not c.c['orderActive']:
                 break
-        self.assertTrue(passed_barrier)
+        self.assertTrue(reached_b102)
         self.assertFalse(c.c['orderActive'], c.debug())
         self.assertFalse(any(c.positions.values()))
         to_p6 = [ident for source, target, ident in lower_moves if (source, target) == (5, 6)]

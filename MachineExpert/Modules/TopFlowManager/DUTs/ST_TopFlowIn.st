@@ -21,7 +21,8 @@ STRUCT
     // handshake z windą/sek. windy (tylko do transferu na pozycję 4, tryb kuwet)
     Elev_CanAccept    : BOOL; // winda na górze, P4 puste, gotowa do przyjęcia
     Elev_RequestFeed  : BOOL; // "daj mi pojemnik teraz" (priorytet)
-    Elev_TransferDone : BOOL; // TRUE gdy P4 jest aktywne stabilnie przez 2 s
+    Elev_TransferDone : BOOL; // Potwierdzenie stabilnego P4 przy opróżnianiu blistrów
+    ElevRunningIn : BOOL; // Aktualne potwierdzenie ruchu taśmy windy w kierunku IN
 
     // feedback z pozycjonera M5 (bramka stosu na P3, tylko TrayMode)
     M5_IsUp   : BOOL;
@@ -29,8 +30,8 @@ STRUCT
 
     // sygnał z TraySeq: robot skończył pobierać ze stosu — zwolnij P3
     StackConsumedAtP3 : BOOL;
-    LoadBarrierValid : BOOL;
-    LoadBarrierBlocked : BOOL;
+    LoadBarrierValid : BOOL; // LEGACY, zachowane dla zgodności typu
+    LoadBarrierBlocked : BOOL; // LEGACY, ST.1 wykorzystuje B102
     DeviceWarning : BOOL;
 END_STRUCT
 END_TYPE

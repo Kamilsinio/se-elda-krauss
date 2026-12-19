@@ -129,7 +129,7 @@ Poziom na pasku pochodzi z pola `level`. PLC wysyła `Warning` dla skonfigurowan
 | Element | Typ i tryb | Działanie | Zmienna lub akcja |
 |---|---|---|---|
 | Schemat P1 / P2 / P3 | 3 × Lamp | Pokaż zajętość po filtracji i ważność danej pozycji. B101=P1, B102=P2, B103=P3. | P1 `GVL_HMI.vijeo.occupied[0]`<br>`GVL_HMI.vijeo.positionsValid[0]`<br>P2 `GVL_HMI.vijeo.occupied[1]`<br>`GVL_HMI.vijeo.positionsValid[1]`<br>P3 `GVL_HMI.vijeo.occupied[2]`<br>`GVL_HMI.vijeo.positionsValid[2]` |
-| Bariera załadunku · lampka i tekst | Lamp + Text Display | Przerwana / wolna przy ważnym odczycie. Osobna bariera wymaga potwierdzenia mapy GAP-01. Dla zatwierdzenia przejazdu całego stosu brak osobnego publicznego bitu. | `GVL_HMI.hmiIo.barrierBlocked`<br>`GVL_HMI.hmiIo.barrierValid` |
+| Bariera załadunku · lampka i tekst | Usunąć | GAP-01 uzgodniony 19.12.2026. Czujnik B102 jest pokazany na P2. Osobna bariera fizycznie nie występuje. | |
 | Krańcówki V101–V110 | 2 × Lamp na siłownik | HOME i WORK dla każdej strony. | `GVL_HMI.vijeo.value.ind_V{nr}_HP`, `GVL_HMI.vijeo.value.ind_V{nr}_WP`, nr 101–110 |
 | Ruch i ostrzeżenie grup | 2 × Lamp + String Display na parę | Mapowanie grup, indeksów i ostrzeżeń podaje tabela poniżej. | `GVL_HMI.hmiStatus.xM{m}_Busy`, `GVL_HMI.vijeo.alarms.entries[a].active`, `GVL_HMI.hmiStatus.sM{m}DiagText` |
 | Taśma · lampka komendy, kierunek, diagnostyka | Lamp + Text Display + String Display | Lampka wskazuje końcową komendę PLC. Kierunek (INT) wyświetl jako 1 naprzód, −1 wstecz, 0 postój. Przy wyłączonej komendzie pokaż brak komendy ruchu. Tekst obok grafiki. | `GVL_HMI.hmiStatus.xConvTopRunning`<br>`GVL_HMI.hmiStatus.iConvTopDirection`<br>`GVL_HMI.hmiStatus.sConvTopDiagText` |
@@ -585,7 +585,7 @@ Dla każdego wiersza utwórz etykietę Text oraz trójstanową Lamp. W pole wart
 | PFA10-R — andon czerwony | Komenda PLC | `ctrl_PFA10_R` |
 | PFA10-5 — sygnał dźwiękowy andon | Komenda PLC | `ctrl_PFA10_5` |
 
-Przy niezatwierdzonym module, czujniku lub mapie pokaż „Brak danych”. Dotyczy to m.in. bariery ST.1, B205, polaryzacji B301 oraz połączeń IMM. S4 jest procesowym Stopem z KEB1/I3. `ind_S4` pokazuje znormalizowane naciśnięcie przy ważnym wejściu, a `ctrl_H4` stan wyjścia lampki Stop.
+Przy niezatwierdzonym module, czujniku lub mapie pokaż „Brak danych”. Dotyczy to m.in. polaryzacji B301 oraz połączeń IMM. S4 jest procesowym Stopem z KEB1/I3. `ind_S4` pokazuje znormalizowane naciśnięcie przy ważnym wejściu, a `ctrl_H4` stan wyjścia lampki Stop.
 
 <a id="zasoby-tekstowe"></a>
 
@@ -605,14 +605,13 @@ Utwórz zasób Text Display dla każdego wiersza. Dla nieznanego kodu pokaż „
 | `TR_OperacjaTransportu` | `GVL_HMI.hmiV2.station.action_` | 0 Brak, 10 Winda w górę, 20 Winda w dół, 30 Podanie, 40 Rozładunek, 50 Przesunięcie, 60 Wydanie |
 | `TR_KierunekTasmy` | `GVL_HMI.hmiStatus.iConvTopDirection` albo `GVL_HMI.hmiStatus.iConvBottomDirection` | -1 Wstecz, 0 Postój, 1 Naprzód, 2 Brak komendy ruchu |
 | `TR_KierunekTasmyWindy` | `GVL_HMI.hmiStatus.iConvElevDirection` | -1 OUT, 0 Postój, 1 IN, 2 Brak komendy ruchu |
-| `TR_BarieraZaladunku` | Lokalny kod bariery opisany poniżej | 0 Wolna, 1 Przerwana, 2 Stan nieznany |
 | `TR_LadunekP4` | Lokalny kod P4 opisany poniżej | 0 Brak ładunku, 1 Ładunek obecny, 2 Stan nieznany |
 | `TR_StanWindy` | `GVL_HMI.hmiStatus.uiElevState` | 0 Wyłączona, 10 Postój, 20 Ręcznie w górę, 21 Ręcznie w dół, 30 Automatycznie w górę, 31 Automatycznie w dół, 40 Zatrzymywanie, 900 Błąd |
 | `TR_StanRozladunku` | `GVL_HMI.hmiStatus.uiBottomState` | 0 Inicjalizacja, 10 Postój, 20 Sprawdzanie warunków, 30 Przejazd, 40 Oczekiwanie na zatrzymanie, 50 Zakończono, 60 Pauza opróżniania, 70 Uzgadnianie rozładunku, 80 Oczekiwanie na odbiór, 90 Ustawianie stoperów, 900 Błąd |
 | `TR_StanMagazynu` | `GVL_HMI.hmiStatus.uiStorageState` | 0 Wyłączony, 10 Postój, 20 Oczekiwanie na zgodę dla robota, 30 Otwieranie dla robota, 40 Otwarty dla robota, 50 Zamykanie po dostępie robota, 60 Zamykanie przed dostępem operatora, 70 Oczekiwanie na zgodę dla operatora, 80 Odryglowany dla operatora, 90 Oczekiwanie na zaryglowanie po dostępie operatora, 900 Błąd |
 | `TR_OczekiwanieRobota` | `GVL_HMI.hmiV2.state.uiRobotWaitCode` | 0 Brak, 20 Oczekiwanie na partię, 30 Oczekiwanie na formę, 40 Oczekiwanie na chwytak, 50 Próżnia lub przedmuch, 60 Obszar lub nośnik, 70 Oczekiwanie na ACK, 80 Operator lub Start |
 
-Dla kierunku podaj lokalny kod 2, gdy odpowiedni `GVL_HMI.hmiStatus.xConvTopRunning`, `xConvBottomRunning` lub `xConvElevRunning` jest FALSE. W pozostałych przypadkach podaj kierunek ze znakiem. Dla bariery podaj 2 przy nieważnym `GVL_HMI.hmiIo.barrierValid`, inaczej 0 lub 1 z `GVL_HMI.hmiIo.barrierBlocked`. Dla P4 podaj 2 przy nieważnym `GVL_HMI.hmiV2.station.dataValid` lub `materialKnown=FALSE`, inaczej 0 lub 1 z `GVL_HMI.vijeo.stationOccupied[3]`.
+Dla kierunku podaj lokalny kod 2, gdy odpowiedni `GVL_HMI.hmiStatus.xConvTopRunning`, `xConvBottomRunning` lub `xConvElevRunning` jest FALSE. W pozostałych przypadkach podaj kierunek ze znakiem. Dla P4 podaj 2 przy nieważnym `GVL_HMI.hmiV2.station.dataValid` lub `materialKnown=FALSE`, inaczej 0 lub 1 z `GVL_HMI.vijeo.stationOccupied[3]`.
 
 ## Import symboli
 

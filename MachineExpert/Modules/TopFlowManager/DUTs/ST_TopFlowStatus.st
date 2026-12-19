@@ -6,7 +6,7 @@ STRUCT
     OccP3 : BOOL;
 
     Pos1Accepted : BOOL; // token operatora przypisany do pojemnika na P1
-    P1ReleasedForLoad : BOOL; // bieżący pojemnik przejechał przez P2
+    P1ReleasedForLoad : BOOL; // B102 potwierdził przejazd, a podnośnik P1 jest podniesiony
     Pos1SensorStable : BOOL; // stabilna obecność pojemnika na P1
 
     Busy : BOOL;

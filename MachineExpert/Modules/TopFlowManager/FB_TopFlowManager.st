@@ -11,15 +11,16 @@ VAR_OUTPUT
 END_VAR
 VAR
     rPos1Accept : R_TRIG;
-    fPos2Fall : F_TRIG;
-    xP2SeenForP1 : BOOL;
-    xP2PassedForP1 : BOOL;
+    rPos2Rise : R_TRIG;
+    xP2ReachedForP1 : BOOL;
     xP1TransferRunning : BOOL;
+    xBoxP4Seen : BOOL;
 
     // Timery
     tStopDelay  : TON;
     tStopperTO  : TON;
     tMoveTO     : TON;
+    tBoxElevIn  : TON;
 
     // plan ruchu
     planned : BOOL;
@@ -59,17 +60,19 @@ END_IF;
 // --- 1) Permisywy ---
 permissive := Cmd.EnableAuto AND Cmd.SafetyOK AND (NOT Diag.Fault);
 
-// Przejazd P2 pamiętamy także podczas wyhamowania po pauzie.
-fPos2Fall(CLK := Inp.LoadBarrierBlocked);
+// GAP-01: wzbudzenie B102 podczas transferu z P1 potwierdza opuszczenie strefy załadunku.
+rPos2Rise(CLK := Inp.sPos2_raw);
 xP1TransferRunning := (Sts.State = E_TopFlowState.RUN) AND (Sts.SrcPos = E_TopPos.P1);
-IF xP1TransferRunning AND Inp.LoadBarrierValid THEN
-    IF permissive AND Inp.TopConveyorRunning AND Inp.LoadBarrierBlocked THEN
-        xP2SeenForP1 := TRUE;
-    END_IF;
-    IF xP2SeenForP1 AND fPos2Fall.Q THEN
-        xP2PassedForP1 := TRUE;
-    END_IF;
+IF xP1TransferRunning AND Inp.Valid AND permissive AND Inp.TopConveyorRunning AND rPos2Rise.Q THEN
+    xP2ReachedForP1 := TRUE;
 END_IF;
+// BOX: po wykryciu B205 zatrzymujemy górną taśmę, a taśma windy dosuwa pojemnik przez 1 s.
+IF Sts.State = E_TopFlowState.RUN AND Sts.Target = E_TopTarget.TG_ELEV AND NOT Cmd.TrayMode AND
+   Inp.Valid AND permissive AND NOT Inp.DeviceWarning AND Inp.sPos4_raw THEN
+    xBoxP4Seen := TRUE;
+END_IF;
+tBoxElevIn(IN := Sts.State = E_TopFlowState.RUN AND Sts.Target = E_TopTarget.TG_ELEV AND NOT Cmd.TrayMode AND
+    Inp.Valid AND permissive AND NOT Inp.DeviceWarning AND xBoxP4Seen AND Inp.ElevRunningIn, PT := T#1s);
 
 // --- 2) Stabilizacja czujników; P1 także przy podniesionym M2 podczas jazdy ---
 tPos1Stable(IN := Inp.sPos1_raw AND
@@ -149,8 +152,8 @@ END_IF;
 CASE Sts.State OF
 
     E_TopFlowState.INIT:
-        xP2SeenForP1 := FALSE;
-        xP2PassedForP1 := FALSE;
+        xP2ReachedForP1 := FALSE;
+        xBoxP4Seen := FALSE;
         Sts.P1ReleasedForLoad := FALSE;
 
         // Inicjalizacja logicznej zajętości na podstawie stabilnych czujników (taśma stoi)
@@ -208,7 +211,7 @@ CASE Sts.State OF
         Outp.HoldPos3_Up := Sts.OccP3;
 
         planned := FALSE;
-        p1Ready := Sts.OccP1 AND sPos1_stable AND (Sts.Pos1Accepted OR Cmd.EmptyingMode) AND Inp.LoadBarrierValid;
+        p1Ready := Sts.OccP1 AND sPos1_stable AND (Sts.Pos1Accepted OR Cmd.EmptyingMode) AND Inp.Valid AND NOT Inp.sPos2_raw;
 
         IF permissive AND Cmd.AllowNewTransfers THEN
             // --- W trybie tacek (TrayMode) nie planuj TG_ELEV ---
@@ -262,8 +265,8 @@ CASE Sts.State OF
         IF planned THEN
             motionCfg := Cfg;
             Outp.AcceptedId := Cmd.OperationId;
-            xP2SeenForP1 := FALSE;
-            xP2PassedForP1 := FALSE;
+            xP2ReachedForP1 := FALSE;
+            xBoxP4Seen := FALSE;
             Sts.P1ReleasedForLoad := FALSE;
             IF Sts.Target = E_TopTarget.TG_ELEV THEN
                 Sts.ElevDeliveredAtP4 := FALSE;
@@ -346,23 +349,25 @@ CASE Sts.State OF
             Outp.Elev_SourcePos := Sts.SrcPos;
         END_IF;
 
-        Outp.TopConveyor_Run := TRUE;
+        Outp.TopConveyor_Run := NOT (Sts.Target = E_TopTarget.TG_ELEV AND NOT Cmd.TrayMode AND xBoxP4Seen);
 
         tMoveTO(IN := TRUE, PT := motionCfg.tMoveTimeout);
 
         // warunek stopu zależnie od celu
-        IF (Sts.Target = E_TopTarget.TG_P2) AND Inp.sPos2_raw AND (Sts.SrcPos <> E_TopPos.P1 OR xP2PassedForP1) THEN
+        IF (Sts.Target = E_TopTarget.TG_P2) AND Inp.sPos2_raw AND (Sts.SrcPos <> E_TopPos.P1 OR xP2ReachedForP1) THEN
             Outp.TopConveyor_Run := FALSE;
             tMoveTO(IN := FALSE);
             Sts.State := E_TopFlowState.WAIT_STOP;
 
-        ELSIF (Sts.Target = E_TopTarget.TG_P3) AND Inp.sPos3_raw AND (Sts.SrcPos <> E_TopPos.P1 OR xP2PassedForP1) THEN
+        ELSIF (Sts.Target = E_TopTarget.TG_P3) AND Inp.sPos3_raw AND (Sts.SrcPos <> E_TopPos.P1 OR xP2ReachedForP1) THEN
             Outp.TopConveyor_Run := FALSE;
             tMoveTO(IN := FALSE);
             Sts.State := E_TopFlowState.WAIT_STOP;
 
-        ELSIF (Sts.Target = E_TopTarget.TG_ELEV) AND Inp.Elev_TransferDone AND (Sts.SrcPos <> E_TopPos.P1 OR xP2PassedForP1) THEN
-            // Transfer na windę kończy dopiero przefiltrowany sygnał P4 (2 s).
+        ELSIF (Sts.Target = E_TopTarget.TG_ELEV) AND
+              ((Cmd.TrayMode AND Inp.Elev_TransferDone) OR (NOT Cmd.TrayMode AND tBoxElevIn.Q AND Inp.sPos4_raw)) AND
+              (Sts.SrcPos <> E_TopPos.P1 OR xP2ReachedForP1) THEN
+            // BOX: zakończenie dosuwania po 1 s rzeczywistej pracy taśmy windy w kierunku IN.
             Outp.TopConveyor_Run := FALSE;
             Outp.Elev_TransferReq := FALSE;
             Outp.Elev_TransferActive := FALSE;
@@ -370,7 +375,7 @@ CASE Sts.State OF
             tMoveTO(IN := FALSE);
             Sts.State := E_TopFlowState.WAIT_STOP;
 
-        ELSIF tMoveTO.Q THEN
+        ELSIF tMoveTO.Q OR (Sts.Target = E_TopTarget.TG_ELEV AND NOT Cmd.TrayMode AND tBoxElevIn.Q) THEN
             Outp.TopConveyor_Run := FALSE;
             Outp.Elev_TransferReq := FALSE;
             Outp.Elev_TransferActive := FALSE;
@@ -381,7 +386,7 @@ CASE Sts.State OF
             Sts.State := E_TopFlowState.FAULT;
         END_IF;
 
-        IF NOT Cmd.EmptyingMode AND xP1TransferRunning AND Inp.LoadBarrierValid AND xP2PassedForP1 AND NOT Sts.P1ReleasedForLoad AND
+        IF NOT Cmd.EmptyingMode AND xP1TransferRunning AND Inp.Valid AND xP2ReachedForP1 AND NOT Sts.P1ReleasedForLoad AND NOT xBoxP4Seen AND
            NOT Inp.sPos1_raw AND Sts.State = E_TopFlowState.RUN THEN
             Outp.TopConveyor_Run := FALSE; Outp.ElevConv_RunFwd := FALSE;
             tMoveTO(IN := FALSE); Sts.State := E_TopFlowState.RELEASE_P1;
@@ -389,7 +394,7 @@ CASE Sts.State OF
 
     E_TopFlowState.RELEASE_P1:
         Outp.TopConveyor_Run := FALSE; Outp.ElevConv_RunFwd := FALSE;
-        tStopDelay(IN := NOT Inp.TopConveyorRunning, PT := motionCfg.tMotorStopDelay);
+        tStopDelay(IN := Inp.BeltsStopped, PT := motionCfg.tMotorStopDelay);
         IF tStopDelay.Q THEN
             tStopDelay(IN := FALSE); Outp.HoldPos1_Up := TRUE;
             Sts.State := E_TopFlowState.WAIT_P1_LOCK;

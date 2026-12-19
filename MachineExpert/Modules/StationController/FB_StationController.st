@@ -701,8 +701,6 @@ fbTopFlow.Inp.sPos2_raw := io.Sts.occupied[2];
 fbTopFlow.Inp.sPos3_raw := io.Sts.occupied[3];
 fbTopFlow.Inp.sPos4_raw := io.Sts.occupied[4];
 fbTopFlow.Inp.TopConveyorRunning := NOT Inp.station_Inputs.beltsStopped[1];
-fbTopFlow.Inp.LoadBarrierValid := io.Sts.barrierValid;
-fbTopFlow.Inp.LoadBarrierBlocked := io.Sts.barrierBlocked;
 fbTopFlow.Inp.DeviceWarning := fbPosM1.Diag.Fault OR fbStopM2.Diag.Fault OR fbStopM3.Diag.Fault OR fbStopM4.Diag.Fault OR fbPosM5.Diag.Fault OR stationCoils.RestartRequired[1] OR stationCoils.RestartRequired[2] OR stationCoils.RestartRequired[3] OR stationCoils.RestartRequired[4] OR stationCoils.RestartRequired[5];
 fbTopFlow.Cfg.tSensorStable := TO_TIME(Context.stationParameters[1].sensorStableMs);
 fbTopFlow.Cfg.tMotorStopDelay := TO_TIME(Context.stationParameters[1].stopDelayMs);
@@ -723,6 +721,7 @@ elevatorTransfer(IN := io.Sts.occupied[4] AND Cfg.robot_stationIoBound,
     PT := TO_TIME(Context.stationParameters[2].sensorStableMs));
 xElevTransferDone := elevatorTransfer.Q AND Context.stationParameters[2].sensorStableMs > 0;
 fbTopFlow.Inp.Elev_TransferDone := xElevTransferDone;
+fbTopFlow.Inp.ElevRunningIn := fbConvElev.Outp.Q_Fwd AND NOT Inp.station_Inputs.beltsStopped[2];
 
 // Komendy do TopFlow sa wybierane po wywolaniu sekwencerow.
 // Sam fbTopFlow() jest wywolany pod koniec skanu, przed FB wykonawczymi.

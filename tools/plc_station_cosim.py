@@ -31,7 +31,7 @@ class StationCell:
         self.inp.update(robot_ScannerHealthy=True,robot_ImageFresh=True,robot_vfdCommHealthy=True,physicalStopValid=True)
         self.inp['robot_Plant']=plant(r)
         self.inp['station_Inputs'].update(mappingVerified=True,gatewayHealthy=True,imageFresh=True,
-            barrierValid=True,lowerFeedbackValid=True,b301Valid=True)
+             lowerFeedbackValid=True,b301Valid=True)
         self.inp['station_Inputs']['positionValid']={i:True for i in range(1,8)}
         self.inp['station_Inputs']['moduleHealthy']={i:True for i in range(1,13)}
         self.inp['io_di'].update(ind_robot_cell_doors_closed=True,ind_robot_cell_doors_locked=True,
@@ -130,10 +130,10 @@ class StationCell:
         if topRun and self.topTransit is None and self.positions[v['fbTopFlow'].v['Sts']['SrcPos']] is not None:
             t=v['fbTopFlow'].v['Sts'];source=t['SrcPos'];target=t['Target']
             self.topTransit=[source,target,self.positions[source],0];self.positions[source]=None
-        a['barrierBlocked'] = bool(self.topTransit and self.topTransit[0] == 1 and 1 <= self.topTransit[3] <= 3)
         if self.topTransit and topRun:
             self.topTransit[3]+=1
-            travel_scans = 7 if self.topTransit[0] == 1 else 4
+            source, target, _, _ = self.topTransit
+            travel_scans = 2 if source == 1 and target == 2 else 7 if source == 1 else 4
             if self.topTransit[3]>=travel_scans:
                 source,target,load,_=self.topTransit;self.positions[target]=load;self.topTransit=None
                 if target==4:self.p4edge=self.axis+.15
@@ -152,6 +152,8 @@ class StationCell:
             self.receiptAge+=1
             if self.receiptAge>=8:self.positions[7]=None;self.receiptAge=0
         a['occupied']={i:self.positions[i] is not None for i in range(1,8)}
+        if self.topTransit and self.topTransit[0] == 1 and 2 <= self.topTransit[3] <= 4:
+            a['occupied'][2] = True  # B102 wykrywa również pojemnik przejeżdżający do P3/P4.
         a['occupied'][4]=self.positions[4] is not None and self.axis<=self.p4edge
         self.inp['io_di']['ind_button_start_process']=self.physicalStart
         self.inp['robot_Plant'].update(physicalStop=self.physicalStop, physicalStopSignal=self.physicalStop)
